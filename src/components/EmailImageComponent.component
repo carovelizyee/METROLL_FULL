@@ -1,0 +1,12 @@
+<apex:component access="global" controller="EmailImageComponentController">
+    <apex:attribute name="EmailImageName" assignTo="{!imageName}" type="String" description="image Name" />
+    <apex:attribute name="EmailImageWidth" assignTo="{!imageWidth}" type="String" description="image Width" />
+    <apex:attribute name="EmailImageHeight" assignTo="{!imageHeight}" type="String" description="image Height"/>
+    
+    <!--  <apex:image id="Logo" width="250px" height="250px" url="{!strLogoUrl}" />-->
+   
+    <img id="logo" src="{!strLogoUrl}" width="{!EmailImageWidth}"  height="{!EmailImageHeight}"/>
+    
+    
+   
+</apex:component>

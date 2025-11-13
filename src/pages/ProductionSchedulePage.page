@@ -1,0 +1,98 @@
+<apex:page showHeader="true" sidebar="false">
+    
+    
+    <apex:includeLightning />
+    <div id="lightning" />
+    <div style="max-width: 95%; display: flex; justify-content: center; align-items: center; position: fixed; top: 50%; bottom:50%; z-index: 99999; left: 35%; right: 35%;">
+        <script type="text/javascript" src="/support/api/51.0/lightning/opencti.js"></script>
+        <div id="qr-block">
+            <script src="https://unpkg.com/html5-qrcode"></script>
+            <div id="qr-reader" style="width:500px"></div>
+            <div id="qr-reader-results"></div>
+        </div>
+      
+        <script>
+            var currentCoilId = '';
+            var isValidate = false;
+            document.addEventListener("scan", function(event){
+                console.log('vf event data window listener => ', event.detail.coilId);
+                currentCoilId = event.detail.coilId;
+                scan();
+            });
+
+            document.addEventListener("validatecoil", function(event) {
+                isValidate = true;
+                currentCoilId = event.detail.coilId
+                scan();
+            });
+            
+            $Lightning.use("c:productionScheduleApp", function() {
+                
+                $Lightning.createComponent("c:productionSchedule",
+                                           
+                                           "",
+                                           
+                                           "lightning",
+                                           
+                                           function(cmp) {});
+                
+            });
+
+            function scan() {
+                var resultContainer = document.getElementById('qr-reader-results');
+                var lastResult, countResults = 0;
+
+                function onScanSuccess(decodedText, decodedResult) {
+                    if (decodedText !== lastResult) {
+                        ++countResults;
+                        lastResult = decodedText;
+                        console.log(`Scan result ${decodedText}`, decodedResult, currentCoilId );
+                        if(!isValidate) {
+                            if(decodedText.includes(currentCoilId)) {
+                                console.log('match');
+                                document.querySelector('c-production-schedule').dispatchEvent(new CustomEvent('successscan', {detail: {coilId: currentCoilId}}));
+                                html5QrcodeScanner.pause(true);
+                            } else {
+                                document.querySelector('c-production-schedule').dispatchEvent(new CustomEvent('scanerror', {detail: {}}));
+                            }
+                        } else {
+                            if(decodedText.includes(currentCoilId)) {
+                                document.querySelector('c-production-schedule').dispatchEvent(new CustomEvent('scanvalidate', {detail: {coilId: currentCoilId}}));
+                                
+                            } else {
+                                document.querySelector('c-production-schedule').dispatchEvent(new CustomEvent('scanerror', {detail: {}}));
+                            }
+                           
+                        }
+                        
+                    }
+                }
+
+                document.addEventListener("match", function(event) {
+                    isValidate = false;
+                    currentCoilId = '';
+                    console.log('close match');
+                    html5QrcodeScanner.pause(true);
+                });
+
+                document.addEventListener("done", function(event) {
+                    isValidate = false;
+                    currentCoilId = '';
+                    html5QrcodeScanner.clear();
+                });
+
+                document.addEventListener("closescanner", function(event) {
+                    isValidate = false;
+                    currentCoilId = '';
+                    html5QrcodeScanner.clear();
+                });
+
+                var html5QrcodeScanner = new Html5QrcodeScanner("qr-reader", { fps: 10, qrbox: 250 });
+                html5QrcodeScanner.render(onScanSuccess);
+            }
+        
+        </script>
+    </div>
+    
+    
+</apex:page>

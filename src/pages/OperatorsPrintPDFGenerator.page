@@ -1,0 +1,137 @@
+<apex:page controller="OperatorsPrintAvailCoils" showHeader="false" sidebar="false" 
+           renderAs="PDF" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false">
+    
+    <html>
+        <head>
+            <style type="text/css" media="print">
+                @page {
+                margin-bottom: 3cm;
+                /*@top-center {*/
+                /*    content: "Sample";*/
+                /*}*/
+                @bottom-center {
+                /*content: "Page " counter(page) " of " counter(pages);*/
+                content: element(footer);
+                font-family: Arial Unicode MS;
+                font-size: 11px;
+                page-break-after: always;
+                }
+                }
+                .hidden {
+                display:none;
+                }
+                .page-break {
+                display:block;
+                page-break-after:always;
+                }
+                body {
+                font-family: Arial Unicode MS;
+                font-size: 11px;
+                }
+                
+                .headerStyle{
+                background-color:#CCC;
+                }
+                .label {
+                vertical-align: top;
+                text-align:left;
+                width:250px; 
+                padding:1px 5px 10px 200px;
+                font-weight: bold;!important
+                color: "#CCC"!important;
+                }
+                .data {
+                vertical-align: top;
+                text-align:left;
+                width:250px;
+                padding:2px 10px 2px 10px;
+                }
+                .header {
+                text-align: right;
+                }
+                .section-header {
+                background-color:#CCCCCC;
+                width:710px;
+                padding:2px 10px 2px 10px;
+                }
+                table{
+                -fs-table-paginate: paginate;
+                }
+                div.footer {
+                display: block;
+                /*padding: 5px;*/
+                position: running(footer);
+                
+                font-size: 6px;
+                }
+            </style>
+        </head>
+        
+        <body>
+            
+            <apex:pageBlock > 
+                <div style="border: 1px solid gray;width:710px;">
+                    
+                    <apex:pageBlockSection columns="2">
+                        <apex:pageBlockSection columns="1">
+                            <apex:pageBlockSectionItem >
+                                <apex:outputField value="{!wo.Logo__c}" id="val"></apex:outputField>
+                            </apex:pageBlockSectionItem> 
+                        </apex:pageBlockSection>
+                        <apex:pageBlockSection columns="1">
+                            
+                            <apex:pageBlockSectionItem >
+                                <p style="font-size:20px;text-align:Right;padding:2px 10px 2px 10px;">Available Coils For Work Order</p>
+                            </apex:pageBlockSectionItem>
+                            
+                            <apex:pageBlockSectionItem dataStyleClass="data" labelStyleClass="label">
+                                <apex:outputLabel value="Work Order Number" ></apex:outputLabel>
+                                <apex:outputField value="{!wo.Name}"></apex:outputField>
+                            </apex:pageBlockSectionItem>     
+                            <apex:pageBlockSectionItem dataStyleClass="data" labelStyleClass="label">
+                                <apex:outputLabel value="Work Order Due Date" ></apex:outputLabel>
+                                <apex:outputField value="{!wo.Work_Order_Due_Date__c}" ></apex:outputField>
+                            </apex:pageBlockSectionItem>
+                            <apex:pageBlockSectionItem dataStyleClass="data" labelStyleClass="label">
+                                <apex:outputLabel value="Work Order Quantity Ordered" ></apex:outputLabel>
+                                <apex:outputField value="{!wo.Work_Order_Total_Linear_Ft__c}" ></apex:outputField>
+                            </apex:pageBlockSectionItem>
+                            <apex:pageBlockSectionItem dataStyleClass="data" labelStyleClass="label">
+                                <apex:outputLabel value="Order Number (SF)" ></apex:outputLabel>
+                                <apex:outputField value="{!wo.Order_No_SF__c}" ></apex:outputField>
+                            </apex:pageBlockSectionItem>
+                        </apex:pageBlockSection>     
+                    </apex:pageBlockSection>
+                </div>
+            </apex:pageBlock>
+            
+            <apex:pageBlock > 
+                
+                <apex:pageBlockTable rendered="{!coilOptions != null}" value="{!coilOptions}"
+                                     var="fieldApiName1" border="1px" cellpadding="5px" width="710px" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                    <apex:repeat value="{!fields}" var="names">
+                        <apex:column value="{!fieldApiName1[Names]}" headerClass="headerStyle"/>
+                    </apex:repeat>
+                </apex:pageBlockTable>
+                
+                <div style="width:100%; height:50px; "></div>
+                <apex:outputText rendered="{!additionalCoils}"> 
+                    <apex:outputText style="font-size:14px; font-weight:bold; color:red;" value="Please ask supervisor before using coils below/Pregunte al supervisor antes de usar las rollos a continuación."/>
+                </apex:outputText>
+                
+                <apex:pageBlockTable rendered="{!additionalCoils}" value="{!coilOptionsSecondary}"
+                                     var="fieldApiName1" border="1px" cellpadding="5px" width="710px" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                    <apex:repeat value="{!fields}" var="names">
+                        <apex:column value="{!fieldApiName1[Names]}" headerClass="headerStyle"/>
+                    </apex:repeat>
+                </apex:pageBlockTable>
+                
+                <div style="width:100%; height:10px; "></div>
+                
+            </apex:pageBlock>
+            
+        </body>
+        
+    </html>
+    
+</apex:page>

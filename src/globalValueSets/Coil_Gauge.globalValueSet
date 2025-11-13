@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>10 GA</fullName>
+        <default>false</default>
+        <label>10 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>12 GA</fullName>
+        <default>false</default>
+        <label>12 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>14 GA</fullName>
+        <default>false</default>
+        <label>14 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>16 GA</fullName>
+        <default>false</default>
+        <label>16 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>18 GA</fullName>
+        <default>false</default>
+        <label>18 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>20 GA</fullName>
+        <default>false</default>
+        <label>20 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>22 GA</fullName>
+        <default>false</default>
+        <label>22 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>24 GA</fullName>
+        <default>false</default>
+        <label>24 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>26 GA</fullName>
+        <default>false</default>
+        <label>26 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>27 GA</fullName>
+        <default>false</default>
+        <label>27 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>29 GA</fullName>
+        <default>false</default>
+        <label>29 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>N/A</fullName>
+        <default>false</default>
+        <label>N/A</label>
+    </customValue>
+    <customValue>
+        <fullName>25 GA</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>25 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>28 GA</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>28 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>30 GA</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>30 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>23 GA</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>23 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>21 GA</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>21 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>17 GA</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>17 GA</label>
+    </customValue>
+    <customValue>
+        <fullName>19 GA</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>19 GA</label>
+    </customValue>
+    <description>Coil density in gauge value</description>
+    <masterLabel>Coil Gauge</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

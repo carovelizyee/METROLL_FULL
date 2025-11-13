@@ -1,0 +1,238 @@
+<apex:page controller="PortalStripePayment" action="{!InitializePayment}" standardStylesheets="false" showHeader="false" sidebar="false">
+
+    <apex:slds />
+
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <apex:actionStatus id="workingStatus">
+        <apex:facet name="start">
+            <div style="position: fixed; top: 0px; bottom: 0px; left: 0px; right: 0px; background-color: white; opacity: 0.6; text-align: center; padding-top: 10px; z-index: 1000;">
+                <img src="/img/loading32.gif" />
+            </div>
+        </apex:facet>
+    </apex:actionStatus>
+
+    <apex:outputPanel id="entirePage">
+
+        <!-- Step 1 : Select an existing card or choose to use a new card. Shows only when there are no saved cards -->
+        <apex:outputPanel layout="none" rendered="{!step == 1}">
+
+            <apex:outputPanel layout="none" rendered="{!removeCardMessage != null}">
+                <strong>{!removeCardMessage}</strong><br /><br /><br />
+            </apex:outputPanel>
+
+            <apex:repeat value="{!cards}" var="cardObj">
+                <table>
+                    <tr>
+                        <td>
+                            <button style="background: #00646A; color: #fff; border: 1px solid #fff; padding: 15px 30px; font-size: 16px; line-height: 21px; width: 100%; cursor: pointer;
+                                           letter-spacing: 0.2em; text-transform: uppercase; transition: 300ms; display:block;" onclick="SelectCard('{!cardObj.id}');">Pay with saved card ending in {!cardObj.last4}</button>
+                        </td>
+                        <td style="width: 70px; text-align: center;" onclick="if (confirm('Are you sure you want to remove this card?')) { RemoveCard('{!cardObj.id}'); }">
+                            <a style="padding: 15px;">
+                                <img src="{!$Resource.PortalResources + '/images/trash-icon.svg'}" alt="delete" />
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+                <br />
+            </apex:repeat>
+            <button style="background: #00646A; color: #fff; border: 1px solid #fff; padding: 15px 30px; font-size: 16px; line-height: 21px; width: 100%; cursor: pointer;
+                    letter-spacing: 0.2em; text-transform: uppercase; transition: 300ms; display:block;" onclick="NewCard();">Pay with a new card</button>
+
+            <apex:form >
+                <apex:actionFunction action="{!ExistingCard}" name="SelectCard" rerender="entirePage" status="workingStatus">
+                    <apex:param name="cardId" value="" />
+                </apex:actionFunction>
+                <apex:actionFunction action="{!RemoveCard}" name="RemoveCard" rerender="entirePage" status="workingStatus">
+                    <apex:param name="cardId" value="" />
+                </apex:actionFunction>
+                <apex:actionFunction action="{!NewCard}" name="NewCard" rerender="entirePage" status="workingStatus" />
+            </apex:form>
+
+        </apex:outputPanel>
+
+        <!-- Step 11 : New card, choose to save card -->
+        <apex:outputPanel layout="none" rendered="{!step == 11}">
+
+            <apex:form >
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label" style="font-size: 120%;">Save card for future use?</label>
+                    <div class="slds-form-element__control">
+                        <apex:commandButton action="{!NewCardSave}" value="YES" rerender="entirePage" status="workingStatus" 
+                                            style="background: #00646A; color: #fff; border: 1px solid #fff; padding: 15px 30px; 
+                                                   font-size: 16px; line-height: 21px; cursor: pointer; letter-spacing: 0.2em; 
+                                                   text-transform: uppercase; transition: 300ms; display: inline;" />
+                        &nbsp;
+                        <apex:commandButton action="{!NewCardDontSave}" value="NO" rerender="entirePage" status="workingStatus" 
+                                            style="background: #00646A; color: #fff; border: 1px solid #fff; padding: 15px 30px; 
+                                                    font-size: 16px; line-height: 21px; cursor: pointer; letter-spacing: 0.2em; 
+                                                    text-transform: uppercase; transition: 300ms; display: inline;" />
+                    </div>
+                </div>
+
+                
+            </apex:form>
+
+        </apex:outputPanel>
+
+        <!-- Step 12 : New Card, actual payment -->
+        <apex:outputPanel layout="none" rendered="{!step == 12}">
+
+            <div id="payment-element"></div>
+
+            <br />
+
+            <div id="errors" style="color:red;"></div>
+
+            <br />
+
+            <button style="background: #00646A; width: 100%; color: #fff; border: 1px solid #fff; padding: 15px 30px; font-size: 16px; line-height: 21px;
+                        letter-spacing: 0.2em; text-transform: uppercase; transition: 300ms;" onclick="finalizePayment();" id="pay-button">PAY NOW</button>
+            <div id="loading-div" style="display:none;">
+                <div style="position: fixed; top: 0px; bottom: 0px; left: 0px; right: 0px; background-color: white; opacity: 0.6; text-align: center; padding-top: 10px; z-index: 1000;">
+                    <img src="/img/loading32.gif" />
+                </div>
+            </div>
+
+            <script>
+
+                function working(enable) {
+                    if (enable) {
+                        document.getElementById('loading-div').style.display = 'block';
+                        document.getElementById('pay-button').style.display = 'none';
+                    } else {
+                        document.getElementById('loading-div').style.display = 'none';
+                        document.getElementById('pay-button').style.display = 'block';
+                    }
+                }
+
+                working(true);
+
+                const stripe = Stripe("{!publicKey}");
+
+                const clientSecret = '{!paymentSecret}';
+
+                const appearance = {
+                    theme: 'stripe',
+                };
+                let elements = stripe.elements({ appearance, clientSecret });
+
+                const paymentElement = elements.create("payment");
+                paymentElement.mount("#payment-element");
+
+                working(false);
+
+                function finalizePayment() {
+
+                    document.getElementById('errors').innerHTML = '';
+                    working(true);
+
+                    stripe.confirmPayment({
+                        elements,
+                        confirmParams: {
+                            return_url: document.referrer.replace('invoice-pay', 'payment-result'),
+                        },
+                    })
+                    .then(function(result) {
+                        if (result.error) {
+                            if (result.error.type === "card_error" || result.error.type === "validation_error") {
+                                document.getElementById('errors').innerHTML = result.error.message;
+                            } else {
+                                document.getElementById('errors').innerHTML = "An unexpected error occurred: [" + result.error.type + "] " + result.error.message;
+                            }
+                        }
+                        working(false);
+                    });
+
+                }
+
+            </script>
+
+        </apex:outputPanel>
+
+        <!-- Step 21 : Old card, confirm zip code -->
+        <apex:outputPanel layout="none" rendered="{!step == 21}">
+
+            <apex:form >
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label">Please confirm zip code</label>
+                    <div class="slds-form-element__control">
+                        <apex:inputText value="{!selectedCardZip}" styleClass="slds-input" />
+                    </div>
+                </div>
+
+                <br />
+                <div id="errors" style="color:red;">
+                    {!selectedCardZipError}
+                </div>
+                <br />
+
+                <apex:commandButton action="{!ExistingCardConfirm}" value="CONFIRM" rerender="entirePage" status="workingStatus" 
+                                    style="background: #00646A; color: #fff; border: 1px solid #fff; padding: 15px 30px; font-size: 16px; line-height: 21px; width: 100%; cursor: pointer;
+                                           letter-spacing: 0.2em; text-transform: uppercase; transition: 300ms; display:block;" />
+            </apex:form>
+
+        </apex:outputPanel>
+
+        <!-- Step 22 : Old card, actual payment -->
+        <apex:outputPanel layout="none" rendered="{!step == 22}">
+
+            <div id="errors" style="color:red;"></div>
+
+            <br />
+
+            <div id="loading-div" style="display:none;">
+                <div style="position: fixed; top: 0px; bottom: 0px; left: 0px; right: 0px; background-color: white; opacity: 0.6; text-align: center; padding-top: 10px; z-index: 1000;">
+                    <img src="/img/loading32.gif" />
+                </div>
+            </div>
+
+            <script>
+
+                function working(enable) {
+                    if (enable) {
+                        document.getElementById('loading-div').style.display = 'block';
+                    } else {
+                        document.getElementById('loading-div').style.display = 'none';
+                    }
+                }
+
+                working(true);
+
+                const stripe = Stripe("{!publicKey}");
+
+                const clientSecret = '{!paymentSecret}';
+
+                const appearance = {
+                    theme: 'stripe',
+                };
+                
+                document.getElementById('errors').innerHTML = '';
+                
+                stripe.confirmCardPayment(clientSecret,
+                    {
+                        payment_method: '{!selectedCard}'
+                    })
+                    .then(function(result) {
+                        if (result.error) {
+                            if (result.error.type === "card_error" || result.error.type === "validation_error") {
+                                document.getElementById('errors').innerHTML = result.error.message;
+                            } else {
+                                document.getElementById('errors').innerHTML = "An unexpected error occurred: [" + result.error.type + "] " + result.error.message;
+                            }
+                        } else if (result.paymentIntent) {
+                            let url = document.referrer.replace('invoice-pay', 'payment-result');
+                            url += '&payment_intent=' + result.paymentIntent.id + '&payment_intent_client_secret=' + result.paymentIntent.client_secret + '&redirect_status=' + result.paymentIntent.status;
+                            window.top.location = url;
+                        }
+                        working(false);
+                    });
+
+            </script>
+
+        </apex:outputPanel>
+
+    </apex:outputPanel>
+
+</apex:page>

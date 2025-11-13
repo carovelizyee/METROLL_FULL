@@ -1,0 +1,37 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Approve Product Change</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <div style="width: 80%; margin-left: 10%; margin-right: 10%;">
+                    <div style="font-size: 19px;">{approveProductChangeData.operatorName}, this work order requires a different product set up on the machine.</div>
+                    <!--<div>{approveProductChangeData.operatorName}, the machine needs to change to a new product.</div>-->
+                    <p></p>
+                    <div>Work Order Number: {approveProductChangeData.workOrderNumber}</div>
+                    <p></p>
+                    <div>Product Description: {approveProductChangeData.productDescription}</div>
+                    <p></p>
+                    <lightning-input type="checkbox" label="Approve Product Change" checked={approvedCheckboxValue} onchange={handleApprovedCheckboxChange}> </lightning-input>
+                    <p></p>
+                    <lightning-input type="text" label="Please type Work Order number:" onchange={handleWorkOrderInputChange} onpaste={handlePaste}></lightning-input>
+                </div>
+                <div lwc:if={isDoneButtonEnabled} style="display: flex; justify-content:center; margin-top: 1rem;">
+                    <lightning-button label="Done" name="Done" onclick={handleDoneButton}></lightning-button>
+                </div>
+                <div lwc:else style="display: flex; justify-content:center; margin-top: 1rem;">
+                    <lightning-button label="Done" name="Done" onclick={handleDoneButton} disabled></lightning-button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

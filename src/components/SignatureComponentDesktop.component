@@ -1,0 +1,132 @@
+<apex:component controller="SignatureComponentController" allowDML="true" >
+    <apex:attribute name="parentId" type="id" description="The Id of the record for Signature" required="true" assignTo="{!objParentId}"/>
+    <apex:attribute name="sigAccepted" type="boolean" description="The signature accepted" default="false" assignTo="{!signatureAccepted}"/>
+    <apex:form >
+        <apex:actionFunction name="refreshMyPanel" >
+            <apex:param name="sigAcceptedButton" value="false" assignTo="{!signatureAccepted}"/>
+        </apex:actionFunction>
+    </apex:form>
+    <head>    
+    <script src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <script>var $ = jQuery.noConflict();</script>
+    </head> 
+    <apex:slds />
+    <body>
+        <apex:outputPanel rendered="{!signatureAccepted}" id="signatureCaptureHome" >
+        <div data-role="page" > 
+            <div data-role="content">
+                <h1 id="recordSigId">Driver Signature:</h1>
+                <br />
+                <canvas id="myCanvas" width="500" height="200" style="border:2px solid black;background-color: #e3e3e3;"></canvas>
+                <br /><br />
+                <div style="padding: 10px;"/>
+                    <button class="slds-col slds-m-bottom--medium slds-button slds-button--neutral" onclick="javascript:clearArea();return false;">Clear Area</button>
+                    <button class="slds-col slds-m-bottom--medium slds-button slds-button--brand" onclick="saveSignature();" onComplete="refreshMyPanel();">Accept Signature</button>
+                    <br />
+                    Line width : <select id="selWidth">
+                        <option value="1">1</option>
+                        <option value="3"  selected="selected">3</option>
+                        <option value="5">5</option>
+                        <option value="7">7</option>
+                        <option value="9">9</option>
+                        <option value="11">11</option>
+                        </select>
+                        Color : <select id="selColor">
+                            <option value="black" selected="selected">black</option>
+                            <option value="blue">blue</option>
+                            <option value="red">red</option>
+                            <option value="green">green</option>
+                            <option value="yellow">yellow</option>
+                            <option value="gray">gray</option>
+                            </select>
+                            </div>
+                            </div>
+            </apex:outputPanel>
+                            </body>
+                            
+                            <script>
+                                
+                                var mousePressed = false;
+    var lastX, lastY;
+    var canvas;
+    var ctx;
+    var canSave = false;
+    var parentId = '{!objParentId}';
+    var displayPad = true;
+    
+    $(document).ready(function() {
+        canvas = document.getElementById('myCanvas');
+        ctx = canvas.getContext("2d");
+        
+        $('#myCanvas').mousedown(function (e) {
+            mousePressed = true;
+            Draw(e.pageX - $(this).offset().left, e.pageY - $(this).offset().top, false);
+        });
+        
+        $('#myCanvas').mousemove(function (e) {
+            if (mousePressed) {
+                var canSave = true;
+                Draw(e.pageX - $(this).offset().left, e.pageY - $(this).offset().top, true);
+            }
+        });
+        
+        $('#myCanvas').mouseup(function (e) {
+            mousePressed = false;
+        });
+        $('#myCanvas').mouseleave(function (e) {
+            mousePressed = false;
+        });
+        $('#myCanvas').touchstart(function (e) {
+            mousePressed = true;
+            Draw(e.pageX - $(this).offset().left, e.pageY - $(this).offset().top, false);
+        });
+        $('#myCanvas').touchmove(function (e) {
+            if (mousePressed) {
+                var canSave = true;
+                Draw(e.pageX - $(this).offset().left, e.pageY - $(this).offset().top, true);
+            }
+        });
+        $('#myCanvas').touchend(function (e) {
+            mousePressed = false;
+        });
+    })
+    
+    function Draw(x, y, isDown) {
+        if (isDown) {
+            ctx.beginPath();
+            ctx.strokeStyle = $('#selColor').val();
+            ctx.lineWidth = $('#selWidth').val();
+            ctx.lineJoin = "round";
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(x, y);
+            ctx.closePath();
+            ctx.stroke();
+        }
+        lastX = x; lastY = y;
+    }
+    
+    function clearArea() {
+        // Use the identity matrix while clearing the canvas
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    }
+    
+    function saveSignature(){
+        var strDataURI = canvas.toDataURL();
+        console.log(strDataURI);
+        strDataURI = strDataURI.replace(/^data:image\/(png|jpg);base64,/, "");
+        console.log(strDataURI);
+        SignatureComponentController.saveSignature(strDataURI,parentId,processResult);
+    }
+    
+    function processResult(result){
+        if(result){
+            displayPad = false;
+            alert('Signature Uploaded');
+        }else{
+            alert('An error occurred while saving the signature. Please try again.');
+        }
+        console.log(result);
+    }
+    </script>
+</apex:component>

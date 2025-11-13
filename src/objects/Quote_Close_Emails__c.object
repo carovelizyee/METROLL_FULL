@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>Hierarchy</customSettingsType>
+    <description>Quote_Close_Emails</description>
+    <enableFeeds>false</enableFeeds>
+    <fields>
+        <fullName>Ash__c</fullName>
+        <externalId>false</externalId>
+        <label>Ash</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Email</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Michelle__c</fullName>
+        <externalId>false</externalId>
+        <label>Michelle</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Email</type>
+        <unique>false</unique>
+    </fields>
+    <label>Quote Close Emails</label>
+    <visibility>Public</visibility>
+</CustomObject>

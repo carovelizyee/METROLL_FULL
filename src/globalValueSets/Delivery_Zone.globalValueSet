@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Zone 1</fullName>
+        <default>false</default>
+        <label>Zone 1</label>
+    </customValue>
+    <customValue>
+        <fullName>Zone 2</fullName>
+        <default>false</default>
+        <label>Zone 2</label>
+    </customValue>
+    <customValue>
+        <fullName>Zone 3</fullName>
+        <default>false</default>
+        <label>Zone 3</label>
+    </customValue>
+    <customValue>
+        <fullName>Zone 4</fullName>
+        <default>false</default>
+        <label>Zone 4</label>
+    </customValue>
+    <customValue>
+        <fullName>Zone 5</fullName>
+        <default>false</default>
+        <label>Zone 5</label>
+    </customValue>
+    <customValue>
+        <fullName>Zone 6</fullName>
+        <default>false</default>
+        <label>Zone 6</label>
+    </customValue>
+    <masterLabel>Delivery Zone</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,72 @@
+<template>
+    <div style="position: sticky; z-index: 9999; top: 0%;">
+        <c-toast></c-toast>
+    </div>
+    <template if:true={showCalendar}>
+        <lightning-button variant="base" label="Base" title="Looks like a link" onclick={showcoils} class="slds-m-left_x-small"></lightning-button>
+        <div style="display: flex; background: #99becd; width: 100%; min-height: 95vh">
+            <div style="position: sticky; z-index:6;">
+                <c-machine-view-list onlogout={handleLogOut} machines={machineArray} onchangedaytype={handleChangeDayType} onsortmachine={handleSortByMachine} init-config={initConfiguration} is-operator={isOperator}></c-machine-view-list>
+    
+            </div>
+            
+            <div style="flex: 1; margin-top: 1%; max-width: calc(100vw - 280px); overflow-x: scroll;">
+                <div>
+
+                    <div class="time-slot-wrapper">
+                        <template for:each={timeSlotsArray} for:item="slot">
+                            <div key={slot.time} class="time-slot" style={slot.style}>
+                                {slot.timeStandard}
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                <template for:each={operatorsArray} for:item="operator"> 
+                    <div key={operator.id}>
+                       <c-operator-lane operator={operator} is-operator={isOperator} onshowschedulingmodal={handleShowSchedulingModal} onvalidation={handleValidationModal}></c-operator-lane>
+                    </div>
+                </template>
+            </div>
+        </div>
+    
+        <template if:true={showEditModal}>
+            <c-object-edit-modal s-object={modalObjectData} onclose={handleCloseEditModal} onsuccess={handleSuccessForm}></c-object-edit-modal>
+        </template>
+    </template>
+    <template if:true={showLoginPage}>
+        <c-operator-login-page onsignin={handleOperatorSignIn}></c-operator-login-page>
+    </template>
+    <template if:true={showPreviousWorkOrder}>
+        <c-object-edit-modal s-object={previousWorkOrderData} onclose={handleClosePreviousModal}></c-object-edit-modal>
+    </template>
+    <template if:true={showApproveProductChange}>
+        <c-approve-product-change-modal approve-product-change-data={approveProductChangeData} onclose={handleCloseApproveProductChangeModal} ondone={handleDoneApproveProductChangeModal}></c-approve-product-change-modal>
+    </template>
+    <!--/////////////////////////////////////////////////////VALIDATION PART///////////////////////////////////////////////////////-->
+    <template if:true={validationModal.maintenance}>
+        <c-maintenance-modal validation-data={validationData} schedule-is-maintenance={scheduleIsMaintenance} onclosevalidation={handleCloseMaintenance}></c-maintenance-modal>
+    </template> 
+    <template if:true={validationModal.orderProcessing}>
+        <c-order-processing-modal validation-data={validationData} onvalidate={handleValidate} onqr={handleQrModal} oninstruction={handleInstructionModal} onmachine={handleMachineModal} onclosevalidation={handleCloseOrderProcessing}></c-order-processing-modal>
+    </template>    
+    <template if:true={validationModal.machineSettings}>
+        <c-machine-settings-modal order-details={orderDetails} onclosevalidationmodal={handleCloseValidationModal} onvalidate={handleMachineSettingsValidation}></c-machine-settings-modal>
+    </template>
+    <template if:true={validationModal.instruction}>
+        <c-packaging-instructions-modal onaccept={handleInstructionValidation} onclosevalidationmodal={handleCloseValidationModal} instruction={validationData.packagingInstruction}></c-packaging-instructions-modal>
+    </template>
+    <template if:true={validationModal.qr}>
+        <c-scan-coil-modal validation-data={validationData} onclosevalidationmodal={handleCloseValidationModal} onscan={handleScanCoilQr} onadd={handleAddCoil} onreplace={handleReplaceCoil} onqrdone={handleQRValidation}></c-scan-coil-modal>
+    </template>
+    <template if:true={validationModal.scan}>
+        <c-qr-scanner-wrapper  onclosescanner={handleCloseScannerModal} ondone={handleDone} coil={coilValidationData}></c-qr-scanner-wrapper>
+    </template>
+    <template if:true={validationModal.replaceCoil}>
+        <c-replace-coil-modal  onclosemodal={handleCloseReplaceCoilModal} ondone={handleReplaceCoilDone} coil={coilValidationData} action="replace"></c-replace-coil-modal>
+    </template>
+    <template if:true={validationModal.addCoil}>
+        <c-replace-coil-modal  onclosemodal={handleCloseReplaceCoilModal} ondone={handleAddCoilDone} validation-data={validationData} action="add"></c-replace-coil-modal>
+    </template>
+
+    
+</template>

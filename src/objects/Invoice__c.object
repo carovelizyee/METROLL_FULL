@@ -1,0 +1,1397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>true</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableEnhancedLookup>true</enableEnhancedLookup>
+    <enableFeeds>true</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <fieldSets>
+        <fullName>Internal_Payment_Table_Columns</fullName>
+        <description>Internal Payment Aura Component</description>
+        <displayedFields>
+            <field>Order_Number__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Order_Reference_Number__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Name</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Invoice_Due_Date__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Invoice_Amount_Due__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Invoice_Balance_Remaining__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Invoice_Status__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <label>Internal Payment Table Columns</label>
+    </fieldSets>
+    <fields>
+        <fullName>ACH_Processing__c</fullName>
+        <label>ACH Processing</label>
+        <summarizedField>Stripe_Payment__c.Amount__c</summarizedField>
+        <summaryFilterItems>
+            <field>Stripe_Payment__c.Payment_Method__c</field>
+            <operation>equals</operation>
+            <value>ACH</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Stripe_Payment__c.Status__c</field>
+            <operation>equals</operation>
+            <value>processing</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Stripe_Payment__c.Invoice__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Account_ID__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Account</label>
+        <lookupFilter>
+            <active>true</active>
+            <filterItems>
+                <field>Account.RecordType.Name</field>
+                <operation>notEqual</operation>
+                <value>Vendor</value>
+            </filterItems>
+            <isOptional>true</isOptional>
+        </lookupFilter>
+        <referenceTo>Account</referenceTo>
+        <relationshipLabel>Invoices</relationshipLabel>
+        <relationshipName>Invoices</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Add_2_5_Credit_Card_Fee__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Add 2.5% Non Cash Payment</label>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Aging__c</fullName>
+        <description># of days ince Due Date</description>
+        <externalId>false</externalId>
+        <formula>TODAY() - Invoice_Due_Date__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Aging</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Bill_To_Contact_Email_Bounced__c</fullName>
+        <formula>AND(
+!ISNULL(Bill_To_Contact__r.EmailBouncedReason),
+!ISBLANK(Bill_To_Contact__r.EmailBouncedReason)
+)</formula>
+        <label>Bill To Contact Email Bounced</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Bill_To_Contact__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>Relationship needed if this invoice will be processed via PaymentConnect for field mapping</description>
+        <inlineHelpText>Stores the text value of the status of Order Line Item Status field.</inlineHelpText>
+        <label>Bill To Contact</label>
+        <referenceTo>Contact</referenceTo>
+        <relationshipLabel>Invoices</relationshipLabel>
+        <relationshipName>Invoices_del</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Bill_to_Name__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.Bill_to_Name__c</formula>
+        <label>Bill to Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Billing_Address__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.BillingStreet  &amp; BR() &amp;
+ Customer_Order_ID__r.BillingCity  &amp; &quot;, &quot; &amp;  Customer_Order_ID__r.BillingState  &amp; &quot; &quot; &amp;  Customer_Order_ID__r.BillingPostalCode</formula>
+        <label>Billing Address</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Billing_City__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.BillingCity</formula>
+        <label>Billing City</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Billing_Country__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.BillingCountry</formula>
+        <label>Billing Country</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Billing_Postal_Code__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.BillingPostalCode</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Billing Postal Code</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Billing_State__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.BillingState</formula>
+        <label>Billing State</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Billing_Street__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.BillingStreet</formula>
+        <label>Billing Street</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>CommPaid__c</fullName>
+        <label>CommPaid</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Credit_Card_Fee__c</fullName>
+        <defaultValue>0</defaultValue>
+        <label>Non-Cash Payment Adjustment</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Credits_Discount_Amount__c</fullName>
+        <formula>Payment_Discount__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Credits/Discount Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Current__c</fullName>
+        <description>Populates Invoice Amount Due if Age is less than or equal to 0</description>
+        <formula>IF(
+AND(
+TEXT(Invoice_Status__c) &lt;&gt; &apos;Created, Sent, Paid&apos;,
+Aging__c &lt;= 0
+),
+Invoice_Balance_Remaining__c,
+0)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Current</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Customer_Order_ID__c</fullName>
+        <label>Order Number</label>
+        <referenceTo>Order</referenceTo>
+        <relationshipLabel>Invoices</relationshipLabel>
+        <relationshipName>Invoices</relationshipName>
+        <relationshipOrder>0</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Customer_Pickup_Will_Call__c</fullName>
+        <formula>Customer_Order_ID__r.valCustomerPickupWillCall__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Customer Pickup (Will Call)</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Date_Invoiced__c</fullName>
+        <label>Date Invoiced</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Due_Date_Counter__c</fullName>
+        <externalId>false</externalId>
+        <formula>IF(
+    AND(
+        Invoice_Balance_Remaining__c &gt; 0,
+        Invoice_Due_Date__c &lt;= TODAY(),
+        !ISPICKVAL(Invoice_Status__c,&apos;Paid&apos;),
+        !ISPICKVAL(Invoice_Status__c,&apos;Cancelled&apos;)
+    ),
+    IF(TODAY() = Invoice_Due_Date__c, 0, TODAY() - Invoice_Due_Date__c),
+    NULL
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Due Date Counter</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Flag_Invoice_is_being_Created__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Value set to true during the process of &quot;Create Invoice&quot; flow and turned off once completed, to prevent other rules to run during the initial &quot;CREATE&quot; process</description>
+        <label>Flag Invoice is being Created</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Footer__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE(&apos;/resource/1534874325000/InvoiceDisclaimer&apos;, &apos;Footer&apos;, 125, 750)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Footer</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Freight_Total__c</fullName>
+        <label>Freight Total</label>
+        <summarizedField>Invoice_Line_Item__c.Line_Item_Total__c</summarizedField>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Material_Record_Type__c</field>
+            <operation>equals</operation>
+            <value>Not Applicable</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Product_Family__c</field>
+            <operation>equals</operation>
+            <value>SERVICES</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Sub_Family_1__c</field>
+            <operation>equals</operation>
+            <value>FREIGHT</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Invoice_Line_Item__c.Invoice__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Has_Invoice_Amount_Changed__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Has invoice amount changed since creation</description>
+        <label>Has Invoice Amount Changed</label>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Has_Refunds_Been_Made__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Has Refunds Been Made</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Invoice_Amount_Due__c</fullName>
+        <formula>Line_Item_Total__c  +  Tax_Amount__c  +  Payment_Discount__c  +  Credit_Card_Fee__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Invoice Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Invoice_Balance_Remaining__c</fullName>
+        <formula>Invoice_Amount_Due__c  -  Total_Payment_Received__c -  Total_Payment_Received_2__c - ACH_Processing__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Invoice Balance Remaining</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Invoice_Contact_Emails__c</fullName>
+        <externalId>false</externalId>
+        <formula>Account_ID__r.Invoice_Contact_Emails__c</formula>
+        <label>Invoice Contact Emails</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Invoice_Date_Closed__c</fullName>
+        <label>Invoice Date Closed</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Invoice_Due_Date__c</fullName>
+        <label>Invoice Due Date</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Invoice_Status__c</fullName>
+        <label>Invoice Status</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Created</fullName>
+                    <default>true</default>
+                    <label>Created</label>
+                </value>
+                <value>
+                    <fullName>Sent</fullName>
+                    <default>false</default>
+                    <label>Sent</label>
+                </value>
+                <value>
+                    <fullName>Paid</fullName>
+                    <default>false</default>
+                    <label>Paid</label>
+                </value>
+                <value>
+                    <fullName>Cancelled</fullName>
+                    <default>false</default>
+                    <label>Cancelled</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Invoice_Total__c</fullName>
+        <formula>Line_Item_Total__c  +  Tax_Amount__c +  Payment_Discount__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Total</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Line_Item_Summary_Variance__c</fullName>
+        <description>To ensure that all line items add up and no mis classified item was missed</description>
+        <formula>Line_Item_Total__c - Manufactured_Item_Total__c - Non_Manufactured_Item_Total__c - Misc_Services_Total__c - Toll_Processing_Total__c -  Freight_Total__c -  Packaging_Total__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Line Item Summary Variance</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Line_Item_Total__c</fullName>
+        <label>Line Item Total</label>
+        <summarizedField>Invoice_Line_Item__c.Line_Item_Total__c</summarizedField>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Invoice_Line_Item__c.Invoice__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Logo__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE(&apos;/resource/LogoInvoiceRemitToo&apos;, &apos;&apos;, 259, 300)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Logo</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Manufactured_Item_Total__c</fullName>
+        <description>Sum of all Line Items that have a material record type of manufactured</description>
+        <label>Manufactured Item Total</label>
+        <summarizedField>Invoice_Line_Item__c.Line_Item_Total__c</summarizedField>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Material_Record_Type__c</field>
+            <operation>startsWith</operation>
+            <value>MANUFACTURED</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Sub_Family_1__c</field>
+            <operation>notEqual</operation>
+            <value>TOLL PROCESSING</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Invoice_Line_Item__c.Invoice__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Memo__c</fullName>
+        <label>Memo</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Misc_Services_Total__c</fullName>
+        <label>Misc Services Total</label>
+        <summarizedField>Invoice_Line_Item__c.Line_Item_Total__c</summarizedField>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Material_Record_Type__c</field>
+            <operation>equals</operation>
+            <value>Not Applicable</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Sub_Family_1__c</field>
+            <operation>equals</operation>
+            <value>MISC</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Invoice_Line_Item__c.Invoice__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Non_Manufactured_Item_Total__c</fullName>
+        <description>Stores all material record type stored as Product</description>
+        <label>Non Manufactured Item Total</label>
+        <summarizedField>Invoice_Line_Item__c.Line_Item_Total__c</summarizedField>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Material_Record_Type__c</field>
+            <operation>equals</operation>
+            <value>PRODUCT</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Invoice_Line_Item__c.Invoice__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Object_Name__c</fullName>
+        <externalId>false</externalId>
+        <formula>&apos;Invoice&apos;</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Object Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Order_Number__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.OrderNumber</formula>
+        <label>Order Number</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Order_Reference_Number__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.OrderReferenceNumber</formula>
+        <label>Order Reference Number</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Packaging_Instructions__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.valPackaging__c</formula>
+        <label>Packaging Instructions</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Packaging_Total__c</fullName>
+        <label>Packaging Total</label>
+        <summarizedField>Invoice_Line_Item__c.Line_Item_Total__c</summarizedField>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Material_Record_Type__c</field>
+            <operation>equals</operation>
+            <value>Not Applicable</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Sub_Family_1__c</field>
+            <operation>equals</operation>
+            <value>PACKAGING</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Invoice_Line_Item__c.Invoice__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Past_Due_1_30__c</fullName>
+        <description>Populates Invoice Amount Due if Age is between 1 and 30</description>
+        <formula>IF(
+AND(
+TEXT(Invoice_Status__c) &lt;&gt; &apos;Created, Sent, Paid&apos;,
+Aging__c &gt; 0,
+Aging__c &lt;= 30
+),
+Invoice_Balance_Remaining__c,
+0)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Past Due 1 - 30</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Past_Due_31_60__c</fullName>
+        <description>Populates Invoice Amount Due if Age is between 31 and 60</description>
+        <formula>IF(
+AND(
+TEXT(Invoice_Status__c) &lt;&gt; &apos;Created, Sent, Paid&apos;,
+Aging__c &gt; 30,
+Aging__c &lt;= 60
+),
+Invoice_Balance_Remaining__c,
+0)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Past Due 31 - 60</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Past_Due_61_90__c</fullName>
+        <description>Populates Invoice Amount Due if Age is between 61 and 90</description>
+        <formula>IF(
+AND(
+TEXT(Invoice_Status__c) &lt;&gt; &apos;Created, Sent, Paid&apos;,
+Aging__c &gt; 60,
+Aging__c &lt;= 90
+),
+Invoice_Balance_Remaining__c,
+0)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Past Due 61 - 90</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Past_Due_90__c</fullName>
+        <description>Populates Invoice Amount Due if Age is greater than 90 days</description>
+        <formula>IF(
+AND(
+TEXT(Invoice_Status__c) &lt;&gt; &apos;Created, Sent, Paid&apos;,
+Aging__c &gt; 90
+),
+Invoice_Balance_Remaining__c,
+0)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Past Due &gt; 90</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Payment_Discount__c</fullName>
+        <description>Stores a value if payment discount is applied for paying early</description>
+        <label>Payment Discount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Payment_Terms__c</fullName>
+        <label>Payment Terms</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Payment_Terms</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Remaining_Balance_With_Stripe_Fee__c</fullName>
+        <formula>Invoice_Balance_Remaining__c / (1 - VALUE($Label.Stripe_Card_Fee_Percent) / 100)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Remaining Balance With Stripe Fee</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Sales_Rep__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT( Customer_Order_ID__r.Sales_Rep_Acct_Mgr__c )</formula>
+        <label>Sales Rep</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Sales_Tax__c</fullName>
+        <label>Sales Tax %</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>3</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>SendEmail__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>SendEmail</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Ship_Via__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT( Customer_Order_ID__r.Ship_Via__c )</formula>
+        <label>Ship Via</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Ship_to_Name__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.Ship_to_Name__c</formula>
+        <label>Ship to Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Shipping_Address__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.ShippingStreet &amp; BR() &amp;
+Customer_Order_ID__r.ShippingCity &amp; &quot;, &quot; &amp; Customer_Order_ID__r.ShippingState &amp; &quot; &quot; &amp; Customer_Order_ID__r.ShippingPostalCode</formula>
+        <label>Shipping Address</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Shipping_City__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.ShippingCity</formula>
+        <label>Shipping City</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Shipping_Country__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.ShippingCountry</formula>
+        <label>Shipping Country</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Shipping_Postal_Code__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.ShippingPostalCode</formula>
+        <label>Shipping Postal Code</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Shipping_State__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.ShippingState</formula>
+        <label>Shipping State</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Shipping_Street__c</fullName>
+        <externalId>false</externalId>
+        <formula>Customer_Order_ID__r.ShippingStreet</formula>
+        <label>Shipping Street</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Stripe_Credit_Card_Fees__c</fullName>
+        <defaultValue>0</defaultValue>
+        <label>Stripe Credit Card Fees</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Tax_Amount__c</fullName>
+        <formula>Total_Taxable_Amount__c   * Sales_Tax__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Tax Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Tax_Exempt_Order__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Stores the value from sales order</description>
+        <inlineHelpText>Stores the value from sales order</inlineHelpText>
+        <label>Tax Exempt Order</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Toll_Processing_Total__c</fullName>
+        <label>Toll Processing Total</label>
+        <summarizedField>Invoice_Line_Item__c.Line_Item_Total__c</summarizedField>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Sub_Family_1__c</field>
+            <operation>equals</operation>
+            <value>TOLL PROCESSING</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Invoice_Line_Item__c.Invoice__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Non_Taxable_Amount__c</fullName>
+        <label>Total Non-Taxable Amount</label>
+        <summarizedField>Invoice_Line_Item__c.Line_Item_Total__c</summarizedField>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Tax_Exempt__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Invoice_Line_Item__c.Invoice__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Payment_Received2__c</fullName>
+        <formula>Total_Payment_Received_2__c + Total_Payment_Received__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Total Payment Received</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Total_Payment_Received_2__c</fullName>
+        <label>Total Payment Received</label>
+        <summarizedField>Stripe_Payment__c.PaymentAmount__c</summarizedField>
+        <summaryFilterItems>
+            <field>Stripe_Payment__c.Status__c</field>
+            <operation>equals</operation>
+            <value>succeeded</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Stripe_Payment__c.Refunded__c</field>
+            <operation>notEqual</operation>
+            <value>True</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Stripe_Payment__c.Invoice__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Payment_Received__c</fullName>
+        <defaultValue>0</defaultValue>
+        <label>Total Payment Received</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Total_Taxable_Amount__c</fullName>
+        <label>Total Taxable Amount</label>
+        <summarizedField>Invoice_Line_Item__c.Line_Item_Total__c</summarizedField>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Tax_Exempt__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Invoice_Line_Item__c.Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Invoice_Line_Item__c.Invoice__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Warning__c</fullName>
+        <externalId>false</externalId>
+        <formula>&quot;A $100 returned check fee is assessed for each returned item, regardless of the amount of returned check. Storage fees may apply on orders left at Metroll 2 weeks after the due date.&quot;</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Warning</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Zelle_Payment__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE(&apos;/servlet/servlet.FileDownload?file=0156f00003V5se8&apos;, &apos;&apos;, 261, 290)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Zelle Payment</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <label>Invoice</label>
+    <listViews>
+        <fullName>All_Invoices</fullName>
+        <columns>NAME</columns>
+        <columns>Account_ID__c</columns>
+        <columns>Invoice_Amount_Due__c</columns>
+        <columns>Invoice_Status__c</columns>
+        <columns>Payment_Terms__c</columns>
+        <columns>Date_Invoiced__c</columns>
+        <columns>Invoice_Due_Date__c</columns>
+        <filterScope>Everything</filterScope>
+        <label>All Invoices</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Paid_Invoices</fullName>
+        <columns>Invoice_Status__c</columns>
+        <columns>Account_ID__c</columns>
+        <columns>NAME</columns>
+        <columns>Customer_Order_ID__c</columns>
+        <columns>Order_Reference_Number__c</columns>
+        <columns>Invoice_Amount_Due__c</columns>
+        <columns>Invoice_Balance_Remaining__c</columns>
+        <columns>Date_Invoiced__c</columns>
+        <columns>Invoice_Due_Date__c</columns>
+        <columns>Invoice_Date_Closed__c</columns>
+        <columns>UPDATEDBY_USER.ALIAS</columns>
+        <columns>LAST_UPDATE</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Invoice_Status__c</field>
+            <operation>equals</operation>
+            <value>Paid</value>
+        </filters>
+        <label>All Paid Invoices</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Unpaid_Invoices</fullName>
+        <columns>Account_ID__c</columns>
+        <columns>NAME</columns>
+        <columns>Invoice_Status__c</columns>
+        <columns>Invoice_Due_Date__c</columns>
+        <columns>Invoice_Amount_Due__c</columns>
+        <columns>Invoice_Balance_Remaining__c</columns>
+        <columns>Customer_Order_ID__c</columns>
+        <columns>Order_Reference_Number__c</columns>
+        <columns>Payment_Terms__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Invoice_Status__c</field>
+            <operation>notEqual</operation>
+            <value>Paid,Cancelled</value>
+        </filters>
+        <label>All Unpaid Invoices</label>
+    </listViews>
+    <listViews>
+        <fullName>Invoices_with_2_5_Adjustment</fullName>
+        <columns>NAME</columns>
+        <columns>Account_ID__c</columns>
+        <columns>Add_2_5_Credit_Card_Fee__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Add_2_5_Credit_Card_Fee__c</field>
+            <operation>equals</operation>
+            <value>1</value>
+        </filters>
+        <label>Invoices with 2.5 Adjustment</label>
+    </listViews>
+    <nameField>
+        <displayFormat>{000000}</displayFormat>
+        <label>Invoice Number</label>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Invoices</pluralLabel>
+    <searchLayouts>
+        <customTabListAdditionalFields>Account_ID__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Customer_Order_ID__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Invoice_Due_Date__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Invoice_Status__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Invoice_Amount_Due__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Credits_Discount_Amount__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Credit_Card_Fee__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Total_Payment_Received__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Invoice_Balance_Remaining__c</customTabListAdditionalFields>
+        <searchFilterFields>NAME</searchFilterFields>
+        <searchFilterFields>Date_Invoiced__c</searchFilterFields>
+        <searchFilterFields>Invoice_Due_Date__c</searchFilterFields>
+        <searchFilterFields>Invoice_Status__c</searchFilterFields>
+    </searchLayouts>
+    <sharingModel>ControlledByParent</sharingModel>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <fullName>Payment_Discount_Must_Be_Negative</fullName>
+        <active>true</active>
+        <description>Payment discount must be a negative number</description>
+        <errorConditionFormula>AND( Payment_Discount__c &gt; 0)</errorConditionFormula>
+        <errorDisplayField>Payment_Discount__c</errorDisplayField>
+        <errorMessage>Payment discount must be entered as a negative value</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Restrict_Changes_When_Related_Order</fullName>
+        <active>false</active>
+        <description>This blocks Invoice changes when the related Order Status is set to Partial Invoiced or Fully Invoiced but allows the users, Sharon Zhong and Alexander Pinon, to still make changes.</description>
+        <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Customer_Order_ID__r.Invoice_Status__c, &quot;Partial Invoiced&quot;),
+        ISPICKVAL(Customer_Order_ID__r.Invoice_Status__c, &quot;Fully Invoiced&quot;)
+    ),
+    NOT($User.Id = &quot;005VJ00000012SnYAI&quot;),
+    NOT($User.Id = &quot;0056f00000Aba8zAAB&quot;),
+    NOT($User.Id = &quot;0050f000009qoboAAA&quot;)  /* Omnivo User to see if Apex/FLows are being run as this user to create records. */
+)</errorConditionFormula>
+        <errorMessage>Only specific users can make changes when the related Order &apos;Invoice Status&apos; is set to &apos;Partial Invoiced&apos; or &apos;Fully Invoiced&apos;.</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+    <webLinks>
+        <fullName>Generate_PDF</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Generate PDF</masterLabel>
+        <openType>sidebar</openType>
+        <protected>false</protected>
+        <url>/apex/PDFGeneratorPage?id={!Invoice__c.Id}&amp;contactId={!Invoice__c.Bill_To_ContactId__c}&amp;fileName={!Invoice__c.Name}+&quot;-&quot;+{!Invoice__c.Account_ID__c}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Invoice_Adjustment</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Invoice Adjustment</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/INVOICE_Refund_Invoice_QB_entries?vInvoiceID={!Invoice__c.Id}&amp;retURL=/{!Invoice__c.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Return_to_Order</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Return to Order</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/{!Invoice__c.Customer_Order_IDId__c}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Send_Email_to_Invoice_Contacts</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Send Email to Invoice Contacts</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/_ui/core/email/author/EmailAuthor?p3_lkid={!Invoice__c.Id}&amp;p2_lkid={!Invoice__c.Bill_To_ContactId__c}&amp;p24={!Invoice__c.Invoice_Contact_Emails__c}&amp;p4=accounting@fontana.metroll.com&amp;retURL={!Invoice__c.Id}</url>
+    </webLinks>
+</CustomObject>

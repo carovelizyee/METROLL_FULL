@@ -1,0 +1,4 @@
+<design:component >
+    <design:attribute name="step" label="Step to Display" />
+    <design:attribute name="forOrderOrQuote" label="Used For" datasource="Order,Quote" />
+</design:component>

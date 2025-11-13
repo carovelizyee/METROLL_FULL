@@ -1,0 +1,23 @@
+<!--
+ - Created by cveli on 5/8/2025.
+ -->
+
+<apex:page id="stockInventory" showHeader="true" sidebar="true">
+        <apex:includeLightning />
+        <div id="lightning"/>
+        <!--<div style="max-width: 95%; display: flex; justify-content: center; align-items: center; position: fixed; top: 50%; bottom:50%; z-index: 99999; left: 35%; right: 35%;">-->
+    <div>
+               <script>
+               $Lightning.use("c:stockInventoryApp", function() {
+                   $Lightning.createComponent("c:stockInventory",
+                       "",
+                       "lightning",
+                       function(cmp) {});
+               });
+
+
+            </script>
+        </div>
+
+
+    </apex:page>

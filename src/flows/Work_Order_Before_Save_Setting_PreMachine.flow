@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_Brad_Pre_Machine</name>
+        <label>Set Brad Pre Machine</label>
+        <locationX>1590</locationX>
+        <locationY>887</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Pre_Step_Machine__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Bradbury Panther Club Slitter</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Purlin_Pre_Machine</name>
+        <label>Set Purlin Pre Machine</label>
+        <locationX>930</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Pre_Step_Machine__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Purlin Mill</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Purlin_PreMachine_Brad_as_Main_Machine</name>
+        <label>Set Purlin PreMachine, Brad as Main Machine</label>
+        <locationX>402</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Machine__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>26&apos; Bradbury Folder</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Pre_Step_Machine__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Purlin Mill</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Machine</name>
+        <label>Machine</label>
+        <locationX>1590</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Corodek</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Machine__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CoroDek</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Material_over_37</targetReference>
+            </connector>
+            <label>Corodek</label>
+        </rules>
+        <rules>
+            <name>PurlinMachine</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Machine__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Purlin Mill</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Pre_Machine_Check_Purlin</targetReference>
+            </connector>
+            <label>Purlin</label>
+        </rules>
+        <rules>
+            <name>Bradbury_Folder</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Machine__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>26&apos; Bradbury Folder</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Machine__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>13&apos; Bradbury Folder</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Pre_Machine_Check</targetReference>
+            </connector>
+            <label>Bradbury Folder</label>
+        </rules>
+        <rules>
+            <name>Schlebach</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Machine__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Schlebach</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Pre_Machine_Check_Schlebach</targetReference>
+            </connector>
+            <label>Schlebach</label>
+        </rules>
+        <rules>
+            <name>EconoRib_Roll_Former</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Machine__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EconoRib Roll Former</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Pre_Machine_Check_Econorib</targetReference>
+            </connector>
+            <label>EconoRib Roll Former</label>
+        </rules>
+        <rules>
+            <name>PBR_Roll_Former</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Machine__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>PBR Roll Former</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Pre_Machine_Check_Econorib</targetReference>
+            </connector>
+            <label>PBR Roll Former</label>
+        </rules>
+        <rules>
+            <name>X7_2_Roll_Former</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Machine__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>7.2 Roll Former</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Pre_Machine_Check_Econorib</targetReference>
+            </connector>
+            <label>7.2 Roll Former</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Material_over_37</name>
+        <label>Material over 37</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>MaterialWidthCheckOver37</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Brad_Pre_Machine</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pre_Machine_Check</name>
+        <label>Pre-Machine Check</label>
+        <locationX>1194</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Purlin</name>
+            <conditionLogic>(1 OR 2) AND 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Product_Name__r.Sub_Family_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ANGLE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Product_Name__r.Sub_Family_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CHANNEL</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Needed_Coil_Name__r.Coil_Gauge__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>16 GA</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Purlin_Pre_Machine</targetReference>
+            </connector>
+            <label>Purlin</label>
+        </rules>
+        <rules>
+            <name>Brad_Slitter</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Product_to_Manufacture__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>a0546000009oF9iAAE</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Set_Brad_Pre_Machine</targetReference>
+            </connector>
+            <label>Brad Slitter</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pre_Machine_Check_Econorib</name>
+        <label>Pre-Machine Check - Econorib</label>
+        <locationX>2250</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Coil_Width_Greater_than_43</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Coil_Width_Greater_than_43</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Brad_Pre_Machine</targetReference>
+            </connector>
+            <label>Coil Width Greater than 43</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pre_Machine_Check_Purlin</name>
+        <label>Pre-Machine Check - Purlin</label>
+        <locationX>534</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Purlin_premachine</name>
+            <conditionLogic>(1 OR 2) AND 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Product_Name__r.Sub_Family_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ANGLE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Product_Name__r.Sub_Family_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CHANNEL</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Needed_Coil_Name__r.Coil_Gauge__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>16 GA</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Purlin_PreMachine_Brad_as_Main_Machine</targetReference>
+            </connector>
+            <label>Purlin - premachine</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pre_Machine_Check_Schlebach</name>
+        <label>Pre-Machine Check - Schlebach</label>
+        <locationX>1810</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Rapid_Metlok_Metseam_feed_girth_coil_width</name>
+            <conditionLogic>(1 OR 2 OR 3) AND 4</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Product_Name__r.Sub_Family_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>METLOK</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Product_Name__r.Sub_Family_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>METSEAM</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Product_Name__r.Sub_Family_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>RAPIDSEAM</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>FeedGirthLessCoilWidth</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Brad_Pre_Machine</targetReference>
+            </connector>
+            <label>Rapid, Metlok, Metseam, feed girth &gt; coil width</label>
+        </rules>
+    </decisions>
+    <description>Updated Econorib Roll Former logic to check if width &gt; 43</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Coil Width Over 43 inches</description>
+        <name>CoilWidthOver43</name>
+        <dataType>Boolean</dataType>
+        <expression>VALUE(TEXT({!$Record.Needed_Coil_Name__r.Coil_Width__c})) &gt; 43</expression>
+    </formulas>
+    <formulas>
+        <name>FeedGirthLessCoilWidth</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(  {!$Record.Product_Name__r.Trim_Girth__c} &lt; value(text({!$Record.Product_Name__r.Raw_Material_Assigned__r.Coil_Width__c})), true, false)</expression>
+    </formulas>
+    <formulas>
+        <name>MaterialWidthCheckOver37</name>
+        <dataType>Boolean</dataType>
+        <expression>IF( VALUE( TEXT( {!$Record.Needed_Coil_Name__r.Coil_Width__c}) ) &gt; 37 , true, false)</expression>
+    </formulas>
+    <interviewLabel>Work Order - Before Save - Setting PreMachine {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Work Order - Before Save - Setting PreMachine</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>1464</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Machine</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Machine__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>WorkOrder__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

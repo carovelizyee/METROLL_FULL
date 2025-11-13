@@ -1,0 +1,48 @@
+<apex:page standardController="PO_Line_Item__c" recordSetVar="coilPOLine" tabStyle="PO_Line_Item__c" extensions="thirtyPageSizeExt">
+  <apex:form >
+    
+    <apex:pageBlock title="Edit Coil PO Lines Price" mode="edit">
+        <apex:pageMessages />
+        
+        <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Save" action="{!save}"/>
+                <apex:commandButton value="Cancel" action="{!cancel}"/>
+        </apex:pageBlockButtons>
+        
+        <apex:pageblockTable value="{!selected}" var="coilLines">
+            <apex:column value="{!coilLines.Metroll_Item__c}"/>
+            <apex:column value="{!coilLines.Material_Description__c}"/>
+            <apex:column value="{!coilLines.Weight_Ordered__c}"/>
+            <apex:column value="{!coilLines.Linear_Ft_Ordered__c}"/>
+            <apex:column value="{!coilLines.Reference_Vendor_Coil_ID__c}"/>
+            <apex:column value="{!coilLines.Status__c}"/>
+            <apex:column value="{!coilLines.Generated_Metroll_Coil_ID__c}"/>
+            
+            <apex:column headervalue="Vendor Invoice #">
+                <apex:inputfield value="{!coilLines.Vendor_Invoice_Number__c}"/>
+            </apex:column>
+            
+            <apex:column headervalue="U/M">
+                <apex:inputfield value="{!coilLines.U_M__c}"/>
+            </apex:column>
+            
+            <apex:column headervalue="Qty">
+                <apex:inputfield value="{!coilLines.Qty__c}"/>
+            </apex:column>
+            
+            <apex:column headervalue="Unit Price">
+                <apex:inputfield value="{!coilLines.Unit_Price__c}"/>
+            </apex:column>
+            
+            <apex:column headervalue="Other Cost">
+                <apex:inputfield value="{!coilLines.Other_Cost__c}"/>
+            </apex:column>
+            
+            <apex:column value="{!coilLines.Amount__c}"/>
+         
+            
+        </apex:pageblockTable>
+        
+        </apex:pageBlock>
+  </apex:form>
+</apex:page>

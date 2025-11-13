@@ -1,0 +1,29 @@
+<apex:page standardController="Quote_Line_Estimate__c" recordSetVar="qle" tabStyle="Quote_Line_Estimate__c" extensions="thirtyPageSizeExt">
+  <apex:form >
+    
+    <apex:pageBlock title="Edit Sales Price" mode="edit">
+        <apex:pageMessages />
+        
+        <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Save" action="{!save}"/>
+                <apex:commandButton value="Cancel" action="{!cancel}"/>
+        </apex:pageBlockButtons>
+        
+        <apex:pageblockTable value="{!selected}" var="quoteline">
+            <apex:column value="{!quoteline.Product_Name_RELATEDLIST__c}"/>
+            <apex:column value="{!quoteline.Line_Item_Description__c}"/>
+            <apex:column headervalue="Sales Price">
+                <apex:inputfield value="{!quoteline.Sales_Price__c}"/>
+            </apex:column>
+            <apex:column value="{!quoteline.valQty__c}"/>
+            <apex:column value="{!quoteline.Line_Item_Subtotal__c}"/>
+            <apex:column headervalue="Discount">
+                <apex:inputfield value="{!quoteline.Discount__c}"/>
+            </apex:column>
+            <apex:column value="{!quoteline.Line_Item_Total_After_Discount__c}"/>
+            
+        </apex:pageblockTable>
+        
+        </apex:pageBlock>
+  </apex:form>
+</apex:page>

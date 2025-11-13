@@ -1,0 +1,284 @@
+<apex:page controller="LogisticsShipmentController">
+    <apex:slds />
+    <apex:outputPanel Id="errorView" rendered="{!error}">
+        <apex:slds />
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock > 
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    </apex:pageBlockButtons>
+                    <apex:outputPanel styleClass="grey" layout="block">
+                        <apex:pageBlockSection columns="1">
+                            <apex:outputText style="color: red;font-size: 16px" rendered="{!error}" value="{!message}"></apex:outputText>
+                        </apex:pageBlockSection>
+                    </apex:outputPanel>
+                </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="StageOne" rendered="{!stage = 0}">
+        <div class="slds-scope" style="padding: 20px;">
+            <apex:form >
+                <apex:commandButton action="{!getStarted}" value="Generate Trucking This Week & Next Week" />
+                <br/><br/><br/>
+                <apex:commandButton action="{!getStartedLastWeek}" value="Generate Trucking Last Week & This Week" />
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="Stage" rendered="{!AND(stage != 0,stage != 1)}">
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="StageTwo" rendered="{!stage = 1}">
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock title="Truck Shipments"> 
+                    <apex:commandButton action="{!acceptGroupings}" value="Accept Truck Groups" id="acceptGroupings" />
+                    <apex:commandButton action="{!groupOrdersThisWeek}" value="Group Selected Orders" id="groupOrdersThisWeek"/>
+                    <apex:commandButton action="{!ungroupOrdersThisWeek}" value="Un-Group All Orders" id="ungroupOrdersThisWeek"/>
+                    <apex:commandButton action="{!removeSelections}" value="Remove Selected Orders" id="removeSelections"/>
+                    <apex:commandButton action="{!removeNotSelections}" value="Remove Unselected Orders" id="removeUnSelections"/>
+                    <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered" >
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Select">Select</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Truck Group">Truck Group</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Account Name">Account Name</div>
+                                </th>
+                                <apex:repeat value="{!$ObjectType.Order.FieldSets.LogisticsTable}" var="f">
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                    </th>
+                                </apex:repeat>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <apex:repeat value="{!ordersThisWeek}" var="ordThisWeek">
+                                <tr class="slds-hint-parent">
+                                    <apex:outputPanel layout="none">
+                                        <th data-label="Select" scope="row">
+                                            <div class="slds-truncate" title="Select">
+                                                <apex:inputCheckbox value="{!ordThisWeek.Selected__c}" >
+
+                                                </apex:inputCheckbox>
+                                            </div>
+                                        </th>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel layout="none">
+                                        <th data-label="Truck Group" scope="row">
+                                            <div class="slds-truncate" title="Truck Group">
+                                                <apex:inputField value="{!ordThisWeek.Truck_Group__c}" />
+                                            </div>
+                                        </th>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel layout="none">
+                                        <th data-label="Account Name" scope="row">
+                                            <div class="slds-truncate" title="Account Name">
+                                                <apex:outputField value="{!ordThisWeek.Account.Name}" />
+                                            </div>
+                                        </th>
+                                    </apex:outputPanel>
+                                    <apex:repeat value="{!$ObjectType.Order.FieldSets.LogisticsTable}" var="f">
+                                        <apex:outputPanel rendered="{!f.FieldPath == 'OrderNumber'}" layout="none">
+                                            <th data-label="{!f.Label}" scope="row">
+                                                <div class="slds-truncate" title="{!ordThisWeek[f]}">
+                                                    <a href="/{!ordThisWeek.Id}" tabindex="-1">
+                                                        <apex:outputField value="{!ordThisWeek[f]}" />
+                                                    </a>
+                                                </div>
+                                            </th>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel rendered="{!f.FieldPath != 'OrderNumber'}" layout="none">
+                                            <td data-label="{!f.Label}">
+                                                <div class="slds-truncate" title="{!ordThisWeek[f]}">
+                                                    <apex:outputField value="{!ordThisWeek[f]}" />
+                                                </div>
+                                            </td>
+                                        </apex:outputPanel>
+                                    </apex:repeat>
+                                </tr>
+                            </apex:repeat>
+                            <apex:outputPanel rendered="{!!hasThisWeekOrders}" layout="none">
+                                <tr>
+                                    <td colspan="{!noColumns}" style="text-align: center;">
+                                        No Orders to view
+                                    </td>
+                                </tr>
+                            </apex:outputPanel>
+                        </tbody>
+                    </table>
+                <!--</apex:pageBlock>
+                <apex:pageBlock title="Next Week Truck Shipments"> 
+                    <apex:commandButton action="{!acceptGroupings}" value="Accept Truck Groups" id="acceptGroupings" />
+                    <apex:commandButton action="{!groupOrdersNextWeek}" value="Group Selected Orders" id="groupOrdersNextWeek"/>
+                    <apex:commandButton action="{!ungroupOrdersNextWeek}" value="Un-Group All Orders" id="ungroupOrdersNextWeek"/>
+                    <apex:commandButton action="{!removeSelections}" value="Remove Selected Orders" id="removeSelections"/>
+                    <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>-->
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered" >
+                        <caption style="padding-top: 20px;padding-bottom: 20px;">Truck Shipments - Second Week</caption>
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Select">Select</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Truck Group">Truck Group</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Account Name">Account Name</div>
+                                </th>
+                                <apex:repeat value="{!$ObjectType.Order.FieldSets.LogisticsTable}" var="f">
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                    </th>
+                                </apex:repeat>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <apex:repeat value="{!ordersNextWeek}" var="ordNextWeek">
+                                <tr class="slds-hint-parent">
+                                    <apex:outputPanel layout="none">
+                                        <th data-label="Select" scope="row">
+                                            <div class="slds-truncate" title="Select">
+                                                <apex:inputCheckbox value="{!ordNextWeek.Selected__c}" >
+                                                </apex:inputCheckbox>
+                                            </div>
+                                        </th>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel layout="none">
+                                        <th data-label="Truck Group" scope="row">
+                                            <div class="slds-truncate" title="Truck Group">
+                                                <apex:inputField value="{!ordNextWeek.Truck_Group__c}" />
+                                            </div>
+                                        </th>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel layout="none">
+                                        <th data-label="Account Name" scope="row">
+                                            <div class="slds-truncate" title="Account Name">
+                                                <apex:outputField value="{!ordNextWeek.Account.Name}" />
+                                            </div>
+                                        </th>
+                                    </apex:outputPanel>
+                                    <apex:repeat value="{!$ObjectType.Order.FieldSets.LogisticsTable}" var="f">
+                                        <apex:outputPanel rendered="{!f.FieldPath == 'OrderNumber'}" layout="none">
+                                            <th data-label="{!f.Label}" scope="row">
+                                                <div class="slds-truncate" title="{!ordNextWeek[f]}">
+                                                    <a href="/{!ordNextWeek.Id}" tabindex="-1">
+                                                        <apex:outputField value="{!ordNextWeek[f]}" />
+                                                    </a>
+                                                </div>
+                                            </th>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel rendered="{!f.FieldPath != 'OrderNumber'}" layout="none">
+                                            <td data-label="{!f.Label}">
+                                                <div class="slds-truncate" title="{!ordNextWeek[f]}">
+                                                    <apex:outputField value="{!ordNextWeek[f]}" />
+                                                </div>
+                                            </td>
+                                        </apex:outputPanel>
+                                    </apex:repeat>
+                                </tr>
+                            </apex:repeat>
+                            <apex:outputPanel rendered="{!!hasNextWeekOrders}" layout="none">
+                                <tr>
+                                    <td colspan="{!noColumns}" style="text-align: center;">
+                                        No Orders to view
+                                    </td>
+                                </tr>
+                            </apex:outputPanel>
+                        </tbody>
+                    </table>
+                </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="StageThree" rendered="{!stage = 2}">
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock title="Confirm Truck Shipment Fields"> 
+                    <apex:commandButton action="{!nextTruck}" value="Next Truck" id="nextTruck"/>
+                    <!--<apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>-->
+                    <apex:pageBlockSection columns="3">
+                        <apex:repeat value="{!updateShipment}" var="shipment">
+                            <apex:repeat value="{!$ObjectType.Shipment__c.FieldSets.ShipmentCreationFlow}" var="f">
+                                <apex:outputPanel rendered="{!f.FieldPath != 'OrderNumber'}" layout="none">
+                                    <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                    <apex:inputField label="{!f.Label}" value="{!shipment[f]}" style="width:300px" rendered="{!f.Label = 'Ship or Pick-up Date'}" required="true"/>
+                                    <apex:inputField label="{!f.Label}" value="{!shipment[f]}" style="width:300px" rendered="{!f.Label = 'Delivery Date'}" required="true"/>
+                                    <apex:inputField label="{!f.Label}" value="{!shipment[f]}" style="width:300px" rendered="{!f.Label = 'Pick Up Time'}" required="true"/>
+									<!--<apex:inputField label="{!f.Label}" value="{!shipment[f]}" style="width:300px" rendered="{!AND(f.Label != 'Ship or Pick-up Date',f.Label != 'Delivery Date')}" />-->
+                                </apex:outputPanel>
+                            </apex:repeat>
+                        </apex:repeat>
+                    </apex:pageBlockSection>
+                </apex:pageBlock>
+            </apex:form>
+        </div>   
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock id="theBlock3"> 
+                    <!--<apex:commandButton action="{!selectAllOLIs}" value="Select All" id="selectAllOLIs" rerender="theBlock3"/>
+                    <apex:commandButton action="{!deselectAllOLIs}" value="Deselect All" id="deselectAllOLIs" rerender="theBlock3"/>-->
+                        <apex:repeat value="{!displayRelatedOrders}" var="item">
+                            <apex:pageBlockTable id="myStyling" rendered="{!displayRelatedOrders != null}" value="{!item}"
+                                                 var="fieldApiName1" border="1px" cellpadding="10px" width="100%" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                                <apex:column value="{!fieldApiName1.Account.Name}" style="padding-left: 5px"/>
+                                <apex:repeat value="{!$ObjectType.Order.FieldSets.LogisticsTable}" var="names">
+                                    <apex:column value="{!fieldApiName1[Names]}" style="padding-left: 5px"/>
+                                </apex:repeat>
+                            </apex:pageBlockTable>
+                            <!--
+                            <apex:pageBlockTable id="myStyling2" value="{!item.Order_Line_Items__r}"
+                                                 var="fieldApiName2" border="1px" cellpadding="5px" width="100%" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                                <apex:column headerValue="Select" rendered="{!fieldApiName2.Product_Sub_Family_1__c != 'FREIGHT'}">
+                                    <apex:inputField value="{!fieldApiName2.Selected__c}" >
+                                        <apex:actionSupport event="onchange" rerender="theBlock3"> 
+                                                <apex:param name="selectedOrderID" value="{!fieldApiName2.Id}" assignTo="{!selectedOrderID}"/>
+                                            </apex:actionSupport>
+                                    </apex:inputField>
+                                </apex:column>
+                                <apex:repeat value="{!$ObjectType.Order_Line_Item__c.FieldSets.Logistics_Table}"  var="names2">
+                                    <apex:column value="{!fieldApiName2[Names2]}" style="padding-left: 5px"  rendered="{!fieldApiName2.Product_Sub_Family_1__c != 'FREIGHT'}"/>
+                                </apex:repeat>
+                                
+                            </apex:pageBlockTable>
+							-->
+                            <div style="width:100%; height:25px; "></div>
+                            
+                        </apex:repeat>
+                    </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="StageFinal" rendered="{!stage = 4}">
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock id="theBlock3"> 
+                        <apex:repeat value="{!completedShipment}" var="item">
+                            <apex:pageBlockTable id="myStyling" value="{!item}"
+                                                 var="fieldApiName1" border="1px" cellpadding="10px" width="100%" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                                <apex:column headerValue="RFQ" width="67%">
+                                    <apex:outputLink value="/{!fieldApiName1.id}">
+                                        <apex:outputText value="{!fieldApiName1.Name}">
+                                        </apex:outputText>
+                                    </apex:outputLink>
+                                </apex:column>
+                                <apex:column value="{!fieldApiName1.Name}" style="padding-left: 5px"/>
+                            </apex:pageBlockTable>
+                            <div style="width:100%; height:25px; "></div>
+                        </apex:repeat>
+                    </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+</apex:page>

@@ -1,0 +1,29 @@
+<apex:page >
+    
+    <div style="text-align:center; padding: 40px;">
+
+        <div id="result-box" style="font-size: 28px; margin-bottom: 60px;"></div>
+
+        <script>
+
+            var redirect_status = '{!$CurrentPage.parameters.redirect_status}';
+            var friendlyStatus = '';
+
+            if (redirect_status == 'succeeded')
+                friendlyStatus = "Payment succeeded!";
+            else if (redirect_status == "processing")
+                friendlyStatus = "Your payment is processing.";
+            else if (redirect_status == "requires_payment_method")
+                friendlyStatus = "Your payment was not successful, please try again.";
+            else
+                friendlyStatus = "Something went wrong: " + redirect_status;
+
+            document.getElementById('result-box').innerHTML = friendlyStatus;
+
+        </script>
+
+        <a href="{!'/' + $CurrentPage.parameters.accountId}" style="width: auto; color: #fff; padding: 15px 20px; font-size: 13px; background-color: #00646A; text-decoration: none;">BACK TO ACCOUNT</a>
+
+    </div>
+
+</apex:page>

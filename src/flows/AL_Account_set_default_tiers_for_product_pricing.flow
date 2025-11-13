@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Is_Accessories_pricing_tier_null</name>
+        <label>Is Accessories pricing tier null?</label>
+        <locationX>1590</locationX>
+        <locationY>239</locationY>
+        <defaultConnector>
+            <targetReference>Is_Freight_pricing_tier_null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Accessories Pricing tier is set</defaultConnectorLabel>
+        <rules>
+            <name>Accessories_Pricing_tier_is_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>oAccount.pricingtier_Accessories__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Accessories_Pricing_to_Tier_4_for_Account</targetReference>
+            </connector>
+            <label>Accessories Pricing tier is null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_B_Deck_pricing_tier_null</name>
+        <label>Is B-Deck pricing tier null?</label>
+        <locationX>2158</locationX>
+        <locationY>247</locationY>
+        <defaultConnectorLabel>B-Deck Pricing Tier is set</defaultConnectorLabel>
+        <rules>
+            <name>B_Deck_Pricing_Tier_is_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>oAccount.pricingTier_Bdeck__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_B_Deck_Pricing_to_Tier_4_for_Account</targetReference>
+            </connector>
+            <label>B-Deck Pricing Tier is null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_custom_trim_pricing_tier_null</name>
+        <label>Is custom trim pricing tier null?</label>
+        <locationX>972</locationX>
+        <locationY>240</locationY>
+        <defaultConnector>
+            <targetReference>Is_Purlin_pricing_tier_null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Custom Trim Pricing tier is set</defaultConnectorLabel>
+        <rules>
+            <name>Custom_Trim_Pricing_tier_is_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>oAccount.pricingTier_customTrim__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Custom_Trim_Pricing_to_Tier_4_for_Account</targetReference>
+            </connector>
+            <label>Custom Trim Pricing tier is null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Freight_pricing_tier_null</name>
+        <label>Is Freight pricing tier null?</label>
+        <locationX>1865</locationX>
+        <locationY>251</locationY>
+        <defaultConnector>
+            <targetReference>Is_B_Deck_pricing_tier_null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Freight Pricing tier is set</defaultConnectorLabel>
+        <rules>
+            <name>Freight_Pricing_tier_is_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>oAccount.pricingTier_freight__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Freight_Pricing_to_Tier_4_for_Account</targetReference>
+            </connector>
+            <label>Freight Pricing tier is null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_panel_pricing_tier_null</name>
+        <label>Is panel pricing tier null?</label>
+        <locationX>408</locationX>
+        <locationY>241</locationY>
+        <defaultConnector>
+            <targetReference>Is_trim_pricing_tier_null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Panel Pricing tier is set</defaultConnectorLabel>
+        <rules>
+            <name>Panel_Pricing_tier_is_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>oAccount.pricingTier_panel__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Panel_Pricing_to_Tier_4_for_Account</targetReference>
+            </connector>
+            <label>Panel Pricing tier is null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_payment_terms_null</name>
+        <label>Is payment terms null</label>
+        <locationX>188</locationX>
+        <locationY>240</locationY>
+        <defaultConnector>
+            <targetReference>Is_panel_pricing_tier_null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Terms are set</defaultConnectorLabel>
+        <rules>
+            <name>Payment_terms_is_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>oAccount.Terms__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Default_Terms_for_Account</targetReference>
+            </connector>
+            <label>Payment terms is null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Purlin_pricing_tier_null</name>
+        <label>Is Purlin pricing tier null?</label>
+        <locationX>1303</locationX>
+        <locationY>243</locationY>
+        <defaultConnector>
+            <targetReference>Is_Accessories_pricing_tier_null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Purlin Pricing tier is set</defaultConnectorLabel>
+        <rules>
+            <name>Purlin_Pricing_tier_is_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>oAccount.pricingTier_purlin__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Purlin_Pricing_to_Tier_4_for_Account</targetReference>
+            </connector>
+            <label>Purlin Pricing tier is null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_trim_pricing_tier_null</name>
+        <label>Is trim pricing tier null?</label>
+        <locationX>679</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>Is_custom_trim_pricing_tier_null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Trim Pricing tier is set</defaultConnectorLabel>
+        <rules>
+            <name>Trim_Pricing_tier_is_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>oAccount.pricingTier_trim__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Trim_Pricing_to_Tier_4_for_Account</targetReference>
+            </connector>
+            <label>Trim Pricing tier is null</label>
+        </rules>
+    </decisions>
+    <description>Added B-Deck</description>
+    <interviewLabel>AL - Account - set default tiers for product pricing {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>AL - Account - set default tiers for product pricing</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Account_Fields</name>
+        <label>Get Account Fields</label>
+        <locationX>33</locationX>
+        <locationY>240</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_payment_terms_null</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vAccountID</elementReference>
+            </value>
+        </filters>
+        <object>Account</object>
+        <outputReference>oAccount</outputReference>
+        <queriedFields>Terms__c</queriedFields>
+        <queriedFields>pricingtier_Accessories__c</queriedFields>
+        <queriedFields>pricingTier_customTrim__c</queriedFields>
+        <queriedFields>pricingTier_panel__c</queriedFields>
+        <queriedFields>pricingTier_trim__c</queriedFields>
+        <queriedFields>pricingTier_freight__c</queriedFields>
+        <queriedFields>pricingTier_purlin__c</queriedFields>
+        <queriedFields>pricingTier_Bdeck__c</queriedFields>
+    </recordLookups>
+    <recordUpdates>
+        <name>Set_Accessories_Pricing_to_Tier_4_for_Account</name>
+        <label>Set Accessories Pricing to Tier 4 for Account</label>
+        <locationX>1596</locationX>
+        <locationY>443</locationY>
+        <connector>
+            <targetReference>Is_Freight_pricing_tier_null</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vAccountID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>pricingtier_Accessories__c</field>
+            <value>
+                <stringValue>Tier 4</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_B_Deck_Pricing_to_Tier_4_for_Account</name>
+        <label>Set B-Deck Pricing to Tier 4 for Account</label>
+        <locationX>2164</locationX>
+        <locationY>460</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vAccountID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>pricingTier_Bdeck__c</field>
+            <value>
+                <stringValue>Tier 4</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Custom_Trim_Pricing_to_Tier_4_for_Account</name>
+        <label>Set Custom Trim Pricing to Tier 4 for Account</label>
+        <locationX>979</locationX>
+        <locationY>442</locationY>
+        <connector>
+            <targetReference>Is_Purlin_pricing_tier_null</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vAccountID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>pricingTier_customTrim__c</field>
+            <value>
+                <stringValue>Tier 4</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Default_Terms_for_Account</name>
+        <label>Set Default Terms for Account</label>
+        <locationX>148</locationX>
+        <locationY>438</locationY>
+        <connector>
+            <targetReference>Is_panel_pricing_tier_null</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vAccountID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Terms__c</field>
+            <value>
+                <stringValue>Prepay</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Freight_Pricing_to_Tier_4_for_Account</name>
+        <label>Set Freight Pricing to Tier 4 for Account</label>
+        <locationX>1874</locationX>
+        <locationY>472</locationY>
+        <connector>
+            <targetReference>Is_B_Deck_pricing_tier_null</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vAccountID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>pricingTier_freight__c</field>
+            <value>
+                <stringValue>Tier 4</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Panel_Pricing_to_Tier_4_for_Account</name>
+        <label>Set Panel Pricing to Tier 4 for Account</label>
+        <locationX>413</locationX>
+        <locationY>440</locationY>
+        <connector>
+            <targetReference>Is_trim_pricing_tier_null</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vAccountID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>pricingTier_panel__c</field>
+            <value>
+                <stringValue>Tier 4</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Purlin_Pricing_to_Tier_4_for_Account</name>
+        <label>Set Purlin Pricing to Tier 4 for Account</label>
+        <locationX>1313</locationX>
+        <locationY>448</locationY>
+        <connector>
+            <targetReference>Is_Accessories_pricing_tier_null</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vAccountID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>pricingTier_purlin__c</field>
+            <value>
+                <stringValue>Tier 4</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Trim_Pricing_to_Tier_4_for_Account</name>
+        <label>Set Trim Pricing to Tier 4 for Account</label>
+        <locationX>687</locationX>
+        <locationY>442</locationY>
+        <connector>
+            <targetReference>Is_custom_trim_pricing_tier_null</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vAccountID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>pricingTier_trim__c</field>
+            <value>
+                <stringValue>Tier 4</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>78</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Get_Account_Fields</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>oAccount</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>vAccountID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

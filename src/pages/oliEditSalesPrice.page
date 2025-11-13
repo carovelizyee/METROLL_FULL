@@ -1,0 +1,31 @@
+<apex:page standardController="Order_Line_Item__c" recordSetVar="oli" tabStyle="Order_Line_Item__c" extensions="oliEditSalesPriceExtension">
+  <apex:form >
+    
+    <apex:pageBlock title="Edit Sales Price" mode="edit">
+        <apex:pageMessages />
+    
+        <apex:pageMessage summary="After an order has been invoiced, you cannot change the price. Please see accounting." severity="error" rendered="{!NOT(showEditSalesPrice)}"/>
+
+        <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Save" action="{!save}" rendered="{!showEditSalesPrice}"/>
+                <apex:commandButton value="Cancel" action="{!cancel}"/>
+        </apex:pageBlockButtons>
+        
+        <apex:pageblockTable value="{!selected}" var="orderline" rendered="{!showEditSalesPrice}">
+            <apex:column value="{!orderline.Item_Ordered__c}"/>
+            <apex:column value="{!orderline.Order_Line_Description__c}"/>
+            <apex:column headervalue="Sales Price">
+                <apex:inputfield value="{!orderline.Sales_Price__c}"/>
+            </apex:column>
+            <apex:column value="{!orderline.Qty_Ordered__c}"/>
+            <apex:column value="{!orderline.Subtotal__c}"/>
+            <apex:column headervalue="Discount">
+                <apex:inputfield value="{!orderline.Discount__c}"/>
+            </apex:column>
+            <apex:column value="{!orderline.Line_Item_Total__c}"/>
+            
+        </apex:pageblockTable>
+        
+        </apex:pageBlock>
+  </apex:form>
+</apex:page>

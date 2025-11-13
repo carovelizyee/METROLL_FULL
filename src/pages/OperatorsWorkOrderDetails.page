@@ -1,0 +1,294 @@
+<apex:page standardController="WorkOrder__c" extensions="OperatorsWorkOrderDetails">
+    <apex:includeLightning />
+    <!--<apex:outputPanel Id="operatorView" >-->
+    <apex:outputPanel Id="operatorView" rendered="{!$User.ProfileId == '00e46000000lvCbAAI'}"> <!--{!$User.ProfileId == '00e46000000lvCbAAI'}-->
+    
+        <apex:slds />
+
+        <div class="slds-scope" style="padding: 20px;">
+
+            <apex:form id="entireForm">
+
+                <apex:actionStatus id="actionStatus">
+                    <apex:facet name="start">
+                        <div role="status" class="slds-spinner slds-spinner_medium">
+                            <span class="slds-assistive-text">Loading</span>
+                            <div class="slds-spinner__dot-a"></div>
+                            <div class="slds-spinner__dot-b"></div>
+                        </div>
+                    </apex:facet>
+                </apex:actionStatus>
+
+                <div class="slds-card">
+                    <div class="slds-card__header slds-grid">
+                        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                            <div class="slds-media__body">
+                                <h2 class="slds-card__header-title">
+                                    <a href="javascript:void(0);" class="slds-card__header-link slds-truncate" title="Work Order Details">
+                                        <span>Work Order Details</span>
+                                    </a>
+                                </h2>
+                            </div>
+                        </header>
+                    </div>
+                    <div class="slds-card__body slds-card__body_inner">
+                    
+                        <div class="slds-grid slds-wrap">
+                            <apex:repeat value="{!$ObjectType.WorkOrder__c.FieldSets.Operators_Detail_View}" var="f">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-form-element slds-form-element_readonly">
+                                        <div style="{!IF( (f.Label == 'Packaging Instructions'), 'font-weight: bold', '')}" >
+                                            <span class="slds-form-element__label">{!f.Label}</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <b><apex:outputField rendered="{!IF( (f.Label == 'Packaging Instructions'), true, false)}" value="{!wo[f]}" /></b>
+                                                    <apex:outputField rendered="{!IF( (f.Label == 'Packaging Instructions'), false, true)}" value="{!wo[f]}" />
+                                                    &nbsp;
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </apex:repeat>
+                        </div>
+                    
+                    </div>
+                </div>
+
+                <div class="slds-card">
+                    <div class="slds-card__header slds-grid">
+                        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                            <div class="slds-media__body">
+                                <h2 class="slds-card__header-title">
+                                    <a href="javascript:void(0);" class="slds-card__header-link slds-truncate" title="Order Line Items">
+                                        <span>Order Line Items</span>
+                                    </a>
+                                </h2>
+                            </div>
+                        </header>
+                    </div>
+                    <div class="slds-card__body slds-card__body_inner">
+
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <apex:repeat value="{!$ObjectType.Order_Line_Item__c.FieldSets.Operators_List_View}" var="f">
+                                        <th class="" scope="col">
+                                            <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                        </th>
+                                    </apex:repeat>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <apex:repeat value="{!lineItems}" var="li">
+                                    <tr class="slds-hint-parent">
+                                        <apex:repeat value="{!$ObjectType.Order_Line_Item__c.FieldSets.Operators_List_View}" var="f">
+                                            <td data-label="{!f.Label}">
+                                                <div class="slds-truncate" title="{!li[f]}">
+                                                    <apex:outputField value="{!li[f]}" />
+                                                </div>
+                                            </td>
+                                        </apex:repeat>
+                                    </tr>
+                                </apex:repeat>
+                                <apex:outputPanel rendered="{!!hasLineItems}" layout="none">
+                                    <tr>
+                                        <td colspan="{!noLIColumns}" style="text-align: center;">
+                                            No Line Items to show
+                                        </td>
+                                    </tr>
+                                </apex:outputPanel>
+                            </tbody>
+                        </table>
+                    
+                    </div>
+                </div>
+
+                <div class="slds-card">
+                    <div class="slds-card__header slds-grid">
+                        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                            <div class="slds-media__body">
+                                <h2 class="slds-card__header-title">
+                                    <a href="javascript:void(0);" class="slds-card__header-link slds-truncate" title="Coil Usages">
+                                        <span>Coil Usages</span>
+                                    </a>
+                                </h2>
+                            </div>
+                        </header>
+                    </div>
+                    <div class="slds-card__body slds-card__body_inner">
+
+                        <div style="height: 0px; overflow:hidden">
+                            <input type="text" style="height: 0px; border: 0px;" />
+                        </div>
+                    
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th></th>
+                                    <apex:repeat value="{!$ObjectType.Coil_Usage__c.FieldSets.Operators_List_View}" var="f">
+                                        <th class="" scope="col">
+                                            <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                        </th>
+                                    </apex:repeat>
+                                    <th>Feet Remaining</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <apex:repeat value="{!usages}" var="usage">
+                                    <tr class="slds-hint-parent">
+                                        <th>
+                                            <!--<apex:commandButton action="{!RemoveCoilUsage}" value="Remove" styleClass="slds-button slds-button_text-destructive" rerender="entireForm" status="actionStatus">
+                                                <apex:param name="guid" value="{!usage.guid}" />
+                                            </apex:commandButton>-->
+                                        </th>
+                                        <apex:repeat value="{!$ObjectType.Coil_Usage__c.FieldSets.Operators_List_View}" var="f">
+                                            <apex:outputPanel rendered="{!f.FieldPath == 'Coil_ID__c'}" layout="none">
+                                                <td data-label="{!f.Label}">
+                                                    <div class="slds-truncate" style="margin-top: 7px;">
+                                                        <apex:outputPanel rendered="{!usage.usage.Coil_ID__c != null}">
+                                                            <a target="_blank" href="/{!usage.usage.Coil_ID__c}">
+                                                                <apex:repeat value="{!coilOptions}" var="coilOption"><apex:outputText value="{!coilOption.Name + ' - ' + coilOption.Material_Description__c}" rendered="{!coilOption.Id == usage.usage.Coil_ID__c}" /></apex:repeat>
+
+                                                            </a>
+                                                        </apex:outputPanel>
+                                                    </div>
+                                                </td>
+                                            </apex:outputPanel>
+                                            
+                                            <apex:outputPanel rendered="{!f.FieldPath != 'Coil_ID__c'}" layout="none">
+                                                <td data-label="{!f.Label}">
+                                                    <div class="slds-truncate">
+                                                        <apex:outputPanel rendered="{!f.FieldPath == 'Date_of_Use__c'}">
+                                                            <div class="slds-truncate" style="margin-top: 7px;">
+                                                                <apex:outputField value="{!usage.usage[f]}" styleClass="slds-input" />
+                                                            </div>
+                                                        </apex:outputPanel>
+                                                        <apex:outputPanel rendered="{!f.FieldPath != 'Date_of_Use__c'}">
+                                                            <apex:inputField value="{!usage.usage[f]}" styleClass="slds-input" />
+                                                        </apex:outputPanel>
+                                                    </div>
+                                                </td>
+                                            </apex:outputPanel>
+                                            
+                                        </apex:repeat>
+                                        <td data-label="Feet Remaining">
+                                            <div class="slds-truncate" style="margin-top: 7px;">
+                                                <apex:outputText id="ftAvlb" value="{!usage.remaining}" />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </apex:repeat>
+                            </tbody>
+                        </table>
+
+                        <br /><br />
+                        <style>
+                            .multiSelectPicklistTable {
+                                width: auto !important;
+                            }
+                            .multiSelectPicklistTable .picklistArrowRight, .multiSelectPicklistTable .picklistArrowLeft {
+                                width: 26px !important;
+                                height: 22px !important;
+                                min-height: unset !important;
+                            }
+                        </style>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <apex:repeat value="{!$ObjectType.WorkOrder__c.FieldSets.Operators_Editable_Fields}" var="f">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <div class="slds-form-element">
+                                        <span class="slds-form-element__label">{!f.Label}</span>
+                                        <div class="slds-form-element__control">
+                                            <apex:inputField value="{!wo[f]}" styleClass="slds-input" />
+                                            <br /><br />
+                                        </div>
+                                    </div>
+                                </div>
+                            </apex:repeat>
+                        </div>
+
+                        <br />
+                        <apex:pageMessages id="messages" />
+                        <br />
+                        
+                        <apex:outputPanel style="overflow:hidden; font-size: 35px;background-color:red;width:100%;padding:10px;" rendered="{!WO.Status__c != 'Completed'}">Order is NOT Completed</apex:outputPanel>
+                        <apex:outputPanel style="overflow:hidden; font-size: 35px;background-color:green;width:100%;padding:10px;" rendered="{!WO.Status__c = 'Completed'}">Order is Completed</apex:outputPanel>
+                        <br />
+                        <br />
+                        <apex:commandButton action="{!AddCoilUsage}" rendered="{!canAddCoils}" value="Assign Coils" onclick="this.onclick=function(){return false;}" styleClass="slds-button slds-button_brand" rerender="entireForm" status="actionStatus" />
+                        <apex:commandButton styleClass="slds-button slds-button_neutral" style="color: lightgray;" onclick="this.onclick=function(){return false;}" rendered="{!!canAddCoils}" value="Assign Coils" rerender="entireForm" status="actionStatus" />           
+                        <apex:commandButton action="{!SaveCoilUsages}" value="Save All" onclick="this.onclick=function(){return false;}" styleClass="slds-button slds-button_brand" rerender="entireForm" status="actionStatus" />
+                        
+    
+                        <div id="lightning" />
+                        <br />
+                        <br />
+                        <apex:commandButton rendered="{!isBundleAvailable}" value="Bundle Completed" styleClass="slds-button slds-button_brand" onclick="showBundleComplete();return false;"/>
+                        <!--<apex:commandButton rendered="{!isBundleAvailable}" value="Bundle Completed2" styleClass="slds-button slds-button_brand"
+                                            onclick="this.onclick=function(){return false;}" action="{!GoToBundleComponent}" />-->
+                        <apex:commandButton rendered="{!!isBundleAvailable}" value="Bundle Completed" styleClass="slds-button slds-button_neutral" style="color: lightgray;" onclick="return false;"/>
+                        <apex:commandButton rendered="{!canPrint}" value="Print" onclick="this.onclick=function(){return false;}" action="{!GoToPrint}" styleClass="slds-button slds-button_brand" />
+                        <div style="position:relative; display:inline-block;">
+                            <apex:commandButton rendered="{!!canPrint}" value="Print" styleClass="slds-button slds-button_neutral" style="color: lightgray;" onclick="return false;" onmouseover="document.getElementById('printhelp').style.display = 'block';" onmouseout="document.getElementById('printhelp').style.display = 'none';" />
+                            <div class="slds-popover slds-popover_tooltip slds-nubbin_left-top" role="tooltip" id="printhelp" style="display:none; position:absolute; top: -8px; left:80px; width: 250px;">
+                                <div class="slds-popover__body">{!cannotPrintMessage}</div>
+                            </div>
+                        </div>
+                        
+                        <apex:commandButton value="Print Available Coils" action="{!PrintAvailCoils}" styleClass="slds-button slds-button_brand" /> 
+                        <apex:commandButton rendered="{!showEnabledQCFormUpload}" value="Upload QC Form" styleClass="slds-button slds-button_brand" onclick="showUploadQCForm();return false;"/>
+                        <div style="position:relative; display:inline-block;">
+                            <apex:commandButton rendered="{!showDisabledQCFormUpload}" value="Upload QC Form" styleClass="slds-button slds-button_neutral" style="color: lightgray;" onclick="return false;" onmouseover="document.getElementById('uploadQCFormHelp').style.display = 'block';" onmouseout="document.getElementById('uploadQCFormHelp').style.display = 'none';" />
+                            <div class="slds-popover slds-popover_tooltip slds-nubbin_left-top" role="tooltip" id="uploadQCFormHelp" style="display:none; position:absolute; top: -8px; left:80px; width: 250px;">
+                                <div class="slds-popover__body">{!cannotUploadQCFormMessage}</div>
+                            </div>
+                        </div>
+                        <br />
+
+                    </div>
+                </div>
+
+            </apex:form>
+            
+            <apex:relatedList subject="{!WorkOrder__c}" list="CombinedAttachments" />
+            <apex:relatedList subject="{!WorkOrder__c}" list="Bundles__r" />
+
+        </div>
+    </apex:outputPanel>
+    <apex:detail rendered="{!$User.ProfileId != '00e46000000lvCbAAI'}"/>
+    <script type="text/javascript">
+
+        document.addEventListener("bundlesave", function(event){
+            //localStorage.setItem('isBundleSaved', true);
+        });
+        function showBundleComplete() {
+            console.log('showBundleComplete');
+            $Lightning.use("c:bundleCompletedButton", function() {
+                
+                $Lightning.createComponent("c:bundleCompletedModal",{
+                                                recordId: '{!$CurrentPage.parameters.id}'
+                                            },
+                                           "lightning", 
+                                           function(cmp) {});
+                
+            })
+        }
+
+        document.addEventListener("qcformsave", function(event){
+
+        });
+        function showUploadQCForm() {
+            console.log('showUploadQCForm');
+            $Lightning.use("c:uploadQCFormButton", function() {
+
+                $Lightning.createComponent("c:uploadQCFormModal",{
+                    recordId: '{!$CurrentPage.parameters.id}'
+                },
+                "lightning",
+                function(cmp) {});
+
+            })
+        }
+    </script>
+
+</apex:page>

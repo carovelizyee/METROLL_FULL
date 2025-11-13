@@ -1,0 +1,236 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="PortalController" access="global">
+
+    <aura:attribute name="baseURL" type="String" />
+
+    <aura:attribute name="recordId" type="String" />
+
+    <aura:attribute name="record" type="Object" />
+
+    <aura:attribute name="working" type="Boolean" default="true" />
+
+    <aura:attribute name="paymentTypeModal" type="Boolean" default="false" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div class="quote-view">
+        <aura:if isTrue="{!v.working}">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </aura:if>
+
+        <div class="container heading-container">
+            <div class="heading">
+                <p>Invoice Number: <span class="number">{!v.record.name}</span></p>
+                <p>Invoice Total: <span class="number"><ui:outputCurrency value="{!v.record.total}" /></span></p>
+                <p>Invoice Due Date <span class="number"><lightning:formattedDateTime  value="{!v.record.dueDate}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></span></p>
+                <p>Status: <span class="number">{!v.record.status}</span></p>
+            </div>
+        </div> 
+        <div class="item-details-container container">
+            <aura:iteration items="{!v.record.lines}" var="line">
+                <div class="row item-details">
+                    <div class="container item-details-desktop">
+                        <div class="row">
+                            <div class="col-lg-2 col-12">
+                                <aura:if isTrue="{!not(empty(line.product.photos))}">
+                                    <img src="{!'data:image/jpeg;base64,' + line.product.photos[0]}" alt="placeholder" />
+                                    <aura:set attribute="else">
+                                        <img src="{!$Resource.PortalResources + '/images/Product-Image.jpg'}" alt="placeholder" />
+                                    </aura:set>
+                                </aura:if>
+                            </div>
+                            <div class="col-lg-10 col-12">
+                                <div class="row">
+                                    <div class="col-lg-9 col-12 border-bottom">
+                                        <h3>{!line.product.product.Description}</h3>
+                                    </div>
+                                    <div class="row">
+                                    </div>
+                                    <div class="col-3 lead-time d-flex align-items-center justify-content-end mobile-hide">
+                                        <p>Lead Time : {!line.product.leadTime} days</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="table-container">
+                                        <table class="items-table purchase">
+                                            <thead>
+                                                <th>Length</th>
+                                                <th>Punched</th>
+                                                <th>Drawing</th>
+                                                <th>Piece Mark</th>
+                                                <th>Quantity</th>
+                                                <th>Total Weight</th>
+                                                <th>Unit Price</th>
+                                                <th><strong>Total Item Price</strong></th>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>{!line.length}</td>
+                                                    <td>{!if(line.product.product.Punched__c, 'Yes', 'No')}</td>
+                                                    <td>{!if(line.product.product.Work_Order_Attachment_Required__c, 'Yes', 'No')}</td>
+                                                    <td>{!line.mark}</td>
+                                                    <td>{!line.quantity}</td>
+                                                    <td>{!line.weight}</td>
+                                                    <td><ui:outputCurrency value="{!line.SalesPrice}"/></td>
+                                                    <td><strong><ui:outputCurrency value="{!line.total}" /></strong></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container item-details-mobile">
+                        <div class="row">
+                            <div class="col-12 border-bottom">
+                                <h3>{!line.product.product.Description}</h3>
+                            </div>
+                            <div class="col-12" style="padding: 0;">
+                                <div class="container" style="padding-right: 0; padding-left: 0;">
+                                    <div class="row flex-column-reverse flex-md-row">
+                                        <div class="col-md-6 col-12">
+                                            <table>
+                                                <tr>
+                                                    <th>Length</th>
+                                                    <td>{!line.length}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>Punched</th>
+                                                    <td>{!if(line.product.product.Punched__c, 'Yes', 'No')}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>Drawing</th>
+                                                    <td>{!if(line.product.product.Work_Order_Attachment_Required__c, 'Yes', 'No')}</td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                        <div class="col-md-6 col-12">
+                                            <aura:if isTrue="{!not(empty(line.product.photos))}">
+                                                <img src="{!'data:image/jpeg;base64,' + line.product.photos[0]}" alt="placeholder" />
+                                                <aura:set attribute="else">
+                                                    <img src="{!$Resource.PortalResources + '/images/Product-Image.jpg'}" alt="placeholder" />
+                                                </aura:set>
+                                            </aura:if>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <table>
+                                            <tr>
+                                                <th style="width: 120px">Piece Mark</th>
+                                                <td style="text-align: left">{!line.mark}</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="table-container">
+                                        <table class="items-table purchase">
+                                            <thead>
+                                                <th>Quantity</th>
+                                                <th>Total Weight</th>
+                                                <th>Unit Price</th>
+                                                <th><strong>Total Item Price</strong></th>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>{!line.quantity}</td>
+                                                    <td>{!line.weight}</td>
+                                                    <td><ui:outputCurrency value="{!line.SalesPrice}"/></td>
+                                                    <td><strong><ui:outputCurrency value="{!line.total}" /></strong></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aura:iteration>
+        </div>
+        <div class="container customer-details-container">
+            <div class="row">
+                <div class="col-md-6 col-12">
+                    
+                </div>
+                <div class="col-md-6 col-12 price-totals">
+                    <div class="row d-flex align-items-center justify-content-end lead-time" style="padding-top: 6px; padding-bottom: 6px;">
+                        <p>Total Weight</p>
+                        <ui:outputNumber value="{!v.record.weight}" />
+                    </div>
+                    <div class="row d-flex align-items-center justify-content-end lead-time" style="padding-top: 6px; padding-bottom: 6px;">
+                        <p>Shipping</p>
+                        <ui:outputCurrency value="{!v.record.shipping}" />
+                    </div>
+                    <div class="row d-flex align-items-center justify-content-end lead-time" style="padding-top: 6px; padding-bottom: 6px;">
+                        <p>Tax</p>
+                        <ui:outputCurrency value="{!v.record.tax}" />
+                    </div>
+                    <div class="row d-flex align-items-center justify-content-end lead-time total-quote" style="padding-top: 6px; padding-bottom: 6px;">
+                        <p><strong>Total Invoice</strong></p>
+                        <ui:outputCurrency value="{!v.record.total}" />
+                    </div>
+                    <div class="row d-flex align-items-center justify-content-end lead-time total-quote" style="padding-top: 6px; padding-bottom: 6px;">
+                        <p><strong>Balance Remaining</strong></p>
+                        <ui:outputCurrency value="{!v.record.balanceRemaining}" />
+                    </div>
+                    <aura:if isTrue="{!v.record.balanceRemaining == 0}">
+                        <aura:if isTrue="{!v.record.achProcessing > 0}">
+                            <div class="row d-flex align-items-center justify-content-end lead-time total-quote" style="padding-top: 6px; padding-bottom: 6px; color: #f0951d">
+                                <p><strong>ACH Is Processing</strong></p>
+                            </div>
+                        </aura:if>
+                    </aura:if>
+                    <div class="row action-container" style="position: initial;">
+                        
+                        <div class="col-12 d-lg-flex justify-content-end left">
+                            <a class="button" onclick="{!c.printInvoice}"><img src="{!$Resource.PortalResources + '/images/print-icon.svg'}" /> PRINT</a>
+                            <aura:if isTrue="{!v.record.balanceRemaining > 0}">
+                                <a class="button mobile-100" onclick="{!c.makePayment}">MAKE PAYMENT</a>
+                            </aura:if>
+
+                            <aura:if isTrue="{!v.paymentTypeModal}">
+                                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                                    <div class="slds-modal__container">
+                                        <header class="slds-modal__header">
+                                            <lightning:buttonIcon iconName="utility:close"
+                                                                    onclick="{!c.closePaymentTypeModal}"
+                                                                    alternativeText="close"
+                                                                    variant="bare-inverse"
+                                                                    class="slds-modal__close"/>
+                                        </header>
+                                        <!--Modal/Popup Box Body Starts here-->
+                                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                            <p><b>Please select payment type</b></p>
+
+                                            <div style="color: #F0951D;">
+                                                ACH payments may take up to 5–7 business days to clear.
+                                                For faster processing, please contact Metroll for wire transfer instructions or send Zelle payments to zellepay@fontana.metroll.com.
+                                                <br />
+                                                Credit Card-Payments will post the same day. There is a 2.9% fee for all credit and debit card payments.
+                                            </div>
+                                        </div>
+                                        <!--Modal/Popup Box Footer Starts here-->
+                                        <footer class="slds-modal__footer">
+                                            <lightning:button variant="brand"
+                                                                label="Card"
+                                                                title="Card"
+                                                                onclick="{!c.makePaymentCard}"/>
+                                           <lightning:button variant="brand"
+                                                                label="ACH"
+                                                                title="ACH"
+                                                                onclick="{!c.makePaymentACH}"/>
+                                        </footer>
+                                    </div>
+                                </section>
+                                <div class="slds-backdrop slds-backdrop_open"></div>
+                            </aura:if>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</aura:component>

@@ -1,0 +1,26 @@
+<apex:page standardController="Quote" extensions="UploadBulkQLEsCtrl" >
+    <apex:includeLightning />
+    
+    <div id="lightning"></div> 
+    <div class="slds-scope" style="padding: 20px;"  >
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                <apex:form >
+                    <apex:pageBlock >
+                        <apex:outputPanel styleClass="grey" layout="block">
+                            <apex:pageBlockSection collapsible="false" title="Upload CSV" columns="1">
+                                Enter File Description
+                                <apex:inputText value="{!AttachmentName}" html-data-skipFocus="true" />
+                                <apex:inputFile value="{!file}"  accept=".csv" />
+                                <apex:outputText style="color:red" rendered="{!fileUploaded}" value="File/CSV Uploaded"/>
+                                <apex:commandButton StyleClass="btn btn-danger" action="{!uploadCSV}" value="Upload csv" />
+                                <apex:commandButton StyleClass="btn btn-danger" action="{!returntoquote}" value="Return to Quote" />
+                            </apex:pageBlockSection>
+                        </apex:outputPanel>
+                    </apex:pageBlock>
+                </apex:form>
+            </div>
+        </div>
+    </div>
+
+</apex:page>

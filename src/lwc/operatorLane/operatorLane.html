@@ -1,0 +1,20 @@
+<template>
+    <div style="display: flex; margin-bottom: 1%; position:relative;">
+        <div class="operator-wrapper">
+            <div class="operator-block">
+                <div style="padding-left: 15%;">
+                    {operator.name}
+                </div>
+            </div>
+        </div>
+        
+        <div style="display: flex;">
+            <template for:each={operator.timeSlots} for:item="slot">
+                <div class="time-slot" key={slot.id} style={slot.style}>
+                    <c-time-slot  time-slot={slot}></c-time-slot>
+                </div>
+            </template>
+        </div>
+       
+    </div>
+</template>

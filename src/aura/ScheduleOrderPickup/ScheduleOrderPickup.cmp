@@ -1,0 +1,97 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global"  controller="PortalController">
+    <aura:attribute name="schedulePickup" type="boolean" default="false"/>
+    <aura:attribute name="enableTimeZone" type="boolean" default="false"/>
+    <aura:attribute name="orderIdSchedule" type="String" access="global"/>
+    <!--for time picker -->
+    <aura:attribute name="selectDate" type="Date" />
+    <aura:attribute name="value"         type="string" default="0" />
+    <aura:attribute name="formattedValue" type="string" default="" />
+    <aura:attribute name="selectedHour" type="string" default="" access="private" />
+    <aura:attribute name="selectedMinute" type="String"   default="" access="private" />
+    <aura:attribute name="selectedMeridiem" type="String"   default="" access="private" />
+    <aura:attribute name="timeHourList"     type="List"     access="private" default="[]" />
+    <aura:attribute name="timeMinuteList"   type="List"     access="private" default="[]" />
+    <aura:attribute name="listOfHoliday" type="List" default="[]"/>
+    <aura:attribute name="listOfBusinessHours" type="string" default="[]"/>
+    <aura:attribute name="orderReadyDate" type="Date" />
+    <aura:attribute name="datePickerSelectDate" type="Date" />
+    <aura:attribute name="timeSlotMap" type="Map"  />
+    <aura:attribute name="orderRecord" type="Object" />
+    <aura:attribute name="setScheduleDate" type="date" />
+    <aura:attribute name="setScheduleTime" type="time" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+   <aura:html tag="style">
+    .modal-header.slds-modal__header, .modal-footer.slds-modal__footer {
+        display: none !important;
+    }
+    .modal-body.scrollable {
+        height: unset !important;
+        max-height: unset !important;
+        padding: 0 !important;
+        border-radius: 4px 4px 0 0  !important;
+        overflow: visible  !important;
+    }
+    .cuf-content {
+        padding: 0 !important;
+    }
+    .ui-datepicker {
+        z-index: 9999 !important;
+    }
+   </aura:html>
+   <!--loading spinner start-->
+    <div class="exampleHolder">
+        <lightning:spinner aura:id="mySpinner" alternativeText="Please Wait.."/>
+    </div>
+    <!-- Loading spinner end-->
+    <!--<div aura:id="editDialog" id="modalwindow" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open slds-backdrop " >
+        <div class="slds-modal__container quote-modal-wraper">-->
+            
+            <div class="slds-modal__header ModalHeader">
+                <h2 class="slds-text-heading- -medium">Pickup Scheduled Date and Time</h2>
+                <button class="slds-button slds-modal__close slds-button- -icon clBtn" title="Close" onclick="{!c.closeScheduleModal}">
+                    <lightning:icon iconName="utility:close" size="medium" />
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+            </div>
+            <div class="slds-modal__content slds-p-around--medium quote-modal modalContent" style="height:300px;" >
+                <div class="">
+                    <!--  Write Your Content here  -->
+                    <div class="" >                         
+                        <ltng:require styles="{! $Resource.jQuery_UI + '/jquery-ui-1.12.1/jquery-ui.min.css'}" 
+                                        scripts="{!join(',', 
+                                                $Resource.datePickerBlock_jquery ,   
+                                                $Resource.jQuery_UI + '/jquery-ui-1.12.1/jquery-ui.min.js')
+                                                }" afterScriptsLoaded="{!c.scriptsLoaded}" />                                                                                                             
+                        <!--<lightning:input type="date" label="Date" id="datepickerId" disabled= "{!v.schedulePickup}"/>-->
+                        <div class="slds-grid slds-grid_vertical-align-start">
+                            <div class="slds-col">
+                                <label class="slds-form-element__label"> Select Date</label>
+                                <div class="elementDate caret">
+                                    <input type="text" lable="Date" class="slds-input noMargin"  aura-id="DateId" id="datepickerId" disabled="{!v.schedulePickup}" value="{!v.setScheduleDate}" />
+                                </div>
+                                <aura:If isTrue="{!v.enableTimeZone}">
+                                    <div class="timePickerBox slds-m-top_medium" width="50%" >
+                                        <label class="slds-form-element__label">Select Time</label>
+                                        <div class="slds-grid slds-grid_vertical-align-end" >
+                                            <lightning:combobox class="timePick timePickerBox1 " onchange="{!c.handleHourChange}" value="{!v.selectedHour}" placeholder="{!v.selectedHour}" options="{!v.timeHourList}" name="progress" variant="label-hidden" />
+                                            <span class="slds-m-horizontal_small" style="line-height: 30px;"> : </span>
+                                            <lightning:combobox class="timePick timePickerBox3" onchange="{!c.handleTimeChange}" value="{!v.selectedMinute}" placeholder="{!v.selectedMinute}" options="{!v.timeMinuteList}" name="progress" variant="label-hidden" />
+                                        </div>
+                                    </div>
+                                </aura:If>
+                            </div>
+                            <div class="slds-col">
+                                <button onclick="{!c.onchangemodelfunction}" label="Get Time Slot" class="timeBtn">Get Time Slot</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-modal__footer modalFooter">
+                <lightning:button  variant="brand" label="Schedule Pickup Date" title="Schedule Pickup Date" class="slds-m-top_small"  onclick="{!c.updatePickupDateTime}" />
+            </div>
+        <!--</div>
+    </div>-->
+</aura:component>

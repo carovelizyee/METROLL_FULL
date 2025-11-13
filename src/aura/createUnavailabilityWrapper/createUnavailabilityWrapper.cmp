@@ -1,0 +1,10 @@
+<aura:component
+    implements="force:lightningQuickActionWithoutHeader,force:hasRecordId,lightning:isUrlAddressable,force:hasSObjectName,lightning:actionOverride">
+    
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="recordType" type="String" />
+    <aura:handler name="change" value="{!v.pageReference}" action="{!c.onPageReferenceChange}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.onPageReferenceChange}"/>
+
+    <c:createUnavailabilityForm aura:id="createUForm" recordId="{!v.recordId}" recordType="{!v.recordType}"></c:createUnavailabilityForm>
+</aura:component>

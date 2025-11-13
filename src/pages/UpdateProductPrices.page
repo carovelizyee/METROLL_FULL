@@ -1,0 +1,5 @@
+<apex:page standardController="Metroll_Pricing_Formulas__c" extensions="UpdateProductPrices" action="{!getProducts}">
+<apex:form >
+<apex:inputHidden value="{!Metroll_Pricing_Formulas__c.Id}"/>
+</apex:form>
+</apex:page>

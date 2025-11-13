@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Ash Gray</fullName>
+        <default>false</default>
+        <label>Ash Gray</label>
+    </customValue>
+    <customValue>
+        <fullName>Bare</fullName>
+        <default>false</default>
+        <label>Bare</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Brown</fullName>
+        <default>false</default>
+        <label>BM Brown</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Colonial Red</fullName>
+        <default>false</default>
+        <label>BM Colonial Red</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Denali-Green BM</fullName>
+        <default>false</default>
+        <label>BM Denali-Green BM</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Double-Side Lightstone</fullName>
+        <default>false</default>
+        <label>BM Double-Side Lightstone</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Forest Green</fullName>
+        <default>false</default>
+        <label>BM Forest Green</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Interstate Green</fullName>
+        <default>false</default>
+        <label>BM Interstate Green</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Linen</fullName>
+        <default>false</default>
+        <label>BM Linen</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Rustic Red</fullName>
+        <default>false</default>
+        <label>BM Rustic Red</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Sandstone</fullName>
+        <default>false</default>
+        <label>BM Sandstone</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Slate Gray</fullName>
+        <default>false</default>
+        <label>BM Slate Gray</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Tahoe-Blue BM</fullName>
+        <default>false</default>
+        <label>BM Tahoe-Blue BM</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Tan</fullName>
+        <default>false</default>
+        <label>BM Tan</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Terra Cotta</fullName>
+        <default>false</default>
+        <label>BM Terra Cotta</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Urban Gray</fullName>
+        <default>false</default>
+        <label>BM Urban Gray</label>
+    </customValue>
+    <customValue>
+        <fullName>BM Weathered Copper</fullName>
+        <default>false</default>
+        <label>BM Weathered Copper</label>
+    </customValue>
+    <customValue>
+        <fullName>Bonderized</fullName>
+        <default>false</default>
+        <label>Bonderized</label>
+    </customValue>
+    <customValue>
+        <fullName>Bright White</fullName>
+        <default>false</default>
+        <label>Bright White</label>
+    </customValue>
+    <customValue>
+        <fullName>Brownstone</fullName>
+        <default>false</default>
+        <label>Brownstone</label>
+    </customValue>
+    <customValue>
+        <fullName>Burgundy</fullName>
+        <default>false</default>
+        <label>Burgundy</label>
+    </customValue>
+    <customValue>
+        <fullName>Burnished Slate</fullName>
+        <default>false</default>
+        <label>Burnished Slate</label>
+    </customValue>
+    <customValue>
+        <fullName>Charcoal</fullName>
+        <default>false</default>
+        <label>Charcoal</label>
+    </customValue>
+    <customValue>
+        <fullName>China White</fullName>
+        <default>false</default>
+        <label>China White</label>
+    </customValue>
+    <customValue>
+        <fullName>Cocoa Brown</fullName>
+        <default>false</default>
+        <label>Cocoa Brown</label>
+    </customValue>
+    <customValue>
+        <fullName>Copper 16oz</fullName>
+        <default>false</default>
+        <label>Copper 16oz</label>
+    </customValue>
+    <customValue>
+        <fullName>Copper Penny</fullName>
+        <default>false</default>
+        <label>Copper Penny</label>
+    </customValue>
+    <customValue>
+        <fullName>Country Red</fullName>
+        <default>false</default>
+        <label>Country Red</label>
+    </customValue>
+    <customValue>
+        <fullName>Custom Color</fullName>
+        <default>false</default>
+        <label>Custom Color</label>
+    </customValue>
+    <customValue>
+        <fullName>Denali Green</fullName>
+        <default>false</default>
+        <label>Denali Green</label>
+    </customValue>
+    <customValue>
+        <fullName>Double Lightstone</fullName>
+        <default>false</default>
+        <label>Double Lightstone</label>
+    </customValue>
+    <customValue>
+        <fullName>Economy Light Beige</fullName>
+        <default>false</default>
+        <label>Economy Light Beige</label>
+    </customValue>
+    <customValue>
+        <fullName>Economy Porcelain White</fullName>
+        <default>false</default>
+        <label>Economy Porcelain White</label>
+    </customValue>
+    <customValue>
+        <fullName>Emerald Green</fullName>
+        <default>false</default>
+        <label>Emerald Green</label>
+    </customValue>
+    <customValue>
+        <fullName>Hawaiian Blue</fullName>
+        <default>false</default>
+        <label>Hawaiian Blue</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Ash Gray</fullName>
+        <default>false</default>
+        <label>HY Ash Gray</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Brite Red</fullName>
+        <default>false</default>
+        <label>HY Brite Red</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Charcoal Gray</fullName>
+        <default>false</default>
+        <label>HY Charcoal Gray</label>
+    </customValue>
+    <customValue>
+        <fullName>Classic Green</fullName>
+        <default>false</default>
+        <label>Classic Green</label>
+    </customValue>
+    <customValue>
+        <fullName>Colonial Red</fullName>
+        <default>false</default>
+        <label>Colonial Red</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Copper Penny</fullName>
+        <default>false</default>
+        <label>HY Copper Penny</label>
+    </customValue>
+    <customValue>
+        <fullName>Hartford Green</fullName>
+        <default>false</default>
+        <label>Hartford Green</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Khaki</fullName>
+        <default>false</default>
+        <label>HY Khaki</label>
+    </customValue>
+    <customValue>
+        <fullName>Mansard Brown</fullName>
+        <default>false</default>
+        <label>Mansard Brown</label>
+    </customValue>
+    <customValue>
+        <fullName>Matte Black</fullName>
+        <default>false</default>
+        <label>Matte Black</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Medium Bronze</fullName>
+        <default>false</default>
+        <label>HY Medium Bronze</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Metallic Silver</fullName>
+        <default>false</default>
+        <label>HY Metallic Silver</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Old Town Gray</fullName>
+        <default>false</default>
+        <label>HY Old Town Gray</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Parchment</fullName>
+        <default>false</default>
+        <label>HY Parchment</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Patina Green</fullName>
+        <default>false</default>
+        <label>HY Patina Green</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Preweathered Galvalum</fullName>
+        <default>false</default>
+        <label>HY Preweathered Galvalum</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Regal Blue</fullName>
+        <default>false</default>
+        <label>HY Regal Blue</label>
+    </customValue>
+    <customValue>
+        <fullName>Regal White</fullName>
+        <default>false</default>
+        <label>Regal White</label>
+    </customValue>
+    <customValue>
+        <fullName>Sandstone</fullName>
+        <default>false</default>
+        <label>Sandstone</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Silver Metallic</fullName>
+        <default>false</default>
+        <label>HY Silver Metallic</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Slate Blue</fullName>
+        <default>false</default>
+        <label>HY Slate Blue</label>
+    </customValue>
+    <customValue>
+        <fullName>Slate Gray</fullName>
+        <default>false</default>
+        <label>Slate Gray</label>
+    </customValue>
+    <customValue>
+        <fullName>HY Terra Cotta</fullName>
+        <default>false</default>
+        <label>HY Terra Cotta</label>
+    </customValue>
+    <customValue>
+        <fullName>Weathered Copper</fullName>
+        <default>false</default>
+        <label>Weathered Copper</label>
+    </customValue>
+    <customValue>
+        <fullName>Ivory</fullName>
+        <default>false</default>
+        <label>Ivory</label>
+    </customValue>
+    <customValue>
+        <fullName>Lightstone</fullName>
+        <default>false</default>
+        <label>Lightstone</label>
+    </customValue>
+    <customValue>
+        <fullName>Old Town Gray</fullName>
+        <default>false</default>
+        <label>Old Town Gray</label>
+    </customValue>
+    <customValue>
+        <fullName>Other</fullName>
+        <default>false</default>
+        <label>Other</label>
+    </customValue>
+    <customValue>
+        <fullName>Painted Rust</fullName>
+        <default>false</default>
+        <label>Painted Rust</label>
+    </customValue>
+    <customValue>
+        <fullName>Patina Green</fullName>
+        <default>false</default>
+        <label>Patina Green</label>
+    </customValue>
+    <customValue>
+        <fullName>Polar White</fullName>
+        <default>false</default>
+        <label>Polar White</label>
+    </customValue>
+    <customValue>
+        <fullName>Sahara Tan</fullName>
+        <default>false</default>
+        <label>Sahara Tan</label>
+    </customValue>
+    <customValue>
+        <fullName>Sea Wolf</fullName>
+        <default>false</default>
+        <label>Sea Wolf</label>
+    </customValue>
+    <customValue>
+        <fullName>Soft White</fullName>
+        <default>false</default>
+        <label>Soft White</label>
+    </customValue>
+    <customValue>
+        <fullName>Tahoe Blue</fullName>
+        <default>false</default>
+        <label>Tahoe Blue</label>
+    </customValue>
+    <customValue>
+        <fullName>Terra Cotta</fullName>
+        <default>false</default>
+        <label>Terra Cotta</label>
+    </customValue>
+    <customValue>
+        <fullName>Utility Bare</fullName>
+        <default>false</default>
+        <label>Utility Bare</label>
+    </customValue>
+    <customValue>
+        <fullName>Utility Color</fullName>
+        <default>false</default>
+        <label>Utility Color</label>
+    </customValue>
+    <customValue>
+        <fullName>Winter White</fullName>
+        <default>false</default>
+        <label>Winter White</label>
+    </customValue>
+    <customValue>
+        <fullName>Polyester Barn Red</fullName>
+        <default>false</default>
+        <label>Polyester Barn Red</label>
+    </customValue>
+    <customValue>
+        <fullName>Polyester Black</fullName>
+        <default>false</default>
+        <label>Polyester Black</label>
+    </customValue>
+    <customValue>
+        <fullName>Polyester Burgundy</fullName>
+        <default>false</default>
+        <label>Polyester Burgundy</label>
+    </customValue>
+    <customValue>
+        <fullName>Polyester Evergreen</fullName>
+        <default>false</default>
+        <label>Polyester Evergreen</label>
+    </customValue>
+    <customValue>
+        <fullName>Polyester Pebble Beige</fullName>
+        <default>false</default>
+        <label>Polyester Pebble Beige</label>
+    </customValue>
+    <customValue>
+        <fullName>Polyester Pewter Grey</fullName>
+        <default>false</default>
+        <label>Polyester Pewter Grey</label>
+    </customValue>
+    <customValue>
+        <fullName>Polyester Quaker Grey</fullName>
+        <default>false</default>
+        <label>Polyester Quaker Grey</label>
+    </customValue>
+    <customValue>
+        <fullName>Polyester Rawhide</fullName>
+        <default>false</default>
+        <label>Polyester Rawhide</label>
+    </customValue>
+    <customValue>
+        <fullName>Polyester Sandstone</fullName>
+        <default>false</default>
+        <label>Polyester Sandstone</label>
+    </customValue>
+    <customValue>
+        <fullName>Polyester Snow White</fullName>
+        <default>false</default>
+        <label>Polyester Snow White</label>
+    </customValue>
+    <customValue>
+        <fullName>Polyester Earth Brown</fullName>
+        <default>false</default>
+        <label>Polyester Earth Brown</label>
+    </customValue>
+    <customValue>
+        <fullName>Maple Walnut</fullName>
+        <default>false</default>
+        <label>Maple Walnut</label>
+    </customValue>
+    <customValue>
+        <fullName>Garden</fullName>
+        <default>false</default>
+        <label>Garden</label>
+    </customValue>
+    <customValue>
+        <fullName>Garden Fence</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Garden Fence</label>
+    </customValue>
+    <description>Coil color values dependent on paint system</description>
+    <masterLabel>Coil Color</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

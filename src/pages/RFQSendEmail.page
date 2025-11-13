@@ -1,0 +1,109 @@
+<apex:page standardController="Shipment__c" extensions="RFQSendEmailCtrl" lightningStylesheets="true" docType="html-5.0">
+    <apex:slds />
+    <apex:pageMessages />
+    <apex:outputPanel Id="startingStage" rendered="{!step = 0}">
+        <apex:form >
+            <apex:pageBlock title="Select Contacts or Mailing List to send RFQ" >
+                <apex:pageBlockSection columns="2" showHeader="false">
+                    <apex:pageBlockSectionItem >
+                        <c:MultiselectPicklist leftLabel="Available Contacts"
+                                               leftOption="{!contactToAddToCamp}"
+                                               rightLabel="Selected Contacts"
+                                               rightOption="{!selectedContactsOneOff}"
+                                               size="14"
+                                               width="200px"/>
+                        <c:MultiselectPicklist leftLabel="Available Mailing Lists"
+                                               leftOption="{!campGroups}"
+                                               rightLabel="Selected Mailing Lists"
+                                               rightOption="{!selectedCampaigns}"
+                                               size="14"
+                                               width="200px"/>
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+                <apex:pageBlockButtons >
+                    <apex:commandButton value="Send Email" action="{!sendEmail}"/>
+                    <apex:commandButton value="Create New Mail List" action="{!createCampInterface}"/>
+                    <apex:commandButton value="Add or Remove Contacts From Mailing List" action="{!addToCampInterfaceSelectCamp}"/>
+                    <apex:commandButton value="Cancel" action="{!cancel}"/>
+                </apex:pageBlockButtons>
+                
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+    <apex:outputPanel Id="AddCampStage" rendered="{!step = 1}">
+        <apex:form >
+            <apex:pageBlock title="Create a new mailing list">
+                <apex:pageBlockSection columns="1" showHeader="false">
+                    <apex:inputfield value="{!newCamp.Name}"/>
+                    <c:MultiselectPicklist leftLabel="Available Contacts"
+                                           leftOption="{!contactToAddToCamp}"
+                                           rightLabel="Selected Contacts"
+                                           rightOption="{!selectedContacts}"
+                                           size="14"
+                                           width="200px"/>
+                </apex:pageBlockSection>
+                <apex:pageBlockButtons >
+                    
+                    <apex:commandButton value="Create" action="{!createCamp}"/>
+                    <apex:commandButton value="Cancel Create" action="{!cancelCreate}"/>
+                </apex:pageBlockButtons>
+                
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+    <apex:outputPanel Id="SelectCamptoAddto" rendered="{!step = 2}">
+        <apex:form >
+            <apex:pageBlock title="Select Campaign to Add or Remove From">
+                <apex:pageBlockSection columns="1" showHeader="false">
+                    <apex:outputLabel value="Mailing List" for="campChosen"></apex:outputLabel>
+                        <apex:selectList id="campChosen" value="{!selectedCampId}" size="1" title="Mailing List">
+                            <apex:selectOptions value="{!campGroups}"></apex:selectOptions>
+                        </apex:selectList>
+                </apex:pageBlockSection>
+                <apex:pageBlockButtons >
+                    
+                    <apex:commandButton value="Select Mailing List" action="{!addToCampInterfaceSelectContacts}"/>
+                    <apex:commandButton value="Cancel" action="{!cancelSend}"/>
+                </apex:pageBlockButtons>
+                
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+    <apex:outputPanel Id="AddContactToCampaign" rendered="{!step = 3}">
+        <apex:form >
+            <apex:pageBlock title="Add and Remove Contacts from Mailing List">
+                <apex:pageBlockSection columns="1" showHeader="false">
+                    <c:MultiselectPicklist leftLabel="Available Contacts"
+                                           leftOption="{!contactToAddToCamp}"
+                                           rightLabel="Selected Contacts"
+                                           rightOption="{!selectedContacts}"
+                                           size="14"
+                                           width="200px"/>
+                </apex:pageBlockSection>
+                <apex:pageBlockButtons >
+                    
+                    <apex:commandButton value="Add and Remove From Mailing Lists" action="{!addOrRemoveFromCamp}"/>
+                    <apex:commandButton value="Cancel" action="{!cancelSend}"/>
+                </apex:pageBlockButtons>
+                
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+    <apex:outputPanel Id="Confirm" rendered="{!step = 4}">
+        <apex:form >
+            <apex:pageBlock title="Confirm Send Email">
+                <apex:pageBlockTable value="{!contactsEmailing}" var="item">
+                    <apex:column value="{!item.name}"/>
+                    <apex:column value="{!item.Account.Name}"/>
+                    <apex:column value="{!item.email}"/>
+                </apex:pageBlockTable>
+                <apex:pageBlockButtons >
+                    
+                    <apex:commandButton value="Confirm Send" action="{!sendConfirmed}"/>
+                    <apex:commandButton value="Cancel Send" action="{!cancelSend}"/>
+                </apex:pageBlockButtons>
+                
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+</apex:page>

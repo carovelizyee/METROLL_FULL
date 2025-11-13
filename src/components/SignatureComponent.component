@@ -1,0 +1,91 @@
+<apex:component controller="DeliveryDocketLoader" allowDML="true" >
+    <apex:attribute name="parentId" type="id" description="The Id of the record for Signature" required="true" assignTo="{!objParentId}"/>
+    <apex:form >
+        <apex:actionFunction name="refreshMyPanel" reRender="MyPanel" />
+    </apex:form>
+    <apex:slds />
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" ></link>
+<script src="{!URLFOR($Resource.sPad,'')}"/>
+<script src='/canvas/sdk/js/publisher.js'></script>
+<script>
+var signaturePad;
+var canvas;
+var recId = '{!$CurrentPage.parameters.Id}'
+var signatureData;
+var displayPad = true;
+Sfdc.canvas.publisher.subscribe({name: "publisher.showPanel",
+                                 onData:function(e) {
+                                     Sfdc.canvas.publisher.publish({name:"publisher.setValidForSubmit", payload:"true"});
+                                 }});
+
+Sfdc.canvas.publisher.subscribe({ 
+    name:"publisher.post",
+    onData: function(e){
+        uploadSignature();
+    }    
+})
+function onLoad(){
+    canvas = document.getElementById('sPad');
+    resizeCanvas();
+    signaturePad = new SignaturePad(canvas);
+}    
+function sPadClear(){
+    signaturePad.clear();
+}
+
+function uploadSignature(){
+    signatureData = signaturePad.toDataURL().replace(/^data:image\/(png|jpg);base64,/, "");
+    
+    Visualforce.remoting.Manager.invokeAction(
+        '{!$RemoteAction.DeliveryDocketLoader.uploadSignature}', signatureData, recId,
+        function(result, event){
+            if(!!result && event.status){
+                var res = JSON.parse(result);
+                if(res.success){
+                    
+                    displayPad = false;
+                    signaturePad.clear();
+                    refreshMyPanel();
+                    alert('Signature Uploaded');
+                }else{
+                    alert('Error:' +  res.message);
+                }    
+            }else {
+                alert('Error in calling controller to upload signature');
+            }
+            Sfdc.canvas.publisher.publish({name:"publisher.close",payload:{refresh:"true"}});
+        },{escape: false});
+    
+}
+
+function resizeCanvas() {
+    var ratio =  Math.max(window.devicePixelRatio || 1, 1);
+    canvas.width = canvas.offsetWidth * ratio;
+    canvas.height = canvas.offsetHeight * ratio;
+    canvas.getContext("2d").scale(ratio, ratio);
+}
+</script>    
+
+<style>
+    .sPad{
+    width: 97%;
+    height: 50vh;
+    background-color: #e3e3e3;
+    border:2px solid black;
+    
+    }
+</style>
+
+<body onload="onLoad();">
+    <div class="slds-grid slds-m-around--small slds-grid--vertical" render="{!JSStart}displayPad{!JSEnd}" id="MyPanel">
+        
+        <div class="slds-col slds-col-rule--top slds-col-rule--right slds-col-rule--bottom slds-col-rule--left">
+            <canvas class="sPad" id="sPad"/>
+        </div>
+        <div class="slds-scope" style="padding: 10px;"/>
+        <button class="slds-col slds-m-bottom--medium slds-button slds-button--neutral" onclick="sPadClear();">Clear</button>
+        <button class="slds-col slds-m-bottom--medium slds-button slds-button--brand" onclick="uploadSignature();">Accept Signature</button>
+    </div>
+</body>
+
+</apex:component>

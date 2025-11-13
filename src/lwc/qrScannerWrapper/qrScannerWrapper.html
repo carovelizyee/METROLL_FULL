@@ -1,0 +1,49 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Coil Scanning</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <template if:false={coil.error}>
+                    <template if:false={coil.success}>
+                        <template if:true={coil}>
+                            <div style="width: 40%; margin-left: 30%; margin-right: 30%;">
+                                <div style="font-size: 19px;">Coil Details</div>
+                                <div>Coil ID: {coil.name}</div>
+                                <div>Total Linear Ft Remaining: {coil.Total_Linear_Ft_Remaining}</div>
+                                <div>Material Description: {coil.materialDescription}</div>
+                            </div>
+                        </template>
+                    </template>
+                    <template if:true={coil.success}>
+                        <div style="display: flex; justify-content: center; color: green; font-size: 20px;">SUCCESS</div>
+                    </template>
+                </template>
+                <template if:true={coil.error}>
+                    <div style="display: flex; justify-content: center; color: red; font-size: 20px;">Invalid QR code</div>
+                </template>
+                
+                
+                <div style="width: 500px; height: 500px; background: white;"
+                ></div>
+
+                <div style="display: flex; justify-content:center; margin-top: 1rem;">
+                    <lightning-button label="Done" name="Done" onclick={handleDoneButton}></lightning-button>
+                </div>
+               
+
+
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+</template>

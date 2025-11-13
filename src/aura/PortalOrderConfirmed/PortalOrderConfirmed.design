@@ -1,0 +1,4 @@
+<design:component >
+    <design:attribute name="forOrderOrQuote" label="Used For" datasource="Order,Quote" />
+    <design:attribute name="recordId" label="Order or Quote Id" />
+</design:component>

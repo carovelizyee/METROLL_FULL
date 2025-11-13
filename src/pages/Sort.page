@@ -1,0 +1,178 @@
+<apex:page controller="SortController" id="MyPage">
+    <!--<apex:form >-->
+    <!--    <apex:selectList value="{!selectedItems}" multiselect="true" label="Items to sort">-->
+    <!--        <apex:selectOptions value="{!items}" />-->
+    <!--    </apex:selectList>-->
+    <!--    <button action="{!moveTop}" value="Top" />-->
+    <!--    <apex:commandButton action="{!moveUp}" value="Up" />-->
+    <!--    <apex:commandButton action="{!moveDown}" value="Down" />-->
+    <!--    <apex:commandButton action="{!moveBottom}" value="Bottom" />-->
+    <!--    <apex:commandButton value="Save" action="{!save}" />-->
+    <!--</apex:form>-->
+    
+     <script>
+     
+        window.onload = function onLoad() {
+            var optList = document.getElementById("select");
+            var json = '{!JSONString}';
+            console.log(json);
+            var finalArray = JSON.parse(json);
+            
+            for(var i=0;i<finalArray.length;i++){
+                var c = document.createElement("option");
+                c.text = finalArray[i]['{!displayField}'];
+                c.value=finalArray[i].Id;
+                optList.options.add(c, i);
+            }
+           
+        }
+     
+        function Topbtn(){
+            var firstArray = new Array();
+            var secondArray = new Array();
+            var finalArray = new Array();
+            var optList = document.getElementById("select");
+         
+            for(var i=0;i<optList.options.length;i++){                     
+                if(optList.options[i].selected==true){
+                    firstArray.push(optList.options[i].text+'|'+optList.options[i].value);
+                }
+                else{
+                    secondArray.push(optList.options[i].text+'|'+optList.options[i].value);
+                }                            
+            }         
+            finalArray = firstArray.concat(secondArray);
+            // alert("finalArray===>"+finalArray);
+                      
+           optList.options.length=0;
+           for(var i=0;i<finalArray.length;i++){
+                var c = document.createElement("option");
+                c.text = finalArray[i].split('|')[0];
+                c.value=finalArray[i].split('|')[1];
+                optList.options.add(c, i);
+           }
+        }
+        
+         function Bottombtn(){
+            var firstArray = new Array();
+            var secondArray = new Array();
+            var finalArray = new Array();
+            var optList = document.getElementById("select");
+            
+            for(var i=0;i<optList.options.length;i++){                     
+                if(optList.options[i].selected==true){
+                    firstArray.push(optList.options[i].text+'|'+optList.options[i].value);
+                }
+                else{
+                    secondArray.push(optList.options[i].text+'|'+optList.options[i].value);
+                }                            
+            }         
+            finalArray = secondArray.concat(firstArray);
+            
+            optList.options.length=0;
+            for(var i=0;i<finalArray.length;i++){
+                var c = document.createElement("option");
+                c.text = finalArray[i].split('|')[0];
+                c.value=finalArray[i].split('|')[1];
+                optList.options.add(c, i);
+            }
+        }
+        
+        
+        function upBtn(){
+          var firstArray = new Array();
+          var optList = document.getElementById("select");
+         
+             for(var i=0;i<optList.options.length;i++){                     
+                 if(optList.options[i].selected==true && i!=0){
+                   var temp = firstArray[firstArray.length-1];
+                   firstArray[firstArray.length-1]=optList.options[i].text+'|'+optList.options[i].value;
+                   firstArray.push(temp);
+                 }else{               
+                   firstArray.push(optList.options[i].text+'|'+optList.options[i].value);
+                 }                            
+             }
+            //  alert("firstArray===>"+firstArray);
+             optList.options.length=0;
+              
+              for(var i=0;i<firstArray.length;i++){
+                var c = document.createElement("option");
+                c.text = firstArray[i].split('|')[0];
+                c.value=firstArray[i].split('|')[1];
+                optList.options.add(c, i);
+              }
+        }
+        
+        
+        function downBtn(){
+            var firstArray = new Array();
+            var secondArray = new Array();
+            var optList = document.getElementById("select");
+            
+            for(var i=0;i<optList.options.length;i++){                     
+                if(optList.options[i].selected==true && i!=optList.options.length-1){
+                    secondArray.push(optList.options[i].text+'|'+optList.options[i].value);
+                }
+                else{ 
+                    firstArray.push(optList.options[i].text+'|'+optList.options[i].value);
+                    if(secondArray.length != 0){
+                        firstArray=firstArray.concat(secondArray);
+                        secondArray=[];
+                    }  
+                }                            
+            }
+            
+            //  alert("firstArray===>"+firstArray);
+            optList.options.length=0;
+            
+            for(var i=0;i<firstArray.length;i++){
+                var c = document.createElement("option");
+                c.text = firstArray[i].split('|')[0];
+                c.value=firstArray[i].split('|')[1];
+                optList.options.add(c, i);
+            }
+        }
+        
+        function save() {
+            var optList = document.getElementById("select");
+            var array = new Array();
+            
+            for(var i=0;i<optList.options.length;i++){
+                array.push(optList.options[i].text+'|'+optList.options[i].value+'|'+i);
+            }
+            
+            var selectedItemsString = JSON.stringify(array)
+            document.getElementById('{!$Component.MyPage.myForm.myHiddenField}').value = (selectedItemsString); //**masterpagefullwidth component id** 
+
+            saveController();
+        }  
+        
+        </script>
+    
+        <apex:form id="myForm">  
+        <table width="100%">
+            <tr> 
+                <td>   
+
+                    <select name="cars" id="select" multiple="multiple" style="height: 220px;" onload="onLoad()">
+                    </select>            
+                </td>
+                <td>
+                    <apex:panelGrid columns="1" style="float:right;padding-right: 950px;padding-top: 15px;" > 
+                        <apex:commandButton value="Top" onclick="Topbtn(); return false;"/>         
+                        <apex:commandButton value="Up" onclick="upBtn(); return false;"/>        
+                        <apex:commandButton value="Down" onclick="downBtn(); return false;"/>
+                        <apex:commandButton value="Bottom" onclick="Bottombtn(); return false;"/>
+                        <!--<apex:commandButton value="Save" onclick="save(); return false;"/>-->
+                        <input type="button" onclick="save();" value="Save" />
+                        <apex:inputHidden value="{!selectedItemsString}" id="myHiddenField"/>
+                        <apex:actionFunction name="saveController" action="{!save}" rerender="myForm">
+                            <!--<apex:param value="" name="selectedItemsString" assignTo="{!selectedItemsString}" />-->
+                        </apex:actionFunction>
+                    </apex:panelGrid>
+                </td>
+            </tr> 
+        </table>
+        </apex:form>
+ 
+</apex:page>

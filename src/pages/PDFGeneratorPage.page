@@ -1,0 +1,50 @@
+<apex:page controller="PDFGeneratorPageController" lightningStylesheets="true">
+    <html>
+        <head>
+            <style>
+                /*body {*/
+                /*    text-align: center;*/
+                /*}*/
+            </style>
+        </head>
+
+        <body>
+            <apex:form >
+                <apex:outputPanel rendered="{!!POLineswithoutZero}">
+                    <script>
+                        alert('These Product PO Lines have UnitPrice = 0: \n'+"{!poLinesWithZero}"+'\n Please update the UnitPrice for all Product PO Lines before generating the PDF.');
+
+                    </script>
+                </apex:outputPanel>
+                <apex:pageBlock >
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!save}" rendered="{!isGeneratedNormalPDF}" value="Save to {!objLabel}" id="saveButton"/>
+                        <apex:commandButton action="{!send}" rendered="{!isGeneratedNormalPDF}" value="Save & Email {!objLabel}" id="sendButton"/>
+                        <apex:commandButton action="{!generate}" value="{!IF(isGenerated, 'Regenerate', 'Generate')}" id="generateButton" rendered="{!POLineswithoutZero}"/>
+                        <apex:commandButton action="{!done}" rendered="{!isGeneratedAlternatePDF}" value="Done" id="doneButton"/>
+                        <apex:commandButton action="{!cancel}" rendered="{!!isGeneratedAlternatePDF}" value="Cancel" id="cancelButton"/>
+                    </apex:pageBlockButtons>
+                    
+                    <apex:pageBlockSection title="Select a template to generate the PDF" columns="1">
+                        
+                        <apex:pageBlockSectionItem >
+                            <apex:outputLabel value="Template" for="list"></apex:outputLabel>
+                            <apex:selectList value="{!templateName}" size="1" required="true" id="list">
+                                <apex:selectOptions value="{!items}"/>
+                            </apex:selectList>
+                        </apex:pageBlockSectionItem>
+                        
+                        
+                    </apex:pageBlockSection>
+                    
+                    <apex:iframe rendered="{!isGeneratedNormalPDF}" src="/apex/PDFGenerator?id={!recordId}&templateName={!templateName}&recordIds={!recordIds}&fileName={!fileName}"/>
+                    <apex:iframe rendered="{!isGeneratedAlternatePDF}" src="/apex/PDFGeneratorMultipleRelatedList?id={!recordId}&templateName={!templateName}&recordIds={!recordIds}&fileName={!fileName}"/>
+
+                </apex:pageBlock>
+            </apex:form>
+            
+
+        </body>
+    
+    </html>
+</apex:page>

@@ -1,0 +1,33 @@
+<template >
+    <template if:true={isModalOpen}>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-modal__title">Upload QC Form</h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+                <div class="slds-m-around_medium">
+                    <lightning-input 
+                        type="file" 
+                        accept=".pdf"
+                        label="Upload Form" 
+                        onchange={openfileUpload}>
+                    </lightning-input>
+                </div>
+                <div if:true={showSuccessMessage} class="slds-m-around_medium slds-text-color_success">
+                    <lightning-icon icon-name="utility:success" alternative-text="Success" size="small"></lightning-icon>
+                    <span class="slds-m-left_x-small">File uploaded successfully!</span>
+                </div>
+                
+            </div>
+
+            <footer class="slds-modal__footer">
+                <lightning-button variant="neutral" label="Done" onclick={closeModal}></lightning-button>
+            </footer>
+        </div>
+    </section>
+
+    <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

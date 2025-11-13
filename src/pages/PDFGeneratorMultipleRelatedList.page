@@ -1,0 +1,221 @@
+<apex:page controller="PDFGeneratorMultipleRelatedList" showHeader="false" sidebar="false" 
+           renderAs="PDF" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false">
+    
+    <html>
+        <head>
+            <style type="text/css" media="print">
+                @page {
+                margin-bottom: 3cm;
+                /*@top-center {*/
+                /*    content: "Sample";*/
+                /*}*/
+                @bottom-center {
+                /*content: "Page " counter(page) " of " counter(pages);*/
+                content: element(footer);
+                font-family: Arial Unicode MS;
+                font-size: 11px;
+                page-break-after: always;
+                }
+                }
+                .hidden {
+                display:none;
+                }
+                .page-break {
+                display:block;
+                page-break-after:always;
+                }
+                body {
+                font-family: Arial Unicode MS;
+                font-size: 11px;
+                }
+                
+                .headerStyle{
+                background-color:#CCC;
+                }
+                .label {
+                vertical-align: top;
+                text-align:left;
+                width:250px; 
+                padding:2px 10px 2px 10px;
+                font-weight: bold;!important
+                color: "#CCC"!important;
+                }
+                .data {
+                vertical-align: top;
+                text-align:left;
+                width:250px;
+                padding:2px 10px 2px 10px;
+                }
+                .header {
+                text-align: right;
+                }
+                .section-header {
+                background-color:#CCCCCC;
+                width:710px;
+                padding:2px 10px 2px 10px;
+                }
+                table{
+                -fs-table-paginate: paginate;
+                }
+                div.footer {
+                display: block;
+                /*padding: 5px;*/
+                position: running(footer);
+                
+                font-size: 6px;
+                }
+            </style>
+        </head>
+        
+        <body>
+            <apex:repeat value="{!records}" var="record2">
+                <apex:pageBlock > 
+                    <div style="border: 1px solid gray;width:710px;">
+                        <apex:repeat value="{!layout.layoutSections}" var="section">
+                            <!--<div style="border: 1px solid gray;" visibility="collapse">-->
+                            <!--<p style="background-color:#CCCCCC;" visibility="{IF(!section.editHeading && NOT(CONTAINS(section.label,'Footer')), 'show', 'hidden')}">-->
+                            <!--    {!IF(section.detailHeading, SUBSTITUTE(section.label,'Footer-',''), '')}-->
+                            <!--</p>-->
+                            
+                            <apex:pageBlockSection rendered="{!section.editHeading && NOT(CONTAINS(section.label,'Footer'))}" columns="2">
+                                
+                                <apex:facet name="header">
+                                    <div style="background-color:#CCCCCC;width:710px;padding:0px 10px 0px 10px;">
+                                        <span>{!IF(section.detailHeading, SUBSTITUTE(section.label,'Footer-',''), '')}</span>
+                                    </div>
+                                </apex:facet>
+                                
+                                <apex:repeat value="{!section.layoutColumns}" var="column">
+                                    
+                                    <apex:pageBlockSection columns="1">
+                                        
+                                        <apex:repeat value="{!column.layoutItems}" var="item">
+                                            
+                                            <apex:pageBlockSectionItem rendered="{!(item.field != 'Object_Name__c' && item.field != 'BillingAddress' && item.field != 'ShippingAddress' && !CONTAINS(item.field, 'Logo') && item.field != null)}" 
+                                                                       dataStyleClass="{!IF(section.label == 'Header','data header', 'data')}" 
+                                                                       labelStyleClass="{!IF(section.label == 'Header','label header', 'label')}">
+                                                <apex:outputLabel value="{!labelMap[item.field]}" for="val"></apex:outputLabel>
+                                                <apex:outputField value="{!record2[item.field]}" id="val"></apex:outputField>
+                                            </apex:pageBlockSectionItem>
+                                            
+                                            
+                                            <apex:pageBlockSectionItem rendered="{!(item.field == null)}" 
+                                                                       dataStyleClass="{!IF(section.label == 'Header','data header', 'data')}" 
+                                                                       labelStyleClass="{!IF(section.label == 'Header','label header', 'label')}">
+                                                <apex:outputLabel value="" for="val"></apex:outputLabel>
+                                                <p value="" id="val"></p>
+                                            </apex:pageBlockSectionItem>
+                                            
+                                            <apex:pageBlockSectionItem rendered="{!IF(CONTAINS(item.field, 'Logo'), 'true', 'false')}">
+                                                <apex:outputField value="{!record2[item.field]}" id="val"></apex:outputField>
+                                                <!--<apex:image value="{!record2[item.field]}" style="width:200px; height:109px;"/>-->
+                                            </apex:pageBlockSectionItem>
+                                            
+                                            <apex:pageBlockSectionItem rendered="{!(item.field == 'Object_Name__c')}">
+                                                <p style="font-size:20px;text-align:right;margin-right:10px">Work Order</p>
+                                            </apex:pageBlockSectionItem>
+                                            
+                                        </apex:repeat>
+                                        
+                                    </apex:pageBlockSection>
+                                    
+                                </apex:repeat>
+                                
+                            </apex:pageBlockSection>
+                            <!--</div>-->
+                            
+                        </apex:repeat>
+                    </div>
+                </apex:pageBlock>
+                
+                <!--<br/>-->
+                
+                <apex:pageBlock > 
+                    
+                    <apex:pageBlockTable rendered="{!childRecordList != null}" value="{!childRecordList}"
+                                         var="fieldApiName1" border="1px" cellpadding="5px" width="710px" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                        <apex:repeat value="{!childFieldNames}" var="names">
+                            <apex:column value="{!fieldApiName1[Names]}" headerClass="headerStyle"/>
+                        </apex:repeat>
+                    </apex:pageBlockTable>
+                    
+                    
+                    <apex:pageBlockTable rendered="{!twoRelatedLists}" value="{!childRecordList2}"
+                                         var="fieldApiName2" border="1px" cellpadding="5px" width="710px" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                        <apex:repeat value="{!childFieldNames2}" var="names2">
+                            <apex:column value="{!fieldApiName2[Names2]}" headerClass="headerStyle" >
+                                 <apex:facet name="footer">{!TotalsRow[Names2]}</apex:facet>
+                            </apex:column>
+                            
+                        </apex:repeat>
+                    </apex:pageBlockTable>
+                    
+                </apex:pageBlock>
+                
+                <!--<br/>-->
+                
+                <apex:pageBlock > 
+                    <div style="border: 1px solid gray;width:708px; page-break-inside:avoid;">
+                        <apex:repeat value="{!layout.layoutSections}" var="section">
+                            
+                            <apex:pageBlockSection rendered="{!section.editHeading && CONTAINS(section.label,'Footer')}" columns="2">
+                                <apex:facet name="header">
+                                    <div style="background-color:#CCCCCC;width:710px;padding:0px 10px 0px 10px;">
+                                        <span>{!IF(section.detailHeading, SUBSTITUTE(section.label,'Footer-',''), '')}</span>
+                                    </div>
+                                </apex:facet>
+                                
+                                <apex:repeat value="{!section.layoutColumns}" var="column">
+                                    
+                                    <apex:pageBlockSection columns="1">
+                                        
+                                        <apex:repeat value="{!column.layoutItems}" var="item">
+                                            
+                                            <apex:pageBlockSectionItem rendered="{!(item.field != 'BillingAddress' && item.field != 'ShippingAddress' && item.field != 'Logo__c' && item.field != null && item.field != 'Footer__c')}" 
+                                                                       dataStyleClass="data" 
+                                                                       labelStyleClass="label">
+                                                <apex:outputLabel value="{!labelMap[item.field]}" for="val"></apex:outputLabel>
+                                                <apex:outputField value="{!record2[item.field]}" id="val"></apex:outputField>
+                                            </apex:pageBlockSectionItem>
+                                            
+                                            
+                                            <apex:pageBlockSectionItem rendered="{!(item.field == null)}" 
+                                                                       dataStyleClass="data" 
+                                                                       labelStyleClass="label">
+                                                <apex:outputLabel value="" for="val"></apex:outputLabel>
+                                                <p value="" id="val"></p>
+                                            </apex:pageBlockSectionItem>
+                                            
+                                            <apex:pageBlockSectionItem rendered="{!(item.field == 'Logo__c')}">
+                                                <!--<apex:outputField value="{!record[item.field]}" id="val"></apex:outputField>-->
+                                                <apex:image value="{!URLFOR($Resource.Logo)}" style="width:200px; height:109px;"/>
+                                            </apex:pageBlockSectionItem>
+                                            
+                                            <!--<apex:pageBlockSectionItem rendered="{!(item.field == 'Footer__c')}">-->
+                                            <!--    <apex:outputField value="{!record2[item.field]}" id="val"></apex:outputField>-->
+                                            <!--</apex:pageBlockSectionItem>-->
+                                            
+                                        </apex:repeat>
+                                        
+                                    </apex:pageBlockSection>
+                                    
+                                </apex:repeat>
+                                
+                            </apex:pageBlockSection>
+                            <!--</div>-->
+                            
+                        </apex:repeat>
+                    </div>
+                </apex:pageBlock>
+                
+                <div class="footer">
+                    <apex:outputField rendered="{!footerFieldName != null}" value="{!record2[footerFieldName]}"></apex:outputField>
+                </div>
+                <div class="{!IF(lastId == record2.Id, 'hidden', 'page-break') }"></div>
+            </apex:repeat>
+            
+        </body>
+        
+    </html>
+    
+</apex:page>

@@ -1,0 +1,28 @@
+<apex:page showHeader="false" sidebar="false">
+    
+    
+    <apex:includeLightning />
+    
+    <div id="lightning" />
+    
+    <script>
+    
+    $Lightning.use("c:SigCapActionApp", function() {
+        
+        $Lightning.createComponent("c:SigCapAction",
+                                   
+                                   "",
+                                   
+                                   "lightning",
+                                   
+                                   function(cmp) {
+                                       
+                                       cmp.set("v.recordId" , '{!$CurrentPage.parameters.Id}');
+                                       
+                                   });
+        
+    });
+    
+    </script>
+    
+</apex:page>

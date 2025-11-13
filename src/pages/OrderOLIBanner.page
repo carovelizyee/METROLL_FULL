@@ -1,0 +1,16 @@
+<apex:page standardController="Order" >
+    <base target="_top" />
+    <apex:outputPanel rendered="{! $User.UIThemeDisplayed == 'Theme3' }">
+        <apex:outputPanel style="overflow:hidden; font-size: 40px;background-color:red;width:100%;padding:10px;" rendered="{!Order.OLI_Count_Without_WO__c > 0}">
+            {!FLOOR(Order.OLI_Count_Without_WO__c)} Order Line Items Without Work Order
+        </apex:outputPanel>
+        <apex:outputPanel style="overflow:hidden; font-size: 40px;background-color:green;width:100%;padding:10px;" rendered="{!Order.OLI_Count_Without_WO__c = 0}">
+            {!FLOOR(Order.OLI_Count_Without_WO__c)} Order Line Items Without Work Order
+        </apex:outputPanel>
+        <br /> 
+        <apex:outputPanel style="overflow:hidden; font-size: 30px;background-color:green;width:100%;padding:5px;" rendered="{!(!ISNULL(Order.Confirmation_Email_Sent__c))}"> 
+            Confirmation Email Sent on: <apex:outputText value="{0, date, MMMM d','  yyyy}">
+            <apex:param value="{!Order.Confirmation_Email_Sent__c}" /> 
+            </apex:outputText></apex:outputPanel>
+    </apex:outputPanel>
+</apex:page>

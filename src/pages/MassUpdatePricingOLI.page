@@ -1,0 +1,45 @@
+<apex:page controller="MassUpdatePricing" id="MyPage">
+    
+    <apex:form >
+        
+        <apex:pageBlock title="Update Sales Price" mode="edit" rendered="{!step = 0}">
+            <apex:pageMessages />
+            
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Select All" action="{!selectAll}"/>
+                <apex:commandButton value="Update Selected" action="{!confirm}"/>
+                <apex:commandButton value="Display Next 200 Lines" action="{!Next200}"/>
+                <apex:commandButton value="Cancel" action="{!cancel}"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageblockTable rendered="{!lineItems != null}" value="{!lineItems}" var="orderline" border="1px" cellpadding="5px" width="710px" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                <apex:repeat value="{!fieldNames}" var="names">
+                <apex:column headerClass="headerStyle" rendered="{!names == 'Selected__c'}"><apex:inputField value="{!orderline[Names]}" /> </apex:column>
+                <apex:column value="{!orderline[Names]}" headerClass="headerStyle" rendered="{!AND(names != 'Selected__c',AND(names != 'New_Sales_Price__c',names != 'Overwrite_System_Price__c'))}"/>
+                <apex:column headerClass="headerStyle" rendered="{!names == 'New_Sales_Price__c'}"><apex:facet name="header">New Sales Price</apex:facet>
+                    <apex:inputField value="{!orderline[Names]}" /> 
+                </apex:column>
+                <apex:column headerClass="headerStyle" rendered="{!names == 'Overwrite_System_Price__c'}"><apex:facet name="header">Overwrite System Price</apex:facet>
+                    <apex:inputField value="{!orderline[Names]}" /> 
+                </apex:column>
+            </apex:repeat>
+            </apex:pageblockTable>
+            
+        </apex:pageBlock>
+        <apex:pageBlock title="Update Sales Price" mode="edit" rendered="{!step = 1}">
+            <apex:pageMessages />
+            
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Confirm Update of This Set of 200" action="{!updateLines}"/>
+                <apex:commandButton value="Cancel" action="{!cancel}"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageblockTable rendered="{!toUpdateLineItems != null}" value="{!toUpdateLineItems}" var="orderline" border="1px" cellpadding="5px" width="710px" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                <apex:repeat value="{!fieldNames}" var="names">
+                    <apex:column value="{!orderline[Names]}" headerClass="headerStyle"/>
+                </apex:repeat>
+            </apex:pageblockTable>
+            
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

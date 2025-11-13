@@ -1,0 +1,43 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes">
+
+    <aura:attribute name="baseURL" type="String" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div class="container home-blocks-section">
+        <div class="d-md-flex justify-content-between">
+            <a href="{!v.baseURL + '/products-order'}" class="home-block">
+                <div class="row">
+                    <div class="col-12">
+                        <img src="{!$Resource.PortalResources + '/images/new-order-icon.svg'}" alt="new order icon" />
+                        <h2>CREATE NEW ORDER</h2>
+                    </div>
+                </div>
+            </a>
+            <a href="{!v.baseURL + '/products-quote'}" class="home-block">
+                <div class="row">
+                    <div class="col-12">
+                        <img src="{!$Resource.PortalResources + '/images/quote-icon.svg'}" alt="new quote icon" />
+                        <h2>CREATE NEW QUOTE</h2>
+                    </div>
+                </div>
+            </a>
+            <a href="{!v.baseURL + '/account'}" class="home-block">
+                <div class="row">
+                    <div class="col-12">
+                        <img src="{!$Resource.PortalResources + '/images/account-icon.svg'}" alt="account icon" />
+                        <h2>CURRENT QUOTES AND ORDERS</h2>
+                    </div>
+                </div>
+            </a>
+            <a href="{!v.baseURL + '/account'}" class="home-block">
+                <div class="row">
+                    <div class="col-12">
+                        <img src="{!$Resource.PortalResources + '/images/account-icon.svg'}" alt="account icon" />
+                        <h2>MY ACCOUNT</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</aura:component>

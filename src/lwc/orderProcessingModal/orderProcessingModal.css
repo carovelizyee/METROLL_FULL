@@ -1,0 +1,37 @@
+.validation-buttons {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 3%;
+
+}
+
+.buttons-wrapper {
+    min-height: 20vh;
+}
+.slds-modal__container {
+    max-width: 20rem !important;
+}
+
+button {
+    width: 20vh;
+    height: 5vh;
+    background: #666c66;
+    color: #FFFFFF;
+    
+}
+
+.validated {
+    background-color: #0b830b !important;
+}
+
+.check-vlidation-button {
+    margin-top: 15%;
+    display: flex;
+    justify-content: center;
+
+}
+li {
+    margin-left: 10%;
+    font-size: 16px;
+}

@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Abels Trucking</fullName>
+        <default>false</default>
+        <label>Abels Trucking</label>
+    </customValue>
+    <customValue>
+        <fullName>All Around Transport</fullName>
+        <default>false</default>
+        <label>All Around Transport</label>
+    </customValue>
+    <customValue>
+        <fullName>ATM</fullName>
+        <default>false</default>
+        <label>ATM</label>
+    </customValue>
+    <customValue>
+        <fullName>AZ Contracting</fullName>
+        <default>false</default>
+        <label>AZ Contracting</label>
+    </customValue>
+    <customValue>
+        <fullName>Bestway</fullName>
+        <default>false</default>
+        <label>Bestway</label>
+    </customValue>
+    <customValue>
+        <fullName>Big Time Indus.</fullName>
+        <default>false</default>
+        <label>Big Time Indus.</label>
+    </customValue>
+    <customValue>
+        <fullName>Blue Star</fullName>
+        <default>false</default>
+        <label>Blue Star</label>
+    </customValue>
+    <customValue>
+        <fullName>Bowers Trucking</fullName>
+        <default>false</default>
+        <label>Bowers Trucking</label>
+    </customValue>
+    <customValue>
+        <fullName>Campos Truck</fullName>
+        <default>false</default>
+        <label>Campos Truck</label>
+    </customValue>
+    <customValue>
+        <fullName>campos trucking</fullName>
+        <default>false</default>
+        <label>campos trucking</label>
+    </customValue>
+    <customValue>
+        <fullName>Carlos - REP</fullName>
+        <default>false</default>
+        <label>Carlos - REP</label>
+    </customValue>
+    <customValue>
+        <fullName>Combined Trans.</fullName>
+        <default>false</default>
+        <label>Combined Trans.</label>
+    </customValue>
+    <customValue>
+        <fullName>Coyote Cargo</fullName>
+        <default>false</default>
+        <label>Coyote Cargo</label>
+    </customValue>
+    <customValue>
+        <fullName>DHL</fullName>
+        <default>false</default>
+        <label>DHL</label>
+    </customValue>
+    <customValue>
+        <fullName>DOSS</fullName>
+        <default>false</default>
+        <label>DOSS</label>
+    </customValue>
+    <customValue>
+        <fullName>E&amp;R Trucking</fullName>
+        <default>false</default>
+        <label>E&amp;R Trucking</label>
+    </customValue>
+    <customValue>
+        <fullName>Estes</fullName>
+        <default>false</default>
+        <label>Estes</label>
+    </customValue>
+    <customValue>
+        <fullName>ESY Logistics</fullName>
+        <default>false</default>
+        <label>ESY Logistics</label>
+    </customValue>
+    <customValue>
+        <fullName>F &amp; S Trucking</fullName>
+        <default>false</default>
+        <label>F &amp; S Trucking</label>
+    </customValue>
+    <customValue>
+        <fullName>Federal Express</fullName>
+        <default>false</default>
+        <label>Federal Express</label>
+    </customValue>
+    <customValue>
+        <fullName>FedEx Ground</fullName>
+        <default>false</default>
+        <label>FedEx Ground</label>
+    </customValue>
+    <customValue>
+        <fullName>FedEx Overnight</fullName>
+        <default>false</default>
+        <label>FedEx Overnight</label>
+    </customValue>
+    <customValue>
+        <fullName>FOB</fullName>
+        <default>false</default>
+        <label>FOB</label>
+    </customValue>
+    <customValue>
+        <fullName>FOB - Origin</fullName>
+        <default>false</default>
+        <label>FOB - Origin</label>
+    </customValue>
+    <customValue>
+        <fullName>Fonseca &amp; Son&apos;s</fullName>
+        <default>false</default>
+        <label>Fonseca &amp; Son&apos;s</label>
+    </customValue>
+    <customValue>
+        <fullName>Gonzalez Logist</fullName>
+        <default>false</default>
+        <label>Gonzalez Logist</label>
+    </customValue>
+    <customValue>
+        <fullName>GW Trucking</fullName>
+        <default>false</default>
+        <label>GW Trucking</label>
+    </customValue>
+    <customValue>
+        <fullName>Heredia&apos;s Truck</fullName>
+        <default>false</default>
+        <label>Heredia&apos;s Truck</label>
+    </customValue>
+    <customValue>
+        <fullName>Infamous Transp</fullName>
+        <default>false</default>
+        <label>Infamous Transp</label>
+    </customValue>
+    <customValue>
+        <fullName>Irvin Trucking</fullName>
+        <default>false</default>
+        <label>Irvin Trucking</label>
+    </customValue>
+    <customValue>
+        <fullName>Jack Jones</fullName>
+        <default>false</default>
+        <label>Jack Jones</label>
+    </customValue>
+    <customValue>
+        <fullName>JCT</fullName>
+        <default>false</default>
+        <label>JCT</label>
+    </customValue>
+    <customValue>
+        <fullName>Jennings</fullName>
+        <default>false</default>
+        <label>Jennings</label>
+    </customValue>
+    <customValue>
+        <fullName>L&amp;L Transport</fullName>
+        <default>false</default>
+        <label>L&amp;L Transport</label>
+    </customValue>
+    <customValue>
+        <fullName>Lorenzo</fullName>
+        <default>false</default>
+        <label>Lorenzo</label>
+    </customValue>
+    <customValue>
+        <fullName>Marc Transport</fullName>
+        <default>false</default>
+        <label>Marc Transport</label>
+    </customValue>
+    <customValue>
+        <fullName>Martin</fullName>
+        <default>false</default>
+        <label>Martin</label>
+    </customValue>
+    <customValue>
+        <fullName>Old Dominion Fr</fullName>
+        <default>false</default>
+        <label>Old Dominion Fr</label>
+    </customValue>
+    <customValue>
+        <fullName>Overnight</fullName>
+        <default>false</default>
+        <label>Overnight</label>
+    </customValue>
+    <customValue>
+        <fullName>PHX Motor Expre</fullName>
+        <default>false</default>
+        <label>PHX Motor Expre</label>
+    </customValue>
+    <customValue>
+        <fullName>Professional SS</fullName>
+        <default>false</default>
+        <label>Professional SS</label>
+    </customValue>
+    <customValue>
+        <fullName>QTS</fullName>
+        <default>false</default>
+        <label>QTS</label>
+    </customValue>
+    <customValue>
+        <fullName>R&amp; R Express</fullName>
+        <default>false</default>
+        <label>R&amp; R Express</label>
+    </customValue>
+    <customValue>
+        <fullName>RDS</fullName>
+        <default>false</default>
+        <label>RDS</label>
+    </customValue>
+    <customValue>
+        <fullName>Route 66</fullName>
+        <default>false</default>
+        <label>Route 66</label>
+    </customValue>
+    <customValue>
+        <fullName>SBS-Route 66</fullName>
+        <default>false</default>
+        <label>SBS-Route 66</label>
+    </customValue>
+    <customValue>
+        <fullName>SKBS</fullName>
+        <default>false</default>
+        <label>SKBS</label>
+    </customValue>
+    <customValue>
+        <fullName>SmartWay</fullName>
+        <default>false</default>
+        <label>SmartWay</label>
+    </customValue>
+    <customValue>
+        <fullName>SoCali LTL</fullName>
+        <default>false</default>
+        <label>SoCali LTL</label>
+    </customValue>
+    <customValue>
+        <fullName>Total Quality L</fullName>
+        <default>false</default>
+        <label>Total Quality L</label>
+    </customValue>
+    <customValue>
+        <fullName>UPS</fullName>
+        <default>false</default>
+        <label>UPS</label>
+    </customValue>
+    <customValue>
+        <fullName>UPS OVERNIGHT</fullName>
+        <default>false</default>
+        <label>UPS OVERNIGHT</label>
+    </customValue>
+    <customValue>
+        <fullName>US Mail</fullName>
+        <default>false</default>
+        <label>US Mail</label>
+    </customValue>
+    <customValue>
+        <fullName>Vendor Truck</fullName>
+        <default>false</default>
+        <label>Vendor Truck</label>
+    </customValue>
+    <customValue>
+        <fullName>Will Call</fullName>
+        <default>false</default>
+        <label>Will Call</label>
+    </customValue>
+    <customValue>
+        <fullName>Zubia Trucking</fullName>
+        <default>false</default>
+        <label>Zubia Trucking</label>
+    </customValue>
+    <customValue>
+        <fullName>Beau DePascal</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Beau DePascal</label>
+    </customValue>
+    <customValue>
+        <fullName>USP</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>USP</label>
+    </customValue>
+    <customValue>
+        <fullName>TORRES - REP</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>TORRES - REP</label>
+    </customValue>
+    <customValue>
+        <fullName>Shane</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Shane</label>
+    </customValue>
+    <customValue>
+        <fullName>Metroll Route</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Metroll Route</label>
+    </customValue>
+    <customValue>
+        <fullName>Metroll</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Metroll</label>
+    </customValue>
+    <customValue>
+        <fullName>A &amp; M Trucking</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>A &amp; M Trucking</label>
+    </customValue>
+    <customValue>
+        <fullName>Freight allkind</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Freight allkind</label>
+    </customValue>
+    <customValue>
+        <fullName>Beau - Rep</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Beau - Rep</label>
+    </customValue>
+    <customValue>
+        <fullName>VTS</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>VTS</label>
+    </customValue>
+    <masterLabel>Ship Via</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

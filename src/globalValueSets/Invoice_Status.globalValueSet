@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Invoice Not Created</fullName>
+        <default>true</default>
+        <label>Invoice Not Created</label>
+    </customValue>
+    <customValue>
+        <fullName>Partial Invoiced</fullName>
+        <default>false</default>
+        <label>Partial Invoiced</label>
+    </customValue>
+    <customValue>
+        <fullName>Fully Invoiced</fullName>
+        <default>false</default>
+        <label>Fully Invoiced</label>
+    </customValue>
+    <customValue>
+        <fullName>Paid in Full</fullName>
+        <default>false</default>
+        <label>Paid in Full</label>
+    </customValue>
+    <masterLabel>Invoice Status</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

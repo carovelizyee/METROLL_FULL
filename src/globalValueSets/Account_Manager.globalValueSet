@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>C-C</fullName>
+        <default>false</default>
+        <label>C-C</label>
+    </customValue>
+    <customValue>
+        <fullName>C-N</fullName>
+        <default>false</default>
+        <label>C-N</label>
+    </customValue>
+    <customValue>
+        <fullName>C-T</fullName>
+        <default>false</default>
+        <label>C-T</label>
+    </customValue>
+    <customValue>
+        <fullName>Hartford- SEH</fullName>
+        <default>false</default>
+        <label>Hartford- SEH</label>
+    </customValue>
+    <customValue>
+        <fullName>Hartford Structures</fullName>
+        <default>false</default>
+        <label>Hartford Structures</label>
+    </customValue>
+    <customValue>
+        <fullName>In-House-Fixed</fullName>
+        <default>false</default>
+        <label>In-House-Fixed</label>
+    </customValue>
+    <customValue>
+        <fullName>In-House-Open</fullName>
+        <default>false</default>
+        <label>In-House-Open</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-AB</fullName>
+        <default>false</default>
+        <label>Inside-AB</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-AB-Targ</fullName>
+        <default>false</default>
+        <label>Inside-AB-Targ</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-AC</fullName>
+        <default>false</default>
+        <label>Inside-AC</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-AD</fullName>
+        <default>false</default>
+        <label>Inside-AD</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-AD-Targ</fullName>
+        <default>false</default>
+        <label>Inside-AD-Targ</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-AP</fullName>
+        <default>false</default>
+        <label>Inside-AP</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-AS</fullName>
+        <default>false</default>
+        <label>Inside-AS</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-AS-Targ</fullName>
+        <default>false</default>
+        <label>Inside-AS-Targ</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-JM</fullName>
+        <default>false</default>
+        <label>Inside-JM</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside- LP</fullName>
+        <default>false</default>
+        <label>Inside- LP</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-M</fullName>
+        <default>false</default>
+        <label>Inside-M</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-MP</fullName>
+        <default>false</default>
+        <label>Inside-MP</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside- MS</fullName>
+        <default>false</default>
+        <label>Inside- MS</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside- RS</fullName>
+        <default>false</default>
+        <label>Inside- RS</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-TW</fullName>
+        <default>false</default>
+        <label>Inside-TW</label>
+    </customValue>
+    <customValue>
+        <fullName>Internet Sales - Organic</fullName>
+        <default>false</default>
+        <label>Internet Sales - Organic</label>
+    </customValue>
+    <customValue>
+        <fullName>Internet Sales - Paid</fullName>
+        <default>false</default>
+        <label>Internet Sales - Paid</label>
+    </customValue>
+    <customValue>
+        <fullName>MB</fullName>
+        <default>false</default>
+        <label>MB</label>
+    </customValue>
+    <customValue>
+        <fullName>Beau-New</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Beau-New</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-Yetli</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Inside-Yetli</label>
+    </customValue>
+    <customValue>
+        <fullName>Inside-Sal</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Inside-Sal</label>
+    </customValue>
+    <customValue>
+        <fullName>Beau-Transition</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Beau-Transition</label>
+    </customValue>
+    <masterLabel>Account Manager</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

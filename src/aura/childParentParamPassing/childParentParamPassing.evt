@@ -1,0 +1,5 @@
+<!--c:childParentParamPassing.Event-->
+<aura:event type="COMPONENT" description="Event template">
+    <aura:attribute name="isOtherSelected" type="Boolean"/>
+    <aura:attribute name="isSelectedValues" type="String"/>
+</aura:event>

@@ -1,0 +1,100 @@
+<apex:page standardController="Order" extensions="OrderNewOLIButton_EXT">
+    <apex:slds />
+    <apex:outputPanel Id="Record_Type" rendered="{!step = 0}">
+        <apex:form >
+            <apex:pageBlock title="Select Order Line Item Record Type" mode="edit">
+                <apex:pageMessages />
+                
+                <apex:pageBlockButtons location="top">
+                    <apex:commandButton value="Continue" action="{!step1}"/>
+                    <apex:commandButton value="Cancel" action="{!cancel}"/>
+                </apex:pageBlockButtons>
+                <apex:pageBlockSection columns="1" showHeader="false">
+                    <apex:pageBlockSectionItem >
+                        <apex:outputLabel value="Record Type" for="oliRecordType"></apex:outputLabel>
+                        <apex:selectList id="oliRecordType" value="{!recordTypeId}" size="1" title="Record Type">
+                            <apex:selectOptions value="{!oliRecordTypes}"></apex:selectOptions>
+                        </apex:selectList>
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+                <br/>
+                <apex:pageBlockTable value="{!RecordTypeDesc}" var="a">
+                    <apex:column headerValue="Record Type" value="{!a}"/> 
+                    <apex:column headerValue="Description" value="{!RecordTypeDesc[a]}"/> 
+                </apex:pageBlockTable>
+                
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+    <apex:outputPanel Id="OLIData" rendered="{!step = 1}">
+        <apex:form >
+            <apex:pageBlock title="Enter Order Line Item Data" mode="edit">
+                <apex:pageMessages />
+                
+                <apex:pageBlockButtons location="top">
+                    <apex:commandButton value="Save" action="{!step2}"/>
+                    <apex:commandButton value="Save and New" action="{!step2Reset}"/>
+                    <apex:commandButton value="Cancel" action="{!cancel}"/>
+                </apex:pageBlockButtons>
+                <apex:pageBlockSection rendered="{!recordTypeId = '01246000000hrgZAAQ'}" columns="1" showHeader="false">
+                    <apex:inputfield value="{!orderline.Order__c}"/>
+                    <apex:inputfield value="{!orderline.ProductID__c}" required="true"/>
+                    <apex:inputfield value="{!orderline.Qty_Ordered__c}"/>
+                    <apex:inputfield value="{!orderline.Piece_Mark__c}"/>
+                    <apex:inputfield value="{!orderline.Roof_Pitch__c}"/>
+                    <apex:inputfield value="{!orderline.Punch__c}"/>
+                </apex:pageBlockSection>
+                <apex:pageBlockSection rendered="{!recordTypeId = '01246000000hrgYAAQ'}" columns="1" showHeader="false">
+                    <apex:inputfield value="{!orderline.Order__c}"/>
+                    <apex:inputfield value="{!orderline.ProductID__c}" required="true"/>
+                    <apex:inputfield value="{!orderline.Num_Qty_of_Pieces__c}"/>
+                    <apex:inputfield value="{!orderline.Length_Feet__c}"/>
+                    <apex:inputfield value="{!orderline.Length_Inches__c}"/>
+                    <apex:inputfield value="{!orderline.Length_Fraction_of_an_Inch__c}"/>
+                    <apex:inputfield value="{!orderline.Piece_Mark__c}"/>
+                    <apex:inputfield value="{!orderline.Roof_Pitch__c}"/>
+                    <apex:inputfield value="{!orderline.Punch__c}"/>
+                </apex:pageBlockSection>
+                <apex:pageBlockSection rendered="{!recordTypeId = '01246000000hrgXAAQ'}" columns="2" showHeader="false">
+                    <apex:inputfield value="{!orderline.Order__c}"/>
+                    <apex:inputfield value="{!orderline.Num_Qty_of_Pieces__c}"/>
+                    <apex:inputfield value="{!orderline.ProductID__c}" required="true"/>
+                    <apex:inputfield value="{!orderline.Length_Feet__c}"/>
+                    <apex:inputfield value="{!orderline.Custom_Trim_Material__c}" required="true"/>
+                    <apex:inputfield value="{!orderline.Length_Inches__c}"/>
+                    <apex:inputfield value="{!orderline.Custom_Trim_Girth__c}" required="true"/>
+                    <apex:inputfield value="{!orderline.Length_Fraction_of_an_Inch__c}"/>
+                    <apex:inputfield value="{!orderline.Custom_Trim_Bends__c}" required="true"/>
+                    <apex:inputfield value="{!orderline.Piece_Mark__c}"/>
+                    <apex:inputfield value="{!orderline.Roof_Pitch__c}"/>
+                    <apex:inputfield value="{!orderline.Punch__c}"/>
+                </apex:pageBlockSection>
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+    <apex:outputPanel Id="OLI_Warning" rendered="{!step = 3}">
+        <apex:form >
+            <apex:pageBlock title="WARNING: Not enough inventory to cover this order!" mode="edit">
+                <apex:pageMessages />
+                
+                <apex:pageBlockButtons location="Bottom" style="text-align:left;">
+                    <apex:commandButton value="Accept Warning" action="{!completed}"/>
+                    <apex:commandButton value="Accept Warning and New" action="{!completedReset}"/>
+                    <apex:commandButton value="Cancel" action="{!cancel}"/>
+                </apex:pageBlockButtons>
+                <apex:pageBlockSection showHeader="false" columns="1">
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!availableInventory}" style="font-size:18px; font-weight:bold; "></apex:outputText>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="Type “{!$Label.Inventory_Bypass_Text}” and click Accept Warning to Continue." ></apex:outputText>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:inputText id="BypassWarning" label="Bypass Warning" value="{!gotItText}"/>
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+                
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+</apex:page>

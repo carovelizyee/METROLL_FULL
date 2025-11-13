@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fields>
+        <fullName>Value_Source_Field__c</fullName>
+        <description>Field name using API names(Order Line Item fields) e.x. Account_Id__r.Name</description>
+        <externalId>false</externalId>
+        <fieldManageability>DeveloperControlled</fieldManageability>
+        <label>Value Source Field</label>
+        <length>255</length>
+        <required>true</required>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <label>Machine Value Fields</label>
+    <pluralLabel>Machine Value Fields</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

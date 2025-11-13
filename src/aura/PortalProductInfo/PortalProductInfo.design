@@ -1,0 +1,6 @@
+<design:component >
+    <design:attribute name="forOrderOrQuote" label="Used For" datasource="Order,Quote" />
+    <design:attribute name="productId" label="Product Id" />
+    <design:attribute name="recordId" label="Quote Or Order Id" />
+    <design:attribute name="clearanceProducts" label="Clearance Product" />
+</design:component>

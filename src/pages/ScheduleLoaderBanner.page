@@ -1,0 +1,7 @@
+<apex:page standardController="Schedule_Loading_Event__c" >
+    <base target="_top" />
+    <apex:outputPanel >
+        <apex:outputPanel style="overflow:hidden; font-size: 40px;background-color:red;width:100%;padding:10px;" rendered="{!Schedule_Loading_Event__c.Number_of_Orders_Still_Need_Loading__c > 0}">{!FLOOR(Schedule_Loading_Event__c.Number_of_Orders_Still_Need_Loading__c)} Order(s) to Load</apex:outputPanel>
+        <apex:outputPanel style="overflow:hidden; font-size: 40px;background-color:green;width:100%;padding:10px;" rendered="{!Schedule_Loading_Event__c.Number_of_Orders_Still_Need_Loading__c = 0}">{!FLOOR(Schedule_Loading_Event__c.Number_of_Orders_Still_Need_Loading__c)} Order(s) to Load</apex:outputPanel>
+    </apex:outputPanel>
+</apex:page>

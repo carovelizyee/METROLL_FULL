@@ -1,0 +1,54 @@
+.THIS {
+}
+.THIS .clBtn svg{fill: #fff;}
+.THIS .quote-modal label span, .THIS .quote-modal label {
+    width: unset;
+    height: unset;
+        font-family: Montserrat;
+}
+.THIS abbr[data-original-title], .THIS abbr[title] {
+    text-decoration: none !important;
+}
+.THIS .quote-modal button.slds-button {
+       font-size: 14px;
+    padding: 3px 14px;
+    font-weight: 300;
+        font-family: Montserrat;
+}
+.THIS .quote-modal select{
+    background-image: none;
+}
+.THIS .quote-modal select, .THIS .quote-modal .slds-input {    font-family: Montserrat;
+    background-image: none;
+    font-size: 14px;
+    color: #000;
+    font-weight: 300 !important;
+    height: unset;
+}
+.THIS .quote-modal-wraper .slds-modal__header {
+    background: #4B4B4B;    
+}
+.THIS .quote-modal-wraper .slds-modal__header h2 {
+    color: #fff;
+}
+.THIS .noMargin {
+    margin-bottom:0;
+}
+.THIS .timeBtn{margin-left: auto;  display: block; margin-top:27px;}
+.THIS .caret:before { content: ''; border-top: 6px solid #747474; border-left: 6px solid transparent; border-right: 6px solid transparent; position: absolute; right: 11px; top: 12px; z-index: 0;display: none;}
+.THIS .caret {position:relative;}
+.THIS .timePickerBox [lightning-combobox_combobox-host] {width:100%;}
+.THIS .timePickerBox .slds-input_faux:not(.slds-combobox__input-value) {font-weight: 300; font-family: Montserrat; background-image: none; font-size: 14px; color: #000;}
+.THIS .modalFooter, .THIS .modalHeader{display: block !important;}
+.THIS.slds-modal__header.ModalHeader {
+    background: #4b4b4b !important;
+    color: #fff !important;
+    font-size: 20px !important;
+}
+.THIS .timePick div.slds-listbox {
+    overflow: auto;
+    max-height: 110px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 100%;
+}

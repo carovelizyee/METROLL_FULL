@@ -1,0 +1,53 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="PortalController">
+    
+    <aura:attribute name="baseURL" type="String" />
+    <aura:attribute name="products" type="List" />
+    <aura:attribute name="formUrl" type="String"/>
+    <aura:attribute name="contactEmail" type="String"/>
+    <aura:attribute name="contactId" type="String" default=""/>
+    <aura:attribute name="pardotFormSubmitMonth" type="String" default=""/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <div class="home">
+        <div class="center-section-2">
+            <div class="container">
+                <div class="col-12 text-center">
+                    <h2>Quick-Access Products</h2>
+                </div>
+                <div class="row d-flex product-block-container">
+                    <aura:iteration items="{!v.products}" var="product">
+                        <div class="product-block">
+                            <div class="bottom">
+                                <img src="{!$ContentAsset.PortalProductImages + 'pathinarchive=' + product.Image__c}" alt="{!product.Title__c}" />
+                                <p>{!product.Title__c}</p>
+                            </div>
+                            <div class="top">
+                                <div class="top-inner">
+                                    <div>
+                                        <a href="{!v.baseURL + '/products-order?product=' + product.Title__c}" class="button">Create Order</a>
+                                        <a href="{!v.baseURL + '/products-quote?product=' + product.Title__c}" class="button" style="margin-top: 25px;">Create Quote</a>
+                                    </div>
+                                    <div>
+                                        <aura:if isTrue="{!product.Help_URL__c != null}">
+                                            <a href="{!product.Help_URL__c}" target="_blank" class="button learn-more" style="margin-top: 25px;"><span class="icon"><img src="{!$Resource.PortalResources + '/images/info-icon.svg'}" alt="info-icon" /></span><span class="text">Learn More</span></a>
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aura:iteration>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <iframe class="slds-hide" src="{!v.formUrl}" width="100%" height="500" type="text/html" frameborder="0"
+            allowTransparency="true" style="border: 0"
+            sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
+    
+    <form  class="slds-hide" aura:id="pardotform" id="pardotform" action="http://go.pardot.com/l/976663/2022-07-23/rxx5" method="Post">
+        <input type="email" name="email" value="{!v.contactEmail}" required="required" class="slds-hidden"/>
+    </form>
+    
+</aura:component>

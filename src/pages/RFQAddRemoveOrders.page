@@ -1,0 +1,93 @@
+<apex:page standardController="Shipment__c" extensions="RFQAddRemoveOrderCtrl" lightningStylesheets="true" docType="html-5.0">
+    <apex:slds />
+    <apex:pageMessages />
+    <apex:outputPanel Id="removalStage" rendered="{!step = 0}">
+        <apex:form >
+            <apex:pageBlock title="Remove Orders from this RFQ" >
+                <apex:pageBlockButtons >
+                    <apex:commandButton value="Remove Selected" action="{!removeOrders}"/>
+                    <apex:commandButton value="Skip Removal" action="{!skipRemoval}"/>
+                    <apex:commandButton value="Remove Selected - Search For Order to Add" action="{!removeOrdersAndSearch}"/>
+                    <apex:commandButton value="Skip Removal - Search For Order to Add" action="{!skipRemovalandSearch}"/>
+                    <apex:commandButton value="Cancel" action="{!cancel}"/>
+                </apex:pageBlockButtons>
+                <apex:pageBlockTable id="myStyling2" value="{!delOrder}"
+                                     var="fieldApiName2" border="1px" cellpadding="5px" width="100%" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                    <apex:column headerValue="Select" >
+                        <apex:inputField value="{!fieldApiName2.Selected__c}" >
+                            <apex:actionSupport event="onchange" rerender="theBlock3"> <!--action="{!updateTally}" -->
+                                <apex:param name="selectedOrderID" value="{!fieldApiName2.Id}" assignTo="{!selectedOrderID}"/>
+                            </apex:actionSupport>
+                        </apex:inputField>
+                    </apex:column>
+                    <apex:repeat value="{!$ObjectType.Order.FieldSets.LogisticsTable}"  var="names2">
+                        <apex:column value="{!fieldApiName2[Names2]}" style="padding-left: 5px"  />
+                    </apex:repeat>
+                    
+                </apex:pageBlockTable>
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+    <apex:outputPanel Id="additionalStage" rendered="{!step = 1}">
+        <apex:form >
+            <apex:pageBlock title="Add Orders to this RFQ" >
+                <apex:pageBlockButtons >
+                    <apex:commandButton value="Add Selected" action="{!addOrders}"/>
+                    <apex:commandButton value="Skip Add" action="{!skipAdd}"/>
+                    <apex:commandButton value="Back Ten" action="{!backTen}" rendered="{!offsetAdd>0}"/>
+                    <apex:commandButton value="Next Ten" action="{!nextTen}"/>
+                    <apex:commandButton value="Cancel" action="{!cancel}"/>
+                </apex:pageBlockButtons>
+                <apex:outputPanel rendered="{!!hasOrders}" layout="none">
+                       
+                                Either no more orders to add or go back ten.
+
+                    </apex:outputPanel>
+                <apex:repeat value="{!addOrder}" var="item">
+                    <apex:pageBlockTable id="myStyling" rendered="{!addOrder != null}" value="{!item}"
+                                         var="fieldApiName1" border="1px" cellpadding="10px" width="100%" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                        <apex:column value="{!fieldApiName1.Account.Name}" style="padding-left: 5px"/>
+                        <apex:column headerValue="Select" >
+                        <apex:inputField value="{!fieldApiName1.Selected__c}" >
+                            <apex:actionSupport event="onchange" rerender="theBlock3"> 
+                                <apex:param name="selectedOrderID" value="{!fieldApiName1.Id}" assignTo="{!selectedOrderID}"/>
+                            </apex:actionSupport>
+                        </apex:inputField>
+                    </apex:column>
+                        <apex:repeat value="{!$ObjectType.Order.FieldSets.LogisticsTable}" var="names">
+                            <apex:column value="{!fieldApiName1[Names]}" style="padding-left: 5px"/>
+                        </apex:repeat>
+                    </apex:pageBlockTable>
+                    <!--<apex:pageBlockTable id="myStyling2" value="{!item.Order_Line_Items__r}"
+                                         var="fieldApiName2" border="1px" cellpadding="5px" width="100%" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                        <apex:column headerValue="Select" >
+                            <apex:inputField value="{!fieldApiName2.Selected__c}" >
+                                <apex:actionSupport event="onchange" rerender="theBlock3"> 
+                                    <apex:param name="selectedOrderID" value="{!fieldApiName2.Id}" assignTo="{!selectedOrderID}"/>
+                                </apex:actionSupport>
+                            </apex:inputField>
+                        </apex:column>
+                        <apex:repeat value="{!$ObjectType.Order_Line_Item__c.FieldSets.Logistics_Table}"  var="names2">
+                            <apex:column value="{!fieldApiName2[Names2]}" style="padding-left: 5px"  />
+                        </apex:repeat>
+                        
+                    </apex:pageBlockTable>-->
+                    <div style="width:100%; height:25px; "></div>
+                    
+                </apex:repeat>
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+    <apex:outputPanel Id="searchStage" rendered="{!step = 2}">
+        <apex:form >
+            <apex:pageBlock title="Search for Order" >
+                <apex:pageBlockButtons >
+                    <apex:commandButton value="Search" action="{!searchOrders}"/>
+                    <apex:commandButton value="Cancel" action="{!cancel}"/>
+                </apex:pageBlockButtons>
+                <apex:inputText value="{!searchOrderNumber}" >
+                </apex:inputText>
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+</apex:page>

@@ -1,0 +1,27 @@
+.THIS * {
+    font-size: initial;
+}
+.THIS .inputclass input {text-align: left;}
+.THIS .custom-file-upload .slds-file-selector__body span {width: auto;height: auto;}
+.THIS .quote-modal-wraper .slds-modal__header h2 {color: #fff;font-size: 20px;}
+.THIS .noMargin {margin-bottom:0;}
+.THIS .timeBtn{margin-left: auto;  display: block; margin-top:27px;}
+.THIS .caret:before { content: ''; border-top: 6px solid #747474; border-left: 6px solid transparent; border-right: 6px solid transparent; position: absolute; right: 11px; top: 12px;display: none; }
+.THIS .caret {position:relative;}
+.THIS .timePickerBox [lightning-combobox_combobox-host] {width:100%;}
+.THIS .timePickerBox .slds-input_faux:not(.slds-combobox__input-value) {font-weight: 300; font-family: Montserrat; background-image: none; font-size: 14px; color: #000;}
+.THIS.slds-spinner_container {z-index: 10000;position: fixed;}
+  .THIS .timePick div.slds-listbox {overflow: auto;max-height: 110px;width: 100%;max-width: 100%;min-width: 100%;}
+.THIS .button mobile-200 {background: red;   }
+.THIS .quote-modal-wraper .slds-modal__header {background: #4b4b4b;}
+.THIS .clBtn svg {fill: #fff !important;}
+.THIS .quote-modal span.slds-icon-utility-down {top: 15px;}
+.THIS .quote-modal .slds-combobox_container {width: 100%;}
+.THIS .quote-modal ul.ms-dropdown {width: 100%;}
+.THIS a.redBtn {background: #b10517;}
+.THIS abbr.slds-required {
+    text-decoration: none;
+}
+.THIS .date-format lightning-formatted-date-time, .THIS .mobile-100 p {
+  font-size: 14px !important;    margin: 0;    font-weight: 500;
+}

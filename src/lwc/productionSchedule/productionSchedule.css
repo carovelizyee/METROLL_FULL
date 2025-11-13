@@ -1,0 +1,17 @@
+.time-slot {
+    min-width: calc(4rem - 1px);
+    max-width: calc(4rem - 1px);
+    text-align: center;
+    font-size: 14px;
+    background: white;
+
+}
+.time-slot-wrapper {
+    margin-bottom: 1rem;
+    margin-left: 10.5%;
+    display: flex;
+    position: sticky;
+    top: 2%;
+    z-index: 4;
+    width: 100%;
+}

@@ -1,0 +1,8 @@
+<apex:page standardController="Invoice__c">
+    <apex:iframe src="PDFGenerator?id={!Invoice__c.Id}&templateName=InvoiceTemplate2&recordIds=%5B%22{!Invoice__c.Id}%22%5D&fileName=Invoice.pdf" />
+    <style>
+        body {
+            padding: 0px !important;
+        }
+    </style>
+</apex:page>

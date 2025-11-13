@@ -1,0 +1,1514 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>true</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Object to store what is being bought and tracking the items from a Vendor</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableEnhancedLookup>true</enableEnhancedLookup>
+    <enableFeeds>true</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ReadWrite</externalSharingModel>
+    <fieldSets>
+        <fullName>Create_PO_From_RFQ</fullName>
+        <description>Generate PO button on RFQ page.</description>
+        <displayedFields>
+            <field>Name</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Vendor_Account_Name__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Pick_Up_Time__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Delivery_Date__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>true</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Ship_or_Pickup_Date__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>true</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Purchasing_Contact__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>PO_Status__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>RFQ__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <label>Create PO From RFQ</label>
+    </fieldSets>
+    <fields>
+        <fullName>Custom_Cloned__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Flag / checkbox used to prevent automations from running when a PO is being custom cloned</description>
+        <label>Custom Cloned</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Customer_Order_Num__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Metroll Sales Order</label>
+        <referenceTo>Order</referenceTo>
+        <relationshipLabel>Purchase Orders</relationshipLabel>
+        <relationshipName>Purchase_Orders</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Date_Closed__c</fullName>
+        <description>Stores the date when all PO lines have been recevied</description>
+        <inlineHelpText>Select the date when all po line items have been received and po has been closed</inlineHelpText>
+        <label>Date Closed</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Date_Due__c</fullName>
+        <label>Date Due</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Date_Expected__c</fullName>
+        <description>Stores the date when this purchase order should be delivered to final location</description>
+        <inlineHelpText>Choose the date that the purchase order will arrive by</inlineHelpText>
+        <label>Date Expected</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Date_Invoiced__c</fullName>
+        <description>Stores the date when the PO was invoiced</description>
+        <inlineHelpText>Select the date when the invoice was created for the PO</inlineHelpText>
+        <label>Date Invoiced</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Date_Ordered__c</fullName>
+        <defaultValue>TODAY()</defaultValue>
+        <description>Stores the date the order was placed</description>
+        <inlineHelpText>Select the date when the order was placed</inlineHelpText>
+        <label>Date Ordered</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Date_Paid__c</fullName>
+        <description>Enter the date the purchase order was paid for</description>
+        <label>Date Paid</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Delivery_Area__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(RFQ__r.Delivery_Area__c)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Delivery Area</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Delivery_Date__c</fullName>
+        <label>Delivery Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Delivery_Time__c</fullName>
+        <label>Delivery Time</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Time</type>
+    </fields>
+    <fields>
+        <fullName>Discount_Amount__c</fullName>
+        <defaultValue>0</defaultValue>
+        <description>Enter a negative number, formula is set to SUM</description>
+        <inlineHelpText>.</inlineHelpText>
+        <label>Discount Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Instructions__c</fullName>
+        <description>Store multiple lines of any special instructions for purchase order</description>
+        <inlineHelpText>Store multiple lines of any special instructions for purchase order</inlineHelpText>
+        <label>Instructions</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>ItemRefFullName__c</fullName>
+        <externalId>false</externalId>
+        <formula>IF( RecordType.DeveloperName = &quot;Coil_PO&quot;, &apos;SF COIL PO ITEM&apos;,
+IF( RecordType.DeveloperName = &quot;Product_PO&quot;, &apos;SF PRODUCT PO ITEM&apos;,
+IF( RecordType.DeveloperName = &quot;Other_PO&quot;, &apos;SF OTHER PO ITEM&apos;,
+null
+)
+)
+)</formula>
+        <label>ItemRefFullName</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Logo__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE(&apos;/resource/Logo&apos;, &apos;&apos;, 109, 200)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Logo</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Memo__c</fullName>
+        <label>Memo</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Object_Name__c</fullName>
+        <description>Used for PDF Generator</description>
+        <externalId>false</externalId>
+        <formula>&apos;Purchase Order&apos;</formula>
+        <label>Object Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>OverrideGeneratePDFWithZeroAmt__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Override Generate PDF with Zero Amount</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>PO_Balance__c</fullName>
+        <description>Difference between PO Total and total Bill Payments recorded</description>
+        <formula>Total_PO_Invoice_Amount__c   -  Total_Bill_Payments__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Difference between Total PO Invoices Received and Total PO Invoices Payments Made</inlineHelpText>
+        <label>PO Balance</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>PO_Contact_Emails__c</fullName>
+        <description>Used in custom send email to populate Additional To</description>
+        <externalId>false</externalId>
+        <formula>Vendor_Account_Name__r.PO_Contact_Emails__c</formula>
+        <label>PO Contact Emails</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>PO_Other_Cost_Rate__c</fullName>
+        <description>Sum other cost and divide by total qty to allocate cost</description>
+        <formula>(Sales_Tax_Amount__c  +  Shipping_Handling__c  +  Discount_Amount__c ) / (  Sum_Weight_Ordered_Coil_PO_Line__c  +  Sum_Qty_Order_Product_PO_Line__c  )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>PO Other Cost Rate</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>PO_Status__c</fullName>
+        <description>Status of the purchase order indicates how much is on order on inventory if its set to Ordered and Returned.   Received must be a flow function</description>
+        <label>PO Status</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Ordered</fullName>
+                    <default>true</default>
+                    <label>Ordered</label>
+                </value>
+                <value>
+                    <fullName>Received</fullName>
+                    <default>false</default>
+                    <label>Received</label>
+                </value>
+                <value>
+                    <fullName>Cancelled</fullName>
+                    <default>false</default>
+                    <label>Cancelled</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>PO_Terms_Picklist__c</fullName>
+        <label>PO Terms</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Payment_Terms</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>PO_Terms__c</fullName>
+        <description>Enter any terms related to the Purchase Order from vendor</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter any terms related to the Purchase Order from vendor</inlineHelpText>
+        <label>Do not use PO Terms</label>
+        <length>30</length>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>PO_Total_Amount__c</fullName>
+        <description>Total amount of PO Line Item</description>
+        <label>Coil Line Item Total</label>
+        <summarizedField>PO_Line_Item__c.Amount__c</summarizedField>
+        <summaryFilterItems>
+            <field>PO_Line_Item__c.PO_Line_Status__c</field>
+            <operation>notEqual</operation>
+            <value>Returned</value>
+        </summaryFilterItems>
+        <summaryForeignKey>PO_Line_Item__c.Metroll_PO_Number__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Pick_Up_From__c</fullName>
+        <defaultValue>&quot;Metroll&quot; &amp; BR() &amp;
+&quot;15435 Arrow Route, Building A&quot; &amp; BR() &amp;
+&quot;Fontana, CA 92335&quot; &amp; BR() &amp;
+&quot;Phone: (909)823-7663&quot; &amp; BR() &amp;
+&quot;Fax: (909)693-5153&quot;</defaultValue>
+        <description>Stores Metroll Pick Up From information</description>
+        <inlineHelpText>Stores Metroll Pick Up From information</inlineHelpText>
+        <label>Pick Up From</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Pick_Up_Time__c</fullName>
+        <label>Pick Up Time</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Time</type>
+    </fields>
+    <fields>
+        <fullName>Purchase_Order_Num__c</fullName>
+        <description>New generated PO number for Metroll</description>
+        <displayFormat>{00000}</displayFormat>
+        <externalId>false</externalId>
+        <label>Purchase Order #</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>AutoNumber</type>
+    </fields>
+    <fields>
+        <fullName>Purchase_Order_Total_Amount__c</fullName>
+        <description>Sums all three PO record type roll ups to one grand total and shipping, sales tax, discount).  Current system design states that only 1 value is greater than 0, rest are 0.  Allows for flexbile design in future to have multiple types of po record type under 1 umbrella</description>
+        <formula>PO_Total_Amount__c  +  sumProductPOLines__c  +  sumOtherPOLinesCost__c + Sales_Tax_Amount__c + Shipping_Handling__c  +  Discount_Amount__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Purchase Order Total Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Purchasing_Contact__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <inlineHelpText>Select the Contact that is associated with this PO for communications.</inlineHelpText>
+        <label>Purchasing Contact</label>
+        <lookupFilter>
+            <active>true</active>
+            <filterItems>
+                <field>Contact.AccountId</field>
+                <operation>equals</operation>
+                <valueField>$Source.Vendor_Account_Name__c</valueField>
+            </filterItems>
+            <isOptional>true</isOptional>
+        </lookupFilter>
+        <referenceTo>Contact</referenceTo>
+        <relationshipLabel>Purchase Orders</relationshipLabel>
+        <relationshipName>Purchase_Orders</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>QB_Import_QTY__c</fullName>
+        <externalId>false</externalId>
+        <formula>1</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>QB Import QTY</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>RFQ__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>RFQ</label>
+        <referenceTo>Shipment__c</referenceTo>
+        <relationshipLabel>Purchase Orders</relationshipLabel>
+        <relationshipName>Purchase_Orders</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Sales_Tax_Amount__c</fullName>
+        <defaultValue>0</defaultValue>
+        <label>Sales Tax Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Ship_To__c</fullName>
+        <defaultValue>&quot;Metroll&quot; &amp; 
+&quot;15435 Arrow Route, Building A&quot; &amp; 
+&quot;Fontana, CA 92335&quot; &amp;
+&quot;Phone: (909)823-7663&quot; &amp;
+&quot;Fax: (909)693-5153&quot;</defaultValue>
+        <description>Stores Metroll Ship to or Delivery information</description>
+        <inlineHelpText>Stores Metroll Ship to or Delivery information</inlineHelpText>
+        <label>Ship To</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Ship_or_Pickup_Date__c</fullName>
+        <inlineHelpText>For trucking POs, this is the date the truck is picking up the order(s).</inlineHelpText>
+        <label>Ship or Pickup Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Shipping_Handling__c</fullName>
+        <defaultValue>0</defaultValue>
+        <label>Shipping &amp; Handling</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Stackable__c</fullName>
+        <formula>RFQ__r.Is_the_load_stackable__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Stackable</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Status_Other_PO__c</fullName>
+        <label>Status (Other PO)</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>ORDERED</fullName>
+                    <default>true</default>
+                    <label>ORDERED</label>
+                </value>
+                <value>
+                    <fullName>BILLED</fullName>
+                    <default>false</default>
+                    <label>BILLED</label>
+                </value>
+                <value>
+                    <fullName>PAID</fullName>
+                    <default>false</default>
+                    <label>PAID</label>
+                </value>
+                <value>
+                    <fullName>CLOSED</fullName>
+                    <default>false</default>
+                    <label>CLOSED</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <description>Displays the Purchase Order Status</description>
+        <externalId>false</externalId>
+        <formula>TEXT( PO_Status__c )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Displays the Purchase Order Status</inlineHelpText>
+        <label>Status</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Sum_Qty_Order_Product_PO_Line__c</fullName>
+        <label>Sum Qty Order Product PO Line</label>
+        <summarizedField>Product_PO_Line__c.Qty_Ordered__c</summarizedField>
+        <summaryForeignKey>Product_PO_Line__c.Metroll_PO_Number__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Sum_Weight_Ordered_Coil_PO_Line__c</fullName>
+        <description>Used to calculate other cost rate based on weight</description>
+        <label>Sum Weight Ordered Coil PO Line</label>
+        <summarizedField>PO_Line_Item__c.Weight_Ordered__c</summarizedField>
+        <summaryFilterItems>
+            <field>PO_Line_Item__c.PO_Line_Status__c</field>
+            <operation>notEqual</operation>
+            <value>Pending Production, Returned</value>
+        </summaryFilterItems>
+        <summaryForeignKey>PO_Line_Item__c.Metroll_PO_Number__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Tarp_Required__c</fullName>
+        <formula>RFQ__r.Tarp_Required__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Tarp Required</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>TemplateRefFullName__c</fullName>
+        <externalId>false</externalId>
+        <formula>&apos;Metroll Purchase Order&apos;</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>TemplateRefFullName</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Total_Bill_Payments__c</fullName>
+        <description>Sum of all bill payments related to purchase order</description>
+        <inlineHelpText>Sum of all Payments applied to purchase order invoices received</inlineHelpText>
+        <label>Total Bill Payments</label>
+        <summarizedField>Bill_Payment__c.Bill_Amount_Paid__c</summarizedField>
+        <summaryForeignKey>Bill_Payment__c.Purchase_Order_Num__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_PO_Invoice_Amount__c</fullName>
+        <inlineHelpText>Sum of all Vendor Bills/Invoices received against purchase order</inlineHelpText>
+        <label>Total PO Invoice Amount</label>
+        <summarizedField>Bill_Payment__c.Amount__c</summarizedField>
+        <summaryForeignKey>Bill_Payment__c.Purchase_Order_Num__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total__c</fullName>
+        <formula>Purchase_Order_Total_Amount__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Total</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Use_QB_Generated_PO_Number__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Check this box if you do not want the Metroll PO Number to be overwritten by Salesforce generated PO Number</description>
+        <inlineHelpText>Check this box if you do not want the Metroll PO Number to be overwritten by Salesforce generated PO Number</inlineHelpText>
+        <label>DELETE Use QB Generated PO Number</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Vendor_Account_Name__c</fullName>
+        <deleteConstraint>Restrict</deleteConstraint>
+        <description>Stores the Vendor Account Name</description>
+        <inlineHelpText>Select the Vendor Account Name that the purchase order was created for.</inlineHelpText>
+        <label>Vendor Account Name</label>
+        <lookupFilter>
+            <active>true</active>
+            <errorMessage>A purchase order can be only associated with a Vendor Account.</errorMessage>
+            <filterItems>
+                <field>Account.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Vendor</value>
+            </filterItems>
+            <isOptional>false</isOptional>
+        </lookupFilter>
+        <referenceTo>Account</referenceTo>
+        <relationshipLabel>Purchase Orders</relationshipLabel>
+        <relationshipName>Purchase_Orders</relationshipName>
+        <required>true</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Vendor_Address__c</fullName>
+        <description>Enter vendor contact or billing address</description>
+        <inlineHelpText>Enter vendor contact or billing address</inlineHelpText>
+        <label>Vendor Address</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Vendor_Name__c</fullName>
+        <description>Used for PDF output</description>
+        <externalId>false</externalId>
+        <formula>Vendor_Account_Name__r.Name</formula>
+        <label>Vendor Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Vendor_Order_Number__c</fullName>
+        <description>Stores the vendor reference order number</description>
+        <externalId>true</externalId>
+        <inlineHelpText>Enter the reference order number from the Vendor</inlineHelpText>
+        <label>Vendor Invoice Number</label>
+        <length>100</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>count_all_po_line_status__c</fullName>
+        <description>Used to determine if PO status can be closed or not</description>
+        <label>count_all_po_line_status</label>
+        <summaryForeignKey>PO_Line_Item__c.Metroll_PO_Number__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>count_all_product_POline_status__c</fullName>
+        <description>Used to determine if PO status can be closed or not</description>
+        <label>count_all_product_POline_status</label>
+        <summaryForeignKey>Product_PO_Line__c.Metroll_PO_Number__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>count_received_po_lines__c</fullName>
+        <description>Used to determine if PO status can be closed or not</description>
+        <label>count_received_po_lines</label>
+        <summaryFilterItems>
+            <field>PO_Line_Item__c.PO_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>Received</value>
+        </summaryFilterItems>
+        <summaryForeignKey>PO_Line_Item__c.Metroll_PO_Number__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>count_received_productPO_lines__c</fullName>
+        <description>Used to determine if PO status can be closed or not</description>
+        <label>count_received_productPO_lines</label>
+        <summaryFilterItems>
+            <field>Product_PO_Line__c.PO_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>Received</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Product_PO_Line__c.Metroll_PO_Number__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>count_returned_po_lines__c</fullName>
+        <description>Used to determine if PO status can be closed or not</description>
+        <label>count_returned_po_lines</label>
+        <summaryFilterItems>
+            <field>PO_Line_Item__c.PO_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>Returned</value>
+        </summaryFilterItems>
+        <summaryForeignKey>PO_Line_Item__c.Metroll_PO_Number__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>count_returned_productPO_lines__c</fullName>
+        <description>Used to determine if PO status can be closed or not</description>
+        <label>count_returned_productPO_lines</label>
+        <summaryFilterItems>
+            <field>Product_PO_Line__c.PO_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>Returned</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Product_PO_Line__c.Metroll_PO_Number__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>sumOtherPOLinesCost__c</fullName>
+        <label>Other Line Item Total Cost</label>
+        <summarizedField>Other_PO_Line__c.Line_Item_Total_Cost__c</summarizedField>
+        <summaryForeignKey>Other_PO_Line__c.Purchase_Order_Num__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>sumProductPOLines__c</fullName>
+        <label>Product Line Item Total Cost</label>
+        <summarizedField>Product_PO_Line__c.Line_Item_Total__c</summarizedField>
+        <summaryForeignKey>Product_PO_Line__c.Metroll_PO_Number__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <label>Purchase Order</label>
+    <listViews>
+        <fullName>All</fullName>
+        <columns>NAME</columns>
+        <columns>Purchase_Order_Num__c</columns>
+        <columns>PO_Status__c</columns>
+        <columns>Vendor_Account_Name__c</columns>
+        <columns>Memo__c</columns>
+        <columns>CREATED_DATE</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Status__c</field>
+            <operation>contains</operation>
+            <value>order</value>
+        </filters>
+        <label>All</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Other_Services_PO</fullName>
+        <columns>NAME</columns>
+        <columns>Purchase_Order_Num__c</columns>
+        <columns>Vendor_Account_Name__c</columns>
+        <columns>Date_Ordered__c</columns>
+        <columns>PO_Terms_Picklist__c</columns>
+        <columns>Date_Invoiced__c</columns>
+        <columns>Date_Due__c</columns>
+        <columns>Status_Other_PO__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Purchase_Order__c.Other_PO</value>
+        </filters>
+        <label>All Other Services PO</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Product_PO</fullName>
+        <columns>NAME</columns>
+        <columns>Purchase_Order_Num__c</columns>
+        <columns>Vendor_Account_Name__c</columns>
+        <columns>CREATEDBY_USER.ALIAS</columns>
+        <columns>UPDATEDBY_USER.ALIAS</columns>
+        <columns>Status__c</columns>
+        <columns>CREATED_DATE</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Purchase_Order__c.Product_PO</value>
+        </filters>
+        <label>All Product PO</label>
+    </listViews>
+    <listViews>
+        <fullName>Kenwood_Open_PO</fullName>
+        <columns>NAME</columns>
+        <columns>Date_Ordered__c</columns>
+        <columns>Vendor_Account_Name__c</columns>
+        <columns>Vendor_Order_Number__c</columns>
+        <columns>Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>PO_Status__c</field>
+            <operation>equals</operation>
+            <value>Ordered</value>
+        </filters>
+        <filters>
+            <field>Vendor_Account_Name__c</field>
+            <operation>equals</operation>
+            <value>Kenwood Painted Metals</value>
+        </filters>
+        <label>Kenwood Open PO</label>
+    </listViews>
+    <listViews>
+        <fullName>Open_Purchase_Orders</fullName>
+        <columns>NAME</columns>
+        <columns>Date_Ordered__c</columns>
+        <columns>Vendor_Account_Name__c</columns>
+        <columns>Vendor_Order_Number__c</columns>
+        <columns>UPDATEDBY_USER</columns>
+        <columns>Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>PO_Status__c</field>
+            <operation>equals</operation>
+            <value>Ordered</value>
+        </filters>
+        <filters>
+            <field>Vendor_Account_Name__c</field>
+            <operation>notEqual</operation>
+            <value>Metroll US</value>
+        </filters>
+        <label>Open Purchase Orders</label>
+    </listViews>
+    <listViews>
+        <fullName>PO_s_Created_Since_Go_Live</fullName>
+        <columns>NAME</columns>
+        <columns>Purchase_Order_Num__c</columns>
+        <columns>Vendor_Account_Name__c</columns>
+        <columns>RECORDTYPE</columns>
+        <columns>Status__c</columns>
+        <columns>PO_Terms_Picklist__c</columns>
+        <columns>PO_Terms__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>CREATED_DATE</field>
+            <operation>greaterThan</operation>
+            <value>10/17/2018 12:00 AM</value>
+        </filters>
+        <label>PO&apos;s Created Since Go Live</label>
+    </listViews>
+    <listViews>
+        <fullName>Steelscape_Open_PO</fullName>
+        <columns>NAME</columns>
+        <columns>Date_Ordered__c</columns>
+        <columns>Vendor_Account_Name__c</columns>
+        <columns>Vendor_Order_Number__c</columns>
+        <columns>Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>PO_Status__c</field>
+            <operation>equals</operation>
+            <value>Ordered</value>
+        </filters>
+        <filters>
+            <field>Vendor_Account_Name__c</field>
+            <operation>equals</operation>
+            <value>Steelscape</value>
+        </filters>
+        <label>Steelscape Open PO</label>
+    </listViews>
+    <nameField>
+        <label>Metroll PO Number</label>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Purchase Orders</pluralLabel>
+    <recordTypeTrackFeedHistory>false</recordTypeTrackFeedHistory>
+    <recordTypeTrackHistory>true</recordTypeTrackHistory>
+    <recordTypes>
+        <fullName>Coil_PO</fullName>
+        <active>true</active>
+        <description>Purchase orders for Coils only</description>
+        <label>Coil PO</label>
+        <picklistValues>
+            <picklist>PO_Status__c</picklist>
+            <values>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Ordered</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Received</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>PO_Terms_Picklist__c</picklist>
+            <values>
+                <fullName>25%25 Prepay %26 75%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>50%25 Prepay %26 50%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>60%25 Prepay %26 40%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 10 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 15 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 30 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 30%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 45 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 45%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 5 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 60 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 60%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Prepay</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Special Terms</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Status_Other_PO__c</picklist>
+            <values>
+                <fullName>BILLED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>CLOSED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>ORDERED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>PAID</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <recordTypes>
+        <fullName>Other_PO</fullName>
+        <active>true</active>
+        <description>Purchase order for items that are not inventoried such as services or items not sold directly to a customer</description>
+        <label>Other PO</label>
+        <picklistValues>
+            <picklist>PO_Status__c</picklist>
+            <values>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Ordered</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Received</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>PO_Terms_Picklist__c</picklist>
+            <values>
+                <fullName>25%25 Prepay %26 75%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>50%25 Prepay %26 50%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>60%25 Prepay %26 40%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 10 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 15 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 30 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 30%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 45 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 45%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 5 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 60 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 60%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Prepay</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Special Terms</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Status_Other_PO__c</picklist>
+            <values>
+                <fullName>BILLED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>CLOSED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>ORDERED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>PAID</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <recordTypes>
+        <fullName>Product_PO</fullName>
+        <active>true</active>
+        <description>Purchase order for Customer Resale</description>
+        <label>Product PO</label>
+        <picklistValues>
+            <picklist>PO_Status__c</picklist>
+            <values>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Ordered</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Received</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>PO_Terms_Picklist__c</picklist>
+            <values>
+                <fullName>25%25 Prepay %26 75%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>50%25 Prepay %26 50%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>60%25 Prepay %26 40%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 10 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 15 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 30 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 30%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 45 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 45%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 5 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 60 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 60%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Prepay</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Special Terms</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Status_Other_PO__c</picklist>
+            <values>
+                <fullName>BILLED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>CLOSED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>ORDERED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>PAID</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <searchLayouts>
+        <customTabListAdditionalFields>Vendor_Account_Name__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Vendor_Order_Number__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>PO_Status__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Date_Ordered__c</customTabListAdditionalFields>
+    </searchLayouts>
+    <sharingModel>ReadWrite</sharingModel>
+    <validationRules>
+        <fullName>OverrideGeneratePDF_With_Zero_Amt</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISCHANGED(OverrideGeneratePDFWithZeroAmt__c),
+    $Profile.Name &lt;&gt; &quot;System Administrator&quot;
+)</errorConditionFormula>
+        <errorMessage>Only SysAdmin can change this field.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>PO_status_cannot_be_changed_once_receive</fullName>
+        <active>false</active>
+        <description>A PO Status cannot be changed once it has been received as its PO line may have been added to inventory.  If additional line items need to be added, system administrator must manually change the PO status</description>
+        <errorConditionFormula>OR( 
+AND( 
+ISPICKVAL(PRIORVALUE( PO_Status__c ),&quot;Received&quot;),NOT(ISPICKVAL(PO_Status__c, &quot;Ordered&quot;)) 
+), 
+AND( 
+ISPICKVAL(PRIORVALUE( PO_Status__c),&quot;Received&quot;),NOT(ISPICKVAL(PO_Status__c, &quot;Cancelled&quot;)) 
+) 
+)</errorConditionFormula>
+        <errorMessage>A purhcase order status cannot be changed once its been received or returned.  Please follow procedures to add additional line items or return line items per documentation</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+    <webLinks>
+        <fullName>Clone_Entire_OTHER_PO</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Clone Entire OTHER PO</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Custom_Clone_Other_PO?vPOid={!Purchase_Order__c.Id}&amp;retURL={!Purchase_Order__c.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Clone_Entire_PRODUCT_PO</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Clone Entire PRODUCT PO</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Custom_Clone_Product_PO?vPOid={!Purchase_Order__c.Id}&amp;retURL={!Purchase_Order__c.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Generate_PDF</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Generate PDF</masterLabel>
+        <openType>sidebar</openType>
+        <protected>false</protected>
+        <url>/apex/PDFGeneratorPage?id={!Purchase_Order__c.Id}&amp;recordTypeId={!Purchase_Order__c.RecordTypeId}&amp;contactId={!Purchase_Order__c.Purchasing_ContactId__c}&amp;fileName={!Purchase_Order__c.Purchase_Order_Num__c}+&quot;-&quot;+{!Purchase_Order__c.Vendor_Account_Name__c}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Receive_All_Line_Items</fullName>
+        <availability>online</availability>
+        <description>Used for Product PO lines</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Receive All Line Items</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/PO_Receive_all_Product_PO_lines?vPOid={!Purchase_Order__c.Id}&amp;retURL={!Purchase_Order__c.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Send_Emai_to_PO_Contacts</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Send Emai to PO Contacts</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/_ui/core/email/author/EmailAuthor?p3_lkid={!Purchase_Order__c.Id}&amp;p2_lkid={!Purchase_Order__c.Purchasing_ContactId__c}&amp;p24={!Purchase_Order__c.PO_Contact_Emails__c}&amp;retURL={!Purchase_Order__c.Id}</url>
+    </webLinks>
+</CustomObject>

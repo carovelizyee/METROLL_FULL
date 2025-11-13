@@ -1,0 +1,97 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="PortalController">
+
+    <aura:attribute name="forOrderOrQuote" type="String" default="Order" />
+    <aura:attribute name="recordId" type="String" />
+
+    <aura:attribute name="record" type="Object" />
+
+    <aura:attribute name="baseURL" type="String" />
+
+    <aura:attribute name="working" type="Boolean" default="true" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div class="products-5">
+        <aura:if isTrue="{!v.working}">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </aura:if>
+
+        <div class="subheading-bar container">
+            <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">Order Confirmation</aura:if>
+            <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}">Quote Confirmation</aura:if>
+        </div>
+        <div class="container text-center">
+            <img src="{!$Resource.PortalResources + '/images/blue-checkmark.svg'}" />
+            <h1 style="font-size:32px;margin-top: 10px;font-weight: 300">
+                <span style="color: #00646A;">
+                    <strong>Great Work {!v.record.firstName}! </strong>&nbsp;
+                </span>
+                <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">
+                    <aura:if isTrue="{!v.record.status == 'Created'}">
+                    	Your order has been successfully placed. You will receive a confirmation email soon. Thank you.
+                    </aura:if>
+                    <aura:if isTrue="{!v.record.status != 'Created'}">
+                    	Your order is being processed. You will receive a confirmation soon. Thank you.
+                    </aura:if>
+                </aura:if>
+                <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}">Your quote has been successfully created.</aura:if>
+            </h1>
+        </div>
+        <div class="quote-confirmation-container container">
+            <div class="row">
+                <div class="col-md-6 col-12">
+                    <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}"><strong>Order Number</strong></aura:if>
+                    <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}"><strong>Quote Number</strong></aura:if>
+                    &nbsp; {!v.record.name}
+                </div>
+                <div class="col-md-6 col-12 text-right">
+                    <aura:if isTrue="{!v.record.refNo != null}">
+                        <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">Customer Reference Number:</aura:if>
+                        <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}">Customer Reference Number:</aura:if> 
+                        &nbsp; <span style="font-weight: bold; color: #F0951D;">{!v.record.refNo}</span>
+                    </aura:if>
+                </div>
+                <div class="col-12 table-container">
+                    <table>
+                        <!--
+                        <aura:iteration items="{!v.record.lines}" var="line">
+                            <tr>
+                                <td>{!line.product.product.Name}</td>
+                                <td>Total Item Price</td>
+                                <td><ui:outputCurrency value="{!line.total}" /></td>
+                            </tr>
+                        </aura:iteration>
+                        -->
+                        <tr>
+                            <td></td>
+                            <td>
+                                <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">Total Order Price</aura:if>
+                                <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}">Total Quote Price</aura:if>
+                            </td>
+                            <td><ui:outputCurrency value="{!v.record.total}" /></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="container action-container">
+            <div class="col-12 d-md-flex justify-content-end left">
+                <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">
+                    <!-- TODO
+                    <a class="button" href="#"><img src="{!$Resource.PortalResources + '/images/print-icon.svg'}" />PRINT ORDER</a>
+                    <a class="button" href="#"><img src="{!$Resource.PortalResources + '/images/email-icon.svg'}" />EMAIL ORDER</a>
+                    -->
+                    <a class="button" href="{!v.baseURL + '/order-view?orderId=' + v.recordId}"><img src="{!$Resource.PortalResources + '/images/view-icon.svg'}" />VIEW ORDER</a>
+                </aura:if>
+                <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}">
+                    <!-- TODO
+                    <a class="button" href="#"><img src="{!$Resource.PortalResources + '/images/print-icon.svg'}" />PRINT QUOTE</a>
+                    <a class="button" href="#"><img src="{!$Resource.PortalResources + '/images/email-icon.svg'}" />EMAIL QUOTE</a>
+                    -->
+                    <a class="button" href="{!v.baseURL + '/quote-view?quoteId=' + v.recordId}"><img src="{!$Resource.PortalResources + '/images/view-icon.svg'}" />VIEW QUOTE</a>
+                </aura:if>
+            </div>
+        </div>
+    </div>
+
+</aura:component>

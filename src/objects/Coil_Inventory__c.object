@@ -1,0 +1,1198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>true</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Object to store unique coils added to inventory and track it usage</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableEnhancedLookup>true</enableEnhancedLookup>
+    <enableFeeds>true</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <fields>
+        <fullName>ASPD__c</fullName>
+        <label>ASPD</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Account_Name__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <inlineHelpText>Use it to associate the coil to a customer/vendor account</inlineHelpText>
+        <label>Account Name</label>
+        <referenceTo>Account</referenceTo>
+        <relationshipLabel>Coil Inventory</relationshipLabel>
+        <relationshipName>Coil_Inventory</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Adjusted_COG_Coil_Price__c</fullName>
+        <formula>PO_Line_No__r.Adjusted_COG_CoilPrice__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Adjusted COG Coil Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Coil_Age__c</fullName>
+        <description>Calculates the age of coil from the date received</description>
+        <externalId>false</externalId>
+        <formula>TODAY() -  Date_Received__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Displays number of days since the Coil was added to inventory</inlineHelpText>
+        <label>Coil Age</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Coil_Comments__c</fullName>
+        <description>Enter any information or insert images related to this coil</description>
+        <inlineHelpText>Enter any information or insert images related to this coil</inlineHelpText>
+        <label>Coil Comments</label>
+        <length>32768</length>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Html</type>
+        <visibleLines>10</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Coil_Comparison__c</fullName>
+        <formula>Estimated_Cost_per_LF__c * ( 100.00 + 10) / 100</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Coil Comparison</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Coil_Cost__c</fullName>
+        <description>Stores the cost of the coil</description>
+        <inlineHelpText>Enter the cost of the Coil</inlineHelpText>
+        <label>Coil Cost</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>true</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Coil_Gauge__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(Material_Name__r.Coil_Gauge__c)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Coil Gauge</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Coil_QR_Code_Size__c</fullName>
+        <description>Allows you to adjust the size of the QR Code</description>
+        <label>Coil QR Code Size</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>50x50</fullName>
+                    <default>false</default>
+                    <label>50x50</label>
+                </value>
+                <value>
+                    <fullName>70x70</fullName>
+                    <default>false</default>
+                    <label>70x70</label>
+                </value>
+                <value>
+                    <fullName>100x100</fullName>
+                    <default>false</default>
+                    <label>100x100</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Coil_QR_Code__c</fullName>
+        <description>Generates a QR code URL using opensource API.  When scanned it directs them to record in coil inventory</description>
+        <externalId>false</externalId>
+        <formula>IMAGE(&apos;http://api.qrserver.com/v1/create-qr-code/?data=&apos;&amp; (LEFT($Api.Enterprise_Server_URL_210, FIND( &quot;/services&quot;, $Api.Enterprise_Server_URL_210) -1)&amp;&apos;/&apos;&amp;Id) &amp;&apos;&amp;size=&apos;&amp;TEXT(Coil_QR_Code_Size__c),&quot;&quot;)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Coil QR Code</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Coil_Resale_Note__c</fullName>
+        <inlineHelpText>Enter any information regarding Coil Resale, for example if you are reserving this coil for a customer.</inlineHelpText>
+        <label>Coil Resale Note</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Coil_Resale_Price__c</fullName>
+        <inlineHelpText>Enter the price you would like to re-sell this coil at.</inlineHelpText>
+        <label>Coil Resale Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Coil_Used_Completely__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Check the box if the coil is no longer avaliable for use</description>
+        <inlineHelpText>Check the box if the coil is no longer avaliable for use</inlineHelpText>
+        <label>Coil Used Completely</label>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Coil_Vendor_Name__c</fullName>
+        <description>Displays vendor name the coil came from</description>
+        <externalId>false</externalId>
+        <formula>PO_Line_No__r.Metroll_PO_Number__r.Vendor_Account_Name__r.Name</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Displays vendor name the coil came from</inlineHelpText>
+        <label>Coil Vendor Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Coil_Vendor_Order_Number__c</fullName>
+        <description>Displays vendor order number the coil came from</description>
+        <externalId>false</externalId>
+        <formula>PO_Line_No__r.Metroll_PO_Number__r.Vendor_Order_Number__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Displays vendor order number the coil came from</inlineHelpText>
+        <label>Coil Vendor Order Number</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Coil_Weight__c</fullName>
+        <description>Stores the measured weight of the coil</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter the measured weight of the coil</inlineHelpText>
+        <label>Coil Weight</label>
+        <precision>6</precision>
+        <required>true</required>
+        <scale>0</scale>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Coil_Width__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(Material_Name__r.Coil_Width__c)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Coil Width</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Cost_Per_LF_scrapped__c</fullName>
+        <description>Calculates cost per LF scrapped based on initial cost per LF as entered</description>
+        <formula>Estimated_Cost_per_LF__c  *  Total_Linear_Ft_scrapped__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Calculates cost per LF scrapped based on initial cost per LF as entered</inlineHelpText>
+        <label>Cost Per LF scrapped</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Cost_Per_LF_used__c</fullName>
+        <description>Calculates cost per LF used based on initial cost per LF as entered</description>
+        <formula>Estimated_Cost_per_LF__c *  Total_Linear_Ft_used__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Calculates cost per LF used based on initial cost per LF as entered</inlineHelpText>
+        <label>Cost Per LF used</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>DSA_Inspection_Needed__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>DSA Inspection Needed</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Date_Coil_Used_Completely__c</fullName>
+        <label>Date Coil Used Completely</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Date_Invoiced__c</fullName>
+        <description>Date the coil will be invoiced</description>
+        <inlineHelpText>Enter the Date the coil will be invoiced</inlineHelpText>
+        <label>Date Invoiced</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Date_Received__c</fullName>
+        <defaultValue>TODAY()</defaultValue>
+        <description>Stores the date coil was added to inventory</description>
+        <inlineHelpText>Enter the date coil was added to inventory</inlineHelpText>
+        <label>Date Received</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>true</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Estimated_Cost_per_LF__c</fullName>
+        <description>Calculates cost per linear feet</description>
+        <formula>Coil_Cost__c  /  Estimated_Linear_Ft__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Calculates cost per linear feet</inlineHelpText>
+        <label>Estimated Cost per LF</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>14</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Estimated_Linear_Ft__c</fullName>
+        <description>Stores the value of linear feet estimated when coil was added to inventory</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Stores the value of linear feet estimated when coil was added to inventory</inlineHelpText>
+        <label>Estimated LF</label>
+        <precision>10</precision>
+        <required>true</required>
+        <scale>0</scale>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>true</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Estimated_Weight_Remaining__c</fullName>
+        <description>Formula that estimates the remaining weight by doing a ratio of starting weight/start linear feet and multiplying by the remaining linear feet</description>
+        <externalId>false</externalId>
+        <formula>Total_Linear_Ft_Remaining__c * ( Coil_Weight__c  /  Estimated_Linear_Ft__c )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Formula that estimates the remaining weight by doing a ratio of starting weight/start linear feet and multiplying by the remaining linear feet</inlineHelpText>
+        <label>Estimated Weight Remaining</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Gauge_in_Inches__c</fullName>
+        <description>Used in weight calculations</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter Gauge in Inches if different from PO Line to update Weight per LF</inlineHelpText>
+        <label>Gauge in Inches</label>
+        <precision>6</precision>
+        <required>false</required>
+        <scale>5</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Logo__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE(&apos;/resource/Logo&apos;, &apos;&apos;, 109, 200)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Logo</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Material_Description__c</fullName>
+        <description>Displays material description  for the coil</description>
+        <externalId>false</externalId>
+        <formula>Material_Name__r.Material_Description__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Displays material description  for the coil</inlineHelpText>
+        <label>Material Description</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Material_Name__c</fullName>
+        <description>Stores the material name of the coil as identified by Metroll for inventory reporting</description>
+        <label>Material Name</label>
+        <lookupFilter>
+            <active>true</active>
+            <errorMessage>Only material that is a record type of Coil can be added to Coil inventory.</errorMessage>
+            <filterItems>
+                <field>Material__c.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Coil</value>
+            </filterItems>
+            <isOptional>false</isOptional>
+        </lookupFilter>
+        <referenceTo>Material__c</referenceTo>
+        <relationshipLabel>Coil Inventory</relationshipLabel>
+        <relationshipName>Coil_Inventory</relationshipName>
+        <relationshipOrder>0</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Metroll_Coil_Weight__c</fullName>
+        <description>Stores the measured weight of the coil</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Stores the measured weight of the coil</inlineHelpText>
+        <label>Metroll Coil Weight</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Metroll_PO_Number__c</fullName>
+        <description>Copies Metroll PO number from Purchase Order</description>
+        <externalId>false</externalId>
+        <formula>PO_Line_No__r.Metroll_PO_Number__r.Name</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Metroll PO number the Coil was received from</inlineHelpText>
+        <label>Metroll PO Number</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Non_Metroll_Coil__c</fullName>
+        <formula>Material_Name__r.Non_Metroll_Coil__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Non Metroll Coil</label>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Object_Name__c</fullName>
+        <externalId>false</externalId>
+        <formula>Name</formula>
+        <label>Object Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>On_Consignment__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Stores whether coil is on consignment or not</description>
+        <inlineHelpText>If the box is checked, the coil is on consignment.</inlineHelpText>
+        <label>On Consignment</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>PO_Line_Description__c</fullName>
+        <externalId>false</externalId>
+        <formula>PO_Line_No__r.Line_Item_Description__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>PO Line Description</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>PO_Line_No__c</fullName>
+        <deleteConstraint>Restrict</deleteConstraint>
+        <description>Relates the coil from which PO line number it was received from</description>
+        <inlineHelpText>Relates the coil from which PO line number it was received from</inlineHelpText>
+        <label>PO Line No</label>
+        <lookupFilter>
+            <active>true</active>
+            <errorMessage>Only PO Line with Record Type of Coils can be added to Coil Inventory</errorMessage>
+            <filterItems>
+                <field>PO_Line_Item__c.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Coil</value>
+            </filterItems>
+            <isOptional>false</isOptional>
+        </lookupFilter>
+        <referenceTo>PO_Line_Item__c</referenceTo>
+        <relationshipLabel>Coil Inventory</relationshipLabel>
+        <relationshipName>Coil_Inventory</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>PO_Line_Price__c</fullName>
+        <formula>PO_Line_No__r.Amount__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>PO Line Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Quantity__c</fullName>
+        <defaultValue>1</defaultValue>
+        <description>Used for rollup sum to count number of coils in inventory.  Field is hidden on page layouts, used for calculation only</description>
+        <externalId>false</externalId>
+        <label>Quantity</label>
+        <precision>1</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Quickbooks_Item_Code__c</fullName>
+        <description>Displays quickbooks item code for the coil</description>
+        <externalId>false</externalId>
+        <formula>Material_Name__r.QuickBooks_Item_Code__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Displays quickbooks item code for the coil</inlineHelpText>
+        <label>Quickbooks Item Code</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Reference_Vendor_Coil_ID__c</fullName>
+        <description>Stores vendor tag number or coil id number.  Flow will copy the value to field if it exists at PO line or prompt the user to input it.</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter the coil tag or id number from the vendor.</inlineHelpText>
+        <label>Reference Vendor Coil ID</label>
+        <length>100</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Stock_Issue__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Check if you see the physical coil does not match the weight and LF shown on Salesforce</description>
+        <label>Stock Issue</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Stock_Take__c</fullName>
+        <description>Date that the coil was checked for stock take</description>
+        <label>Stock Take</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Total_Linear_Ft_Remaining__c</fullName>
+        <description>Calculates the difference between starting linear feet and Linear ft used + scrapped</description>
+        <externalId>false</externalId>
+        <formula>Estimated_Linear_Ft__c -  Total_Linear_Ft_used__c - Total_Linear_Ft_scrapped__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Calculates the difference between starting linear feet and Linear ft used + scrapped</inlineHelpText>
+        <label>Total Linear Ft Remaining</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Total_Linear_Ft_scrapped__c</fullName>
+        <description>Roll up sum of linear ft scrapped from coil usages</description>
+        <inlineHelpText>Roll up sum of linear ft scrapped from coil usages</inlineHelpText>
+        <label>Total Linear Ft scrapped</label>
+        <summarizedField>Coil_Usage__c.Linear_Feet_Scrapped__c</summarizedField>
+        <summaryForeignKey>Coil_Usage__c.Coil_ID__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Linear_Ft_used__c</fullName>
+        <inlineHelpText>Displays total linear feet used from all usages</inlineHelpText>
+        <label>Total Linear Ft used</label>
+        <summarizedField>Coil_Usage__c.Linear_Feet_Used__c</summarizedField>
+        <summaryForeignKey>Coil_Usage__c.Coil_ID__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Remaining_Value__c</fullName>
+        <description>Used for reporting on the dollar value remaining of the coil.</description>
+        <formula>Total_Linear_Ft_Remaining__c  *  Estimated_Cost_per_LF__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Total Remaining Value</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Total_Weight_Used_Constant__c</fullName>
+        <description>Total Weight used based on constant formula (Gauge * 40.8 * Width / 12)</description>
+        <externalId>false</externalId>
+        <formula>Weight_per_LF__c  * ( Total_Linear_Ft_used__c +  Total_Linear_Ft_scrapped__c )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Total Weight used based on constant formula (Gauge * 40.8 * Width / 12)</inlineHelpText>
+        <label>Total Weight Used (Constant)</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Total_Weight_Used__c</fullName>
+        <description>Multiplies total lf used and scraped with weight to LF ration</description>
+        <externalId>false</externalId>
+        <formula>valueWeightLFratio__c * ( Total_Linear_Ft_used__c +  Total_Linear_Ft_scrapped__c )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Vendor Coil Weight to LF ratio times the sum of Total LF used and scrapped</inlineHelpText>
+        <label>Total Weight Used</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Verified_in_Inventory__c</fullName>
+        <defaultValue>false</defaultValue>
+        <inlineHelpText>Temporary check box to verify that this coil has been tagged and verifed in system</inlineHelpText>
+        <label>Verified in Inventory</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Weight_per_LF__c</fullName>
+        <externalId>false</externalId>
+        <formula>IF(  PO_Line_No__r.Is_Clearance__c ,
+     (PO_Line_No__r.Gauge_in_Inches__c * 40.8 *  VALUE( PO_Line_No__r.valuetxtCoilWidth__c ) / 12)
+,
+IF(Gauge_in_Inches__c &gt; 0, (Gauge_in_Inches__c * 40.8 *  VALUE( TEXT(Material_Name__r.Coil_Width__c) ) / 12),
+(PO_Line_No__r.Gauge_in_Inches__c * 40.8 *  VALUE( TEXT(Material_Name__r.Coil_Width__c) ) / 12)
+)
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Coil Inventory Gauge /  PO Line Gauge times 40.8 times Coil Width divided by 12</inlineHelpText>
+        <label>Weight per LF</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>4</scale>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valueEstiamtedCostPerLF__c</fullName>
+        <description>Stores the cost per linear ft based on linear ft per cost.  Hidden field to be used for calculations</description>
+        <formula>Coil_Cost__c  /  Estimated_Linear_Ft__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Stores the cost per linear ft based on linear ft per cost</inlineHelpText>
+        <label>valueEstiamtedCostPerLF</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>valueWeightLFratio__c</fullName>
+        <description>Field created for internal ratio for Coil Weight to LF</description>
+        <externalId>false</externalId>
+        <formula>( Coil_Weight__c / Estimated_Linear_Ft__c )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Vendor Coil Weight divided by Vendor LF specification</inlineHelpText>
+        <label>Coil Weight and LF Ratio</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>4</scale>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <label>Coil Inventory</label>
+    <listViews>
+        <fullName>All</fullName>
+        <columns>NAME</columns>
+        <columns>Reference_Vendor_Coil_ID__c</columns>
+        <columns>Coil_Used_Completely__c</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Quickbooks_Item_Code__c</columns>
+        <columns>Coil_Age__c</columns>
+        <columns>On_Consignment__c</columns>
+        <columns>Date_Received__c</columns>
+        <columns>Coil_Vendor_Name__c</columns>
+        <columns>Total_Linear_Ft_Remaining__c</columns>
+        <columns>Estimated_Weight_Remaining__c</columns>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Verified_Coils</fullName>
+        <columns>NAME</columns>
+        <columns>Reference_Vendor_Coil_ID__c</columns>
+        <columns>Coil_Used_Completely__c</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Quickbooks_Item_Code__c</columns>
+        <columns>Coil_Age__c</columns>
+        <columns>On_Consignment__c</columns>
+        <columns>Date_Received__c</columns>
+        <columns>Coil_Vendor_Name__c</columns>
+        <columns>Total_Linear_Ft_Remaining__c</columns>
+        <columns>Estimated_Weight_Remaining__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Verified_in_Inventory__c</field>
+            <operation>equals</operation>
+            <value>1</value>
+        </filters>
+        <label>All Verified Coils</label>
+    </listViews>
+    <listViews>
+        <fullName>Avaliable_Coils_by_Vendor</fullName>
+        <columns>NAME</columns>
+        <columns>Coil_Vendor_Name__c</columns>
+        <columns>Date_Received__c</columns>
+        <columns>On_Consignment__c</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Material_Description__c</columns>
+        <columns>Total_Linear_Ft_Remaining__c</columns>
+        <columns>Total_Linear_Ft_scrapped__c</columns>
+        <columns>Estimated_Weight_Remaining__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Coil_Used_Completely__c</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <label>Avaliable Coils by Vendor</label>
+    </listViews>
+    <listViews>
+        <fullName>Coil_Age_over_90_days</fullName>
+        <columns>NAME</columns>
+        <columns>Coil_Age__c</columns>
+        <columns>On_Consignment__c</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Material_Description__c</columns>
+        <columns>Metroll_PO_Number__c</columns>
+        <columns>Coil_Vendor_Name__c</columns>
+        <columns>Coil_Vendor_Order_Number__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Coil_Age__c</field>
+            <operation>greaterOrEqual</operation>
+            <value>90</value>
+        </filters>
+        <filters>
+            <field>Coil_Used_Completely__c</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <label>Coil Age over 90 days</label>
+    </listViews>
+    <listViews>
+        <fullName>Coils_Stock_Take</fullName>
+        <columns>NAME</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Material_Description__c</columns>
+        <columns>Stock_Issue__c</columns>
+        <columns>Stock_Take__c</columns>
+        <columns>Total_Linear_Ft_Remaining__c</columns>
+        <columns>Coil_Used_Completely__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Coil_Used_Completely__c</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <filters>
+            <field>Non_Metroll_Coil__c</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <filters>
+            <field>Material_Description__c</field>
+            <operation>notContain</operation>
+            <value>Stock B-Deck</value>
+        </filters>
+        <label>Coils Stock Take</label>
+    </listViews>
+    <listViews>
+        <fullName>Coils_with_0_or_less_LF_remaining</fullName>
+        <columns>Coil_Used_Completely__c</columns>
+        <columns>NAME</columns>
+        <columns>Date_Received__c</columns>
+        <columns>Material_Description__c</columns>
+        <columns>Coil_Weight__c</columns>
+        <columns>Estimated_Linear_Ft__c</columns>
+        <columns>Total_Linear_Ft_used__c</columns>
+        <columns>Total_Linear_Ft_scrapped__c</columns>
+        <columns>Total_Linear_Ft_Remaining__c</columns>
+        <columns>Estimated_Weight_Remaining__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Total_Linear_Ft_Remaining__c</field>
+            <operation>lessOrEqual</operation>
+            <value>0</value>
+        </filters>
+        <filters>
+            <field>Coil_Used_Completely__c</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <label>Coils with 0 or less LF remaining</label>
+    </listViews>
+    <listViews>
+        <fullName>Consignment_Coils</fullName>
+        <columns>NAME</columns>
+        <columns>Reference_Vendor_Coil_ID__c</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Coil_Age__c</columns>
+        <columns>On_Consignment__c</columns>
+        <columns>Date_Received__c</columns>
+        <columns>Total_Linear_Ft_Remaining__c</columns>
+        <columns>Total_Linear_Ft_used__c</columns>
+        <columns>Estimated_Weight_Remaining__c</columns>
+        <columns>Coil_Comments__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>On_Consignment__c</field>
+            <operation>equals</operation>
+            <value>1</value>
+        </filters>
+        <label>Consignment Coils</label>
+    </listViews>
+    <listViews>
+        <fullName>Hist</fullName>
+        <columns>NAME</columns>
+        <columns>Coil_Weight__c</columns>
+        <columns>Estimated_Linear_Ft__c</columns>
+        <columns>Estimated_Weight_Remaining__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Coil_Vendor_Name__c</field>
+            <operation>equals</operation>
+            <value>Steelscape</value>
+        </filters>
+        <label>Hist Coils Purchased</label>
+    </listViews>
+    <listViews>
+        <fullName>Non_Consignment_Coils</fullName>
+        <columns>NAME</columns>
+        <columns>Reference_Vendor_Coil_ID__c</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Coil_Age__c</columns>
+        <columns>Date_Received__c</columns>
+        <columns>Total_Linear_Ft_Remaining__c</columns>
+        <columns>Total_Linear_Ft_used__c</columns>
+        <columns>Estimated_Weight_Remaining__c</columns>
+        <columns>Coil_Comments__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>On_Consignment__c</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <label>Non-Consignment Coils</label>
+    </listViews>
+    <listViews>
+        <fullName>Utility_Coils_For_Resale</fullName>
+        <columns>NAME</columns>
+        <columns>Coil_Resale_Price__c</columns>
+        <columns>Coil_Resale_Note__c</columns>
+        <columns>Date_Received__c</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Material_Description__c</columns>
+        <columns>Coil_Comments__c</columns>
+        <columns>Coil_Weight__c</columns>
+        <columns>Estimated_Linear_Ft__c</columns>
+        <columns>Total_Linear_Ft_used__c</columns>
+        <columns>Total_Weight_Used__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Coil_Used_Completely__c</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <filters>
+            <field>Material_Name__c</field>
+            <operation>startsWith</operation>
+            <value>UT</value>
+        </filters>
+        <label>Utility Coils For Resale</label>
+    </listViews>
+    <listViews>
+        <fullName>X100LF_or_less_Coils</fullName>
+        <columns>NAME</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Coil_Age__c</columns>
+        <columns>Coil_Vendor_Name__c</columns>
+        <columns>Reference_Vendor_Coil_ID__c</columns>
+        <columns>On_Consignment__c</columns>
+        <columns>Total_Linear_Ft_Remaining__c</columns>
+        <columns>Estimated_Weight_Remaining__c</columns>
+        <columns>Total_Linear_Ft_used__c</columns>
+        <columns>Total_Linear_Ft_scrapped__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Total_Linear_Ft_Remaining__c</field>
+            <operation>lessOrEqual</operation>
+            <value>100</value>
+        </filters>
+        <label>100LF or less Coils</label>
+    </listViews>
+    <listViews>
+        <fullName>X200LF_or_less_Coils</fullName>
+        <columns>NAME</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Coil_Age__c</columns>
+        <columns>Coil_Vendor_Name__c</columns>
+        <columns>Reference_Vendor_Coil_ID__c</columns>
+        <columns>On_Consignment__c</columns>
+        <columns>Total_Linear_Ft_Remaining__c</columns>
+        <columns>Estimated_Weight_Remaining__c</columns>
+        <columns>Total_Linear_Ft_used__c</columns>
+        <columns>Total_Linear_Ft_scrapped__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Total_Linear_Ft_Remaining__c</field>
+            <operation>lessOrEqual</operation>
+            <value>200</value>
+        </filters>
+        <label>200LF or less Coils</label>
+    </listViews>
+    <listViews>
+        <fullName>X50LF_or_less_Coils</fullName>
+        <columns>NAME</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Coil_Age__c</columns>
+        <columns>Coil_Vendor_Name__c</columns>
+        <columns>Reference_Vendor_Coil_ID__c</columns>
+        <columns>On_Consignment__c</columns>
+        <columns>Total_Linear_Ft_Remaining__c</columns>
+        <columns>Estimated_Weight_Remaining__c</columns>
+        <columns>Total_Linear_Ft_used__c</columns>
+        <columns>Total_Linear_Ft_scrapped__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Total_Linear_Ft_Remaining__c</field>
+            <operation>lessOrEqual</operation>
+            <value>50</value>
+        </filters>
+        <filters>
+            <field>Coil_Used_Completely__c</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <label>50LF or less Coils</label>
+    </listViews>
+    <nameField>
+        <displayFormat>{00000}</displayFormat>
+        <label>Coil ID</label>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Coil Inventory</pluralLabel>
+    <searchLayouts>
+        <customTabListAdditionalFields>Coil_Vendor_Name__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Reference_Vendor_Coil_ID__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Coil_Age__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>On_Consignment__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Material_Name__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Material_Description__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Date_Received__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Total_Linear_Ft_Remaining__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Estimated_Weight_Remaining__c</customTabListAdditionalFields>
+        <excludedStandardButtons>New</excludedStandardButtons>
+        <excludedStandardButtons>ChangeOwner</excludedStandardButtons>
+        <excludedStandardButtons>Accept</excludedStandardButtons>
+        <lookupDialogsAdditionalFields>Reference_Vendor_Coil_ID__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Material_Name__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Material_Description__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Total_Linear_Ft_Remaining__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Coil_Age__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Estimated_Weight_Remaining__c</lookupDialogsAdditionalFields>
+        <lookupFilterFields>NAME</lookupFilterFields>
+        <lookupFilterFields>Material_Name__c</lookupFilterFields>
+        <lookupFilterFields>Material_Description__c</lookupFilterFields>
+        <lookupFilterFields>Quickbooks_Item_Code__c</lookupFilterFields>
+        <lookupFilterFields>Reference_Vendor_Coil_ID__c</lookupFilterFields>
+        <lookupPhoneDialogsAdditionalFields>Material_Name__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>Material_Description__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>Estimated_Weight_Remaining__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>Total_Linear_Ft_Remaining__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>Coil_Age__c</lookupPhoneDialogsAdditionalFields>
+        <searchFilterFields>NAME</searchFilterFields>
+        <searchFilterFields>Coil_Vendor_Name__c</searchFilterFields>
+        <searchFilterFields>Coil_Vendor_Order_Number__c</searchFilterFields>
+        <searchFilterFields>Material_Name__c</searchFilterFields>
+        <searchFilterFields>Material_Description__c</searchFilterFields>
+        <searchFilterFields>Reference_Vendor_Coil_ID__c</searchFilterFields>
+        <searchResultsAdditionalFields>Reference_Vendor_Coil_ID__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Material_Name__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Material_Description__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Total_Linear_Ft_Remaining__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Estimated_Weight_Remaining__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Coil_Used_Completely__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Stock_Take__c</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+    <webLinks>
+        <fullName>Create_Label</fullName>
+        <availability>online</availability>
+        <description>Creates a pdf with three copies</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <hasMenubar>false</hasMenubar>
+        <hasScrollbars>true</hasScrollbars>
+        <hasToolbar>false</hasToolbar>
+        <height>600</height>
+        <isResizable>true</isResizable>
+        <linkType>url</linkType>
+        <masterLabel>Create Label</masterLabel>
+        <openType>newWindow</openType>
+        <position>none</position>
+        <protected>false</protected>
+        <showsLocation>false</showsLocation>
+        <showsStatus>false</showsStatus>
+        <url>/apex/LabelGenerator?numPages=3&amp;id={!Coil_Inventory__c.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Generate_PDF</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Generate PDF</masterLabel>
+        <openType>sidebar</openType>
+        <protected>false</protected>
+        <url>/apex/PDFGeneratorPage?id={!Coil_Inventory__c.Id}</url>
+    </webLinks>
+</CustomObject>

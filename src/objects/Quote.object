@@ -1,0 +1,1529 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CreatePdf</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CreatePdf</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CreatePdf</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>EmailQuote</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>EmailQuote</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>EmailQuote</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>NewQuote</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>NewQuote</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>NewQuote</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>QuoteAdjustment</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>QuoteAdjustment</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>QuoteAdjustment</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SyncQuote</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SyncQuote</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SyncQuote</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <compactLayouts>
+        <fullName>Quote_Compact_Layout</fullName>
+        <fields>QuoteNumber</fields>
+        <fields>ExpirationDate</fields>
+        <fields>AccountId</fields>
+        <fields>OpportunityId</fields>
+        <fields>Sales_Rep_Acct_Mgr__c</fields>
+        <fields>Payment_Terms__c</fields>
+        <fields>Customer_Pickup_Will_Call__c</fields>
+        <fields>Sales_Tax_Percentage__c</fields>
+        <fields>GrandTotal</fields>
+        <label>Quote Compact Layout</label>
+    </compactLayouts>
+    <enableFeeds>true</enableFeeds>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <fields>
+        <fullName>AccountId</fullName>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>AdditionalAddress</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>AdditionalName</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>BillingAddress</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>BillingName</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Bypass_Quote_Email_Follow_Ups__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Bypass Quote Email Follow Ups</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>ContactId</fullName>
+        <lookupFilter>
+            <active>true</active>
+            <filterItems>
+                <field>Contact.AccountId</field>
+                <operation>equals</operation>
+                <valueField>$Source.Lookup__c</valueField>
+            </filterItems>
+            <isOptional>true</isOptional>
+        </lookupFilter>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>ContractId</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Created_from_Portal__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Created from Portal</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Custom_Sales_Tax_Rate__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Custom Sales Tax Rate</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Customer_Feedback__c</fullName>
+        <externalId>false</externalId>
+        <label>Customer Feedback</label>
+        <length>250</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Customer_Pickup_Will_Call__c</fullName>
+        <defaultValue>false</defaultValue>
+        <inlineHelpText>Check this box if the order will be picked up by the customer.</inlineHelpText>
+        <label>Customer Pickup (Will Call)</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>DateIsPresented__c</fullName>
+        <label>Date is Presented</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Days_Since_Creation__c</fullName>
+        <externalId>false</externalId>
+        <formula>TODAY() - DATEVALUE(CreatedDate)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Days Since Creation</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Delivery_Area__c</fullName>
+        <label>Delivery Area</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Bakersfield</fullName>
+                    <default>false</default>
+                    <label>Bakersfield</label>
+                </value>
+                <value>
+                    <fullName>Central Coast</fullName>
+                    <default>false</default>
+                    <label>Central Coast</label>
+                </value>
+                <value>
+                    <fullName>High Desert</fullName>
+                    <default>false</default>
+                    <label>High Desert</label>
+                </value>
+                <value>
+                    <fullName>Las Vegas</fullName>
+                    <default>false</default>
+                    <label>Las Vegas</label>
+                </value>
+                <value>
+                    <fullName>Local</fullName>
+                    <default>false</default>
+                    <label>Local</label>
+                </value>
+                <value>
+                    <fullName>Los Angeles</fullName>
+                    <default>false</default>
+                    <label>Los Angeles</label>
+                </value>
+                <value>
+                    <fullName>Northern California</fullName>
+                    <default>false</default>
+                    <label>Northern California</label>
+                </value>
+                <value>
+                    <fullName>Northern Nevada</fullName>
+                    <default>false</default>
+                    <label>Northern Nevada</label>
+                </value>
+                <value>
+                    <fullName>Orange County</fullName>
+                    <default>false</default>
+                    <label>Orange County</label>
+                </value>
+                <value>
+                    <fullName>Out of State</fullName>
+                    <default>false</default>
+                    <label>Out of State</label>
+                </value>
+                <value>
+                    <fullName>Phoenix</fullName>
+                    <default>false</default>
+                    <label>Phoenix</label>
+                </value>
+                <value>
+                    <fullName>Riverside</fullName>
+                    <default>false</default>
+                    <label>Riverside</label>
+                </value>
+                <value>
+                    <fullName>San Diego</fullName>
+                    <default>false</default>
+                    <label>San Diego</label>
+                </value>
+                <value>
+                    <fullName>Will-Call</fullName>
+                    <default>false</default>
+                    <label>Will-Call</label>
+                </value>
+                <value>
+                    <fullName>Portal</fullName>
+                    <default>false</default>
+                    <label>Portal</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Description</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Disable_Automatic_Line_Sorting__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Disable Automatic Line Sorting</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Discount</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Email</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>ExpirationDate</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Fax</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Follow_Up_Email_Stage__c</fullName>
+        <label>Follow Up Email Stage</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>1 Day</fullName>
+                    <default>false</default>
+                    <label>1 Day</label>
+                </value>
+                <value>
+                    <fullName>3 Days</fullName>
+                    <default>false</default>
+                    <label>3 Days</label>
+                </value>
+                <value>
+                    <fullName>7 Days</fullName>
+                    <default>false</default>
+                    <label>7 Days</label>
+                </value>
+                <value>
+                    <fullName>14 Days</fullName>
+                    <default>false</default>
+                    <label>14 Days</label>
+                </value>
+                <value>
+                    <fullName>21 Days</fullName>
+                    <default>false</default>
+                    <label>21 Days</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Freight_Sales_Price__c</fullName>
+        <label>Freight Sales Price</label>
+        <summarizedField>Quote_Line_Estimate__c.Sales_Price__c</summarizedField>
+        <summaryFilterItems>
+            <field>Quote_Line_Estimate__c.Line_Item_Description__c</field>
+            <operation>contains</operation>
+            <value>Freight</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Freight_Type__c</fullName>
+        <label>Freight Type</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Freight_Type</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>GrandTotal</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>IsSyncing</fullName>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Last_Follow_Up_Email_Sent__c</fullName>
+        <label>Last Follow Up Email Sent</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Lead_Time_In_Days__c</fullName>
+        <label>Lead Time In Days</label>
+        <summarizedField>Quote_Line_Estimate__c.Lead_Time_In_Days__c</summarizedField>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>max</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>LineItemCount</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Logo__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE(&apos;/resource/Logo&apos;, &apos;&apos;, 109, 200)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Logo</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Lookup__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>Created this filed to get Quotes as a Related List on the Account sPage</description>
+        <label>Account</label>
+        <referenceTo>Account</referenceTo>
+        <relationshipLabel>Quotes</relationshipLabel>
+        <relationshipName>Quotes</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>ManuallyEnteredSalesTaxRate__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Set to true when sales tax rate not found and user inputted a value thru sales tax flow</description>
+        <label>ManuallyEnteredSalesTaxRate</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Name</fullName>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Num_Quote_Line_Estimates_with_0_Amount__c</fullName>
+        <label># of Quote Line Estimates with $0 Amount</label>
+        <summaryFilterItems>
+            <field>Quote_Line_Estimate__c.Line_Item_Total_After_Discount__c</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>OpportunityId</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>MasterDetail</type>
+    </fields>
+    <fields>
+        <fullName>Order_Due_Date__c</fullName>
+        <inlineHelpText>Set the date when the order should be ready/delivered/completed by per customer requirement</inlineHelpText>
+        <label>Order Due Date</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Order_Generated__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Order Generated</label>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Other__c</fullName>
+        <externalId>false</externalId>
+        <inlineHelpText>please enter Reason</inlineHelpText>
+        <label>Other</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Override_Due_DateTime_Stamped__c</fullName>
+        <label>Override Due DateTime Stamped</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Override_Due_Date__c</fullName>
+        <label>Override Due Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>OwnerId</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Packaging__c</fullName>
+        <label>Packaging</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Payment_Terms__c</fullName>
+        <label>Payment Terms</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Payment_Terms</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Phone</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Previous_Due_Date__c</fullName>
+        <label>Previous Due Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Project__c</fullName>
+        <description>Enter any customer related Project information</description>
+        <inlineHelpText>Enter any customer related Project information</inlineHelpText>
+        <label>Project</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>QuoteToAddress</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>QuoteToName</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Quote_Account_Name__c</fullName>
+        <externalId>false</externalId>
+        <formula>Lookup__r.Name</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Quote Account Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Quote_Created_Date_Time__c</fullName>
+        <formula>CreatedDate</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Quote Created Date/Time</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Quote_Notes__c</fullName>
+        <description>Use This to enter sales notes on quotes</description>
+        <label>Quote Notes</label>
+        <length>32768</length>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Quote_Print_URL__c</fullName>
+        <externalId>false</externalId>
+        <label>Quote Print URL</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Quote_Subtotal__c</fullName>
+        <description>Total sum of line item before discount</description>
+        <label>Quote Subtotal</label>
+        <summarizedField>Quote_Line_Estimate__c.Line_Item_Subtotal__c</summarizedField>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Quote_Total__c</fullName>
+        <formula>Total_Price_After_Discount__c  +  Tax</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Quote Total</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Reason__c</fullName>
+        <label>Reason</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>MultiselectPicklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>The price was too high</fullName>
+                    <default>false</default>
+                    <label>The price was too high</label>
+                </value>
+                <value>
+                    <fullName>The lead time was too long</fullName>
+                    <default>false</default>
+                    <label>The lead time was too long</label>
+                </value>
+                <value>
+                    <fullName>My customer is no longer interested</fullName>
+                    <default>false</default>
+                    <label>My customer is no longer interested</label>
+                </value>
+                <value>
+                    <fullName>The material was not what I was looking for</fullName>
+                    <default>false</default>
+                    <label>The material was not what I was looking for</label>
+                </value>
+                <value>
+                    <fullName>Other</fullName>
+                    <default>false</default>
+                    <label>Other</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+        <visibleLines>5</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Related_Contact__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Related Contact</label>
+        <referenceTo>Contact</referenceTo>
+        <relationshipLabel>Quotes</relationshipLabel>
+        <relationshipName>Quotes</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Sales_Rep_Acct_Mgr__c</fullName>
+        <label>Sales Rep</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Account_Manager</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Sales_Tax_Percentage__c</fullName>
+        <description>Enter the sales tax percentage applicable to customer</description>
+        <inlineHelpText>Enter the sales tax percentage applicable to customer</inlineHelpText>
+        <label>Sales Tax %</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>3</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Send_First_Follow_Up_Email__c</fullName>
+        <label>Send First Follow Up Email</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Ship_To_Contact__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Ship To Contact</label>
+        <referenceTo>Contact</referenceTo>
+        <relationshipLabel>Quotes (Ship To Contact)</relationshipLabel>
+        <relationshipName>Quotes1</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>ShippingAddress</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>ShippingHandling</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>ShippingName</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Stage_1_Complete__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Checkbox used to ensure a flow that is suppose validate all necessary fields was completed</description>
+        <label>Stage 1 Complete</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>State_Picklist__c</fullName>
+        <description>Used for flow during validation to allow user to select a US State</description>
+        <label>State Picklist</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>US_States</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Status</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>Subtotal</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Target_Close_Date__c</fullName>
+        <description>The expected close date for the Quote.</description>
+        <label>Target Close Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Tax</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Tax_Exempt_Order__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Sales Order is Tax Exempt</description>
+        <inlineHelpText>Check the box if the whole order is Tax exempt</inlineHelpText>
+        <label>Tax Exempt Order</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>TotalPrice</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Total_Discount_Amount__c</fullName>
+        <description>Sum of all line items discount amount</description>
+        <label>Discount Amount</label>
+        <summarizedField>Quote_Line_Estimate__c.Discount_Amount__c</summarizedField>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Price_After_Discount__c</fullName>
+        <description>Difference of subtotal minus total discount amount</description>
+        <formula>Quote_Subtotal__c  -  Total_Discount_Amount__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Total Price After Discount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Total_Weight_Est__c</fullName>
+        <label>Total Weight Est</label>
+        <summarizedField>Quote_Line_Estimate__c.Estimated_Total_Weight__c</summarizedField>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Trigger_Quote_PDF__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Trigger Quote PDF</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Utility_Products_Disclosure__c</fullName>
+        <externalId>false</externalId>
+        <formula>&quot;1. Material is not prime.  No mill certs available on material.&quot; &amp; BR() &amp;
+&quot;2. All product sold as-is/where-is. No warranties apply as to material, profile or use.&quot; &amp; BR() &amp;
+&quot;3. Material may or may not have resin/acrylic coat (i.e. anti-fingerprint coating).&quot; &amp; BR() &amp;
+&quot;4. Material may contain blemishes, such as black spots or white spots. Blemishes may be minor to extreme.&quot; &amp; BR() &amp;
+&quot;5. Pricing is based on total weight of coil and NOT actual lineal footage.  As such, stated lineal footage and lineal footage rate are only an approximate and may change depending on actual coil yield.  Total coil price stated will NOT change.&quot; &amp; BR() &amp;
+&quot;6. For recommended panel storage practices please visit &quot; &amp; HYPERLINK(&quot;http://metroll.us/resources.htm&quot;, &quot;http://metroll.us/resources.htm&quot;) &amp; BR() &amp;
+&quot;7. IF YOUR ORDER CONTAINS PAINTED UTILITY PRODUCT, please note Color is NOT a Metroll Standard Color.&quot;</formula>
+        <label>Utility Products Disclosure</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>calQuoteName__c</fullName>
+        <externalId>false</externalId>
+        <formula>QuoteNumber &amp;  Opportunity.Account.Name</formula>
+        <label>calQuoteName</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>s_count_all_QLE__c</fullName>
+        <description>count all quote line estimates</description>
+        <label>s_count_all_QLE</label>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>s_count_all_QLE_taxexempt__c</fullName>
+        <label>s_count_all_QLE_taxexempt</label>
+        <summaryFilterItems>
+            <field>Quote_Line_Estimate__c.Tax_Exempt__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>s_count_all_QLI__c</fullName>
+        <description>count all quote line items</description>
+        <label>s_count_all_QLI</label>
+        <summaryForeignKey>QuoteLineItem.QuoteId</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>s_count_all_QLI_taxexempt__c</fullName>
+        <label>s_count_all_QLI_taxexempt</label>
+        <summaryFilterItems>
+            <field>QuoteLineItem.Tax_Exempt__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </summaryFilterItems>
+        <summaryForeignKey>QuoteLineItem.QuoteId</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>s_sum_all_QLE_discount__c</fullName>
+        <label>s_sum_all_QLE_discount</label>
+        <summarizedField>Quote_Line_Estimate__c.Discount__c</summarizedField>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>s_sum_all_QLE_qty__c</fullName>
+        <description>sum up all quantity on quote line estimate</description>
+        <label>s_sum_all_QLE_qty</label>
+        <summarizedField>Quote_Line_Estimate__c.valQty__c</summarizedField>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>s_sum_all_QLE_salesprice__c</fullName>
+        <description>sum all quote line estimates salesprice</description>
+        <label>s_sum_all_QLE_salesprice</label>
+        <summarizedField>Quote_Line_Estimate__c.Sales_Price__c</summarizedField>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>s_sum_all_QLI_discount__c</fullName>
+        <label>s_sum_all_QLI_discount</label>
+        <summarizedField>QuoteLineItem.Discount</summarizedField>
+        <summaryForeignKey>QuoteLineItem.QuoteId</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>s_sum_all_QLI_qty__c</fullName>
+        <description>sum up all quantity on quote line item</description>
+        <label>s_sum_all_QLI_qty</label>
+        <summarizedField>QuoteLineItem.Quantity</summarizedField>
+        <summaryForeignKey>QuoteLineItem.QuoteId</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>s_sum_all_QLI_salesprice__c</fullName>
+        <description>sum all quote line item salesprice</description>
+        <label>s_sum_all_QLI_salesprice</label>
+        <summarizedField>QuoteLineItem.UnitPrice</summarizedField>
+        <summaryForeignKey>QuoteLineItem.QuoteId</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>setting_quotevalidatedonce__c</fullName>
+        <defaultValue>true</defaultValue>
+        <description>Checkbox enabled when Validate Quote performed once.  Triggers other flow to constantly update</description>
+        <label>v_quote_validated_once</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>sum_QLE_LineItemTotal__c</fullName>
+        <label>sum_QLE_LineItemTotal</label>
+        <summarizedField>Quote_Line_Estimate__c.Line_Item_Total_After_Discount__c</summarizedField>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>sum_QLI_LineItemTotal__c</fullName>
+        <label>sum_QLI_LineItemTotal</label>
+        <summarizedField>QuoteLineItem.valTotalPriceAfterDiscount__c</summarizedField>
+        <summaryForeignKey>QuoteLineItem.QuoteId</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>vSalesTaxStoredFromTaxTable__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Used to track when shipping city changes from known to unknown so value is removed</description>
+        <label>vSalesTaxStoredFromTaxTable</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>vWillCallFieldChanged__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Tracks when a will call field is changed so when it is turn on and off, that the sales tax rate is removed so the flow doesnt think it was set by the user</description>
+        <label>vWillCallFieldChanged</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>valCalculatedTaxAmount_QLE__c</fullName>
+        <formula>Sales_Tax_Percentage__c *  valTaxableTotalPrice_QLE__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>valCalculatedTaxAmount_QLE</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>valCalculatedTaxAmount__c</fullName>
+        <description>Field is in workflow update to copy Tax amount to Quote standard Tax field</description>
+        <formula>Sales_Tax_Percentage__c  * valTaxableTotalPrice_QLE__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>valCalculatedTaxAmount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>valGeneratedOrderNumber__c</fullName>
+        <externalId>false</externalId>
+        <label>valGeneratedOrderNumber</label>
+        <length>30</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valTaxableTotalPrice_QLE__c</fullName>
+        <description>used for validation to match to sum of QLI</description>
+        <label>valTaxableTotalPrice_QLE</label>
+        <summarizedField>Quote_Line_Estimate__c.Line_Item_Total_After_Discount__c</summarizedField>
+        <summaryFilterItems>
+            <field>Quote_Line_Estimate__c.Tax_Exempt__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Quote_Line_Estimate__c.Quote__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>valTaxableTotalPrice__c</fullName>
+        <description>roll up of quote line items total price after discount that is taxable</description>
+        <label>valTaxableTotalPrice</label>
+        <summarizedField>QuoteLineItem.valTotalPriceAfterDiscount__c</summarizedField>
+        <summaryFilterItems>
+            <field>QuoteLineItem.Tax_Exempt__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </summaryFilterItems>
+        <summaryForeignKey>QuoteLineItem.QuoteId</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <listViews>
+        <fullName>All</fullName>
+        <columns>QUOTE.NAME</columns>
+        <columns>OPPORTUNITY.NAME</columns>
+        <columns>QUOTE.EXPIRATIONDATE</columns>
+        <columns>Quote_Subtotal__c</columns>
+        <columns>QUOTE.ISSYNCING</columns>
+        <columns>QUOTE.STATUS</columns>
+        <columns>CreatedBy</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>QUOTE.STATUS</field>
+            <operation>equals</operation>
+            <value>Presented</value>
+        </filters>
+        <label>All Quotes</label>
+    </listViews>
+    <listViews>
+        <fullName>Pending_Follow_Up_Emails</fullName>
+        <columns>QUOTE.NAME</columns>
+        <columns>OPPORTUNITY.NAME</columns>
+        <columns>QUOTE.ISSYNCING</columns>
+        <columns>QUOTE.EXPIRATIONDATE</columns>
+        <columns>QUOTE.SUBTOTAL</columns>
+        <columns>QUOTE.TOTALPRICE</columns>
+        <columns>Bypass_Quote_Email_Follow_Ups__c</columns>
+        <columns>Follow_Up_Email_Stage__c</columns>
+        <columns>Last_Follow_Up_Email_Sent__c</columns>
+        <columns>Send_First_Follow_Up_Email__c</columns>
+        <columns>QUOTE.STATUS</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Bypass_Quote_Email_Follow_Ups__c</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <filters>
+            <field>Send_First_Follow_Up_Email__c</field>
+            <operation>notEqual</operation>
+        </filters>
+        <filters>
+            <field>QUOTE.STATUS</field>
+            <operation>equals</operation>
+            <value>Draft</value>
+        </filters>
+        <label>Pending Follow Up Emails</label>
+    </listViews>
+    <listViews>
+        <fullName>Quote_s_needing_contact</fullName>
+        <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6</booleanFilter>
+        <columns>QUOTE.NAME</columns>
+        <columns>OPPORTUNITY.NAME</columns>
+        <columns>QUOTE.ISSYNCING</columns>
+        <columns>QUOTE.EXPIRATIONDATE</columns>
+        <columns>QUOTE.SUBTOTAL</columns>
+        <columns>QUOTE.TOTALPRICE</columns>
+        <columns>CONTACT.FULL_NAME</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>CONTACT.FULL_NAME</field>
+            <operation>equals</operation>
+        </filters>
+        <filters>
+            <field>Bypass_Quote_Email_Follow_Ups__c</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <filters>
+            <field>Send_First_Follow_Up_Email__c</field>
+            <operation>notEqual</operation>
+        </filters>
+        <filters>
+            <field>Send_First_Follow_Up_Email__c</field>
+            <operation>lessOrEqual</operation>
+            <value>TODAY</value>
+        </filters>
+        <filters>
+            <field>Follow_Up_Email_Stage__c</field>
+            <operation>equals</operation>
+        </filters>
+        <filters>
+            <field>QUOTE.STATUS</field>
+            <operation>equals</operation>
+            <value>Presented</value>
+        </filters>
+        <label>Quote&apos;s needing contact</label>
+    </listViews>
+    <listViews>
+        <fullName>mine</fullName>
+        <columns>QUOTE.QUOTENUMBER</columns>
+        <columns>QUOTE.NAME</columns>
+        <columns>QUOTE.EXPIRATIONDATE</columns>
+        <columns>OPPORTUNITY.NAME</columns>
+        <columns>Total_Price_After_Discount__c</columns>
+        <columns>QUOTE.STATUS</columns>
+        <columns>CreatedBy</columns>
+        <columns>Sales_Rep_Acct_Mgr__c</columns>
+        <columns>LastModifiedBy</columns>
+        <columns>Owner</columns>
+        <filterScope>Everything</filterScope>
+        <label>Company Quotes</label>
+    </listViews>
+    <searchLayouts>
+        <customTabListAdditionalFields>QUOTE.NAME</customTabListAdditionalFields>
+        <customTabListAdditionalFields>OPPORTUNITY.NAME</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Total_Price_After_Discount__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>QUOTE.EXPIRATIONDATE</customTabListAdditionalFields>
+        <customTabListAdditionalFields>QUOTE.STATUS</customTabListAdditionalFields>
+        <customTabListAdditionalFields>QUOTE.ISSYNCING</customTabListAdditionalFields>
+        <lookupDialogsAdditionalFields>QUOTE.NAME</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>OPPORTUNITY.NAME</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>QUOTE.ISSYNCING</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>QUOTE.EXPIRATIONDATE</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>QUOTE.SUBTOTAL</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>QUOTE.TOTALPRICE</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>QUOTE.STATUS</lookupDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>QUOTE.NAME</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>OPPORTUNITY.NAME</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>QUOTE.ISSYNCING</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>QUOTE.EXPIRATIONDATE</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>QUOTE.SUBTOTAL</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>QUOTE.TOTALPRICE</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>QUOTE.PHONE</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>QUOTE.STATUS</lookupPhoneDialogsAdditionalFields>
+        <searchResultsAdditionalFields>QUOTE.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>OPPORTUNITY.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>QUOTE.EXPIRATIONDATE</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>QUOTE.STATUS</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Order_Generated__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>QUOTE.SUBTOTAL</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>QUOTE.TOTALPRICE</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Total_Price_After_Discount__c</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>ControlledByParent</sharingModel>
+    <validationRules>
+        <fullName>Delivery_Area_AND_Freight_Type</fullName>
+        <active>true</active>
+        <description>Validates that both Delivery Area and Freight Type are selected.</description>
+        <errorConditionFormula>OR(
+NOT(ISNEW()) &amp;&amp;
+NOT(ISBLANK(Text(Delivery_Area__c))) &amp;&amp; ISBLANK(Text(Freight_Type__c))&amp;&amp;
+Customer_Pickup_Will_Call__c = FALSE,
+
+NOT(ISNEW()) &amp;&amp;
+ISBLANK(Text(Delivery_Area__c)) &amp;&amp; NOT(ISBLANK(Text(Freight_Type__c))) &amp;&amp;
+Customer_Pickup_Will_Call__c = FALSE
+)</errorConditionFormula>
+        <errorMessage>Delivery Area and Freight Type must both be selected.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Do_not_create_quote_if_Oppt_won</fullName>
+        <active>true</active>
+        <description>Prevent a quote from being created if an Opportunity is Won</description>
+        <errorConditionFormula>AND( 
+ISNEW(), 
+OR( Opportunity.Order_Generated__c = TRUE, 
+TEXT(Opportunity.StageName) = &quot;Closed Won&quot;) 
+)</errorConditionFormula>
+        <errorMessage>The quote you are trying to create with this opportunity cannot be created as the Opportunity has been closed won and a order generated.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Project_name_is_missing</fullName>
+        <active>false</active>
+        <errorConditionFormula>AND(NOT(isnew()),
+ISPICKVAL($User.UserType , &apos;Standard&apos;),
+ISBLANK(Project__c) )</errorConditionFormula>
+        <errorMessage>Project Name is missing.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>ShipToNameAddressReqIfNotWillCall</fullName>
+        <active>true</active>
+        <description>Validates that Ship To Name and Ship To address are required if Customer Pickup (Will Call) is not selected.</description>
+        <errorConditionFormula>OR(
+ ISCHANGED( Delivery_Area__c ) 
+&amp;&amp; Customer_Pickup_Will_Call__c = FALSE &amp;&amp; ISBLANK(ShippingName) &amp;&amp;  ISBLANK(ShippingAddress),
+
+ISCHANGED( Delivery_Area__c )&amp;&amp; Customer_Pickup_Will_Call__c = FALSE &amp;&amp; NOT(ISBLANK(ShippingName)) &amp;&amp;  ISBLANK(ShippingAddress),
+
+ISCHANGED( Delivery_Area__c )&amp;&amp; Customer_Pickup_Will_Call__c = FALSE &amp;&amp; ISBLANK(ShippingName) &amp;&amp;  NOT(ISBLANK(ShippingAddress))
+)</errorConditionFormula>
+        <errorMessage>Ship To Name and Ship To address are both required if Customer Pickup (Will Call) is not selected.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Will_Call_OR_Delivery_Area_and_Freight</fullName>
+        <active>true</active>
+        <description>Validates that either Will Call OR Delivery Area and Freight Type are selected.</description>
+        <errorConditionFormula>NOT(ISNEW())&amp;&amp;
+Customer_Pickup_Will_Call__c = TRUE &amp;&amp; AND(NOT(ISPICKVAL(Delivery_Area__c, &apos;Will-Call&apos;)),ISBLANK(Text(Delivery_Area__c)) ) &amp;&amp;  NOT(ISBLANK(Text(Freight_Type__c)))</errorConditionFormula>
+        <errorMessage>When selecting Will Call, Delivery Area must be &apos;Will-Call&apos; and Freight Type cleared.</errorMessage>
+    </validationRules>
+    <webLinks>
+        <fullName>CST_TRIM</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>CST-TRIM</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/a0V/e?CF00N4600000DANKX={!Quote.Name}&amp;CF00N4600000DANKX_lkid={!Quote.Id}&amp;RecordType=01246000000hrgN&amp;retURL={!Quote.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Check_available_coil_inventory</fullName>
+        <availability>online</availability>
+        <description>Launches a report that estimates coil available based on manufactured line items on quote</description>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <hasMenubar>false</hasMenubar>
+        <hasScrollbars>true</hasScrollbars>
+        <hasToolbar>false</hasToolbar>
+        <height>600</height>
+        <isResizable>true</isResizable>
+        <linkType>url</linkType>
+        <masterLabel>Check available coil inventory</masterLabel>
+        <openType>newWindow</openType>
+        <position>none</position>
+        <protected>false</protected>
+        <showsLocation>false</showsLocation>
+        <showsStatus>false</showsStatus>
+        <url>/00O46000003CG5K?pv1={!Quote.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Check_available_part_inventory</fullName>
+        <availability>online</availability>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <hasMenubar>false</hasMenubar>
+        <hasScrollbars>true</hasScrollbars>
+        <hasToolbar>false</hasToolbar>
+        <height>600</height>
+        <isResizable>true</isResizable>
+        <linkType>url</linkType>
+        <masterLabel>Check available part inventory</masterLabel>
+        <openType>newWindow</openType>
+        <position>none</position>
+        <protected>false</protected>
+        <showsLocation>false</showsLocation>
+        <showsStatus>false</showsStatus>
+        <url>/00O46000003CG5U?pv1={!Quote.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Create_Order</fullName>
+        <availability>online</availability>
+        <description>Launches a series of screen flows</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Create Order</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/QUOTE_Stage_3_Create_Order_from_Quote_V2?vQuoteID={!Quote.Id}&amp;retURL={!Quote.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Custom_Sales_Tax</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Custom Sales Tax</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/TAX_Custom_Sales_Tax_Rate_for_Quote_or_Order?vQuoteID={!Quote.Id}&amp;retURL={!Quote.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Delete_Order</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Delete Order</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/BTN_Delete_a_Generated_Order?vQuoteID={!Quote.Id}&amp;retURL=/{!Quote.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>LengthXQty</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>LengthXQty</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/a0V/e?CF00N4600000DANKX={!Quote.Name}&amp;CF00N4600000DANKX_lkid={!Quote.Id}&amp;RecordType=01246000000hrgO&amp;retURL={!Quote.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Pending_Quotes_For_Inside_Sales</fullName>
+        <availability>online</availability>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Pending Quotes For Inside Sales</masterLabel>
+        <openType>noSidebar</openType>
+        <protected>false</protected>
+        <url>https://metroll.my.salesforce.com/00O6f000008BfOF</url>
+    </webLinks>
+    <webLinks>
+        <fullName>QTY</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>QTY</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/a0V/e?CF00N4600000DANKX={!Quote.Name}&amp;CF00N4600000DANKX_lkid={!Quote.Id}&amp;RecordType=01246000000hrgP&amp;retURL={!Quote.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Sync_to_Opportunity</fullName>
+        <availability>online</availability>
+        <description>Syncs quote id and subtotal to opportunity if applicable</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Sync to Opportunity</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/QUOTE_Custom_Sync_to_Opportunity?vQuoteID={!Quote.Id}&amp;retURL={!Quote.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Upload_Bulk_QLEs</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <height>600</height>
+        <linkType>page</linkType>
+        <masterLabel>Upload Bulk QLEs</masterLabel>
+        <openType>sidebar</openType>
+        <page>UploadBulkQLEsVFPage</page>
+        <protected>false</protected>
+    </webLinks>
+    <webLinks>
+        <fullName>Validate_Quote</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Validate Quote</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/QUOTE_Stage_1_Perform_field_validation?vQuoteID={!Quote.Id}&amp;retURL={!Quote.Id}</url>
+    </webLinks>
+</CustomObject>

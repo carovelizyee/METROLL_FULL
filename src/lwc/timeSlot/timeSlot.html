@@ -1,0 +1,188 @@
+<template>
+    <!--<template if:true={timeSlot.isAvailable}>-->
+        <div class="slot">
+            
+            <!--<template if:true={timeSlot.isOccupied}>
+                <template if:false={timeSlot.scheduling.isHidden}>
+                    <template if:false={isOperator}>
+                        <div style={scheduleStyle} data-id={timeSlot.scheduling.scheduleId} class="schedule" onclick={handleValidation} ondblclick={showSchedulingModal}>
+                            <template if:true={timeSlot.isFirstSlot}>
+                                <div class="work-order-name" data-id={timeSlot.scheduling.scheduleId} onclick={handleValidation} ondblclick={showSchedulingModal}>
+                                    <template if:true={timeSlot.hasError}>
+                                        <div style="background: #c23934; margin-right: 5px; --lwc-colorTextIconDefault: white; border-radius: 10px">
+                                            <lightning-icon
+                                                icon-name="utility:warning"
+                                                size="xx-small"
+                                                style="margin: 6px"
+                                                data-id={timeSlot.scheduling.scheduleId}
+                                            ></lightning-icon>
+                                        </div>
+                                   </template>
+                                    <div  data-id={timeSlot.scheduling.scheduleId} ondblclick={showSchedulingModal}>
+                                        {timeSlot.scheduling.workOrder.name}
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={isOperator}>
+                        <div style={scheduleStyle} data-id={timeSlot.scheduling.scheduleId} class="schedule" onclick={handleValidation}>
+                            <template if:true={timeSlot.isFirstSlot}>
+                                <div class="work-order-name" data-id={timeSlot.scheduling.scheduleId} onclick={handleValidation}>
+                                    <template if:true={timeSlot.hasError}>
+                                        <div style="background: #c23934; margin-right: 5px; --lwc-colorTextIconDefault: white; border-radius: 10px">
+                                            <lightning-icon
+                                                icon-name="utility:warning"
+                                                size="xx-small"
+                                                style="margin: 6px"
+                                                data-id={timeSlot.scheduling.scheduleId}
+                                            ></lightning-icon>
+                                        </div>
+                                   </template>
+                                    <div  data-id={timeSlot.scheduling.scheduleId} onclick={handleValidation}>
+                                        {timeSlot.scheduling.workOrder.name}
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </template>
+            </template>-->
+
+
+                    <template if:true={checkPermission}>
+                        <div style="display:flex;">
+                            <template for:each={timeSlot.minuteSlots} for:item="minute">
+                                <template if:true={minute.isAvailable}>
+                                    <template if:false={minute.isEmpty}>
+                                        <template if:false={minute.isHidden}>
+                                            
+                                            <div style={minute.minuteStyle} key={minute.minute} data-id={minute.scheduleId}  ondblclick={showSchedulingModal} class="show-date">
+                                                <span key={minute.minute} class="show-date-value">{minute.workOrder.name}</span>
+                                                <template if:true={minute.isFirstMinute}>
+                                                    <div class="work-order-name" data-id={minute.scheduleId} ondblclick={showSchedulingModal} style={minute.orderNameStyle} > 
+                                                        <template if:true={minute.hasError}>
+                                                            <div style="background: #c23934; margin-right: 5px; --lwc-colorTextIconDefault: white; border-radius: 10px">
+                                                                <lightning-icon
+                                                                    icon-name="utility:warning"
+                                                                    size="xx-small"
+                                                                    style="margin: 6px"
+                                                                    data-id={minute.scheduleId}
+                                                                ></lightning-icon>
+                                                            </div>
+                                                       </template>
+                                                        <div  data-id={minute.scheduleId} ondblclick={showSchedulingModal}>
+                                                            {minute.workOrder.name}
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                        <template if:true={minute.isHidden}>
+                                            <div style={minute.hiddenStyle} key={minute.minute}></div>
+                                        </template>
+                                        
+                                    </template>
+                                    <template if:true={minute.isEmpty}>
+                                        <div style={minute.minuteStyle} key={minute.minute}></div>
+                                    </template>
+                                </template>
+                                <template if:false={minute.isAvailable}>
+                                    <div key={minute.minute} style={unavailability} ></div>
+                                </template>
+                                
+                                
+                               
+                            </template>
+                        </div>
+                       
+                        <!--<div style={scheduleStyle} data-id={timeSlot.scheduling.scheduleId} class="schedule" onclick={handleValidation} ondblclick={showSchedulingModal}>
+                            <template if:true={timeSlot.isFirstSlot}>
+                                <div class="work-order-name" data-id={timeSlot.scheduling.scheduleId} onclick={handleValidation} ondblclick={showSchedulingModal}>
+                                    <template if:true={timeSlot.hasError}>
+                                        <div style="background: #c23934; margin-right: 5px; --lwc-colorTextIconDefault: white; border-radius: 10px">
+                                            <lightning-icon
+                                                icon-name="utility:warning"
+                                                size="xx-small"
+                                                style="margin: 6px"
+                                                data-id={timeSlot.scheduling.scheduleId}
+                                            ></lightning-icon>
+                                        </div>
+                                   </template>
+                                    <div  data-id={timeSlot.scheduling.scheduleId} ondblclick={showSchedulingModal}>
+                                        {timeSlot.scheduling.workOrder.name}
+                                    </div>
+                                </div>
+                            </template>
+                        </div>-->
+                    </template>
+                    <template if:false={checkPermission}>
+                        <div style="display:flex;">
+                            
+                            <template for:each={timeSlot.minuteSlots} for:item="minute">
+                                <template if:true={minute.isAvailable}>
+                                    <template if:false={minute.isEmpty}>
+                                        <template if:false={minute.isHidden}>
+                                            <div style={minute.minuteStyle} key={minute.minute} data-id={minute.scheduleId}  onclick={handleValidation} class="show-date">
+                                                <span class="show-date-value">{minute.workOrder.name}</span>
+                                                <template if:true={minute.isFirstMinute}>
+                                                    <div class="work-order-name" data-id={minute.scheduleId}  style={minute.orderNameStyle}  onclick={handleValidation}>
+                                                        <template if:true={minute.hasError}>
+                                                            <div style="background: #c23934; margin-right: 5px; --lwc-colorTextIconDefault: white; border-radius: 10px">
+                                                                <lightning-icon
+                                                                    icon-name="utility:warning"
+                                                                    size="xx-small"
+                                                                    style="margin: 6px"
+                                                                    data-id={minute.scheduleId}
+                                                                ></lightning-icon>
+                                                            </div>
+                                                       </template>
+                                                        <div  data-id={minute.scheduleId}  onclick={handleValidation}>
+                                                            {minute.workOrder.name}
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                        
+                                    </template>
+                                    <template if:true={minute.isEmpty}>
+                                        <div style={minute.minuteStyle} key={minute.minute}></div>
+                                    </template>
+                                </template>
+                                <template if:false={minute.isAvailable}>
+                                    <div key={minute.minute} style={unavailability}></div>
+                                </template>
+                                
+                               
+                            </template>
+                        </div>
+                       
+                        <!--<div style={scheduleStyle} data-id={timeSlot.scheduling.scheduleId} class="schedule" onclick={handleValidation} ondblclick={showSchedulingModal}>
+                            <template if:true={timeSlot.isFirstSlot}>
+                                <div class="work-order-name" data-id={timeSlot.scheduling.scheduleId} onclick={handleValidation} ondblclick={showSchedulingModal}>
+                                    <template if:true={timeSlot.hasError}>
+                                        <div style="background: #c23934; margin-right: 5px; --lwc-colorTextIconDefault: white; border-radius: 10px">
+                                            <lightning-icon
+                                                icon-name="utility:warning"
+                                                size="xx-small"
+                                                style="margin: 6px"
+                                                data-id={timeSlot.scheduling.scheduleId}
+                                            ></lightning-icon>
+                                        </div>
+                                   </template>
+                                    <div  data-id={timeSlot.scheduling.scheduleId} ondblclick={showSchedulingModal}>
+                                        {timeSlot.scheduling.workOrder.name}
+                                    </div>
+                                </div>
+                            </template>
+                        </div>-->
+                    </template>
+          
+        </div>
+    <!--</template>-->
+    <!--<template if:false={timeSlot.isAvailable}>
+        <div style={unavailability}></div>
+    </template>-->
+    
+</template>

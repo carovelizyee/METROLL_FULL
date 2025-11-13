@@ -1,0 +1,6 @@
+<apex:component access="global" controller="OrderAcknowldgeEmailController">
+    
+    <apex:image id="Logo" width="250px" height="250px"
+                url="{!strLogoUrl}" />
+    
+</apex:component>

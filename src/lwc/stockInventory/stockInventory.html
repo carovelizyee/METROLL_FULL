@@ -1,0 +1,81 @@
+<!-- html -->
+<template>
+    <lightning-card title="All Materials">
+        <div class="datatableWrapper slds-p-around_xxx-small">
+            <lightning-layout horizontal-align="center" vertical-align="end"
+                              class="slds-m-bottom_xxx-small">
+                <lightning-layout-item padding="around-small" size=2>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size=3>
+                    <div class="slds-form-element slds-form-element_horizontal">
+                        <label class="slds-form-element__label indent-right" style="width:6rem;">Family</label>
+                        <div class="slds-form-element__control" style="flex:1;">
+                            <lightning-combobox
+                                    name="family"
+                                    options={familyOptions}
+                                    value={selectedFamily}
+                                    placeholder="All"
+                                    onchange={handleFamilyChange}>
+                            </lightning-combobox>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size=3>
+                    <div class="slds-form-element slds-form-element_horizontal">
+                        <label class="slds-form-element__label indent-right" style="width:6rem;">Sub
+                            Family</label>
+                        <div class="slds-form-element__control" style="flex:1;">
+                            <lightning-combobox
+                                    name="subFamily"
+                                    options={subFamilyOptions}
+                                    value={selectedSubFamily}
+                                    placeholder="All"
+                                    onchange={handleSubFamilyChange}
+                                    variant="label-hidden">
+                            </lightning-combobox>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small">
+                    <div class="slds-m-bottom_small">
+                        <lightning-button-group>
+                            <lightning-button label="Save Edits" variant="brand"
+                                              onclick={saveEdits}></lightning-button>
+                            <lightning-button label="Start Over" variant="brand-outline"
+                                              title="Will discard all unsaved changes"
+                                              onclick={handleStartOver}></lightning-button>
+                        </lightning-button-group>
+                    </div>
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size=2>
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+            <lightning-datatable
+                    data={data}
+                    columns={columns}
+                    key-field="id"
+                    onrowselection={handleRowSelection}
+                    selected-rows={selectedRows}>
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+
+    <lightning-card title="Selected Items" class="slds-m-top_medium">
+        <div class="selectedTableWrapper slds-p-around_xxx-small">
+            <lightning-datatable
+                    data={selectedItems}
+                    columns={selectedColumns}
+                    key-field="id"
+                    onrowaction={handleRowAction}
+                    oncellchange={handleCellChange}
+                    data-id="selectedDt"
+                    suppress-bottom-bar
+                    hide-checkbox-column="true">
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+</template>

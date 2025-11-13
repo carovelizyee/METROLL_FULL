@@ -1,0 +1,3202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>true</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <compactLayouts>
+        <fullName>OLI_Compact_View</fullName>
+        <fields>ProductID__c</fields>
+        <fields>Order_Line_WO_Status__c</fields>
+        <label>OLI Compact View</label>
+    </compactLayouts>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Custom object related to standard object Order</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableEnhancedLookup>true</enableEnhancedLookup>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <fieldSets>
+        <fullName>Generate_Delivery</fullName>
+        <description>Loading the truck, OLIs not selected view.</description>
+        <displayedFields>
+            <field>Line_Item_Number__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Order_Line_Description__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Total_Estimated_Weight__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Qty_Ordered__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <label>Generate Delivery</label>
+    </fieldSets>
+    <fieldSets>
+        <fullName>Load</fullName>
+        <description>for The Load button on schedule loading event</description>
+        <displayedFields>
+            <field>Line_Item_Number__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Order_Line_Description__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Total_Estimated_Weight__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Qty_Ordered__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Metroll_Loader_Initial__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Driver_Initial__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Order_Line_WO_Status__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <label>Load</label>
+    </fieldSets>
+    <fieldSets>
+        <fullName>Logistics_Table</fullName>
+        <description>Display related OLIs to a shipment.</description>
+        <displayedFields>
+            <field>Order__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>ProductID__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Qty_Ordered__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Length_Feet__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Length_Inches__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Total_Length_in_Inches__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Total_Estimated_Weight__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Order_Line_Description__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <label>Logistics Table</label>
+    </fieldSets>
+    <fieldSets>
+        <fullName>Operators_List_View</fullName>
+        <description>OperatorsWorkOrderDetails VF Page</description>
+        <displayedFields>
+            <field>List_Sort_Order__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>ProductID__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Order_Line_Description__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Special_Notes__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Num_Qty_of_Pieces__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Total_Length_in_Inches__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Length_Dimensions__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Qty_Ordered__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <label>Operators List View</label>
+    </fieldSets>
+    <fieldSets>
+        <fullName>PackingSlip</fullName>
+        <description>For PackingSlipPage visualforce page</description>
+        <displayedFields>
+            <field>Line_Item_Number__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Order_Line_Description__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Total_Estimated_Weight__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Qty_Ordered__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <label>PackingSlip</label>
+    </fieldSets>
+    <fields>
+        <fullName>Account_Id__c</fullName>
+        <externalId>false</externalId>
+        <formula>Order__r.AccountId</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Account Id</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Account_Name__c</fullName>
+        <description>Used for list views</description>
+        <externalId>false</externalId>
+        <formula>Order__r.Account.Name</formula>
+        <label>Account Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Assigned_Pricing_Tier__c</fullName>
+        <description>Stores and displays the assigned pricing tier if applicable for Account</description>
+        <externalId>false</externalId>
+        <label>Assigned Pricing Tier</label>
+        <length>10</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Average_COG_at_Date_Released__c</fullName>
+        <description>Stores the Average COG value at the time when order line item was released from metroll possession.</description>
+        <label>Average COG at Date Released</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Bottom_Fork_Coversheets_Requested__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Bottom Fork Coversheets Requested</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Bottom_Sheet_Requested__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Bottom Sheet Requested</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Bypass_Loading_Event__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Used to mark the Order Line Item for Bypass</description>
+        <label>Bypass Loading Event</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Bypassed_Inventory_Warning__c</fullName>
+        <label>Bypassed Inventory Warning</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>COG_Rate__c</fullName>
+        <description>Based on conditions</description>
+        <formula>IF(  Use_user_defined_COG_rate__c = TRUE, User_Defined_COG_Rate__c,
+     IF( ISBLANK(Product_PO_Line_ID__c) = FALSE,  Product_PO_Line_ID__r.Adjusted_COG_Rate__c , 
+     IF( valMaterialRecordTypeForWorkOrder__c = &quot;MANUFACTURED&quot;,  Work_Order_Number__r.Work_Order_COG_Rate__c ,
+       Average_COG_at_Date_Released__c
+     )   
+   )
+)</formula>
+        <label>COG Rate</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Calculated_Quote_Quantity__c</fullName>
+        <description>Calculates total quantity based on quote line estimate record type and dimensions to get the quantity amount that would be used to multiple by the sales price. You can adjust the quantity manually by checking the box Overwrite Calculated Quantity.</description>
+        <externalId>false</externalId>
+        <formula>IF(RecordType.DeveloperName = &quot;LENGTHxQTY&quot;, (Total_Length_in_Inches__c/12) * Num_Qty_of_Pieces__c, 
+IF(RecordType.DeveloperName = &quot;QTY&quot;, Qty_Ordered__c, 
+IF(RecordType.DeveloperName = &quot;CUSTOMTRIM&quot;, (Total_Length_in_Inches__c/12) * Num_Qty_of_Pieces__c, null 
+) 
+) 
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Calculated Quote Quantity</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Clearance_Description__c</fullName>
+        <label>Clearance Description</label>
+        <length>32768</length>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Clearance_Product__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Clearance Product</label>
+        <referenceTo>Clearance_Product__c</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Cost_of_Good_Sold__c</fullName>
+        <formula>IF( COG_Rate__c  *  Qty_Ordered__c &gt; 0, COG_Rate__c  *  Qty_Ordered__c, 0)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Cost of Good Sold</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Create_PO__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Allows the user to toggle on/off when a need comes to create TWO different PO for ONE Sales Order. Default value is Checked when order line created thru flow when identified as outsourced item.</description>
+        <inlineHelpText>Allows the user to toggle on/off when a need comes to create TWO different PO for ONE Sales Order. Default value is Checked when order line created thru flow when identified as outsourced item.</inlineHelpText>
+        <label>Create PO</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Custom_Trim_Bends__c</fullName>
+        <label>Custom Trim Bends</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Custom_Trim_Bends</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Custom_Trim_Girth__c</fullName>
+        <label>Custom Trim Girth</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <controllingField>Custom_Trim_Material__c</controllingField>
+            <restricted>true</restricted>
+            <valueSetName>Custom_Trim_Girth</valueSetName>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>4.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>6.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>8.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>10.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>12.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>14.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>16.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>18.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>20.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>24.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>28.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>32.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <valueName>43.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <valueName>36.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>40.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <valueName>42.75</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <valueName>48.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <valueName>48.38</valueName>
+            </valueSettings>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Custom_Trim_Material__c</fullName>
+        <label>Custom Trim Material</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Custom_Trim_Material</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Date_Order_Released__c</fullName>
+        <description>Stores the value order released to customer</description>
+        <label>Date Order Released</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Disclosure__c</fullName>
+        <label>Disclosure</label>
+        <length>32768</length>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Discount_Amt__c</fullName>
+        <formula>Subtotal__c  *  Discount__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Discount Amt</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>3</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Discount__c</fullName>
+        <label>Discount %</label>
+        <precision>4</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Driver_Initial__c</fullName>
+        <externalId>false</externalId>
+        <label>Driver Initial</label>
+        <length>255</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Flat_or_Striated__c</fullName>
+        <label>Flat or Striated</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Flat</fullName>
+                    <default>false</default>
+                    <label>Flat</label>
+                </value>
+                <value>
+                    <fullName>Striated</fullName>
+                    <default>false</default>
+                    <label>Striated</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Force_Update_Backfill__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Force Update Backfill</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Half_LF_Needed_to_Produce__c</fullName>
+        <formula>ProductID__r.Half_LF_Needed_to_Produce__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Half LF Needed to Produce</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Historical_Sales_Price__c</fullName>
+        <externalId>false</externalId>
+        <label>Historical Sales Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Inventory_Deducted__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Box is set to true when inventory deduction has been completed</description>
+        <label>Inventory Deducted</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Invoice_Number__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>Relationship between OLI and Invoice</description>
+        <label>Invoice Number</label>
+        <referenceTo>Invoice__c</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Invoiced__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Sets the value to true when item is invoiced</description>
+        <label>Invoiced</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Is_Freight__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Checked true when this OLI is Freight.</description>
+        <label>Is Freight</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Item_Ordered__c</fullName>
+        <description>Displays product name in formula field</description>
+        <externalId>false</externalId>
+        <formula>ProductID__r.Name</formula>
+        <label>Item Ordered</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Lead_Time_In_Days__c</fullName>
+        <externalId>false</externalId>
+        <label>Lead Time In Days</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Length_Dimensions__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(Length_Feet__c) &amp; &quot;&apos; &quot; &amp; BLANKVALUE(Text(Length_Inches__c), &apos;0&apos;) &amp;
+if( ISPICKVAL(Length_Fraction_of_an_Inch__c, &apos;0&apos;) , &apos;&quot;&apos;,
+&apos; &apos; &amp; TEXT(Length_Fraction_of_an_Inch__c) &amp; &apos;&quot;&apos;)</formula>
+        <label>Length Dimensions</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Length_Feet__c</fullName>
+        <defaultValue>0</defaultValue>
+        <description>Stores the length in feet of an item</description>
+        <externalId>false</externalId>
+        <label>Length (Feet)</label>
+        <precision>2</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Length_Fraction_of_an_Inch__c</fullName>
+        <label>Length (Fraction of an Inch)</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Length_Fraction_of_Inches</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Length_Inches__c</fullName>
+        <defaultValue>0</defaultValue>
+        <description>Stores the length in inches.  This field can also contain the total length in inches if the user doesn&apos;t want to define feet or fraction of an inch</description>
+        <externalId>false</externalId>
+        <label>Length (Inches)</label>
+        <precision>9</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Line_Item_Number__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(Sort_Order__c)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Line Item Number</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Line_Item_Total__c</fullName>
+        <formula>Subtotal__c  -  Discount_Amt__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Line Item Total</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>List_Sort_Order__c</fullName>
+        <externalId>false</externalId>
+        <label>Line Item Number</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Metroll_Loader_Initial__c</fullName>
+        <externalId>false</externalId>
+        <label>Metroll Loader Initial</label>
+        <length>255</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>New_Sales_Price__c</fullName>
+        <label>New Sales Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Num_Qty_of_Pieces__c</fullName>
+        <description>Enter the number of _____ product needed at a specific length</description>
+        <externalId>false</externalId>
+        <label>Num (Qty) of Pieces</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Number_of_Bends__c</fullName>
+        <externalId>false</externalId>
+        <label>Number of Bends</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>OLD2__c</fullName>
+        <label>OLD2</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>OLI_Bottom_CoverSheet__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>OLI Bottom CoverSheet</label>
+        <referenceTo>Order_Line_Item__c</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>OLI_Bottom_Fork_CoverSheet__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>OLI Bottom Fork CoverSheet</label>
+        <referenceTo>Order_Line_Item__c</referenceTo>
+        <relationshipLabel>Order Line Items (OLI Bottom Fork CoverSheet)</relationshipLabel>
+        <relationshipName>Order_Line_Items2</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>OLI_Top_CoverSheet__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>OLI Top CoverSheet</label>
+        <referenceTo>Order_Line_Item__c</referenceTo>
+        <relationshipLabel>Order Line Items (OLI Top CoverSheet)</relationshipLabel>
+        <relationshipName>Order_Line_Items1</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Off_Gauge_Mother_Coil__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>Used to price a product that requires off gauge coil to look up price and cost</description>
+        <label>Off Gauge Mother Coil</label>
+        <lookupFilter>
+            <active>true</active>
+            <filterItems>
+                <field>Mother_Coil__c.Hide_this_Mother_Coil__c</field>
+                <operation>equals</operation>
+                <value>False</value>
+            </filterItems>
+            <isOptional>false</isOptional>
+        </lookupFilter>
+        <referenceTo>Mother_Coil__c</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>OneTimeUpdate__c</fullName>
+        <defaultValue>true</defaultValue>
+        <label>OneTimeUpdate</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Order_Invoice_Status__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT( Order__r.Invoice_Status__c )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Order Invoice Status</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Order_Line_Description__c</fullName>
+        <description>Stores the Line Item Description from Quote Line Item</description>
+        <label>Order Line Description</label>
+        <length>32768</length>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Order_Line_WO_Status__c</fullName>
+        <label>Order Line WO Status</label>
+        <required>true</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Pending Work Order</fullName>
+                    <default>true</default>
+                    <label>Pending Work Order</label>
+                </value>
+                <value>
+                    <fullName>Work Order Created</fullName>
+                    <default>false</default>
+                    <label>Work Order Created</label>
+                </value>
+                <value>
+                    <fullName>Work Order Completed</fullName>
+                    <default>false</default>
+                    <label>Work Order Completed</label>
+                </value>
+                <value>
+                    <fullName>Picked Up Or Delivered</fullName>
+                    <default>false</default>
+                    <label>Picked Up Or Delivered</label>
+                </value>
+                <value>
+                    <fullName>Not Applicable</fullName>
+                    <default>false</default>
+                    <label>Not Applicable</label>
+                </value>
+                <value>
+                    <fullName>CANCELLED</fullName>
+                    <default>false</default>
+                    <label>CANCELLED</label>
+                </value>
+                <value>
+                    <fullName>RETURNED</fullName>
+                    <default>false</default>
+                    <label>RETURNED</label>
+                </value>
+                <value>
+                    <fullName>Order Line Picked up</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>Order Line Picked up</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Order__c</fullName>
+        <description>Stores Customer Order</description>
+        <label>Order</label>
+        <referenceTo>Order</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <relationshipOrder>0</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Outsourced_Product__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Store the value from quote line item or allow the user to update it</description>
+        <label>Outsourced Product</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Overwrite_Calculated_Quantity__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Check this box if you need to adjust the quantity amount and prevent the system from overwriting it with the calculated amount</description>
+        <label>Overwrite Calculated Quantity</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Overwrite_System_Price__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Check this box if you want to overwrite the system price and allow you to enter your sales price</description>
+        <inlineHelpText>Check this box if you want to overwrite the system price and allow you to enter your sales price</inlineHelpText>
+        <label>Overwrite System Price</label>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>PO_Created__c</fullName>
+        <formula>valPurchaseOrderCreated__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>PO Created</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Packing_Slip__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Packing Slip</label>
+        <referenceTo>Packing_Slip__c</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Piece_Mark__c</fullName>
+        <externalId>false</externalId>
+        <label>Piece Mark</label>
+        <length>50</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>ProductID__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>Store Product ID from Quote Line Item</description>
+        <label>Product Name</label>
+        <lookupFilter>
+            <active>true</active>
+            <errorMessage>Product is not Active</errorMessage>
+            <filterItems>
+                <field>Product2.IsActive</field>
+                <operation>equals</operation>
+                <value>True</value>
+            </filterItems>
+            <isOptional>false</isOptional>
+        </lookupFilter>
+        <referenceTo>Product2</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Product_Family__c</fullName>
+        <description>Used in flow to group trim work orders.  Specifically the LARGE WO flow</description>
+        <externalId>false</externalId>
+        <formula>TEXT( ProductID__r.Family )</formula>
+        <label>Product Family</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Product_Lead_Time_Override__c</fullName>
+        <formula>if( ProductID__r.Override_Lead_Time__c ,  ProductID__r.Override_Date_Available__c , null)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Product Lead Time Override</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Product_PO_Line_ID__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>Stores the relationship between order line item and product po line item to later possibly get COG values</description>
+        <label>Product PO Line ID</label>
+        <referenceTo>Product_PO_Line__c</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Product_Products__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT( ProductID__r.Products__c )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Product Products</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Product_Punched__c</fullName>
+        <formula>ProductID__r.Punched__c</formula>
+        <label>Product Punched</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Product_Requires_Roof_Pitch__c</fullName>
+        <formula>ProductID__r.Requires_Roof_Pitch__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Product Requires Roof Pitch</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Product_Sub_Family_1__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(ProductID__r.Sub_Family_1__c)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Product Sub Family 1</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Product_Sub_Family_2__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT( ProductID__r.Sub_Family_2__c )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Product Sub Family 2</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Punch__c</fullName>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter the number of punches on this piece.</inlineHelpText>
+        <label>Number of Punches</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Purchase_Order_Number__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>Stores the relationship between Order Line Item and Purchase Order</description>
+        <label>Purchase Order Number</label>
+        <referenceTo>Purchase_Order__c</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Qty_Ordered__c</fullName>
+        <description>Stores the value ordered from a quote or allows the user enter the value at order line item</description>
+        <externalId>false</externalId>
+        <label>Qty Ordered</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Quantity_Manufactured__c</fullName>
+        <externalId>false</externalId>
+        <label>Quantity Manufactured</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Quantity_Remaining__c</fullName>
+        <externalId>false</externalId>
+        <formula>IF(   RecordType.Name == &apos;QTY&apos;  ,   Qty_Ordered__c  -  Quantity_Manufactured__c,  Num_Qty_of_Pieces__c -  Quantity_Manufactured__c)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Quantity Remaining</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Raw_Material_Assigned_Id__c</fullName>
+        <externalId>false</externalId>
+        <formula>ProductID__r.Raw_Material_Assigned__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Raw Material Assigned Id</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Raw_Material_Assigned__c</fullName>
+        <description>Used in flow to organize trim work orders for large work orders</description>
+        <externalId>false</externalId>
+        <formula>ProductID__r.Raw_Material_Assigned__r.Name</formula>
+        <label>Raw Material Assigned</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Roof_Pitch__c</fullName>
+        <externalId>false</externalId>
+        <label>Roof Pitch</label>
+        <length>50</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>RunOffCoil__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Run Off Secondary Coil</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Sales_Price__c</fullName>
+        <description>Stores the sales price copied from Quote Line Item or allows the user to update or enter sales price</description>
+        <label>Sales Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Schedule_Loading_Event__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Schedule Loading Event</label>
+        <referenceTo>Schedule_Loading_Event__c</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Secondary_Coil_Id__c</fullName>
+        <externalId>false</externalId>
+        <formula>Clearance_Product__r.Coil_PO_Line_Item__r.Reference_Vendor_Coil_ID__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Secondary Coil Id</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Select_Different_Pricing_Tier__c</fullName>
+        <inlineHelpText>Choose a different tier for pricing or leave blank to use customer default tier if assigned or standard price tier.  This only works when you create a new order line item manually or change the product on an order line item. You should validate salesprice</inlineHelpText>
+        <label>Select Different Pricing Tier</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Customer_Pricing_Tier</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Selected__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Selected</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Shipment_Delivery_Group__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Shipment Delivery Group</label>
+        <referenceTo>Shipment_Delivery_Group__c</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Shipment__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Shipment</label>
+        <referenceTo>Shipment__c</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Sort_Order__c</fullName>
+        <description>Sort Order is used in multiple places. As of DATE APEX CLASS IS UPDATED, new approach is to update &quot;List Sort Order&quot; field instead of &quot;Sort Order</description>
+        <externalId>false</externalId>
+        <label>Sort Order</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Special_Notes__c</fullName>
+        <description>Used to concatenate with product description</description>
+        <label>Special Notes</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Special_Packaging_Instructions__c</fullName>
+        <description>To be used in work orders for specific instructions for line item when it comes to packing</description>
+        <label>Special Packaging Instructions</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Subtotal__c</fullName>
+        <formula>Sales_Price__c  *  Qty_Ordered__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Subtotal</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Tax_Exempt__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Tax Exempt</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Temp_Inventory_Flag__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Checkbox used during inventory check to turn on off to process line items.  Used in flow, verified on 8/29/2018</description>
+        <label>Temp Inventory Flag</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Test_COG_Rate__c</fullName>
+        <formula>IF( Use_user_defined_COG_rate__c, User_Defined_COG_Rate__c,
+    IF( NOT(ISBLANK(Product_PO_Line_ID__c)) , Product_PO_Line_ID__r.Adjusted_COG_Rate__c , 
+    IF( valMaterialRecordTypeForWorkOrder__c = &quot;MANUFACTURED&quot;, Work_Order_Number__r.Test_Work_Order_COG_Rate__c ,
+    IF(  Average_COG_at_Date_Released__c = 0 ,  
+         valueProductBaseCost__c, 
+         Average_COG_at_Date_Released__c
+) 
+) 
+)
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Test COG Rate</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Test_Cost_of_Good_Sold__c</fullName>
+        <formula>IF( Test_COG_Rate__c  * Qty_Ordered__c &gt; 0, IF( ProductID__r.Half_LF_Needed_to_Produce__c  ,Test_COG_Rate__c * Qty_Ordered__c,
+Test_COG_Rate__c * Qty_Ordered__c), 0)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Test Cost of Good Sold</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Top_Sheet_Requested__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Top Sheet Requested</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Total_Estimated_Weight__c</fullName>
+        <externalId>false</externalId>
+        <formula>Qty_Ordered__c  *  Weight_per_UM__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Total Weights (lbs)</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Total_LF_Available_on_Product__c</fullName>
+        <externalId>false</externalId>
+        <formula>ProductID__r.Total_LF_Available__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Total LF Available on Product</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Total_Length_in_Inches__c</fullName>
+        <description>Calculates total length in inches based on record type and calculates the covnersion based on feet, inches and fractions</description>
+        <externalId>false</externalId>
+        <formula>CASE(
+(Length_Fraction_of_an_Inch__c), 
+&quot;0&quot;, (Length_Feet__c*12)+0,
+&quot;1/2&quot;,(Length_Feet__c*12)+ (1/2),
+&quot;1/4&quot;,(Length_Feet__c*12)+ (1/4),
+&quot;3/4&quot;,(Length_Feet__c*12)+ (3/4),
+&quot;1/8&quot;,(Length_Feet__c*12)+ (1/8),
+&quot;3/8&quot;,(Length_Feet__c*12)+ (3/8),
+&quot;5/8&quot;,(Length_Feet__c*12)+ (5/8),
+&quot;7/8&quot;,(Length_Feet__c*12)+ (7/8),
+&quot;1/16&quot;,(Length_Feet__c*12)+ (1/16),
+&quot;3/16&quot;,(Length_Feet__c*12)+ (3/16),
+&quot;5/16&quot;,(Length_Feet__c*12)+ (5/16),
+&quot;7/16&quot;,(Length_Feet__c*12)+ (7/16),
+&quot;9/16&quot;,(Length_Feet__c*12)+ (9/16),
+&quot;11/16&quot;,(Length_Feet__c*12)+ (11/16),
+&quot;13/16&quot;,(Length_Feet__c*12)+ (13/16),
+&quot;15/16&quot;,(Length_Feet__c*12)+ (15/16),
+0) +  Length_Inches__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Total Length in Inches</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>3</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>U_M__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(ProductID__r.QuantityUnitOfMeasure)</formula>
+        <label>U/M</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Use_user_defined_COG_rate__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Use user defined COG rate</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>User_Defined_COG_Rate__c</fullName>
+        <description>By default stores the average cost when a non-manufactured work order is completed.  User also has the option to manually enter the rate of their liking for inventory part.</description>
+        <label>User Defined COG Rate</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>14</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Weight_per_UM__c</fullName>
+        <description>Stores the weight per unit measure of the selected product</description>
+        <externalId>false</externalId>
+        <label>Weight per UM</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>4</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Work_Order_Attachment_Required__c</fullName>
+        <formula>ProductID__r.Work_Order_Attachment_Required__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Work Order Attachment Required</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Work_Order_Completed__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Status updated to true when work order status is completed</description>
+        <label>Work Order Completed</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Work_Order_Due_Date__c</fullName>
+        <formula>Work_Order_Number__r.Work_Order_Due_Date__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Work Order Due Date</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Work_Order_Generated__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Hidden value to prevent a work order from being generated again once created</description>
+        <label>Work Order Generated</label>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Work_Order_Number__c</fullName>
+        <deleteConstraint>Restrict</deleteConstraint>
+        <description>Relationship to associate one or more order line item to a single grouping of work order</description>
+        <label>Work Order Number</label>
+        <referenceTo>WorkOrder__c</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Work_Order_Status__c</fullName>
+        <description>Used for list View</description>
+        <externalId>false</externalId>
+        <formula>TEXT(Work_Order_Number__r.Status__c)</formula>
+        <label>Work Order Status</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>X0_line_item_approved__c</fullName>
+        <label>$0 line item approved</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>createdFromQuoteLine_Setting__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>check this box when record created from quote to order flow</description>
+        <label>Created At Quote</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>numCustomTrimBends__c</fullName>
+        <externalId>false</externalId>
+        <formula>value(TEXT( Custom_Trim_Bends__c ))</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>numCustomTrimBends</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>numCustomTrimGirth__c</fullName>
+        <externalId>false</externalId>
+        <formula>value(text( Custom_Trim_Girth__c ))</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>numCustomTrimGirth</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>3</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valDoNotCreateWorkOrder__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Stores the value if the product/service is a type that doesn&apos;t require a work order</description>
+        <label>DoNotCreateWorkOrder</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>valMaterialID__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>Stores the related record in Materials to be later populated in Work Order</description>
+        <label>Material Name</label>
+        <referenceTo>Material__c</referenceTo>
+        <relationshipLabel>Order Line Items</relationshipLabel>
+        <relationshipName>Order_Line_Items</relationshipName>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>valMaterialRecordTypeForWorkOrder__c</fullName>
+        <description>Value to be used in work order creation</description>
+        <externalId>false</externalId>
+        <formula>text( ProductID__r.Material_Record_Type__c )</formula>
+        <label>Material Record Type</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valMaterial_Name__c</fullName>
+        <externalId>false</externalId>
+        <formula>valMaterialID__r.Name</formula>
+        <label>valMaterial Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valOLIcreatedmanually__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Box is used part of flow to mark the line item created manually to separate for created from quote line</description>
+        <label>Created After Quote</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>valPurchaseOrderCreated__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Hidden field updated to true when a purchase order has been generated thru button to prevent another purchase order to be created</description>
+        <label>valPurchaseOrderCreated</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>valQLtoOLIproductmodified__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Tracks if a order line created from quote was modified with a product change</description>
+        <label>valQLtoOLIproductmodified</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>valueProductBaseCost__c</fullName>
+        <description>Stores the base/product cost value from the Product object at the time of adding/changing product</description>
+        <inlineHelpText>This is the estimated base cost of the material usage per unit of measure</inlineHelpText>
+        <label>Product Base Cost</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <label>Order Line Item</label>
+    <listViews>
+        <fullName>Order_Lines_for_Trims_with_WO</fullName>
+        <columns>Work_Order_Number__c</columns>
+        <columns>Account_Name__c</columns>
+        <columns>ProductID__c</columns>
+        <columns>Order_Line_Description__c</columns>
+        <columns>Work_Order_Status__c</columns>
+        <columns>Work_Order_Due_Date__c</columns>
+        <columns>Custom_Trim_Bends__c</columns>
+        <columns>Number_of_Bends__c</columns>
+        <columns>CREATED_DATE</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Work_Order_Generated__c</field>
+            <operation>equals</operation>
+            <value>1</value>
+        </filters>
+        <filters>
+            <field>Work_Order_Completed__c</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <filters>
+            <field>Product_Family__c</field>
+            <operation>equals</operation>
+            <value>TRIM/FLASHING</value>
+        </filters>
+        <label>Order Lines for Trims with WO</label>
+    </listViews>
+    <listViews>
+        <fullName>Outsourced</fullName>
+        <columns>NAME</columns>
+        <columns>ProductID__c</columns>
+        <columns>Order__c</columns>
+        <columns>Work_Order_Due_Date__c</columns>
+        <columns>CREATED_DATE</columns>
+        <columns>LAST_UPDATE</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Outsourced_Product__c</field>
+            <operation>equals</operation>
+            <value>1</value>
+        </filters>
+        <label>Outsourced</label>
+    </listViews>
+    <listViews>
+        <fullName>Test_OLI_WithoutCOGS</fullName>
+        <columns>NAME</columns>
+        <columns>Work_Order_Number__c</columns>
+        <columns>Account_Name__c</columns>
+        <columns>ProductID__c</columns>
+        <columns>Order_Line_Description__c</columns>
+        <columns>Work_Order_Status__c</columns>
+        <columns>Work_Order_Due_Date__c</columns>
+        <columns>Cost_of_Good_Sold__c</columns>
+        <columns>valueProductBaseCost__c</columns>
+        <columns>Average_COG_at_Date_Released__c</columns>
+        <columns>User_Defined_COG_Rate__c</columns>
+        <columns>Use_user_defined_COG_rate__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>valMaterialRecordTypeForWorkOrder__c</field>
+            <operation>equals</operation>
+            <value>Product</value>
+        </filters>
+        <filters>
+            <field>ProductID__c</field>
+            <operation>equals</operation>
+            <value>FST-SDS-12X1SDTB</value>
+        </filters>
+        <filters>
+            <field>RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Order_Line_Item__c.QTY</value>
+        </filters>
+        <label>Test_OLI_WithoutCOGS</label>
+    </listViews>
+    <listViews>
+        <fullName>X220224</fullName>
+        <columns>NAME</columns>
+        <columns>Order_Line_Description__c</columns>
+        <columns>Sales_Price__c</columns>
+        <columns>Punch__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Order__c</field>
+            <operation>equals</operation>
+            <value>226201</value>
+        </filters>
+        <filters>
+            <field>RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Order_Line_Item__c.LENGTHxQTY</value>
+        </filters>
+        <label>MSI Orders - Editing</label>
+    </listViews>
+    <nameField>
+        <displayFormat>OLI-{0}</displayFormat>
+        <label>Order Line ID</label>
+        <trackHistory>false</trackHistory>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Order Line Items</pluralLabel>
+    <recordTypeTrackHistory>true</recordTypeTrackHistory>
+    <recordTypes>
+        <fullName>CUSTOMTRIM</fullName>
+        <active>true</active>
+        <description>Trim configuration and pricing based on bends, girth, and length</description>
+        <label>CUSTOMTRIM</label>
+        <picklistValues>
+            <picklist>Custom_Trim_Bends__c</picklist>
+            <values>
+                <fullName>0</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>11</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>12</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>6</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>9</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Custom_Trim_Girth__c</picklist>
+            <values>
+                <fullName>10%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>12%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>14%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>16%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>18%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>20%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>28%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>32%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>36%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>4%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>40%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>42%2E75</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>43%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>48%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>48%2E38</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>6%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>8%2E00</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Custom_Trim_Material__c</picklist>
+            <values>
+                <fullName>22GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA BONDERIZED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA COLOR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>26GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>26GA COLOR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>29GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>29GA COLOR</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Flat_or_Striated__c</picklist>
+            <values>
+                <fullName>Flat</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Striated</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Length_Fraction_of_an_Inch__c</picklist>
+            <values>
+                <fullName>0</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>1%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>11%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>13%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>15%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>9%2F16</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Order_Line_WO_Status__c</picklist>
+            <values>
+                <fullName>CANCELLED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Not Applicable</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Pending Work Order</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Picked Up Or Delivered</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>RETURNED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Work Order Completed</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Work Order Created</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Select_Different_Pricing_Tier__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <recordTypes>
+        <fullName>LENGTHxQTY</fullName>
+        <active>true</active>
+        <description>Enter length and quantity to get Total LF and looks up sales price from product object</description>
+        <label>LENGTHxQTY</label>
+        <picklistValues>
+            <picklist>Custom_Trim_Bends__c</picklist>
+            <values>
+                <fullName>0</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>11</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>12</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>6</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>9</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Custom_Trim_Girth__c</picklist>
+            <values>
+                <fullName>10%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>12%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>14%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>16%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>18%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>20%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>28%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>32%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>36%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>4%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>40%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>42%2E75</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>43%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>48%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>48%2E38</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>6%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>8%2E00</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Custom_Trim_Material__c</picklist>
+            <values>
+                <fullName>22GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA BONDERIZED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA COLOR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>26GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>26GA COLOR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>29GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>29GA COLOR</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Flat_or_Striated__c</picklist>
+            <values>
+                <fullName>Flat</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Striated</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Length_Fraction_of_an_Inch__c</picklist>
+            <values>
+                <fullName>0</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>1%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>11%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>13%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>15%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>9%2F16</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Order_Line_WO_Status__c</picklist>
+            <values>
+                <fullName>CANCELLED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Not Applicable</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Pending Work Order</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Picked Up Or Delivered</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>RETURNED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Work Order Completed</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Work Order Created</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Select_Different_Pricing_Tier__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <recordTypes>
+        <fullName>QTY</fullName>
+        <active>true</active>
+        <compactLayoutAssignment>OLI_Compact_View</compactLayoutAssignment>
+        <description>Based on QTY times Unit Price</description>
+        <label>QTY</label>
+        <picklistValues>
+            <picklist>Custom_Trim_Bends__c</picklist>
+            <values>
+                <fullName>0</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>11</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>12</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>6</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>9</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Custom_Trim_Girth__c</picklist>
+            <values>
+                <fullName>10%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>12%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>14%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>16%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>18%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>20%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>28%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>32%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>36%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>4%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>40%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>42%2E75</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>43%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>48%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>48%2E38</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>6%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>8%2E00</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Custom_Trim_Material__c</picklist>
+            <values>
+                <fullName>22GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA BONDERIZED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA COLOR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>26GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>26GA COLOR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>29GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>29GA COLOR</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Flat_or_Striated__c</picklist>
+            <values>
+                <fullName>Flat</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Striated</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Length_Fraction_of_an_Inch__c</picklist>
+            <values>
+                <fullName>0</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>11%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>13%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>15%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>9%2F16</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Order_Line_WO_Status__c</picklist>
+            <values>
+                <fullName>CANCELLED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Not Applicable</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Pending Work Order</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Picked Up Or Delivered</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>RETURNED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Work Order Completed</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Work Order Created</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Select_Different_Pricing_Tier__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <searchLayouts>
+        <customTabListAdditionalFields>Order__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Order_Line_Description__c</customTabListAdditionalFields>
+        <lookupFilterFields>NAME</lookupFilterFields>
+        <lookupFilterFields>valMaterialID__c</lookupFilterFields>
+        <lookupFilterFields>Order_Line_Description__c</lookupFilterFields>
+        <lookupFilterFields>Order_Line_WO_Status__c</lookupFilterFields>
+        <searchFilterFields>ProductID__c</searchFilterFields>
+        <searchFilterFields>Order_Line_Description__c</searchFilterFields>
+        <searchResultsAdditionalFields>ProductID__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Order_Line_Description__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Qty_Ordered__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Sales_Price__c</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>ControlledByParent</sharingModel>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <fullName>Has_the_Order_been_Fully_Invoiced</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+  ISNEW(),
+OR(
+  ISPICKVAL(Order__r.Invoice_Status__c ,&apos;Fully Invoiced&apos;),
+  ISPICKVAL(Order__r.Invoice_Status__c ,&apos;Paid in Full&apos;),
+  ISPICKVAL(Order__r.Invoice_Status__c ,&apos;Partial Invoiced&apos;)
+),
+  $User.Username != &apos;sharon@fontana.metroll.com&apos;,
+  $User.Username != &apos;anand@metroll.com&apos;,
+  $User.Username != &apos;ash@metroll.com&apos;,
+  $User.Username != &apos;diorem@fontana.metroll.com&apos;,
+  $User.Username != &apos;gulsan.mehboob@fontana.metroll.com&apos;,
+  $User.Username != &apos;jason@metroll.com&apos;,
+  $User.Username != &apos;eva.leyva@fontana.metroll.com&apos;,
+  ProductID__c != &apos;01t46000003yyohAAA&apos;,
+  ProductID__c != &apos;01t46000003yyomAAA&apos;,
+  ProductID__c != null
+  
+)</errorConditionFormula>
+        <errorMessage>This Order has been fully invoiced, cannot add new order line items. Create new order for this order line item.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Prevent_Edits_After_Order_Invoicing</fullName>
+        <active>true</active>
+        <description>Sales people should be prevented from changing certain fields after the order has been invoiced.</description>
+        <errorConditionFormula>(ISPICKVAL(Order__r.Invoice_Status__c, &apos;Partial Invoiced&apos;) ||
+ISPICKVAL(Order__r.Invoice_Status__c, &apos;Fully Invoiced&apos;) ||
+ISPICKVAL(Order__r.Invoice_Status__c, &apos;Paid in Full&apos;))
+&amp;&amp;
+($Profile.Name = &apos;Metroll SuperUser&apos; ||
+$Profile.Name = &apos;Metroll Senior Office Manager&apos; ||
+$Profile.Name = &apos;Metroll Office Manager&apos;)
+&amp;&amp;
+NOT(ISCHANGED( Invoiced__c))
+&amp;&amp;
+(ISCHANGED( Sales_Price__c) ||
+ISCHANGED( Num_Qty_of_Pieces__c) ||
+ISCHANGED( Length_Feet__c) ||
+ISCHANGED( Length_Inches__c) ||
+ISCHANGED( Length_Fraction_of_an_Inch__c) ||
+ISCHANGED( Overwrite_Calculated_Quantity__c) ||
+
+/*check the fields inside Calculated_Quote_Quantity__c */
+(
+IF(RecordType.DeveloperName = &quot;LENGTHxQTY&quot; || RecordType.DeveloperName = &quot;CUSTOMTRIM&quot;,
+ISCHANGED(Num_Qty_of_Pieces__c),
+IF(RecordType.DeveloperName = &quot;QTY&quot;,
+ISCHANGED(Qty_Ordered__c),
+false
+)
+)
+
+)
+)</errorConditionFormula>
+        <errorMessage>You cannot edit this field because the Order is being Invoiced.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Prevent_from_Product_from_being_changed</fullName>
+        <active>true</active>
+        <description>A product cannot be changed once ordered. You need to follow procedures to modify an Order.</description>
+        <errorConditionFormula>AND(
+   ISCHANGED( ProductID__c )
+   
+)</errorConditionFormula>
+        <errorDisplayField>ProductID__c</errorDisplayField>
+        <errorMessage>A product cannot be changed once ordered.  You need to follow procedures to modify an Order.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>TotalLengthInInchesChanged</fullName>
+        <active>false</active>
+        <errorConditionFormula>(ISPICKVAL(Order__r.Invoice_Status__c, &apos;Partial Invoiced&apos;) ||
+ISPICKVAL(Order__r.Invoice_Status__c, &apos;Fully Invoiced&apos;) ||
+ISPICKVAL(Order__r.Invoice_Status__c, &apos;Paid in Full&apos;))
+&amp;&amp;
+($Profile.Name = &apos;Metroll SuperUser&apos; ||
+$Profile.Name = &apos;Metroll Senior Office Manager&apos; ||
+$Profile.Name = &apos;Metroll Office Manager&apos;)
+&amp;&amp;
+NOT(ISCHANGED( Invoiced__c))
+&amp;&amp;
+
+ISCHANGED( Total_Length_in_Inches__c)</errorConditionFormula>
+        <errorMessage>Total Length In Inches Changed</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+    <webLinks>
+        <fullName>Create_Clearance_Item</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Create Clearance Item</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Create_Clearance_Item_From_OLI?OLIid={!Order_Line_Item__c.Id}&amp;retURL={!Order_Line_Item__c.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Create_Manual_WO</fullName>
+        <availability>online</availability>
+        <description>Launches flow to create a manual work order</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Create Manual WO</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/OLI_Create_custom_work_order?vOLIid={!Order_Line_Item__c.Id}&amp;retURL={!Order_Line_Item__c.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Edit_Price</fullName>
+        <availability>online</availability>
+        <description>Edit sales price for selected line items</description>
+        <displayType>massActionButton</displayType>
+        <linkType>page</linkType>
+        <masterLabel>Edit Price</masterLabel>
+        <openType>replace</openType>
+        <page>oliEditSalesPrice</page>
+        <protected>false</protected>
+        <requireRowSelection>true</requireRowSelection>
+    </webLinks>
+    <webLinks>
+        <fullName>Edit_Weight</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <linkType>page</linkType>
+        <masterLabel>Edit Weight</masterLabel>
+        <openType>replace</openType>
+        <page>oliEditWeight</page>
+        <protected>false</protected>
+        <requireRowSelection>true</requireRowSelection>
+    </webLinks>
+    <webLinks>
+        <fullName>LARGE_WO</fullName>
+        <availability>online</availability>
+        <description>Used to create a work order based on single item</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>LARGE WO</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Order_Create_Large_Manufacturing_Work_Order?vOLIid={!Order_Line_Item__c.Id}&amp;retURL={!Order_Line_Item__c.OrderId__c}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Mass_Delete</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Mass Delete</masterLabel>
+        <openType>noSidebar</openType>
+        <protected>false</protected>
+        <requireRowSelection>false</requireRowSelection>
+        <url>/apex/MassDeleteOLI?recordId={!Order.Id}&amp;sObjectName=Order_Line_Item__c&amp;lookupField=Order__c&amp;displayField= Order_Line_Description__c&amp;sortField=Sort_Order__c</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Mass_Update_Pricing</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Mass Update Pricing</masterLabel>
+        <openType>sidebar</openType>
+        <protected>false</protected>
+        <requireRowSelection>false</requireRowSelection>
+        <url>/apex/MassUpdatePricingOLI?recordId={!Order.Id}&amp;sObjectName=Order_Line_Item__c&amp;lookupField=Order__c&amp;displayField= Order_Line_Description__c&amp;sortField=Sort_Order__c</url>
+    </webLinks>
+    <webLinks>
+        <fullName>New_OLI</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>New Order Line Item</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <requireRowSelection>true</requireRowSelection>
+        <url>/apex/OrderNewOLIButtonOverride?Id={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>RETURN_PROCESS</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>RETURN PROCESS</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/ORDER_LINE_Create_New_Return_Item?vOLIid={!Order_Line_Item__c.Id}&amp;retURL={!Order_Line_Item__c.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Refresh_Line_Sort_Order</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Refresh Line Sort Order</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <requireRowSelection>true</requireRowSelection>
+        <url>/flow/Order_Refresh_OLI_Sort_Order?IncomingOrderId={!Order.Id}&amp;retURL={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Reset_Invoiced</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <linkType>page</linkType>
+        <masterLabel>Reset Invoiced</masterLabel>
+        <openType>replace</openType>
+        <page>OrderInvoiceReset</page>
+        <protected>false</protected>
+        <requireRowSelection>true</requireRowSelection>
+    </webLinks>
+    <webLinks>
+        <fullName>Return_to_Order</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Return to Order</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/{!Order_Line_Item__c.OrderId__c}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Sort</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Sort</masterLabel>
+        <openType>sidebar</openType>
+        <protected>false</protected>
+        <requireRowSelection>true</requireRowSelection>
+        <url>/apex/Sort?recordId={!Order.Id}&amp;sObjectName=Order_Line_Item__c&amp;lookupField=Order__c&amp;displayField= Order_Line_Description__c&amp;sortField=Sort_Order__c</url>
+    </webLinks>
+</CustomObject>

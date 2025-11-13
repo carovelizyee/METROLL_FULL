@@ -1,0 +1,158 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <lightning-card title="Logistics" icon-name="custom:custom19">
+        <template if:true={isLoading}>
+            <div class="spinner">
+                <lightning-spinner alternative-text="Loading" variant="brand" size="large">
+                </lightning-spinner>
+            </div>
+        </template>
+        <template if:true={isStage0}>
+            <div style="padding: 1%;">
+                <lightning-button label="Generate Trucking This Week & Next 5 Weeks" class="slds-button" onclick={getStarted}>
+                </lightning-button>
+            </div>
+            <div style="padding: 1%;">
+                <lightning-button label="Generate Trucking This Week & Last Week" class="slds-button" onclick={getStartedLastWeek}>
+                </lightning-button>
+            </div>
+            <!--<div style="padding: 1%;">
+                <lightning-button label="Generate Trucking With Date Range" class="slds-button" onclick={getStartedCustom}>
+                </lightning-button>
+            </div>-->
+        </template>
+        <template if:true={isSubStage1}>
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="date" label="Start Date" onchange={handleStartDateChange} required></lightning-input>
+                <lightning-input type="date" label="End Date" onchange={handleEndDateChange} required></lightning-input>
+                <div style="padding: 1%;">
+                    <lightning-button type="submit" label="Submit" onclick={handleDateRange}></lightning-button>
+                </div>
+            </div>
+        </template>
+        <template if:true={isDateRangeError}>
+            <div style="padding: 1%;">
+                This date range is invalid.
+            </div>
+        </template>
+        <template if:true={isStage1or2orSubStage2}>
+            <div style="padding: 3%;" class="table-wrapper">
+                <div class="slds-p-bottom_large">
+                    <lightning-button-group>
+                        <lightning-button label="Accept Truck Groups" onclick={acceptGroupings} class="slds-button"></lightning-button>
+                        <lightning-button label="Group Selected Orders" onclick={groupSelectedOrders} class="slds-button"></lightning-button>
+                        <lightning-button label="Un-Group All Orders" onclick={ungroupOrdersThisWeek} class="slds-button"></lightning-button>
+                        <lightning-button label="Remove Selected Orders" onclick={removeSelections} class="slds-button"></lightning-button>
+                        <lightning-button label="Remove Unselected Orders" onclick={removeNotSelections} class="slds-button"></lightning-button>
+                        <lightning-button label="Cancel" onclick={cancel} class="slds-button"></lightning-button>
+                    </lightning-button-group>
+                </div>
+            </div>
+        </template>
+        <template if:true={isStage1or2}>
+            <div style="padding: 3%;" class="table-wrapper">
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">Truck Shipments - This Week</h2>
+                <lightning-datatable key-field="Id" data={ordersThisWeek} columns={columns} onrowselection={addSelectionOrdersThisWeek} selected-rows={selectionIdsThisWeek}>
+                </lightning-datatable>
+            </div>
+        </template>
+        <template if:true={isStage1}>
+            <template if:true={hasOrdersForWeek1}>
+                <div style="padding: 3%;" class="table-wrapper">
+                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">Truck Shipments - Next Week</h2>
+                    <lightning-datatable key-field="Id" data={orders1WeekAway} columns={columns} onrowselection={addSelectionOrders1WeekAway} selected-rows={selectionIds1WeekAway}>
+                    </lightning-datatable>
+                </div>
+            </template>
+            <template if:true={hasOrdersForWeek2}>
+                <div style="padding: 3%;" class="table-wrapper">
+                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">Truck Shipments - Third Week</h2>
+                    <lightning-datatable key-field="Id" data={orders2WeeksAway} columns={columns} onrowselection={addSelectionOrders2WeeksAway} selected-rows={selectionIds2WeeksAway}>
+                    </lightning-datatable>
+                </div>
+            </template>
+            <template if:true={hasOrdersForWeek3}>
+                <div style="padding: 3%;" class="table-wrapper">
+                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">Truck Shipments - Fourth Week</h2>
+                    <lightning-datatable key-field="Id" data={orders3WeeksAway} columns={columns} onrowselection={addSelectionOrders3WeeksAway} selected-rows={selectionIds3WeeksAway}>
+                    </lightning-datatable>
+                </div>
+            </template>
+            <template if:true={hasOrdersForWeek4}>
+                <div style="padding: 3%;" class="table-wrapper">
+                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">Truck Shipments - Fifth Week</h2>
+                    <lightning-datatable key-field="Id" data={orders4WeeksAway} columns={columns} onrowselection={addSelectionOrders4WeeksAway} selected-rows={selectionIds4WeeksAway}>
+                    </lightning-datatable>
+                </div>
+            </template>
+            <template if:true={hasOrdersForWeek5}>
+                <div style="padding: 3%;" class="table-wrapper">
+                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">Truck Shipments - Sixth Week</h2>
+                    <lightning-datatable key-field="Id" data={orders5WeeksAway} columns={columns} onrowselection={addSelectionOrders5WeeksAway} selected-rows={selectionIds5WeeksAway}>
+                    </lightning-datatable>
+                </div>
+            </template>
+        </template>
+        <template if:true={isStage2}>
+            <div style="padding: 3%;" class="table-wrapper">
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">Truck Shipments - Last Week</h2>
+                <lightning-datatable key-field="Id" data={ordersLastWeek} columns={columns} onrowselection={addSelectionOrdersLastWeek} selected-rows={selectionIdsLastWeek}>
+                </lightning-datatable>
+            </div>
+        </template>
+        <!--<template if:true={isSubStage2}>
+            <div style="padding: 3%;" class="table-wrapper">
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">Truck Shipments - Custom Dates</h2>
+                <lightning-datatable key-field="Id" data={ordersCustomDates} columns={columns} onrowselection={addSelectionOrdersCustomDates} selected-rows={selectionIdsCustomDates}>
+                </lightning-datatable>
+            </div>
+        </template>-->
+        <template if:true={isStage3}>
+            <div style="padding: 3%;" class="table-wrapper">
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">Confirm Truck Shipment Fields</h2>
+                <lightning-record-edit-form if:true={updateShipment} object-api-name="Shipment__c" record-id={updateShipment.Id} onsuccess={nextTruck}>
+                    <lightning-messages ></lightning-messages>
+                    <lightning-button label="Next Truck" class="slds-button" type="submit"></lightning-button>
+                    <lightning-button label="Cancel" onclick={cancel} class="slds-button"></lightning-button>
+                        <lightning-layout >
+                            <lightning-layout-item  size="4" padding="around-small">  
+                                <template if:true={shipmentFields} for:each={shipmentFields} for:item="f">
+                                    <template if:true={f.column0}>
+                                        <lightning-input-field key={f.fieldName} field-name={f.fieldName} required={f.isRequired}> </lightning-input-field>
+                                    </template>
+                                </template>
+                            </lightning-layout-item>
+                            <lightning-layout-item  size="4" padding="around-small">  
+                                <template if:true={shipmentFields} for:each={shipmentFields} for:item="f">
+                                    <template if:true={f.column1}>
+                                        <lightning-input-field key={f.fieldName} field-name={f.fieldName} required={f.isRequired}> </lightning-input-field>
+                                    </template>
+                                </template>
+                            </lightning-layout-item>
+                            <lightning-layout-item  size="4" padding="around-small">  
+                                <template if:true={shipmentFields} for:each={shipmentFields} for:item="f">
+                                    <template if:true={f.column2}>
+                                        <lightning-input-field key={f.fieldName} field-name={f.fieldName} required={f.isRequired}> </lightning-input-field>
+                                    </template>
+                                </template>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                </lightning-record-edit-form>
+                <lightning-datatable
+                        if:true={displayRelatedOrders}
+                        key-field="Id"
+                        columns={columns}
+                        data={displayRelatedOrders}
+                        hide-checkbox-column>
+                </lightning-datatable>
+            </div>
+        </template>
+        <template if:true={isStage4}>
+            <div style="padding: 3%;" class="table-wrapper">
+                <lightning-button label="Done" onclick={done} class="slds-button"></lightning-button>
+                <lightning-datatable key-field="Id" data={completedShipment} columns={shipmentColumns} hide-checkbox-column>
+                </lightning-datatable>
+            </div>
+        </template>
+    </lightning-card>
+</template>

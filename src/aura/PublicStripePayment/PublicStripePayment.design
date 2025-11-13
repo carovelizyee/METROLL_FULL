@@ -1,0 +1,6 @@
+<design:component >
+    <design:attribute name="recordId" label="Invoice Id" />
+    <design:attribute name="paymentMethod" label="Payment Type" />
+    <design:attribute name="payment_intent" label="Payment Intent (confirmation page)" />
+    <design:attribute name="redirect_status" label="Redirect Status (confirmation page)" />
+</design:component>

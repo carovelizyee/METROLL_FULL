@@ -1,0 +1,21 @@
+.slds-modal__header {
+    border-bottom-color: #2D6496 !important;
+}
+
+.body-style {
+    color: black;
+    min-height: 20vh;
+    font-size: 15px;
+    font-weight: 400;
+    padding: 3%;
+}
+
+.accept-button {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.button-color {
+    --slds-c-button-brand-color-background: #2D6496;
+}

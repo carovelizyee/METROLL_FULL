@@ -1,0 +1,2243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>pymt__Compact_Payment_Layout</compactLayoutAssignment>
+    <compactLayouts>
+        <fullName>pymt__Compact_Payment_Layout</fullName>
+        <fields>pymt__Amount__c</fields>
+        <fields>pymt__Currency_ISO_Code__c</fields>
+        <fields>pymt__Contact__c</fields>
+        <fields>pymt__Status__c</fields>
+        <fields>pymt__Date__c</fields>
+        <label>Compact Payment Layout</label>
+    </compactLayouts>
+    <customHelpPage>pymt__Help</customHelpPage>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <deprecated>false</deprecated>
+    <description>Used to keep track of transaction details in Salesforce.  Supports payment management functionality (refunds, voids) through supported online payment gateways.</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ReadWrite</externalSharingModel>
+    <fields>
+        <fullName>ARAccountRefFullName__c</fullName>
+        <description>Used for QB import process</description>
+        <externalId>false</externalId>
+        <formula>&apos;Accounts Receivable&apos;</formula>
+        <label>ARAccountRefFullName</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>AppliedToTxnRetAmount__c</fullName>
+        <externalId>false</externalId>
+        <formula>pymt__Amount__c</formula>
+        <label>AppliedToTxnRetAmount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>AppliedToTxnRetRefNumber__c</fullName>
+        <externalId>false</externalId>
+        <formula>sh_Invoice__r.Name</formula>
+        <label>AppliedToTxnRetRefNumber</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>CustomerRefFullName__c</fullName>
+        <description>QB column for customer account</description>
+        <externalId>false</externalId>
+        <formula>pymt__Account__r.Name</formula>
+        <label>CustomerRefFullName</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Invoice_Mod_Date_after_Payment_Created__c</fullName>
+        <formula>IF( DATEVALUE( sh_Invoice__r.LastModifiedDate )  &gt;   DATEVALUE( CreatedDate ) , True, False)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Invoice Mod Date after Payment Created</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Logo__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE(&apos;/resource/Logo&apos;, &apos;&apos;, 109, 200)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Logo</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Object_Name__c</fullName>
+        <externalId>false</externalId>
+        <formula>&apos;Payment&apos;</formula>
+        <label>Object Name</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Online_Payment_URL__c</fullName>
+        <externalId>false</externalId>
+        <formula>&quot;https://metroll.secure.force.com/pmtx/pymt__SiteCheckout?pid=&quot; +Id</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Online Payment URL</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>PaymentAmount__c</fullName>
+        <externalId>false</externalId>
+        <formula>pymt__Amount__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>PaymentAmount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>PaymentMethodRefFullName__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(pymt__Payment_Type__c)</formula>
+        <label>PaymentMethodRefFullName</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>RefNumber__c</fullName>
+        <description>Displays Reference number to be imported into quickbooks</description>
+        <externalId>false</externalId>
+        <formula>IF( TEXT(pymt__Payment_Type__c) = &apos;Cash&apos;, &apos;Cash&apos;,
+IF( TEXT( pymt__Payment_Type__c ) = &apos;Credit Card&apos;,  pymt__Transaction_Id__c ,
+IF( TEXT( pymt__Payment_Type__c ) = &apos;Check or Money Order&apos;,  pymt__Check_Number__c ,
+IF( TEXT( pymt__Payment_Type__c ) = &apos;ECheck&apos;,  pymt__Transaction_Id__c ,
+IF( TEXT(pymt__Payment_Type__c) = &apos;Electronics Funds Transfer&apos;, &apos;EFT&apos;,
+&quot; &quot;
+)
+)
+)
+)
+)</formula>
+        <label>RefNumber</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Scheduled_Deposit_Date__c</fullName>
+        <description>Used for planning deposits</description>
+        <label>Scheduled Deposit Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>TxnDate__c</fullName>
+        <description>Used for QB reports</description>
+        <formula>pymt__Date__c</formula>
+        <label>TxnDate</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Account__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <deprecated>false</deprecated>
+        <label>Account</label>
+        <referenceTo>Account</referenceTo>
+        <relationshipName>Payments</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Amount__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Total transaction amount (including tax, shipping and fees)</inlineHelpText>
+        <label>Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Auth_Amount__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Amount authorized for this transaction.</inlineHelpText>
+        <label>Authorization Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Auth_Expiration__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Authorization expiration date returned from payment processor.</inlineHelpText>
+        <label>Auth Expiration</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Authorization_Id__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <inlineHelpText>Authorization ID returned from payment processor.</inlineHelpText>
+        <label>Authorization Id</label>
+        <length>255</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Batch_Id__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Settlement Id for this payment and other payments in the same batch.</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Settlement Id for this payment and other payments in the same batch.</inlineHelpText>
+        <label>Batch Id</label>
+        <length>100</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Batch_Processing_Action__c</fullName>
+        <deprecated>false</deprecated>
+        <description>For Scheduled payments.  Type of action to perform when batch processing the scheduled payment.</description>
+        <inlineHelpText>For Scheduled payments.  Type of action to perform when batch processing the scheduled payment.</inlineHelpText>
+        <label>Batch Processing Action</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Process using assigned Payment Method</fullName>
+                    <default>false</default>
+                    <label>Process using assigned Payment Method</label>
+                </value>
+                <value>
+                    <fullName>Send payment request</fullName>
+                    <default>false</default>
+                    <label>Send payment request</label>
+                </value>
+                <value>
+                    <fullName>Capture</fullName>
+                    <default>false</default>
+                    <label>Capture</label>
+                </value>
+                <value>
+                    <fullName>Process using default Payment Method on Contact</fullName>
+                    <default>false</default>
+                    <label>Process using default Payment Method on Contact</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pymt__Batch_Processing_Result__c</fullName>
+        <deprecated>false</deprecated>
+        <description>For Scheduled payments. Displays results after batch processing.</description>
+        <externalId>false</externalId>
+        <inlineHelpText>For Scheduled payments. Displays results after batch processing.</inlineHelpText>
+        <label>Batch Processing Result</label>
+        <length>255</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Billing_City__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Billing City</label>
+        <length>50</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Billing_Company__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Billing Company</label>
+        <length>100</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Billing_Country__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Billing Country</label>
+        <length>50</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Billing_Email__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Billing Email</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Email</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Billing_First_Name__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Billing First Name</label>
+        <length>40</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Billing_Last_Name__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Billing Last Name</label>
+        <length>80</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Billing_Phone__c</fullName>
+        <deprecated>false</deprecated>
+        <label>Billing Phone</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Phone</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Billing_Postal_Code__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Billing Postal Code</label>
+        <length>25</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Billing_State__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Billing State</label>
+        <length>50</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Billing_Street__c</fullName>
+        <deprecated>false</deprecated>
+        <label>Billing Street</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Card_Type__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Credit card type</description>
+        <inlineHelpText>Credit card type</inlineHelpText>
+        <label>Card Type</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Visa</fullName>
+                    <default>false</default>
+                    <label>Visa</label>
+                </value>
+                <value>
+                    <fullName>MasterCard</fullName>
+                    <default>false</default>
+                    <label>MasterCard</label>
+                </value>
+                <value>
+                    <fullName>Amex</fullName>
+                    <default>false</default>
+                    <label>Amex</label>
+                </value>
+                <value>
+                    <fullName>Discover</fullName>
+                    <default>false</default>
+                    <label>Discover</label>
+                </value>
+                <value>
+                    <fullName>Maestro</fullName>
+                    <default>false</default>
+                    <label>Maestro</label>
+                </value>
+                <value>
+                    <fullName>Solo</fullName>
+                    <default>false</default>
+                    <label>Solo</label>
+                </value>
+                <value>
+                    <fullName>Diners Club</fullName>
+                    <default>false</default>
+                    <label>Diners Club</label>
+                </value>
+                <value>
+                    <fullName>JCB</fullName>
+                    <default>false</default>
+                    <label>JCB</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pymt__Category_Split_Expression__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Optional JSON expression used to determine Category Splits for the payment when it is completed.</description>
+        <inlineHelpText>Optional JSON expression used to determine Category Splits for the payment when it is completed.</inlineHelpText>
+        <label>Category Split Expression</label>
+        <length>32768</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>6</visibleLines>
+    </fields>
+    <fields>
+        <fullName>pymt__Category_Split_Name__c</fullName>
+        <deprecated>false</deprecated>
+        <description>This picklist may be edited by the PaymentConnect administrator to add names matching category split settings that have been configured in the PaymentConnect Admin area.</description>
+        <inlineHelpText>The name of the category split expression to use when auto-splitting this payment.  Overrides split settings at the processor connection or application level.</inlineHelpText>
+        <label>Category Split Name</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Don&apos;t Auto-Split</fullName>
+                    <default>false</default>
+                    <label>Don&apos;t Auto-Split</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pymt__Category_Split_Total__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Total amount of category splits for this Payment (excluding uncategorized splits).</description>
+        <inlineHelpText>Total amount of category splits for this Payment (excluding uncategorized splits).</inlineHelpText>
+        <label>Category Split Total</label>
+        <summarizedField>pymt__Category_Split__c.pymt__Amount__c</summarizedField>
+        <summaryFilterItems>
+            <field>pymt__Category_Split__c.pymt__Assigned_To_Category__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </summaryFilterItems>
+        <summaryForeignKey>pymt__Category_Split__c.pymt__Payment__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Category_Splits__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Total number of Category Splits for this Payment.</description>
+        <inlineHelpText>Total number of Category Splits for this Payment.</inlineHelpText>
+        <label>Category Splits</label>
+        <summaryForeignKey>pymt__Category_Split__c.pymt__Payment__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackTrending>false</trackTrending>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Check_Number__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Check Number</label>
+        <length>12</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Connection_Error__c</fullName>
+        <defaultValue>false</defaultValue>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Set whenever a connection error occurs between Salesforce and the payment processor.  Check the payment log for details when this flag is set.</inlineHelpText>
+        <label>Connection Error</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Contact__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <deprecated>false</deprecated>
+        <label>Contact</label>
+        <referenceTo>Contact</referenceTo>
+        <relationshipName>Payments</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Currency_ISO_Code__c</fullName>
+        <deprecated>false</deprecated>
+        <label>Currency ISO Code</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>AUD</fullName>
+                    <default>false</default>
+                    <label>AUD</label>
+                </value>
+                <value>
+                    <fullName>CAD</fullName>
+                    <default>false</default>
+                    <label>CAD</label>
+                </value>
+                <value>
+                    <fullName>CHF</fullName>
+                    <default>false</default>
+                    <label>CHF</label>
+                </value>
+                <value>
+                    <fullName>CZK</fullName>
+                    <default>false</default>
+                    <label>CZK</label>
+                </value>
+                <value>
+                    <fullName>DKK</fullName>
+                    <default>false</default>
+                    <label>DKK</label>
+                </value>
+                <value>
+                    <fullName>EUR</fullName>
+                    <default>false</default>
+                    <label>EUR</label>
+                </value>
+                <value>
+                    <fullName>GBP</fullName>
+                    <default>false</default>
+                    <label>GBP</label>
+                </value>
+                <value>
+                    <fullName>HKD</fullName>
+                    <default>false</default>
+                    <label>HKD</label>
+                </value>
+                <value>
+                    <fullName>HUF</fullName>
+                    <default>false</default>
+                    <label>HUF</label>
+                </value>
+                <value>
+                    <fullName>ILS</fullName>
+                    <default>false</default>
+                    <label>ILS</label>
+                </value>
+                <value>
+                    <fullName>JPY</fullName>
+                    <default>false</default>
+                    <label>JPY</label>
+                </value>
+                <value>
+                    <fullName>MXN</fullName>
+                    <default>false</default>
+                    <label>MXN</label>
+                </value>
+                <value>
+                    <fullName>NOK</fullName>
+                    <default>false</default>
+                    <label>NOK</label>
+                </value>
+                <value>
+                    <fullName>NZD</fullName>
+                    <default>false</default>
+                    <label>NZD</label>
+                </value>
+                <value>
+                    <fullName>PLN</fullName>
+                    <default>false</default>
+                    <label>PLN</label>
+                </value>
+                <value>
+                    <fullName>SEK</fullName>
+                    <default>false</default>
+                    <label>SEK</label>
+                </value>
+                <value>
+                    <fullName>SGD</fullName>
+                    <default>false</default>
+                    <label>SGD</label>
+                </value>
+                <value>
+                    <fullName>USD</fullName>
+                    <default>false</default>
+                    <label>USD</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pymt__Date__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Actual date of payment.</inlineHelpText>
+        <label>Payment Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Discount__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>cart item total - discount + tax + shipping = transaction amount</inlineHelpText>
+        <label>Discount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>pymt__IP_Address__c</fullName>
+        <deprecated>false</deprecated>
+        <description>IP Address from which payment originated.</description>
+        <externalId>false</externalId>
+        <inlineHelpText>IP Address from which payment originated.</inlineHelpText>
+        <label>IP Address</label>
+        <length>100</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Invoice_Number__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Invoice Number</label>
+        <length>255</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Is_Scheduled__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Checked when the payment has been scheduled for batch processing or customer payment.</description>
+        <formula>(AND(NOT(ISNULL(pymt__Scheduled_Payment_Date__c)), NOT(OR(ISPICKVAL(pymt__Status__c,&apos;Completed&apos;),ISPICKVAL(pymt__Status__c,&apos;Voided&apos;), 
+ISPICKVAL(pymt__Status__c,&apos;Reversed&apos;)))))</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Checked when the payment has been scheduled for batch processing or customer payment.</inlineHelpText>
+        <label>Is Scheduled</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Is_Test_Transaction__c</fullName>
+        <defaultValue>false</defaultValue>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Checked if this is a test transaction.</inlineHelpText>
+        <label>Test Transaction</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Key__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Payment access key.  Used to limit public access to payment details in Sites.</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Payment access key.  Used to limit public access to payment details in Sites.</inlineHelpText>
+        <label>Key</label>
+        <length>255</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Last_4_Digits__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <inlineHelpText>Last 4 digits of credit card.</inlineHelpText>
+        <label>Last 4 Digits</label>
+        <length>4</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Last_Batch_Processing_Attempt__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Date batch script last attempt to process this payment.</description>
+        <inlineHelpText>Date batch script last attempt to process this payment.</inlineHelpText>
+        <label>Last Batch Processing Attempt</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Last_Response_Status__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Used to keep track of last response status value.  Allows PaymentConnect to filter out redundant notifications.</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Used to keep track of last response status value.  Allows PaymentConnect to filter out redundant notifications.</inlineHelpText>
+        <label>Last Response Status</label>
+        <length>20</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Latitude__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Latitude</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>6</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Log__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Transaction results returned from payment processor and other related information.</inlineHelpText>
+        <label>Log</label>
+        <length>32000</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>10</visibleLines>
+    </fields>
+    <fields>
+        <fullName>pymt__Longitude__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Longitude</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>6</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Map__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <formula>IMAGE(IF (OR(ISNULL(pymt__Latitude__c),ISNULL(pymt__Longitude__c), pymt__Latitude__c ==0, pymt__Longitude__c == 0),&quot;/s.gif&quot;,&quot;https://maps.googleapis.com/maps/api/staticmap?markers=color:blue|label:P|&quot;&amp;TEXT(pymt__Latitude__c)&amp;&apos;,&apos;&amp;TEXT(pymt__Longitude__c)+&quot;&amp;zoom=13&amp;size=700x200&amp;maptype=roadmap&amp;sensor=false&amp;key=AIzaSyCgIRGM9TXca_nzilQb9QY0F1zJzGcR3Lw&quot;),&quot;Transaction Location&quot;)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Map</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Memo__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Details about the transaction.</inlineHelpText>
+        <label>Memo</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Merchant_Custom_Data__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Custom fields and values passed in with the new payment notification through the PaymentConnect relay handlers.</inlineHelpText>
+        <label>Merchant Custom Data</label>
+        <length>32000</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>pymt__OnPaymentCompleted_Trigger__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Custom action(s) to perform when payment is completed.  Tags must be separated with semi-colons.  Recommended format is alphanumeric, with no spaces or special characters.  E.g. InitiateDropShip;NotifyAccounting;EmailReceipt</inlineHelpText>
+        <label>On Payment Completed</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>MultiselectPicklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>EmailReceipt</fullName>
+                    <default>false</default>
+                    <label>EmailReceipt</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+        <visibleLines>5</visibleLines>
+    </fields>
+    <fields>
+        <fullName>pymt__Opportunity__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <deprecated>false</deprecated>
+        <description>The opportunity record this payment is related to.</description>
+        <label>Opportunity</label>
+        <referenceTo>Opportunity</referenceTo>
+        <relationshipLabel>Payments</relationshipLabel>
+        <relationshipName>Payments</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>pymt__PO_Number__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>PO Number</label>
+        <length>255</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Parent_Transaction__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <deprecated>false</deprecated>
+        <inlineHelpText>This look-up field is set for credit card captures and other transactions that have a &apos;parent&apos; transaction or payment record.</inlineHelpText>
+        <label>Parent Transaction</label>
+        <referenceTo>pymt__PaymentX__c</referenceTo>
+        <relationshipLabel>Related Payments</relationshipLabel>
+        <relationshipName>Related_Payments</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Payment_Method__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <deprecated>false</deprecated>
+        <description>Stored Payment Method used to process the transaction.</description>
+        <inlineHelpText>Stored Payment Method used to process the transaction.</inlineHelpText>
+        <label>Payment Method</label>
+        <lookupFilter>
+            <active>true</active>
+            <filterItems>
+                <field>pymt__Payment_Method__c.pymt__Contact__c</field>
+                <operation>equals</operation>
+                <valueField>$Source.pymt__Contact__c</valueField>
+            </filterItems>
+            <isOptional>true</isOptional>
+        </lookupFilter>
+        <referenceTo>pymt__Payment_Method__c</referenceTo>
+        <relationshipLabel>Payments</relationshipLabel>
+        <relationshipName>Payments</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Payment_Processor__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>The payment processor or merchant account used to process this payment.  This field is set automatically when external payments are received and recorded, and when payments are processed using the Payment Terminal.</inlineHelpText>
+        <label>Payment Processor</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Authorize.Net</fullName>
+                    <default>false</default>
+                    <label>Authorize.Net</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pymt__Payment_Profile__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <deprecated>false</deprecated>
+        <inlineHelpText>For subscription and recurring payments, this field should reference the subscription payment profile.</inlineHelpText>
+        <label>Recurring Payment Profile</label>
+        <referenceTo>pymt__Payment_Profile__c</referenceTo>
+        <relationshipLabel>Payments</relationshipLabel>
+        <relationshipName>Payments</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Payment_Request_Date__c</fullName>
+        <deprecated>false</deprecated>
+        <description>The date scheduled payment requests should be sent out.  N days before the Scheduled Payment Date, where  N = Processing Action Lead Time, or the record creation date (whichever is later).</description>
+        <formula>IF( ISNULL( pymt__Scheduled_Payment_Date__c ) , NULL, IF( DATEVALUE(CreatedDate) &gt;pymt__Scheduled_Payment_Date__c -  NULLVALUE( pymt__Processing_Action_Lead_Time__c  ,0), DATEVALUE(CreatedDate), pymt__Scheduled_Payment_Date__c -  NULLVALUE( pymt__Processing_Action_Lead_Time__c  ,0)))</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>The date scheduled payment requests should be sent out.  N days before the Scheduled Payment Date, where  N = Processing Action Lead Time, or the record creation date (whichever is later).</inlineHelpText>
+        <label>Payment Request Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Payment_Type__c</fullName>
+        <deprecated>false</deprecated>
+        <label>Payment Type</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Check or Money Order</fullName>
+                    <default>true</default>
+                    <label>Check or Money Order</label>
+                </value>
+                <value>
+                    <fullName>Cash</fullName>
+                    <default>false</default>
+                    <label>Cash</label>
+                </value>
+                <value>
+                    <fullName>Credit Card</fullName>
+                    <default>false</default>
+                    <label>Credit Card</label>
+                </value>
+                <value>
+                    <fullName>ECheck</fullName>
+                    <default>false</default>
+                    <label>ECheck</label>
+                </value>
+                <value>
+                    <fullName>Electronic Funds Transfer</fullName>
+                    <default>false</default>
+                    <label>Electronic Funds Transfer</label>
+                </value>
+                <value>
+                    <fullName>Metroll Credit Memo</fullName>
+                    <default>false</default>
+                    <label>Metroll Credit Memo</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pymt__Processing_Action_Lead_Time__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Number of days before the scheduled payment date that the batch processing action (e.g. Send payment request) is to be processed.</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Number of days before the scheduled payment date that the batch processing action (e.g. Send payment request) is to be processed.</inlineHelpText>
+        <label>Processing Action Lead Time</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Processing_Attempts__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Number of times the batch processing script has attempted to process this payment.</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Number of times the batch processing script has attempted to process this payment.</inlineHelpText>
+        <label>Processing Attempts</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Processor_Connection__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <deprecated>false</deprecated>
+        <label>Processor Connection</label>
+        <referenceTo>pymt__Processor_Connection__c</referenceTo>
+        <relationshipLabel>Payments</relationshipLabel>
+        <relationshipName>Payments</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Reference_Id__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Used to match API responses and notifications with this payment record.</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Used to match API responses and notifications with this payment record.</inlineHelpText>
+        <label>Reference Id</label>
+        <length>255</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Reschedule__c</fullName>
+        <defaultValue>false</defaultValue>
+        <deprecated>false</deprecated>
+        <description>Setup the next scheduled native subscription payment when this payment is completed.</description>
+        <inlineHelpText>Setup the next scheduled native subscription payment when this payment is completed.</inlineHelpText>
+        <label>Reschedule</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Scheduled_Payment_Date__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Scheduled Payment Date is the date on which payment is expected to be paid, and may be used to trigger payment reminders using workflow rules.</inlineHelpText>
+        <label>Scheduled Payment Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Scheduled_Payment_Number__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <inlineHelpText>Sequence number assigned to scheduled payment</inlineHelpText>
+        <label>Scheduled Payment Number</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Settlement_Id__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Settlement Id</label>
+        <length>100</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Ship_To_City__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Ship To City</label>
+        <length>50</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Ship_To_Company__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Ship To Company</label>
+        <length>100</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Ship_To_Country__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Ship To Country</label>
+        <length>50</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Ship_To_First_Name__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Ship To First Name</label>
+        <length>40</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Ship_To_Last_Name__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Ship To Last Name</label>
+        <length>80</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Ship_To_Name__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Ship To Name</label>
+        <length>100</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Ship_To_Phone__c</fullName>
+        <deprecated>false</deprecated>
+        <label>Ship To Phone</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Phone</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Ship_To_Postal_Code__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Ship To Postal Code</label>
+        <length>25</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Ship_To_State__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <label>Ship To State</label>
+        <length>50</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Ship_To_Street__c</fullName>
+        <deprecated>false</deprecated>
+        <label>Ship To Street</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Shipping_Calc_Result__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Result of last triggered shipping calculation attempt. [Success|Error]|[Error Code]|[Message]</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Result of last triggered shipping calculation attempt. [Success|Error]|[Error Code]|[Message]</inlineHelpText>
+        <label>Shipping Calc Result</label>
+        <length>255</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Shipping_Method__c</fullName>
+        <deprecated>false</deprecated>
+        <label>Shipping Method</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Canada Post</fullName>
+                    <default>false</default>
+                    <label>Canada Post</label>
+                </value>
+                <value>
+                    <fullName>DHL Global</fullName>
+                    <default>false</default>
+                    <label>DHL Global</label>
+                </value>
+                <value>
+                    <fullName>DHL US</fullName>
+                    <default>false</default>
+                    <label>DHL US</label>
+                </value>
+                <value>
+                    <fullName>FedEx</fullName>
+                    <default>false</default>
+                    <label>FedEx</label>
+                </value>
+                <value>
+                    <fullName>ICC World</fullName>
+                    <default>false</default>
+                    <label>ICC World</label>
+                </value>
+                <value>
+                    <fullName>LaserShip</fullName>
+                    <default>false</default>
+                    <label>LaserShip</label>
+                </value>
+                <value>
+                    <fullName>OnTrac</fullName>
+                    <default>false</default>
+                    <label>OnTrac</label>
+                </value>
+                <value>
+                    <fullName>Standard Shipping</fullName>
+                    <default>false</default>
+                    <label>Standard Shipping</label>
+                </value>
+                <value>
+                    <fullName>UPS</fullName>
+                    <default>false</default>
+                    <label>UPS</label>
+                </value>
+                <value>
+                    <fullName>USPS</fullName>
+                    <default>false</default>
+                    <label>USPS</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pymt__Shipping__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <inlineHelpText>Shipping total for transaction.</inlineHelpText>
+        <label>Shipping</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Status__c</fullName>
+        <deprecated>false</deprecated>
+        <label>Status</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Scheduled</fullName>
+                    <default>false</default>
+                    <label>Scheduled</label>
+                </value>
+                <value>
+                    <fullName>Pending</fullName>
+                    <default>false</default>
+                    <label>Pending</label>
+                </value>
+                <value>
+                    <fullName>Authorized</fullName>
+                    <default>false</default>
+                    <label>Authorized</label>
+                </value>
+                <value>
+                    <fullName>Declined</fullName>
+                    <default>false</default>
+                    <label>Declined</label>
+                </value>
+                <value>
+                    <fullName>Error</fullName>
+                    <default>false</default>
+                    <label>Error</label>
+                </value>
+                <value>
+                    <fullName>Expired</fullName>
+                    <default>false</default>
+                    <label>Expired</label>
+                </value>
+                <value>
+                    <fullName>Reversed</fullName>
+                    <default>false</default>
+                    <label>Reversed</label>
+                </value>
+                <value>
+                    <fullName>Voided</fullName>
+                    <default>false</default>
+                    <label>Voided</label>
+                </value>
+                <value>
+                    <fullName>Cancelled</fullName>
+                    <default>false</default>
+                    <label>Cancelled</label>
+                </value>
+                <value>
+                    <fullName>Completed</fullName>
+                    <default>false</default>
+                    <label>Completed</label>
+                </value>
+                <value>
+                    <fullName>Partial Paid</fullName>
+                    <default>false</default>
+                    <label>Partial Paid</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pymt__Subscription_Id__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <inlineHelpText>For recurring or subscription payments, this is the recurring payment profile Id.</inlineHelpText>
+        <label>Subscription Id</label>
+        <length>50</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Tax_Calc_Result__c</fullName>
+        <deprecated>false</deprecated>
+        <description>Result of last triggered tax calculation attempt. [Success|Error]|[Error Code]|[Message]</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Result of last triggered tax calculation attempt. [Success|Error]|[Error Code]|[Message]</inlineHelpText>
+        <label>Tax Calc Result</label>
+        <length>255</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Tax_Method__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Used with the Trigger Tax Calc checkbox to determine which custom tax calculations to use.</inlineHelpText>
+        <label>Tax Method</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>State/Province Lookup</fullName>
+                    <default>false</default>
+                    <label>State/Province Lookup</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pymt__Tax__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Tax amount on transaction.</inlineHelpText>
+        <label>Tax</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Transaction_Fee__c</fullName>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Payment processor transaction fee.</inlineHelpText>
+        <label>Transaction Fee</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Transaction_Id__c</fullName>
+        <deprecated>false</deprecated>
+        <externalId>false</externalId>
+        <inlineHelpText>Transaction Id returned from payment processor.</inlineHelpText>
+        <label>Transaction Id</label>
+        <length>255</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>pymt__Transaction_Type__c</fullName>
+        <deprecated>false</deprecated>
+        <label>Transaction Type</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Payment</fullName>
+                    <default>true</default>
+                    <label>Payment</label>
+                </value>
+                <value>
+                    <fullName>Refund</fullName>
+                    <default>false</default>
+                    <label>Refund</label>
+                </value>
+                <value>
+                    <fullName>Authorization</fullName>
+                    <default>false</default>
+                    <label>Authorization</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pymt__Trigger_Payment_Request__c</fullName>
+        <defaultValue>false</defaultValue>
+        <deprecated>false</deprecated>
+        <description>Used to trigger workflow rules configured to send a payment request email.</description>
+        <inlineHelpText>Used to trigger workflow rules configured to send a payment request email.</inlineHelpText>
+        <label>Trigger Payment Request</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Trigger_Shipping_Calc__c</fullName>
+        <defaultValue>false</defaultValue>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Used to trigger custom shipping calculations for payments with Shopping Cart Items.</inlineHelpText>
+        <label>Trigger Shipping Calc</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>pymt__Trigger_Tax_Calc__c</fullName>
+        <defaultValue>false</defaultValue>
+        <deprecated>false</deprecated>
+        <inlineHelpText>Used to trigger custom tax calculations for payments with Shopping Cart Items.</inlineHelpText>
+        <label>Trigger Tax Calc</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>quot__Case__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <deprecated>false</deprecated>
+        <label>Case</label>
+        <referenceTo>Case</referenceTo>
+        <relationshipLabel>Payments</relationshipLabel>
+        <relationshipName>Payments</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>sh_Invoice__c</fullName>
+        <deleteConstraint>Restrict</deleteConstraint>
+        <description>Relationship between Metroll Invoice and Linvio Payment</description>
+        <label>Invoice</label>
+        <referenceTo>Invoice__c</referenceTo>
+        <relationshipLabel>Payments</relationshipLabel>
+        <relationshipName>Payments</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <label>Payment</label>
+    <listViews>
+        <fullName>Pending_Deposits_Cash_Only</fullName>
+        <columns>NAME</columns>
+        <columns>pymt__Invoice_Number__c</columns>
+        <columns>CustomerRefFullName__c</columns>
+        <columns>pymt__Amount__c</columns>
+        <columns>pymt__Scheduled_Payment_Date__c</columns>
+        <columns>pymt__Date__c</columns>
+        <columns>pymt__Payment_Type__c</columns>
+        <columns>pymt__Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>pymt__Payment_Type__c</field>
+            <operation>equals</operation>
+            <value>Cash</value>
+        </filters>
+        <filters>
+            <field>pymt__Scheduled_Payment_Date__c</field>
+            <operation>equals</operation>
+        </filters>
+        <label>Pending Deposits - Cash Only</label>
+        <sharedTo>
+            <role>Accountant</role>
+            <role>Office_Staff</role>
+            <role>Supervisor</role>
+        </sharedTo>
+    </listViews>
+    <listViews>
+        <fullName>Pending_Deposits_Checks_Only</fullName>
+        <columns>NAME</columns>
+        <columns>CustomerRefFullName__c</columns>
+        <columns>pymt__Invoice_Number__c</columns>
+        <columns>pymt__Check_Number__c</columns>
+        <columns>pymt__Amount__c</columns>
+        <columns>pymt__Scheduled_Payment_Date__c</columns>
+        <columns>pymt__Date__c</columns>
+        <columns>pymt__Payment_Type__c</columns>
+        <columns>pymt__Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>pymt__Payment_Type__c</field>
+            <operation>contains</operation>
+            <value>Check or Money Order</value>
+        </filters>
+        <filters>
+            <field>pymt__Scheduled_Payment_Date__c</field>
+            <operation>equals</operation>
+        </filters>
+        <label>Pending Deposits - Check Only</label>
+        <sharedTo>
+            <role>Accountant</role>
+            <role>Office_Staff</role>
+            <role>Supervisor</role>
+        </sharedTo>
+    </listViews>
+    <listViews>
+        <fullName>Pending_Deposits_Credit_Card</fullName>
+        <columns>pymt__Date__c</columns>
+        <columns>pymt__Invoice_Number__c</columns>
+        <columns>CustomerRefFullName__c</columns>
+        <columns>pymt__Amount__c</columns>
+        <columns>NAME</columns>
+        <columns>pymt__Scheduled_Payment_Date__c</columns>
+        <columns>pymt__Check_Number__c</columns>
+        <columns>pymt__Payment_Type__c</columns>
+        <columns>pymt__Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>pymt__Payment_Type__c</field>
+            <operation>contains</operation>
+            <value>credit</value>
+        </filters>
+        <filters>
+            <field>pymt__Scheduled_Payment_Date__c</field>
+            <operation>equals</operation>
+        </filters>
+        <label>Pending Deposits - Credit Card</label>
+        <sharedTo>
+            <role>Office_Staff</role>
+            <role>Supervisor</role>
+        </sharedTo>
+    </listViews>
+    <listViews>
+        <fullName>pymt__All</fullName>
+        <columns>NAME</columns>
+        <columns>CustomerRefFullName__c</columns>
+        <columns>pymt__Amount__c</columns>
+        <columns>pymt__Transaction_Id__c</columns>
+        <columns>pymt__Scheduled_Payment_Date__c</columns>
+        <columns>pymt__Date__c</columns>
+        <columns>pymt__Contact__c</columns>
+        <columns>pymt__Payment_Type__c</columns>
+        <columns>pymt__Payment_Processor__c</columns>
+        <columns>pymt__Status__c</columns>
+        <columns>pymt__Latitude__c</columns>
+        <columns>pymt__Longitude__c</columns>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <listViews>
+        <fullName>pymt__Authorizations</fullName>
+        <columns>NAME</columns>
+        <columns>pymt__Date__c</columns>
+        <columns>pymt__Auth_Amount__c</columns>
+        <columns>pymt__Amount__c</columns>
+        <columns>pymt__Currency_ISO_Code__c</columns>
+        <columns>pymt__Contact__c</columns>
+        <columns>pymt__Account__c</columns>
+        <columns>pymt__Status__c</columns>
+        <columns>pymt__Authorization_Id__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>pymt__Transaction_Type__c</field>
+            <operation>equals</operation>
+            <value>Authorization</value>
+        </filters>
+        <label>Authorizations</label>
+        <language>en_US</language>
+    </listViews>
+    <listViews>
+        <fullName>pymt__Completed_Refunds_Credits</fullName>
+        <columns>NAME</columns>
+        <columns>pymt__Date__c</columns>
+        <columns>pymt__Amount__c</columns>
+        <columns>pymt__Currency_ISO_Code__c</columns>
+        <columns>pymt__Contact__c</columns>
+        <columns>pymt__Account__c</columns>
+        <columns>pymt__Processor_Connection__c</columns>
+        <columns>pymt__Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>pymt__Status__c</field>
+            <operation>equals</operation>
+            <value>Completed</value>
+        </filters>
+        <filters>
+            <field>pymt__Amount__c</field>
+            <operation>lessThan</operation>
+            <value>0</value>
+        </filters>
+        <label>Completed Refunds/Credits</label>
+        <language>en_US</language>
+    </listViews>
+    <listViews>
+        <fullName>pymt__Completed_in_last_120_days</fullName>
+        <booleanFilter>1 AND (2 OR 3)</booleanFilter>
+        <columns>pymt__Date__c</columns>
+        <columns>pymt__Contact__c</columns>
+        <columns>NAME</columns>
+        <columns>pymt__Amount__c</columns>
+        <columns>pymt__Currency_ISO_Code__c</columns>
+        <columns>pymt__Status__c</columns>
+        <columns>pymt__Transaction_Id__c</columns>
+        <columns>pymt__Processor_Connection__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>pymt__Status__c</field>
+            <operation>equals</operation>
+            <value>Completed,Authorized</value>
+        </filters>
+        <filters>
+            <field>pymt__Date__c</field>
+            <operation>equals</operation>
+            <value>LAST_N_DAYS:120</value>
+        </filters>
+        <filters>
+            <field>pymt__Date__c</field>
+            <operation>equals</operation>
+            <value>TODAY</value>
+        </filters>
+        <label>Completed in last 120 days</label>
+        <language>en_US</language>
+    </listViews>
+    <listViews>
+        <fullName>pymt__Geolocated_Payments</fullName>
+        <columns>NAME</columns>
+        <columns>pymt__Date__c</columns>
+        <columns>pymt__Amount__c</columns>
+        <columns>pymt__Latitude__c</columns>
+        <columns>pymt__Longitude__c</columns>
+        <columns>pymt__Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>pymt__Latitude__c</field>
+            <operation>notEqual</operation>
+        </filters>
+        <filters>
+            <field>pymt__Longitude__c</field>
+            <operation>notEqual</operation>
+        </filters>
+        <label>Geolocated Payments</label>
+        <language>en_US</language>
+    </listViews>
+    <listViews>
+        <fullName>pymt__Pending_ACH_Payments</fullName>
+        <columns>pymt__Date__c</columns>
+        <columns>pymt__Scheduled_Payment_Date__c</columns>
+        <columns>NAME</columns>
+        <columns>pymt__Amount__c</columns>
+        <columns>pymt__Currency_ISO_Code__c</columns>
+        <columns>pymt__Status__c</columns>
+        <columns>pymt__Contact__c</columns>
+        <columns>pymt__Processor_Connection__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>pymt__Status__c</field>
+            <operation>equals</operation>
+            <value>Pending</value>
+        </filters>
+        <filters>
+            <field>pymt__Payment_Processor__c</field>
+            <operation>equals</operation>
+            <value>ACHWorks</value>
+        </filters>
+        <label>Pending ACH Payments</label>
+        <language>en_US</language>
+    </listViews>
+    <listViews>
+        <fullName>pymt__Scheduled_Payments</fullName>
+        <columns>NAME</columns>
+        <columns>pymt__Scheduled_Payment_Date__c</columns>
+        <columns>pymt__Amount__c</columns>
+        <columns>pymt__Currency_ISO_Code__c</columns>
+        <columns>pymt__Transaction_Type__c</columns>
+        <columns>pymt__Contact__c</columns>
+        <columns>pymt__Account__c</columns>
+        <columns>pymt__Payment_Method__c</columns>
+        <columns>pymt__Payment_Profile__c</columns>
+        <columns>pymt__Status__c</columns>
+        <columns>pymt__Scheduled_Payment_Number__c</columns>
+        <columns>pymt__Batch_Processing_Action__c</columns>
+        <columns>pymt__Batch_Processing_Result__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>pymt__Is_Scheduled__c</field>
+            <operation>equals</operation>
+            <value>1</value>
+        </filters>
+        <filters>
+            <field>pymt__Scheduled_Payment_Date__c</field>
+            <operation>notEqual</operation>
+        </filters>
+        <label>Scheduled Payments</label>
+        <language>en_US</language>
+    </listViews>
+    <listViews>
+        <fullName>pymt__Today_s_Payments</fullName>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <columns>Scheduled_Deposit_Date__c</columns>
+        <columns>NAME</columns>
+        <columns>pymt__Date__c</columns>
+        <columns>pymt__Amount__c</columns>
+        <columns>pymt__Currency_ISO_Code__c</columns>
+        <columns>pymt__Contact__c</columns>
+        <columns>pymt__Account__c</columns>
+        <columns>pymt__Transaction_Id__c</columns>
+        <columns>pymt__Transaction_Type__c</columns>
+        <columns>pymt__Status__c</columns>
+        <columns>pymt__Payment_Type__c</columns>
+        <columns>pymt__Payment_Processor__c</columns>
+        <columns>pymt__Processor_Connection__c</columns>
+        <columns>pymt__Is_Scheduled__c</columns>
+        <columns>pymt__Scheduled_Payment_Date__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>pymt__Date__c</field>
+            <operation>equals</operation>
+            <value>TODAY</value>
+        </filters>
+        <filters>
+            <field>pymt__Scheduled_Payment_Date__c</field>
+            <operation>equals</operation>
+            <value>TODAY</value>
+        </filters>
+        <label>Today&apos;s Payments</label>
+    </listViews>
+    <listViews>
+        <fullName>pymt__Upcoming_Scheduled_Payments</fullName>
+        <columns>NAME</columns>
+        <columns>pymt__Scheduled_Payment_Date__c</columns>
+        <columns>pymt__Amount__c</columns>
+        <columns>pymt__Currency_ISO_Code__c</columns>
+        <columns>pymt__Contact__c</columns>
+        <columns>pymt__Account__c</columns>
+        <columns>pymt__Transaction_Type__c</columns>
+        <columns>pymt__Status__c</columns>
+        <columns>pymt__Processor_Connection__c</columns>
+        <columns>pymt__Batch_Processing_Action__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>pymt__Is_Scheduled__c</field>
+            <operation>equals</operation>
+            <value>1</value>
+        </filters>
+        <filters>
+            <field>pymt__Scheduled_Payment_Date__c</field>
+            <operation>equals</operation>
+            <value>NEXT_N_DAYS:30</value>
+        </filters>
+        <label>Upcoming Scheduled Payments</label>
+        <language>en_US</language>
+    </listViews>
+    <nameField>
+        <label>Payment Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Payments</pluralLabel>
+    <searchLayouts>
+        <customTabListAdditionalFields>pymt__Scheduled_Payment_Date__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>pymt__Date__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>pymt__Amount__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>pymt__Transaction_Id__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>pymt__Transaction_Type__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>pymt__Payment_Processor__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>pymt__Status__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>pymt__Contact__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>pymt__Opportunity__c</customTabListAdditionalFields>
+        <excludedStandardButtons>Accept</excludedStandardButtons>
+        <lookupPhoneDialogsAdditionalFields>pymt__Date__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>pymt__Amount__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>pymt__Contact__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>pymt__Transaction_Type__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>pymt__Status__c</lookupPhoneDialogsAdditionalFields>
+        <searchResultsAdditionalFields>pymt__Date__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>pymt__Invoice_Number__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>pymt__Account__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>pymt__Amount__c</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>ReadWrite</sharingModel>
+    <validationRules>
+        <fullName>Contacts_Account_matches_Account_on_Pay</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND( ISCHANGED(pymt__Contact__c) ,
+NOT(ISNULL( pymt__Account__c ) ),
+ pymt__Contact__r.AccountId !=   pymt__Account__r.Id 
+)</errorConditionFormula>
+        <errorMessage>The Contact&apos;s Account does not match the Account on the payment, they must match.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>pymt__Invalid_Batch_Processing_Action</fullName>
+        <active>false</active>
+        <description>Prevents selection of invalid batch processing actions</description>
+        <errorConditionFormula>ISPICKVAL( pymt__Batch_Processing_Action__c ,&apos;Process using default Payment Method on Contact&apos;)</errorConditionFormula>
+        <errorDisplayField>pymt__Batch_Processing_Action__c</errorDisplayField>
+        <errorMessage>The selected batch processing action is not supported in this version of PaymentConnect.</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+    <webLinks>
+        <fullName>Email_Metroll_Payment_Receipt</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <linkType>javascript</linkType>
+        <masterLabel>Email Metroll Payment Receipt</masterLabel>
+        <openType>onClickJavaScript</openType>
+        <protected>false</protected>
+        <url>{!REQUIRESCRIPT(&quot;/soap/ajax/24.0/connection.js&quot;)}
+
+var emailTemplateDeveloperName = &quot;Metroll_Payment_Receipt&quot;; // This template name can be changed to any custom template you choose. Be sure to build your custom template around the pymt__PaymentX__c object.
+
+var query = &quot;Select id from EmailTemplate where isActive = true and DeveloperName = &apos;&quot;+emailTemplateDeveloperName+&quot;&apos; &quot;;
+var result = sforce.connection.query(query);
+var templates = result.getArray(&quot;records&quot;);
+
+if (templates.length == 0) {
+alert(&quot;Sorry, could not find an active email template named \&quot;&quot;+emailTemplateDeveloperName+&quot;\&quot;. Please contact your Salesforce administrator for help in setting up this template.&quot;);
+
+} else if (&quot;{!pymt__PaymentX__c.pymt__Status__c}&quot; !== &quot;Completed&quot; &amp;&amp;
+&quot;{!pymt__PaymentX__c.pymt__Status__c}&quot; !== &quot;Charged&quot; ) {
+alert(&quot;This payment has not been processed. &quot;);
+
+} else {
+var templateId = templates[0].Id;
+window.location = &quot;/_ui/core/email/author/EmailAuthor?p3_lkid={!pymt__PaymentX__c.Id}&amp;p2_lkid={!pymt__PaymentX__c.pymt__ContactId__c}&amp;template_id=&quot;+templateId+&quot;&amp;cancelURL=/{!pymt__PaymentX__c.Id}&amp;retURL=/{!pymt__PaymentX__c.Id}&amp;new_template=1&quot;;
+
+}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Return_to_Invoice</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Return to Invoice</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/{!pymt__PaymentX__c.sh_InvoiceId__c}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>pymt__Capture</fullName>
+        <availability>online</availability>
+        <description>Opens the Capture Payment page</description>
+        <displayType>button</displayType>
+        <height>600</height>
+        <linkType>page</linkType>
+        <masterLabel>Capture</masterLabel>
+        <openType>sidebar</openType>
+        <page>pymt__CapturePayment</page>
+        <protected>false</protected>
+    </webLinks>
+    <webLinks>
+        <fullName>pymt__Categorize_Payment</fullName>
+        <availability>online</availability>
+        <description>Payment categorization page.</description>
+        <displayType>button</displayType>
+        <height>600</height>
+        <linkType>page</linkType>
+        <masterLabel>Categorize Payment</masterLabel>
+        <openType>sidebar</openType>
+        <page>pymt__CategorizePayment</page>
+        <protected>false</protected>
+    </webLinks>
+    <webLinks>
+        <fullName>pymt__Delete</fullName>
+        <availability>online</availability>
+        <description>Deletes payments selected in a list view</description>
+        <displayType>massActionButton</displayType>
+        <linkType>javascript</linkType>
+        <masterLabel>Delete</masterLabel>
+        <openType>onClickJavaScript</openType>
+        <protected>false</protected>
+        <requireRowSelection>true</requireRowSelection>
+        <url>{!REQUIRESCRIPT(&quot;/soap/ajax/17.0/connection.js&quot;)} 
+
+var records = {!GETRECORDIDS( $ObjectType.pymt__PaymentX__c)}; 
+
+ 
+if (records[0] == null) { 
+alert(&quot;Please select at least one record.&quot;) } 
+else { 
+
+var errors = []; 
+var result = sforce.connection.deleteIds(records); 
+if (result &amp;&amp; result.length){ 
+var numFailed = 0; 
+var numSucceeded = 0; 
+for (var i = 0; i &lt; result.length; i++){ 
+var res = result[i]; 
+if (res &amp;&amp; res.success == &apos;true&apos;){ 
+numSucceeded++; 
+} else { 
+var es = res.getArray(&quot;errors&quot;); 
+if (es.length &gt; 0) { 
+errors.push(es[0].message); 
+} 
+numFailed++; 
+} 
+} 
+if (numFailed &gt; 0){ 
+alert(&quot;Failed: &quot; + numFailed + &quot;\nSucceeded: &quot; + numSucceeded + &quot; \n Due to: &quot; + errors.join(&quot;\n&quot;)); 
+} else { 
+alert(&quot;Number of records deleted: &quot; + numSucceeded); 
+} 
+} 
+window.location.reload(); 
+}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>pymt__Email_Receipt</fullName>
+        <availability>online</availability>
+        <description>Emails the configured Payment receipt email template.</description>
+        <displayType>button</displayType>
+        <linkType>javascript</linkType>
+        <masterLabel>Email Receipt</masterLabel>
+        <openType>onClickJavaScript</openType>
+        <protected>false</protected>
+        <url>{!REQUIRESCRIPT(&quot;/soap/ajax/24.0/connection.js&quot;)}
+
+var emailTemplateDeveloperName = &quot;Payment_Receipt_Itemized&quot;;  // This template name can be changed to any custom template you choose.  Be sure to build your custom template around the pymt__PaymentX__c object.
+
+var query = &quot;Select id from EmailTemplate where isActive = true and  DeveloperName = &apos;&quot;+emailTemplateDeveloperName+&quot;&apos; &quot;;
+var result = sforce.connection.query(query);
+var templates = result.getArray(&quot;records&quot;);
+
+if (templates.length == 0) {
+   alert(&quot;Sorry, could not find an active email template named \&quot;&quot;+emailTemplateDeveloperName+&quot;\&quot;.  Please contact your Salesforce administrator for help in setting up this template.&quot;);
+
+} else if (&quot;{!pymt__PaymentX__c.pymt__Status__c}&quot; !== &quot;Completed&quot; &amp;&amp;
+    &quot;{!pymt__PaymentX__c.pymt__Status__c}&quot; !== &quot;Charged&quot; ) {
+   alert(&quot;This payment has not been processed. &quot;);
+
+} else {
+   var templateId = templates[0].Id;
+    window.location = &quot;/_ui/core/email/author/EmailAuthor?p3_lkid={!pymt__PaymentX__c.Id}&amp;p2_lkid={!pymt__PaymentX__c.pymt__ContactId__c}&amp;template_id=&quot;+templateId+&quot;&amp;cancelURL=/{!pymt__PaymentX__c.Id}&amp;retURL=/{!pymt__PaymentX__c.Id}&amp;new_template=1&quot;;
+
+}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>pymt__Get_Payment_Details</fullName>
+        <availability>online</availability>
+        <description>Retrieves payment details from the payment processor.</description>
+        <displayType>button</displayType>
+        <height>600</height>
+        <linkType>page</linkType>
+        <masterLabel>Get Payment Details</masterLabel>
+        <openType>sidebar</openType>
+        <page>pymt__PaymentDetails</page>
+        <protected>false</protected>
+    </webLinks>
+    <webLinks>
+        <fullName>pymt__Payment_Terminal</fullName>
+        <availability>online</availability>
+        <description>Opens the PaymentConnect virtual terminal for processing charges with credit cards or stored payment methods.</description>
+        <displayType>button</displayType>
+        <linkType>page</linkType>
+        <masterLabel>Payment Terminal</masterLabel>
+        <openType>replace</openType>
+        <page>pymt__PaymentTerminal</page>
+        <protected>false</protected>
+    </webLinks>
+    <webLinks>
+        <fullName>pymt__Refund_Void</fullName>
+        <availability>online</availability>
+        <description>Opens the Refund/Void Payment page.</description>
+        <displayType>button</displayType>
+        <height>600</height>
+        <linkType>page</linkType>
+        <masterLabel>Refund/Void</masterLabel>
+        <openType>sidebar</openType>
+        <page>pymt__RefundPayment</page>
+        <protected>false</protected>
+    </webLinks>
+    <webLinks>
+        <fullName>pymt__Retotal_Payment</fullName>
+        <availability>online</availability>
+        <description>Retotals the payment, adding up cart items, shipping and tax amounts.</description>
+        <displayType>button</displayType>
+        <linkType>javascript</linkType>
+        <masterLabel>Retotal Payment</masterLabel>
+        <openType>onClickJavaScript</openType>
+        <protected>false</protected>
+        <url>{!REQUIRESCRIPT(&quot;/soap/ajax/17.0/connection.js&quot;)}
+
+if (confirm(&quot;Would you like to retotal this Payment record using the current shopping cart items, discount, tax and shipping amounts?&quot;)) {
+var query = &quot;Select Id, Name, pymt__Total__c from pymt__Shopping_Cart_Item__c where isDeleted = false and pymt__Payment__c = &apos;{!pymt__PaymentX__c.Id}&apos;&quot;;
+
+var result = sforce.connection.query(query);
+var cartItems = result.getArray(&quot;records&quot;);
+
+
+if (cartItems.length == 0) {
+alert(&quot;No shopping cart items found.&quot;) }
+else {
+
+var subtotal = 0.0;
+for (var i = 0; i &lt; cartItems.length; i++){
+var item = cartItems[i];
+subtotal += item.getFloat(&quot;pymt__Total__c&quot;);
+
+}
+subtotal -= parseFloat(&quot;{!NULLVALUE(TEXT(pymt__PaymentX__c.pymt__Discount__c), &apos;0.0&apos;) }&quot;)
+var total = subtotal + parseFloat(&quot;{!NULLVALUE(TEXT(pymt__PaymentX__c.pymt__Tax__c), &apos;0.0&apos;) }&quot;) + parseFloat(&quot;{!NULLVALUE( pymt__PaymentX__c.pymt__Shipping__c, &apos;0&apos;) }&quot;);
+
+var payment = new sforce.SObject(&quot;pymt__PaymentX__c&quot;);
+  //update the payment  
+    
+  payment.id = &quot;{!pymt__PaymentX__c.Id}&quot;;
+  payment.pymt__Amount__c = total;
+  result = sforce.connection.update([payment]);
+ 
+  if (result[0].getBoolean(&quot;success&quot;)) {
+    alert(&quot;Updated payment amount to &quot;+total+&quot; (Subtotal = &quot;+subtotal+&quot;)&quot;);
+  } else {
+    alert(&quot;Error updating payment &quot; + result[0]);
+  }
+
+
+window.location.reload();
+}
+}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>pymt__Send_Payment_Request</fullName>
+        <availability>online</availability>
+        <description>Sends an email to the payment Contact requesting payment.</description>
+        <displayType>button</displayType>
+        <linkType>javascript</linkType>
+        <masterLabel>Send Payment Request</masterLabel>
+        <openType>onClickJavaScript</openType>
+        <protected>false</protected>
+        <url>{!REQUIRESCRIPT(&quot;/soap/ajax/24.0/connection.js&quot;)}
+
+var emailTemplateDeveloperName = &quot;PaymentConnect_Payment_Request&quot;;  // This template name can be changed to any custom template you choose.  Be sure to build your custom template around the pymt__PaymentX__c object.
+
+var query = &quot;Select id from EmailTemplate where isActive = true and  DeveloperName = &apos;&quot;+emailTemplateDeveloperName+&quot;&apos; &quot;;
+var result = sforce.connection.query(query);
+var templates = result.getArray(&quot;records&quot;);
+
+if (templates.length == 0) {
+   alert(&quot;Sorry, could not find an active email template named \&quot;&quot;+emailTemplateDeveloperName+&quot;\&quot;.  Please contact your Salesforce administrator for help in setting up this template.&quot;);
+
+} else if (&quot;{!pymt__PaymentX__c.pymt__Status__c}&quot; == &quot;Completed&quot; ||
+    &quot;{!pymt__PaymentX__c.pymt__Status__c}&quot; == &quot;Charged&quot; ) {
+   alert(&quot;This payment has already been processed. &quot;);
+
+} else if (&quot;{!pymt__PaymentX__c.pymt__Processor_ConnectionId__c}&quot; == &quot;&quot;) {
+   alert(&quot;A Processor Connection must be assigned in order to request an online payment.&quot;);
+
+} else {
+   var templateId = templates[0].Id;
+    window.location = &quot;/_ui/core/email/author/EmailAuthor?p3_lkid={!pymt__PaymentX__c.Id}&amp;p2_lkid={!pymt__PaymentX__c.pymt__ContactId__c}&amp;template_id=&quot;+templateId+&quot;&amp;cancelURL=/{!pymt__PaymentX__c.Id}&amp;retURL=/{!pymt__PaymentX__c.Id}&amp;new_template=1&quot;;
+
+}</url>
+    </webLinks>
+</CustomObject>

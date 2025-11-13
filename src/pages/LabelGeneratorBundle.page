@@ -1,0 +1,137 @@
+<apex:page showHeader="false" sidebar="false"  controller="LabelGeneratorBundleController" 
+           renderAs="advanced_pdf" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false">
+    <html>
+        <head>
+            <style>
+                @page {
+                    size: 6in 4in;
+                    margin-top: 0.15in;
+                    margin-left: 0.16in;
+                    margin-right: 0.2in;
+                    margin-bottom: 0.15in;
+                }
+                table {
+                    width: 100%;
+                    height: 100%;
+                    font-family: Arial, Helvetica, sans-serif;
+                    border-collapse: collapse;
+                }
+                th, td {
+                    border: 1px solid black;
+                    padding: 5px;
+                    font-size: 11.75px;
+                }
+                .logo {
+                    width: 176px;
+                    height: 44px;
+                }
+                
+            </style>
+        </head>
+
+        <body>
+
+            <apex:repeat value="{!batchedItems}" var="cBatch">
+                <table cellspacing="0">
+                    <tr>
+                        <td class="title" width="180">
+                            <apex:image rendered="{!!specialLabel}" value="{!URLFOR($Resource.LogoBlack)}" styleClass="logo" />
+
+
+                            <!--<apex:image id="val" value="{!'/' & record['WorkOrder__r']['Order_No_SF__r']['Account']['Label_Logo__c']}
+                            "/>-->
+<!--                            <img  src="{!'https://metroll&#45;&#45;prodplan.sandbox.file.force.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0683J000002ApNo'}"/>-->
+                            <!--{!$Label.SF_Files_base_URL & '/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=' &
+                            record['WorkOrder__r']['Order_No_SF__r']['Account']['Label_Logo_Id__c']}-->
+                            <apex:outputpanel rendered="{!specialLabel}">
+                            <img rendered="{!specialLabel}" src="{!$Label.SF_Files_base_URL & '/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=' &
+                             record['WorkOrder__r']['Order_No_SF__r']['Account']['Label_Logo_Id__c']}" style="height:40px; width:150px"/>
+                             </apex:outputpanel>
+
+
+            <!--                            <apex:outputField rendered="{!specialLabel}"
+            value="{!record['WorkOrder__r']['Order_No_SF__r']['Account']['Label_Logo__c']}" id="val"></apex:outputField>-->
+                        </td>
+                        <td style="padding-left: 10px; text-align: left;" colspan="2">
+                            <span style="font-weight: bold; font-size: 200%; float: right;">{!record['WorkOrder__r']['Order_No_SF__r']['OrderNumber']}</span>
+                            <br />
+                            <span style="font-size: 130%;">{!record['WorkOrder__r']['Order_No_SF__r']['Account']['Name']}</span>
+                            <span style="font-size: 120%; float: right;">Weight: {!record['Weight__c']} (lbs)</span>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="padding: 0px; vertical-align: top;">
+                            <table cellspacing="0">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Description</th>
+                                    <th>Quantity</th>
+                                </tr>
+                                <apex:repeat value="{!cBatch}" var="lineItem">
+                                    <tr>
+                                        <td>
+                                            {!lineItem['Order_Line_Item__r']['Line_Item_Number__c']}
+                                        </td>
+                                        <td>
+                                            {!lineItem['Order_Line_Item__r']['Order_Line_Description__c']}
+                                        </td>
+                                        <td>
+                                            {!lineItem['Quantity__c']}
+                                        </td>
+                                    </tr>
+                                </apex:repeat>
+                            </table>
+                        </td>
+                        <td width="80" style="text-align: center; min-height: 265px; vertical-align: bottom;">
+                            <span style="-webkit-transform: rotate(90deg); font-weight: bold; font-size: 20px;">{!record['Name']}</span>
+                            <br/><br/><br/><br/><br/><br/>
+                            <span style="-webkit-transform: rotate(90deg); font-weight: bold; font-size: 12px;">{!iccLabel}</span>
+                            <br/><br/>
+                            <img class="qr-code" width="70" height="70" src="{!'http://api.qrserver.com/v1/create-qr-code/?data=' & (LEFT($Api.Enterprise_Server_URL_210, FIND( '/services', $Api.Enterprise_Server_URL_210) -1) & '/' & recordId)}" />
+                        </td>
+                    </tr>
+                </table>
+                <div style="page-break-before: always;"></div>
+            </apex:repeat>
+
+            <apex:repeat value="{!pages}" var="page">
+                <table cellspacing="0">
+                    <tr>
+                        <td class="title" width="180">
+                            <apex:image rendered="{!!specialLabel}" value="{!URLFOR($Resource.LogoBlack)}" styleClass="logo" />
+                            <!--<apex:outputField rendered="{!specialLabel}" value="{!record['WorkOrder__r']['Order_No_SF__r']['Account']['Label_Logo__c']}" id="val"></apex:outputField>-->
+                            <apex:outputpanel rendered="{!specialLabel}">
+                            <img rendered="{!specialLabel}" src="{!$Label.SF_Files_base_URL & '/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=' &
+                             record['WorkOrder__r']['Order_No_SF__r']['Account']['Label_Logo_Id__c']}" style="height:40px; width:150px"/>
+                             </apex:outputpanel>
+                            
+                        </td>
+                        <td style="text-align: left;">
+                            <span style="font-size: 140%; float: right;">Weight: {!record['Weight__c']} (lbs)</span>
+                            <span style="{!IF(smallerFont, 'font-size: 90%;', 'font-size: 140%;') }">{!record['WorkOrder__r']['Order_No_SF__r']['OrderReferenceNumber']}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="padding: 20px; vertical-align: bottom;">
+                            <br />
+                            <br />
+                            <br />
+                            <br />
+                            <img class="qr-code" style="float: right;vertical-align: bottom;" width="130" height="130" src="{!'http://api.qrserver.com/v1/create-qr-code/?sizeX=2&data=' & (LEFT($Api.Enterprise_Server_URL_210, FIND( '/services', $Api.Enterprise_Server_URL_210) -1) & '/' & recordId)}" />
+                        
+                            <span style="font-weight: bold; font-size: 70px;">{!record['WorkOrder__r']['Order_No_SF__r']['OrderNumber']}</span>
+                            <br />
+                            <span style="font-weight: bold; font-size: 70px;">{!record['Name']}</span>
+                            <br />
+                            <br />
+                            
+                        </td>
+                    </tr>
+                </table>
+                <div style="{!IF(page == numPages, 'display: none;', 'page-break-before: always;') }"></div>
+            </apex:repeat>
+        </body>
+    </html>
+
+</apex:page>

@@ -1,0 +1,40 @@
+<apex:page standardController="Shipment__c" extensions="GeneratePOController">
+    <apex:slds />
+    <apex:pageMessages escape="false"/>
+    <apex:outputPanel Id="PurchaseOrder" >
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock title="Confirm Truck Shipment Fields"> 
+                    <apex:commandButton action="{!savePO}" disabled="{!AND(shipRecord.PO_Approved__c == false, shipRecord.Freight_Profit_Loss__c < 0)}" value="Create Purchase Order" id="savePO"/>
+                    <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    <apex:pageBlockSection columns="2">
+                        <apex:repeat value="{!po}" var="shipment">
+                            <apex:repeat value="{!$ObjectType.Purchase_Order__c.FieldSets.Create_PO_From_RFQ}" var="f">
+                                <apex:outputPanel rendered="{!AND(f.FieldPath != 'Purchasing_Contact__c',AND(f.FieldPath != 'Pick_Up_Time__c',f.FieldPath != 'Delivery_Date__c'))}" layout="none">
+                                    <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                    <apex:inputField required="{!OR(f.required, f.dbrequired)}" label="{!f.Label}" value="{!shipment[f]}" style="width:300px" />
+                                </apex:outputPanel>
+                                <apex:outputPanel rendered="{!f.FieldPath == 'Purchasing_Contact__c'}" layout="none">
+                                    <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                    <apex:inputField required="true" label="{!f.Label}" value="{!shipment[f]}" style="width:300px" />
+                                </apex:outputPanel>
+                                <apex:outputPanel rendered="{!f.FieldPath == 'Pick_Up_Time__c'}" layout="none">
+                                    <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                    <apex:inputField required="true" label="{!f.Label}" value="{!shipment[f]}" style="width:300px" />
+                                </apex:outputPanel>
+                                <apex:outputPanel rendered="{!f.FieldPath == 'Delivery_Date__c'}" layout="none">
+                                    <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                    <apex:inputField required="true" label="{!f.Label}" value="{!shipment[f]}" style="width:300px" />
+                                </apex:outputPanel>
+                            </apex:repeat>
+                        </apex:repeat>
+                        <apex:outputPanel layout="none">
+                            <div class="slds-truncate" title="{!poLineItemInput.Rate__c}">PO Line Items Rate (Enter Total for PO, the system will split it up equally between each line item)</div>
+                            <apex:inputField required="true" label="{!poLineItemInput.Rate__c}" value="{!poLineItemInput.Rate__c}" style="width:300px" />
+                        </apex:outputPanel>
+                    </apex:pageBlockSection>
+                </apex:pageBlock>
+            </apex:form>
+        </div>  
+    </apex:outputPanel>
+</apex:page>

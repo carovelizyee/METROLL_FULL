@@ -1,0 +1,8 @@
+<apex:page >
+    <apex:iframe src="PDFGenerated?id={!$CurrentPage.parameters.id}&templateName=InvoiceTemplate2&recordIds=%5B%22{!$CurrentPage.parameters.id}%22%5D&fileName=Invoice.pdf" />
+    <style>
+        body {
+            padding: 0px !important;
+        }
+    </style>
+</apex:page>

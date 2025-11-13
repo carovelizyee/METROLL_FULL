@@ -1,0 +1,263 @@
+<!--
+ - Created by cveli on 5/8/2025.
+ -->
+
+<!-- Quotes Orders Unified View -->
+<template >
+    <lightning-card title="Sales overview" icon-name="custom:custom17">
+
+        <lightning-accordion allow-multiple-sections-open
+                             onsectiontoggle={handleSectionToggle}
+                             active-section-name={activeSections}>
+            <lightning-accordion-section name="FirstSection" label="Initial filters">
+                <div class="slds-grid slds-gutters">
+                    <!-- Account Owner Dropdown -->
+                    <div class="slds-col">
+                        <lightning-combobox
+                                label="Account Owner"
+                                value={selectedOwner}
+                                options={ownerOptions}
+                                onchange={handleOwnerChange}
+                                placeholder="Select Account Owner"
+                        ></lightning-combobox>
+                    </div>
+
+                    <!-- Date Period Dropdown -->
+                    <div class="slds-col">
+                        <lightning-combobox
+                                label="Dates View"
+                                value={selectedPeriod}
+                                options={periodOptions}
+                                onchange={handlePeriodChange}
+                                placeholder="Select Period"
+                        ></lightning-combobox>
+                    </div>
+                </div>
+                <div class="slds-grid slds-gutters slds-wrap">
+                    <div class="slds-col slds-size_1-of-3">
+                        <lightning-combobox
+                                label="Date Period"
+                                value={selectedDatePeriod}
+                                options={datePeriodOptions}
+                                onchange={handleDatePeriodChange}
+                                placeholder="Select Period"
+                        ></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <lightning-input
+                                type="date"
+                                label="Start Date"
+                                value={startDate}
+                                onchange={handleStartDateChange}
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <lightning-input
+                                type="date"
+                                label="End Date"
+                                value={endDate}
+                                onchange={handleEndDateChange}
+                        ></lightning-input>
+                    </div>
+                </div>
+                <div class="slds-m-top_medium">
+                    <lightning-button
+                            label="Apply Filters"
+                            variant="brand"
+                            onclick={handleApplyFilters}
+                    ></lightning-button>
+
+                </div>
+            </lightning-accordion-section>
+
+            <!-- SecondSection: Checkboxes stacked, amount inputs in a row -->
+            <lightning-accordion-section name="SecondSection" label="Advanced Filters">
+                <!-- Checkboxes stacked vertically -->
+                <div class="slds-m-bottom_medium">
+                    <lightning-input
+                            type="checkbox"
+                            label="Show accounts with no quotes"
+                            checked={showAccountsWithNoQuotes}
+                            onchange={handleShowAccountsWithNoQuotesChange}
+                            field-level-help="If checked, will show only accounts with no quotes for all selected date periods."
+                    ></lightning-input>
+                    <lightning-input
+                            type="checkbox"
+                            label="Show accounts with no orders"
+                            checked={showAccountsWithNoOrders}
+                            onchange={handleShowAccountsWithNoOrdersChange}
+                            field-level-help="If checked, will show only accounts with no orders for all selected date periods."
+                    ></lightning-input>
+                </div>
+
+                <!-- Amount inputs in a single row -->
+                <div class="slds-grid slds-gutters">
+                    <div class="slds-col">
+                        <lightning-input
+                                type="number"
+                                label="Min Quote Amount"
+                                value={minQuoteAmount}
+                                onchange={handleMinQuoteChange}
+                                disabled={isAmountInputsDisabled}
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col">
+                        <lightning-input
+                                type="number"
+                                label="Max Quote Amount"
+                                value={maxQuoteAmount}
+                                onchange={handleMaxQuoteChange}
+                                disabled={isAmountInputsDisabled}
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col">
+                        <lightning-input
+                                type="number"
+                                label="Min Order Amount"
+                                value={minOrderAmount}
+                                onchange={handleMinOrderChange}
+                                disabled={isAmountInputsDisabled}
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col">
+                        <lightning-input
+                                type="number"
+                                label="Max Order Amount"
+                                value={maxOrderAmount}
+                                onchange={handleMaxOrderChange}
+                                disabled={isAmountInputsDisabled}
+                        ></lightning-input>
+                    </div>
+                </div>
+
+                <!--<div class="slds-m-top_medium">
+                    <lightning-button
+                            label="Apply Advanced Filters"
+                            variant="brand"
+                            onclick={applyAdvancedFilters}
+                    ></lightning-button>
+                </div>-->
+            </lightning-accordion-section>
+            <lightning-accordion-section name="ThirdSection" label={thirdSectionTitle}>
+
+                <lightning-tabset>
+                    <lightning-tab label="Only Accounts">
+                        <template if:true={filteredData}>
+                            <div class="table-container">
+                                <table class="fixed-header-table">
+                                    <thead>
+                                    <!--<tr>
+                                        <th class="header-cell account-col">
+                                            <button data-field="accountName" onclick={handleSortAccount}>Account Name</button>
+                                        </th>
+                                        <template for:each={dateBoxes} for:item="dateBox">
+                                            <th colspan="2" key={dateBox.name} class="header-cell">
+                                                {dateBox.name}
+                                            </th>
+                                        </template>
+                                    </tr>-->
+                                    <tr>
+                                        <th class="header-cell account-col">
+                                            <button data-field="accountName" onclick={handleSortAccount}>Account Name</button>
+                                        </th>
+                                        <template for:each={dateBoxes} for:item="dateBox">
+                                            <th key={dateBox.name} class="header-cell quotes-header">
+                                                <lightning-button data-field="quotesCount" data-column={dateBox.name} onclick={handleSort} label={dateBox.quoteCountName}></lightning-button>
+                                            </th>
+                                            <th key={dateBox.name} class="header-cell quotes-header">
+                                                <lightning-button data-field="quotes" data-column={dateBox.name} onclick={handleSort} label={dateBox.quoteName}></lightning-button>
+                                            </th>
+                                            <th key={dateBox.name} class="header-cell orders-header">
+                                                <lightning-button data-field="ordersCount" data-column={dateBox.name} onclick={handleSort} label={dateBox.orderCountName}></lightning-button>
+                                            </th>
+                                            <th key={dateBox.name} class="header-cell orders-header">
+                                                <lightning-button data-field="orders" data-column={dateBox.name} onclick={handleSort} label={dateBox.orderName}></lightning-button>
+                                            </th>
+                                        </template>
+                                    </tr>
+                                    <tr>
+                                        <th class="header-cell account-col totals-row-cell">
+                                            Totals
+                                        </th>
+                                        <template for:each={dateBoxes} for:item="dateBox">
+                                            <th key={dateBox.name} class="header-cell quotes-header totals-row-cell">
+                                                <strong>{dateBox.totalQuotesCount}</strong>
+                                            </th>
+                                            <th key={dateBox.name} class="header-cell quotes-header totals-row-cell">
+                                                <strong>{dateBox.totalQuotes}</strong>
+                                            </th>
+                                            <th key={dateBox.name} class="header-cell orders-header totals-row-cell">
+                                                <strong>{dateBox.totalOrdersCount}</strong>
+                                            </th>
+                                            <th key={dateBox.name} class="header-cell orders-header totals-row-cell">
+                                                <strong>{dateBox.totalOrders}</strong>
+                                            </th>
+                                        </template>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <template for:each={accountsSummaryWithCombinedData} for:item="account">
+                                        <tr key={account.accountId} class="data-row">
+                                            <!--<td class="account-name">{account.accountName}</td>-->
+                                            <td class="account-name">
+                                                <lightning-formatted-url
+                                                        value={account.accountUrl}
+                                                        label={account.accountName}
+                                                        target="_blank">
+                                                </lightning-formatted-url>
+                                            </td>
+                                            <template for:each={account.combinedData} for:item="data">
+                                                <td key={data} class="value-cell quotes">{data.quoteCount}</td>
+                                                <td key={data} class="value-cell quotes">{data.quote}</td>
+                                                <td key={data} class="value-cell orders">{data.orderCount}</td>
+                                                <td key={data} class="value-cell orders">{data.order}</td>
+                                            </template>
+                                        </tr>
+                                    </template>
+                                    </tbody>
+                                </table>
+                            </div>
+
+
+                        </template>
+                    </lightning-tab>
+                    <!--<lightning-tab label="Account and Contacts" >
+                        <template if:true={filteredData}>
+                            <div class="slds-p-around_medium lgc-bg">
+                                <lightning-tree-grid
+                                        columns={gridColumns}
+                                        data={gridData}
+                                        key-field="name"
+
+                                        onheaderaction={handleTreeGridHeaderAction}
+                                ></lightning-tree-grid>
+                            </div>
+
+
+                        </template>
+                    </lightning-tab>-->
+                    <lightning-tab label="Account and Contacts">
+                        <template if:true={filteredData}>
+                            <div class="scrollable-table-container">
+                                <div class="slds-p-around_medium lgc-bg">
+                                    <lightning-tree-grid
+                                            columns={gridColumns}
+                                            data={gridData}
+                                            key-field="name"
+                                            onheaderaction={handleTreeGridHeaderAction}
+                                    ></lightning-tree-grid>
+                                </div>
+                            </div>
+                        </template>
+                    </lightning-tab>
+                </lightning-tabset>
+
+
+
+            </lightning-accordion-section>
+        </lightning-accordion>
+
+
+    </lightning-card>
+
+</template>

@@ -1,0 +1,41 @@
+.THIS .custom-input input {
+    border: 0.5px solid rgba(75, 75, 75, 0.5);
+    border-radius: 2px;
+    padding: 12px 14px !important;
+    line-height: inherit !important;
+}
+
+.THIS .custom-input select {
+    border: 0.5px solid rgba(75, 75, 75, 0.5);
+    border-radius: 2px;
+    padding: 12px 14px !important;
+    line-height: inherit !important;
+}
+
+.THIS .custom-input .slds-select_container:before {
+    border: none !important;
+}
+.THIS .custom-input .slds-select_container:after {
+    border: none !important;
+}
+
+.THIS .custom-input .slds-form-element__label {
+    display: none;
+}
+
+.THIS .no-margin-bottom input {
+    margin-bottom: 0px;
+}
+
+.THIS .custom-height select {
+    height: 50px !important;
+}
+
+.THIS .custom-file-upload .slds-file-selector__body span {
+    width: auto;
+    height: auto;
+}
+
+.THIS .fraction-input {
+    width: 80px;
+}

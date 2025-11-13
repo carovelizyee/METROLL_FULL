@@ -1,0 +1,4226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>CallHighlightAction</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CallHighlightAction</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CallHighlightAction</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>EmailHighlightAction</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>EmailHighlightAction</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>EmailHighlightAction</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>EnableCustomerPortalUser</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>EnableCustomerPortalUser</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>EnableCustomerPortalUser</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>ListClean</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>ListClean</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>ListClean</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>RequestUpdate</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>RequestUpdate</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>RequestUpdate</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>ResumeBilling</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>ResumeBilling</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>ResumeBilling</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SmsHighlightAction</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SmsHighlightAction</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SmsHighlightAction</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SuspendBilling</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SuspendBilling</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SuspendBilling</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Account_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>ViewCustomerPortalUser</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>ViewCustomerPortalUser</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>ViewCustomerPortalUser</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>WebsiteHighlightAction</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>WebsiteHighlightAction</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>WebsiteHighlightAction</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <compactLayoutAssignment>Account_Compact_Layout</compactLayoutAssignment>
+    <compactLayouts>
+        <fullName>Account_Compact_Layout</fullName>
+        <fields>Name</fields>
+        <fields>Account_Manager__c</fields>
+        <fields>RecordTypeId</fields>
+        <fields>Phone</fields>
+        <fields>Last_Quote__c</fields>
+        <fields>Last_Order_Date__c</fields>
+        <label>Account Compact Layout</label>
+    </compactLayouts>
+    <compactLayouts>
+        <fullName>Account_Tiers_Layout</fullName>
+        <fields>Name</fields>
+        <fields>pricingtier_Accessories__c</fields>
+        <fields>pricingTier_customTrim__c</fields>
+        <fields>pricingTier_freight__c</fields>
+        <fields>pricingTier_panel__c</fields>
+        <fields>pricingTier_purlin__c</fields>
+        <label>Account Tiers Layout</label>
+    </compactLayouts>
+    <compactLayouts>
+        <fullName>Customer_Account_Compact</fullName>
+        <fields>Name</fields>
+        <fields>Account_Manager__c</fields>
+        <fields>Account_Area__c</fields>
+        <fields>Phone</fields>
+        <fields>Type</fields>
+        <fields>Terms__c</fields>
+        <fields>Order_Release_Status__c</fields>
+        <label>Customer Account Compact</label>
+    </compactLayouts>
+    <enableEnhancedLookup>true</enableEnhancedLookup>
+    <enableFeeds>true</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <externalSharingModel>Private</externalSharingModel>
+    <fields>
+        <fullName>ACT_Account__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>ACT Buildings Account</description>
+        <label>ACT Account</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>AccountNumber</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>AccountSource</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>Account_Area__c</fullName>
+        <label>Account Location Area</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Bakersfield</fullName>
+                    <default>false</default>
+                    <label>Bakersfield</label>
+                </value>
+                <value>
+                    <fullName>Central Coast</fullName>
+                    <default>false</default>
+                    <label>Central Coast</label>
+                </value>
+                <value>
+                    <fullName>Central Valley</fullName>
+                    <default>false</default>
+                    <label>Central Valley</label>
+                </value>
+                <value>
+                    <fullName>East LA</fullName>
+                    <default>false</default>
+                    <label>East LA</label>
+                </value>
+                <value>
+                    <fullName>Henderson</fullName>
+                    <default>false</default>
+                    <label>Henderson</label>
+                </value>
+                <value>
+                    <fullName>High Desert</fullName>
+                    <default>false</default>
+                    <label>High Desert</label>
+                </value>
+                <value>
+                    <fullName>Indio/Palm Springs</fullName>
+                    <default>false</default>
+                    <label>Indio/Palm Springs</label>
+                </value>
+                <value>
+                    <fullName>Las Vegas</fullName>
+                    <default>false</default>
+                    <label>Las Vegas</label>
+                </value>
+                <value>
+                    <fullName>Local</fullName>
+                    <default>false</default>
+                    <label>Local</label>
+                </value>
+                <value>
+                    <fullName>Los Angeles</fullName>
+                    <default>false</default>
+                    <label>Los Angeles</label>
+                </value>
+                <value>
+                    <fullName>Northern California</fullName>
+                    <default>false</default>
+                    <label>Northern California</label>
+                </value>
+                <value>
+                    <fullName>Northern Nevada</fullName>
+                    <default>false</default>
+                    <label>Northern Nevada</label>
+                </value>
+                <value>
+                    <fullName>North LA</fullName>
+                    <default>false</default>
+                    <label>North LA</label>
+                </value>
+                <value>
+                    <fullName>North Orange County</fullName>
+                    <default>false</default>
+                    <label>North Orange County</label>
+                </value>
+                <value>
+                    <fullName>Orange County</fullName>
+                    <default>false</default>
+                    <label>Orange County</label>
+                </value>
+                <value>
+                    <fullName>Paso Rubles</fullName>
+                    <default>false</default>
+                    <label>Paso Rubles</label>
+                </value>
+                <value>
+                    <fullName>Phoenix</fullName>
+                    <default>false</default>
+                    <label>Phoenix</label>
+                </value>
+                <value>
+                    <fullName>Riverside</fullName>
+                    <default>false</default>
+                    <label>Riverside</label>
+                </value>
+                <value>
+                    <fullName>San Diego</fullName>
+                    <default>false</default>
+                    <label>San Diego</label>
+                </value>
+                <value>
+                    <fullName>San Luis Obispo</fullName>
+                    <default>false</default>
+                    <label>San Luis Obispo</label>
+                </value>
+                <value>
+                    <fullName>South LA</fullName>
+                    <default>false</default>
+                    <label>South LA</label>
+                </value>
+                <value>
+                    <fullName>South Orange County</fullName>
+                    <default>false</default>
+                    <label>South Orange County</label>
+                </value>
+                <value>
+                    <fullName>Tulare</fullName>
+                    <default>false</default>
+                    <label>Tulare</label>
+                </value>
+                <value>
+                    <fullName>Ventura County</fullName>
+                    <default>false</default>
+                    <label>Ventura County</label>
+                </value>
+                <value>
+                    <fullName>Los Angeles Area</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>Los Angeles Area</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Account_Credit_Available__c</fullName>
+        <formula>IF( Max_Account_Limit__c &lt;&gt; 0, Max_Account_Limit__c - Account_Credit_Used__c, - Account_Credit_Used__c)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Account Credit Available</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Account_Credit_Used__c</fullName>
+        <description>Displays the difference of what is expected and what is received to show current account balance</description>
+        <formula>Total_Invoice_Balance_Due__c  +  Total_Order_Balance_Due__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Account Credit Used</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Account_Manager__c</fullName>
+        <label>Account Manager</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>C-C</fullName>
+                    <default>false</default>
+                    <label>C-C</label>
+                </value>
+                <value>
+                    <fullName>C-N</fullName>
+                    <default>false</default>
+                    <label>C-N</label>
+                </value>
+                <value>
+                    <fullName>C-T</fullName>
+                    <default>false</default>
+                    <label>C-T</label>
+                </value>
+                <value>
+                    <fullName>Hartford- SEH</fullName>
+                    <default>false</default>
+                    <label>Hartford- SEH</label>
+                </value>
+                <value>
+                    <fullName>Hartford Structures</fullName>
+                    <default>false</default>
+                    <label>Hartford Structures</label>
+                </value>
+                <value>
+                    <fullName>In-House-Fixed</fullName>
+                    <default>false</default>
+                    <label>In-House-Fixed</label>
+                </value>
+                <value>
+                    <fullName>In-House-Open</fullName>
+                    <default>false</default>
+                    <label>In-House-Open</label>
+                </value>
+                <value>
+                    <fullName>Inside-AB</fullName>
+                    <default>false</default>
+                    <label>Inside-AB</label>
+                </value>
+                <value>
+                    <fullName>Inside-AB-Targ</fullName>
+                    <default>false</default>
+                    <label>Inside-AB-Targ</label>
+                </value>
+                <value>
+                    <fullName>Inside-AC</fullName>
+                    <default>false</default>
+                    <label>Inside-AC</label>
+                </value>
+                <value>
+                    <fullName>Inside-AD</fullName>
+                    <default>false</default>
+                    <label>Inside-AD</label>
+                </value>
+                <value>
+                    <fullName>Inside-AD-Targ</fullName>
+                    <default>false</default>
+                    <label>Inside-AD-Targ</label>
+                </value>
+                <value>
+                    <fullName>Inside-AP</fullName>
+                    <default>false</default>
+                    <label>Inside-AP</label>
+                </value>
+                <value>
+                    <fullName>Inside-AS</fullName>
+                    <default>false</default>
+                    <label>Inside-AS</label>
+                </value>
+                <value>
+                    <fullName>Inside-AS-Targ</fullName>
+                    <default>false</default>
+                    <label>Inside-AS-Targ</label>
+                </value>
+                <value>
+                    <fullName>Inside-JM</fullName>
+                    <default>false</default>
+                    <label>Inside-JM</label>
+                </value>
+                <value>
+                    <fullName>Inside- LP</fullName>
+                    <default>false</default>
+                    <label>Inside- LP</label>
+                </value>
+                <value>
+                    <fullName>Inside-M</fullName>
+                    <default>false</default>
+                    <label>Inside-M</label>
+                </value>
+                <value>
+                    <fullName>Inside-MP</fullName>
+                    <default>false</default>
+                    <label>Inside-MP</label>
+                </value>
+                <value>
+                    <fullName>Inside- MS</fullName>
+                    <default>false</default>
+                    <label>Inside- MS</label>
+                </value>
+                <value>
+                    <fullName>Inside- RS</fullName>
+                    <default>false</default>
+                    <label>Inside- RS</label>
+                </value>
+                <value>
+                    <fullName>Inside-TW</fullName>
+                    <default>false</default>
+                    <label>Inside-TW</label>
+                </value>
+                <value>
+                    <fullName>Internet Sales - Organic</fullName>
+                    <default>false</default>
+                    <label>Internet Sales - Organic</label>
+                </value>
+                <value>
+                    <fullName>Internet Sales - Paid</fullName>
+                    <default>false</default>
+                    <label>Internet Sales - Paid</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Account_Notes__c</fullName>
+        <description>Created to store free text information about Account such as special pricing terms.</description>
+        <label>Account Notes</label>
+        <length>32768</length>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Html</type>
+        <visibleLines>25</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Account_Type_Detail__c</fullName>
+        <label>Account Type Detail</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>MultiselectPicklist</type>
+        <valueSet>
+            <controllingField>Account_Type__c</controllingField>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Barns and Corrals</fullName>
+                    <default>false</default>
+                    <label>Barns and Corrals</label>
+                </value>
+                <value>
+                    <fullName>Carport</fullName>
+                    <default>false</default>
+                    <label>Carport</label>
+                </value>
+                <value>
+                    <fullName>Deck Installer</fullName>
+                    <default>false</default>
+                    <label>Deck Installer</label>
+                </value>
+                <value>
+                    <fullName>Fencing</fullName>
+                    <default>false</default>
+                    <label>Fencing</label>
+                </value>
+                <value>
+                    <fullName>Metal Buildings</fullName>
+                    <default>false</default>
+                    <label>Metal Buildings</label>
+                </value>
+                <value>
+                    <fullName>Mini Storage</fullName>
+                    <default>false</default>
+                    <label>Mini Storage</label>
+                </value>
+                <value>
+                    <fullName>Modular Buildings</fullName>
+                    <default>false</default>
+                    <label>Modular Buildings</label>
+                </value>
+                <value>
+                    <fullName>Online Retailer</fullName>
+                    <default>false</default>
+                    <label>Online Retailer</label>
+                </value>
+                <value>
+                    <fullName>Rollformer</fullName>
+                    <default>false</default>
+                    <label>Rollformer</label>
+                </value>
+                <value>
+                    <fullName>Roofing Contractor</fullName>
+                    <default>false</default>
+                    <label>Roofing Contractor</label>
+                </value>
+                <value>
+                    <fullName>Roofing Supply</fullName>
+                    <default>false</default>
+                    <label>Roofing Supply</label>
+                </value>
+                <value>
+                    <fullName>Solar Structures</fullName>
+                    <default>false</default>
+                    <label>Solar Structures</label>
+                </value>
+                <value>
+                    <fullName>Steel Fabricators</fullName>
+                    <default>false</default>
+                    <label>Steel Fabricators</label>
+                </value>
+                <value>
+                    <fullName>Steel Supply House</fullName>
+                    <default>false</default>
+                    <label>Steel Supply House</label>
+                </value>
+            </valueSetDefinition>
+            <valueSettings>
+                <controllingFieldValue>Design &amp; Builders</controllingFieldValue>
+                <valueName>Barns and Corrals</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Design &amp; Builders</controllingFieldValue>
+                <valueName>Carport</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Design &amp; Builders</controllingFieldValue>
+                <valueName>Fencing</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Design &amp; Builders</controllingFieldValue>
+                <valueName>Metal Buildings</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Design &amp; Builders</controllingFieldValue>
+                <valueName>Mini Storage</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Design &amp; Builders</controllingFieldValue>
+                <valueName>Modular Buildings</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Design &amp; Builders</controllingFieldValue>
+                <valueName>Solar Structures</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Reseller</controllingFieldValue>
+                <valueName>Online Retailer</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Reseller</controllingFieldValue>
+                <valueName>Rollformer</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Reseller</controllingFieldValue>
+                <valueName>Roofing Supply</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Reseller</controllingFieldValue>
+                <valueName>Steel Supply House</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Build To Spec</controllingFieldValue>
+                <valueName>Deck Installer</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Build To Spec</controllingFieldValue>
+                <valueName>Roofing Contractor</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Build To Spec</controllingFieldValue>
+                <valueName>Steel Fabricators</valueName>
+            </valueSettings>
+        </valueSet>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Account_Type__c</fullName>
+        <label>Account Type</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Design &amp; Builders</fullName>
+                    <default>false</default>
+                    <label>Design &amp; Builders</label>
+                </value>
+                <value>
+                    <fullName>Build To Spec</fullName>
+                    <default>false</default>
+                    <label>Build To Spec</label>
+                </value>
+                <value>
+                    <fullName>Reseller</fullName>
+                    <default>false</default>
+                    <label>Reseller</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>AnnualRevenue</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Annual_Volume__c</fullName>
+        <description>Total potential sales for Metroll components</description>
+        <label>Annual Volume</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Less than $25,000</fullName>
+                    <default>false</default>
+                    <label>Less than $25,000</label>
+                </value>
+                <value>
+                    <fullName>$25,000</fullName>
+                    <default>false</default>
+                    <label>$25,000</label>
+                </value>
+                <value>
+                    <fullName>$50,000</fullName>
+                    <default>false</default>
+                    <label>$50,000</label>
+                </value>
+                <value>
+                    <fullName>$75,000</fullName>
+                    <default>false</default>
+                    <label>$75,000</label>
+                </value>
+                <value>
+                    <fullName>$100,00</fullName>
+                    <default>false</default>
+                    <label>$100,00</label>
+                </value>
+                <value>
+                    <fullName>$250,000</fullName>
+                    <default>false</default>
+                    <label>$250,000</label>
+                </value>
+                <value>
+                    <fullName>$500,00</fullName>
+                    <default>false</default>
+                    <label>$500,00</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>BillingAddress</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Budget_February__c</fullName>
+        <label>Budget February</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>3</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Bypass_Account_Hold_Loading__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Bypass Account Hold Loading</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Bypass_Quote_Email_Follow_Ups__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Bypass Quote Email Follow Ups</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Check_Payable_To_Name__c</fullName>
+        <description>Stores the name that the check should be made out to for an Vendor Account</description>
+        <externalId>false</externalId>
+        <label>Check Payable To Name</label>
+        <length>150</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Default_Bill_to_CC_Emails__c</fullName>
+        <description>Default set of CC emails for invoice emails that will be populated on Orders</description>
+        <inlineHelpText>Enter emails separated by commas.   These emails will be copied on automated invoice emails</inlineHelpText>
+        <label>Default Bill to CC Emails</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Default_Bill_to_Contact__c</fullName>
+        <deleteConstraint>Restrict</deleteConstraint>
+        <description>Default contact that will be auto-populated on Bill to Contact on Orders</description>
+        <inlineHelpText>Default contact that will be auto-populated on Bill to Contact on Orders</inlineHelpText>
+        <label>Default Bill to Contact</label>
+        <lookupFilter>
+            <active>true</active>
+            <filterItems>
+                <field>Contact.AccountId</field>
+                <operation>equals</operation>
+                <valueField>$Source.Id</valueField>
+            </filterItems>
+            <isOptional>true</isOptional>
+        </lookupFilter>
+        <referenceTo>Contact</referenceTo>
+        <relationshipLabel>Accounts (Bill to Contact)</relationshipLabel>
+        <relationshipName>Bill_To_Contact_Accounts</relationshipName>
+        <required>true</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Description</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Email__c</fullName>
+        <externalId>false</externalId>
+        <label>Email</label>
+        <required>true</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Email</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Fax</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Goal__c</fullName>
+        <description>Immediate goal for Account? (i.e. sell fasteners, fiberglass, purlins, etc)</description>
+        <externalId>false</externalId>
+        <label>Goal</label>
+        <length>30</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Grace_Period__c</fullName>
+        <businessOwnerUser>anand@metroll.com.full</businessOwnerUser>
+        <externalId>false</externalId>
+        <label>Grace Period</label>
+        <precision>2</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Industry</fullName>
+        <businessStatus>Active</businessStatus>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>Invoice_Contact_Emails__c</fullName>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter emails separated by comma and space.  When you click custom Send email button from Invoice, it will load these emails into the Additional To field</inlineHelpText>
+        <label>Invoice Contact Emails</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>IsCustomerPortal</fullName>
+    </fields>
+    <fields>
+        <fullName>Jigsaw</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Label_Logo_Id__c</fullName>
+        <externalId>false</externalId>
+        <label>Label Logo Id</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Label_Logo__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE( &apos;/servlet/servlet.FileDownload?file=&apos;+Label_Logo_Id__c , &apos;&apos;, 40,150 )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Label Logo</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Last_Order_Date__c</fullName>
+        <label>Last Order Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Last_Quote__c</fullName>
+        <label>Last Quote</label>
+        <summarizedField>Opportunity.CreatedDate</summarizedField>
+        <summaryForeignKey>Opportunity.AccountId</summaryForeignKey>
+        <summaryOperation>max</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Max_Account_Limit__c</fullName>
+        <description>Max account limit for either credit or C.O.D. accounts</description>
+        <label>Max Credit or COD Limit</label>
+        <precision>8</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Name</fullName>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+    </fields>
+    <fields>
+        <fullName>NumberOfEmployees</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Order_Release_Status__c</fullName>
+        <defaultValue>&apos;Good Credit Standing&apos;</defaultValue>
+        <description>Status on whether its okay to release a completed order for customer pick-up or delivery.</description>
+        <label>Order Release Status</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Good Credit Standing</fullName>
+                    <default>false</default>
+                    <label>Good Credit Standing</label>
+                </value>
+                <value>
+                    <fullName>On hold – Do Not Release The Order</fullName>
+                    <default>false</default>
+                    <label>On hold – Do Not Release The Order</label>
+                </value>
+                <value>
+                    <fullName>Do Not Release - Ask Office</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>Do Not Release - Ask Office</label>
+                </value>
+                <value>
+                    <fullName>Okay to Release</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>Okay to Release</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Other_Suppliers__c</fullName>
+        <description>Other suppliers the Account uses to purchase similar Metroll type products</description>
+        <label>Other Suppliers</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>MultiselectPicklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>AFP</fullName>
+                    <default>false</default>
+                    <label>AFP</label>
+                </value>
+                <value>
+                    <fullName>ASC Profiles</fullName>
+                    <default>false</default>
+                    <label>ASC Profiles</label>
+                </value>
+                <value>
+                    <fullName>ASC Steel Deck</fullName>
+                    <default>false</default>
+                    <label>ASC Steel Deck</label>
+                </value>
+                <value>
+                    <fullName>Canam</fullName>
+                    <default>false</default>
+                    <label>Canam</label>
+                </value>
+                <value>
+                    <fullName>CEMCO</fullName>
+                    <default>false</default>
+                    <label>CEMCO</label>
+                </value>
+                <value>
+                    <fullName>Custom Bilt Metals</fullName>
+                    <default>false</default>
+                    <label>Custom Bilt Metals</label>
+                </value>
+                <value>
+                    <fullName>Deckwest</fullName>
+                    <default>false</default>
+                    <label>Deckwest</label>
+                </value>
+                <value>
+                    <fullName>Fabral</fullName>
+                    <default>false</default>
+                    <label>Fabral</label>
+                </value>
+                <value>
+                    <fullName>LCA Metals</fullName>
+                    <default>false</default>
+                    <label>LCA Metals</label>
+                </value>
+                <value>
+                    <fullName>MBCI</fullName>
+                    <default>false</default>
+                    <label>MBCI</label>
+                </value>
+                <value>
+                    <fullName>McElroy</fullName>
+                    <default>false</default>
+                    <label>McElroy</label>
+                </value>
+                <value>
+                    <fullName>Metal Sales</fullName>
+                    <default>false</default>
+                    <label>Metal Sales</label>
+                </value>
+                <value>
+                    <fullName>New Millenium</fullName>
+                    <default>false</default>
+                    <label>New Millenium</label>
+                </value>
+                <value>
+                    <fullName>New Millennium</fullName>
+                    <default>false</default>
+                    <label>New Millennium</label>
+                </value>
+                <value>
+                    <fullName>Rollfab</fullName>
+                    <default>false</default>
+                    <label>Rollfab</label>
+                </value>
+                <value>
+                    <fullName>Steelogic</fullName>
+                    <default>false</default>
+                    <label>Steelogic</label>
+                </value>
+                <value>
+                    <fullName>Taylor Metals</fullName>
+                    <default>false</default>
+                    <label>Taylor Metals</label>
+                </value>
+                <value>
+                    <fullName>Verco</fullName>
+                    <default>false</default>
+                    <label>Verco</label>
+                </value>
+                <value>
+                    <fullName>Verco Metal Deck</fullName>
+                    <default>false</default>
+                    <label>Verco Metal Deck</label>
+                </value>
+                <value>
+                    <fullName>Western Metal Deck</fullName>
+                    <default>false</default>
+                    <label>Western Metal Deck</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+        <visibleLines>10</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Overdue_Invoices__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Overdue Invoices</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>OwnerId</fullName>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Ownership</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>PO_Contact_Emails__c</fullName>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter emails separated by comma and space.  When you click custom Send email button from PO, it will load these emails into the Additional To field</inlineHelpText>
+        <label>PO Contact Emails</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Packaging_Instructions__c</fullName>
+        <description>Stores any instructions related to customers order packaging requirements.  Used by flow to copy value to quote</description>
+        <label>Packaging Instructions</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>ParentId</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Hierarchy</type>
+    </fields>
+    <fields>
+        <fullName>Phone</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Price_List_Released__c</fullName>
+        <description>Date Metroll sent Price List Packet to Customer</description>
+        <label>Price List Released</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Products_Purchased__c</fullName>
+        <label>Products Purchased</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>MultiselectPicklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>2W</fullName>
+                    <default>false</default>
+                    <label>2W</label>
+                </value>
+                <value>
+                    <fullName>3W</fullName>
+                    <default>false</default>
+                    <label>3W</label>
+                </value>
+                <value>
+                    <fullName>7.2</fullName>
+                    <default>false</default>
+                    <label>7.2</label>
+                </value>
+                <value>
+                    <fullName>B-Deck</fullName>
+                    <default>false</default>
+                    <label>B-Deck</label>
+                </value>
+                <value>
+                    <fullName>BoxRib</fullName>
+                    <default>false</default>
+                    <label>BoxRib</label>
+                </value>
+                <value>
+                    <fullName>CoroDek</fullName>
+                    <default>false</default>
+                    <label>CoroDek</label>
+                </value>
+                <value>
+                    <fullName>EconoRib</fullName>
+                    <default>false</default>
+                    <label>EconoRib</label>
+                </value>
+                <value>
+                    <fullName>Fasteners</fullName>
+                    <default>false</default>
+                    <label>Fasteners</label>
+                </value>
+                <value>
+                    <fullName>Flat Sheets</fullName>
+                    <default>false</default>
+                    <label>Flat Sheets</label>
+                </value>
+                <value>
+                    <fullName>Insulated Sandwich Panel</fullName>
+                    <default>false</default>
+                    <label>Insulated Sandwich Panel</label>
+                </value>
+                <value>
+                    <fullName>MetLok</fullName>
+                    <default>false</default>
+                    <label>MetLok</label>
+                </value>
+                <value>
+                    <fullName>MetSeam</fullName>
+                    <default>false</default>
+                    <label>MetSeam</label>
+                </value>
+                <value>
+                    <fullName>Other Structural Deck</fullName>
+                    <default>false</default>
+                    <label>Other Structural Deck</label>
+                </value>
+                <value>
+                    <fullName>PBR</fullName>
+                    <default>false</default>
+                    <label>PBR</label>
+                </value>
+                <value>
+                    <fullName>Purlin</fullName>
+                    <default>false</default>
+                    <label>Purlin</label>
+                </value>
+                <value>
+                    <fullName>RapidSeam</fullName>
+                    <default>false</default>
+                    <label>RapidSeam</label>
+                </value>
+                <value>
+                    <fullName>Skylights</fullName>
+                    <default>false</default>
+                    <label>Skylights</label>
+                </value>
+                <value>
+                    <fullName>Trim</fullName>
+                    <default>false</default>
+                    <label>Trim</label>
+                </value>
+                <value>
+                    <fullName>Utility Panel</fullName>
+                    <default>false</default>
+                    <label>Utility Panel</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+        <visibleLines>10</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Rating</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>Referal_Source__c</fullName>
+        <description>How did the Account hear about Metroll?</description>
+        <externalId>false</externalId>
+        <label>Referral Source</label>
+        <length>20</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Resale_Cert_Date_Collected__c</fullName>
+        <description>The date that Customer signed resale certificate designated for resale of Metroll products or that Metroll reconfirmed the certificate&apos;s validity on the BOE website.</description>
+        <label>Resale Cert - Date Collected/Confirmed</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Resale_Number__c</fullName>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter customers sale tax permit/resale number</inlineHelpText>
+        <label>Resale Number</label>
+        <length>25</length>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>SO_Contact_Emails__c</fullName>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter emails separated by comma and space.  When you click custom Send email button from SO, it will load these emails into the Additional To field</inlineHelpText>
+        <label>SO Contact Emails</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Sales_Notes__c</fullName>
+        <description>Custome Field created to take notes on Accounts. Ex: Customer hasn&apos;t ordered in 3 months.</description>
+        <label>Sales Notes</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>ShippingAddress</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Sic</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>SicDesc</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Site</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Stripe_Customer_Id__c</fullName>
+        <externalId>true</externalId>
+        <label>Stripe Customer Id</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Target_January__c</fullName>
+        <description>Target Sales for this Account</description>
+        <label>Target January</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>3</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Tax_Exempt_Account__c</fullName>
+        <defaultValue>false</defaultValue>
+        <inlineHelpText>Check this box if the Account is Tax Exempt during quoting and orders</inlineHelpText>
+        <label>Tax Exempt Account</label>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Terms__c</fullName>
+        <label>Terms</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Prepay</fullName>
+                    <default>true</default>
+                    <label>Prepay</label>
+                </value>
+                <value>
+                    <fullName>50% Prepay &amp; 50% C.O.D.</fullName>
+                    <default>false</default>
+                    <label>50% Prepay &amp; 50% C.O.D.</label>
+                </value>
+                <value>
+                    <fullName>25% Prepay &amp; 75% C.O.D.</fullName>
+                    <default>false</default>
+                    <label>25% Prepay &amp; 75% C.O.D.</label>
+                </value>
+                <value>
+                    <fullName>C.O.D.</fullName>
+                    <default>false</default>
+                    <label>C.O.D.</label>
+                </value>
+                <value>
+                    <fullName>Net 5 Days</fullName>
+                    <default>false</default>
+                    <label>Net 5 Days</label>
+                </value>
+                <value>
+                    <fullName>Net 10 Days</fullName>
+                    <default>false</default>
+                    <label>Net 10 Days</label>
+                </value>
+                <value>
+                    <fullName>Net 15 Days</fullName>
+                    <default>false</default>
+                    <label>Net 15 Days</label>
+                </value>
+                <value>
+                    <fullName>Net 30 Days</fullName>
+                    <default>false</default>
+                    <label>Net 30 Days</label>
+                </value>
+                <value>
+                    <fullName>Net 45 Days</fullName>
+                    <default>false</default>
+                    <label>Net 45 Days</label>
+                </value>
+                <value>
+                    <fullName>Net 60 Days</fullName>
+                    <default>false</default>
+                    <label>Net 60 Days</label>
+                </value>
+                <value>
+                    <fullName>Special Terms</fullName>
+                    <default>false</default>
+                    <label>Special Terms</label>
+                </value>
+                <value>
+                    <fullName>Net 30, 1% off Net 10</fullName>
+                    <default>false</default>
+                    <label>Net 30, 1% off Net 10</label>
+                </value>
+                <value>
+                    <fullName>Net 45, 1% off Net 10</fullName>
+                    <default>false</default>
+                    <label>Net 45, 1% off Net 10</label>
+                </value>
+                <value>
+                    <fullName>Net 60, 1% off Net 10</fullName>
+                    <default>false</default>
+                    <label>Net 60, 1% off Net 10</label>
+                </value>
+                <value>
+                    <fullName>Net 30; 1% off Net 10</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>Net 30; 1% off Net 10</label>
+                </value>
+                <value>
+                    <fullName>Net 45; 1% off Net 10</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>Net 45; 1% off Net 10</label>
+                </value>
+                <value>
+                    <fullName>Net 60; 1% off Net 10</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>Net 60; 1% off Net 10</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>TickerSymbol</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Tier</fullName>
+    </fields>
+    <fields>
+        <fullName>Total_Invoice_Balance_Due__c</fullName>
+        <description>Stored by DLRS</description>
+        <label>Total Invoice Balance Due</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Total_Order_Balance_Due__c</fullName>
+        <description>Used in DLRS</description>
+        <label>Total Order Balance Due</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Total_Overpayment_Credit__c</fullName>
+        <inlineHelpText>Sum of all credits that have not been used</inlineHelpText>
+        <label>Total Overpayment Credit</label>
+        <summarizedField>Account_Credit__c.Credit_Amount__c</summarizedField>
+        <summaryFilterItems>
+            <field>Account_Credit__c.Credit_Used__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Account_Credit__c.Account_Name__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Type</fullName>
+        <businessStatus>Active</businessStatus>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>W_9_Notes__c</fullName>
+        <externalId>false</externalId>
+        <label>W-9 Notes</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>W_9_Vendors_Only__c</fullName>
+        <label>W-9 (Vendors Only)</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Website</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>pricingTier_Bdeck__c</fullName>
+        <description>Stores the assigned pricing tier for manufactured products for Customer Account</description>
+        <label>B-Deck Pricing Tier</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Customer_Pricing_Tier</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pricingTier_customTrim__c</fullName>
+        <description>Stores the assigned pricing tier for Custom Trim products for Customer Account</description>
+        <inlineHelpText>Stores the assigned pricing tier for Custom Trim products for Customer Account</inlineHelpText>
+        <label>Custom Trim Pricing Tier</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Customer_Pricing_Tier</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pricingTier_freight__c</fullName>
+        <description>Stores the assigned pricing tier for freight shipping for Customer Account</description>
+        <inlineHelpText>Stores the assigned pricing tier for freight shipping for Customer Account</inlineHelpText>
+        <label>Freight Pricing Tier</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Customer_Pricing_Tier</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pricingTier_panel__c</fullName>
+        <description>Stores the assigned pricing tier for manufactured Panel products for Customer Account</description>
+        <inlineHelpText>Stores the assigned pricing tier for manufactured Panel products for Customer Account</inlineHelpText>
+        <label>Panel Pricing Tier</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Customer_Pricing_Tier</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pricingTier_purlin__c</fullName>
+        <description>Stores the assigned pricing tier for Purlin products for Customer Account</description>
+        <inlineHelpText>Stores the assigned pricing tier for Purlin products for Customer Account</inlineHelpText>
+        <label>Purlin Pricing Tier</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Customer_Pricing_Tier</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pricingTier_trim__c</fullName>
+        <description>Stores the assigned pricing tier for manufactured Trim products for Customer Account</description>
+        <inlineHelpText>Stores the assigned pricing tier for manufactured Trim products for Customer Account</inlineHelpText>
+        <label>Trim Pricing Tier</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Customer_Pricing_Tier</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pricingtier_Accessories__c</fullName>
+        <description>Stores the assigned pricing tier for Fastener or Accessories products for Customer Account</description>
+        <inlineHelpText>Stores the assigned pricing tier for Accessories/Fastener products for Customer Account</inlineHelpText>
+        <label>Accessories Pricing Tier</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Customer_Pricing_Tier</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>pymt__Convert_To_Person_Account__c</fullName>
+        <defaultValue>false</defaultValue>
+        <deprecated>false</deprecated>
+        <inlineHelpText>PaymentConnect checks this box when auto-creating a Contact and an &apos;Individual Account&apos; that should be converted to a PersonAccount using a batch converter.</inlineHelpText>
+        <label>Convert To Person Account</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>valDefaultPricebookID__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Default Pricebook</label>
+        <referenceTo>Pricebook2</referenceTo>
+        <relationshipLabel>Accounts</relationshipLabel>
+        <relationshipName>Accounts</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <listViews>
+        <fullName>Account_Owners</fullName>
+        <columns>ACCOUNT.NAME</columns>
+        <columns>CORE.USERS.FIRST_NAME</columns>
+        <columns>CORE.USERS.LAST_NAME</columns>
+        <columns>CORE.USERS.ALIAS</columns>
+        <columns>Account_Manager__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ACCOUNT.RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Account.Customer</value>
+        </filters>
+        <label>Account Owners</label>
+    </listViews>
+    <listViews>
+        <fullName>Account_Owners_and_account_managagers</fullName>
+        <columns>ACCOUNT.NAME</columns>
+        <columns>Account_Manager__c</columns>
+        <columns>CORE.USERS.ALIAS</columns>
+        <columns>CORE.USERS.FIRST_NAME</columns>
+        <columns>CORE.USERS.LAST_NAME</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Account_Manager__c</field>
+            <operation>equals</operation>
+            <value>C-C,C-N,C-T,In-House-Fixed,Inside-AC,Inside-AP,Inside-JM,Inside-M,Inside-MP,Inside-TW,Internet Sales - Organic,Internet Sales - Paid</value>
+        </filters>
+        <label>Account Owners and Account Managers</label>
+    </listViews>
+    <listViews>
+        <fullName>AllAccounts</fullName>
+        <booleanFilter>1 AND 2 AND 3</booleanFilter>
+        <columns>ACCOUNT.NAME</columns>
+        <columns>ACCOUNT.ADDRESS1_STATE</columns>
+        <columns>ACCOUNT.ADDRESS2_ZIP</columns>
+        <columns>ACCOUNT.PHONE1</columns>
+        <columns>Account_Manager__c</columns>
+        <columns>ACCOUNT.CREATED_DATE</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Account_Manager__c</field>
+            <operation>equals</operation>
+            <value>Inside-AB-Targ,Inside-AD-Targ,Inside-AS-Targ</value>
+        </filters>
+        <filters>
+            <field>ACCOUNT.CREATED_DATE</field>
+            <operation>notEqual</operation>
+        </filters>
+        <filters>
+            <field>CORE.USERS.LAST_NAME</field>
+            <operation>notEqual</operation>
+        </filters>
+        <label>All Accounts</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Carlos_Accounts</fullName>
+        <columns>ACCOUNT.NAME</columns>
+        <columns>ACCOUNT.ADDRESS1_STREET</columns>
+        <columns>ACCOUNT.ADDRESS1_CITY</columns>
+        <columns>ACCOUNT.ADDRESS1_STATE_CODE</columns>
+        <columns>ACCOUNT.ADDRESS1_ZIP</columns>
+        <columns>ACCOUNT.PHONE1</columns>
+        <columns>Email__c</columns>
+        <columns>Account_Manager__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>CORE.USERS.ALIAS</field>
+            <operation>equals</operation>
+            <value>carlos</value>
+        </filters>
+        <filters>
+            <field>ACCOUNT.RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Account.Customer</value>
+        </filters>
+        <label>All Carlos Accounts</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Customer_Accounts</fullName>
+        <columns>ACCOUNT.NAME</columns>
+        <columns>ACCOUNT.PHONE1</columns>
+        <columns>ACCOUNT.ADDRESS1_CITY</columns>
+        <columns>Account_Manager__c</columns>
+        <columns>ACCOUNT.CREATED_DATE</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ACCOUNT.RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Account.Customer</value>
+        </filters>
+        <filters>
+            <field>Account_Manager__c</field>
+            <operation>equals</operation>
+        </filters>
+        <label>All Customer Accounts</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Vendor_Accounts</fullName>
+        <columns>ACCOUNT.NAME</columns>
+        <columns>ACCOUNT.PHONE1</columns>
+        <columns>ACCOUNT.LAST_UPDATE</columns>
+        <columns>ACCOUNT.TYPE</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ACCOUNT.RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Account.Vendor</value>
+        </filters>
+        <label>All Vendor Accounts</label>
+    </listViews>
+    <listViews>
+        <fullName>MyAccounts</fullName>
+        <filterScope>Mine</filterScope>
+        <label>My Accounts</label>
+    </listViews>
+    <listViews>
+        <fullName>No_Default_Bill_To_Contact</fullName>
+        <columns>ACCOUNT.NAME</columns>
+        <columns>ACCOUNT.ADDRESS1_STATE</columns>
+        <columns>ACCOUNT.PHONE1</columns>
+        <columns>ACCOUNT.TYPE</columns>
+        <columns>CORE.USERS.FIRST_NAME</columns>
+        <columns>CORE.USERS.LAST_NAME</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Default_Bill_to_Contact__c</field>
+            <operation>equals</operation>
+        </filters>
+        <filters>
+            <field>Terms__c</field>
+            <operation>contains</operation>
+            <value>Net</value>
+        </filters>
+        <label>No Default Bill To Contact</label>
+    </listViews>
+    <listViews>
+        <fullName>No_Orders_in_Last_30_Days</fullName>
+        <columns>ACCOUNT.NAME</columns>
+        <columns>ACCOUNT.PHONE1</columns>
+        <columns>ACCOUNT.ADDRESS1_CITY</columns>
+        <columns>Last_Order_Date__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ACCOUNT.RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Account.Customer</value>
+        </filters>
+        <filters>
+            <field>Last_Order_Date__c</field>
+            <operation>lessThan</operation>
+            <value>LAST_N_DAYS:30</value>
+        </filters>
+        <label>No Orders in Last 30 Days</label>
+    </listViews>
+    <recordTypeTrackFeedHistory>false</recordTypeTrackFeedHistory>
+    <recordTypeTrackHistory>true</recordTypeTrackHistory>
+    <recordTypes>
+        <fullName>Customer</fullName>
+        <active>true</active>
+        <compactLayoutAssignment>Account_Compact_Layout</compactLayoutAssignment>
+        <description>An account that you sell products to.</description>
+        <label>Customer</label>
+        <picklistValues>
+            <picklist>AccountSource</picklist>
+            <values>
+                <fullName>Advertisement</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Customer Event</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Employee Referral</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Facebook</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Google AdWords</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Partner</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Purchased List</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Trade Show</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Webinar</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Website</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Account_Area__c</picklist>
+            <values>
+                <fullName>Bakersfield</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Central Coast</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Central Valley</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>East LA</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Henderson</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>High Desert</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Indio%2FPalm Springs</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Las Vegas</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Local</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Los Angeles</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>North LA</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>North Orange County</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Northern California</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Northern Nevada</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Orange County</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Paso Rubles</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Phoenix</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Riverside</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>San Diego</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>San Luis Obispo</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>South LA</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>South Orange County</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tulare</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Ventura County</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Account_Manager__c</picklist>
+            <values>
+                <fullName>C-C</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>C-N</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>C-T</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Hartford Structures</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Hartford- SEH</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>In-House-Fixed</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>In-House-Open</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside- LP</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside- MS</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside- RS</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside-AB</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside-AB-Targ</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside-AC</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside-AD</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside-AD-Targ</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside-AP</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside-AS</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside-AS-Targ</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside-JM</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside-M</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside-MP</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inside-TW</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Internet Sales - Organic</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Internet Sales - Paid</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Account_Type_Detail__c</picklist>
+            <values>
+                <fullName>Barns and Corrals</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Carport</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Deck Installer</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Fencing</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Metal Buildings</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Mini Storage</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Modular Buildings</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Online Retailer</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Rollformer</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Roofing Contractor</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Roofing Supply</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Solar Structures</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Steel Fabricators</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Steel Supply House</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Account_Type__c</picklist>
+            <values>
+                <fullName>Build To Spec</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Design %26 Builders</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Reseller</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Annual_Volume__c</picklist>
+            <values>
+                <fullName>%24100%2C00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>%2425%2C000</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>%24250%2C000</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>%2450%2C000</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>%24500%2C00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>%2475%2C000</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Less than %2425%2C000</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Industry</picklist>
+            <values>
+                <fullName>Agriculture</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Apparel</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Banking</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Biotechnology</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Cannabis</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Chemicals</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Communications</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Construction</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Consulting</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Education</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Electronics</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Energy</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Engineering</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Entertainment</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Environmental</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Finance</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Food %26 Beverage</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Government</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Healthcare</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Hospitality</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Insurance</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Machinery</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Manufacturing</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Media</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Not For Profit</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Recreation</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Retail</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Shipping</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Technology</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Telecommunications</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Transportation</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Utilities</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Order_Release_Status__c</picklist>
+            <values>
+                <fullName>Good Credit Standing</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>On hold %E2%80%93 Do Not Release The Order</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Other_Suppliers__c</picklist>
+            <values>
+                <fullName>AFP</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>ASC Profiles</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>ASC Steel Deck</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>CEMCO</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Custom Bilt Metals</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Deckwest</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Fabral</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>MBCI</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>McElroy</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Metal Sales</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>New Millenium</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Rollfab</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Steelogic</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Taylor Metals</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Verco Metal Deck</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Western Metal Deck</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Ownership</picklist>
+            <values>
+                <fullName>Other</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Private</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Public</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Subsidiary</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Products_Purchased__c</picklist>
+            <values>
+                <fullName>2W</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3W</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2E2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>B-Deck</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>BoxRib</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>CoroDek</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>EconoRib</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Fasteners</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Flat Sheets</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Insulated Sandwich Panel</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>MetLok</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>MetSeam</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other Structural Deck</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>PBR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Purlin</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>RapidSeam</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Skylights</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Trim</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Utility Panel</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Rating</picklist>
+            <values>
+                <fullName>Cold</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Hot</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Warm</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Terms__c</picklist>
+            <values>
+                <fullName>25%25 Prepay %26 75%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>50%25 Prepay %26 50%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 10 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 15 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 30 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 30%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 45 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 45%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 5 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 60 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 60%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Prepay</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Special Terms</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Type</picklist>
+            <values>
+                <fullName>Barns and Corrals</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Business - Other</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Carports</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Carports %2F Awnings</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Concrete</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Contractor</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Craigslist</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Customer</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Deck Installer</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Employee</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>End User</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Fence%2FFencing</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>From Advertisement</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>General Contractor</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Hartford - End User</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Internet</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Iron Works</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Lumber Yard</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Manufacturer</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Metal Builder - Medium</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Metal Builder - Small</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Mini Storage</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Modular</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Prospect</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Referral</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Reseller</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Retail</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Roofing Contractor</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Sheet Metal</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Solar</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Steel Fabricator</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Supplier</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Supply House</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingTier_Bdeck__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingTier_customTrim__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingTier_freight__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingTier_panel__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingTier_purlin__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingTier_trim__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingtier_Accessories__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <recordTypes>
+        <fullName>Vendor</fullName>
+        <active>true</active>
+        <compactLayoutAssignment>Account_Compact_Layout</compactLayoutAssignment>
+        <description>An account that you buy from</description>
+        <label>Vendor</label>
+        <picklistValues>
+            <picklist>AccountSource</picklist>
+            <values>
+                <fullName>Advertisement</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Customer Event</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Employee Referral</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Google AdWords</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Partner</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Purchased List</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Trade Show</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Webinar</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Website</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Account_Area__c</picklist>
+            <values>
+                <fullName>Bakersfield</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Central Coast</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Central Valley</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>East LA</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Henderson</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>High Desert</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Indio%2FPalm Springs</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Las Vegas</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Local</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Los Angeles</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>North LA</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>North Orange County</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Northern California</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Northern Nevada</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Orange County</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Paso Rubles</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Phoenix</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Riverside</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>San Diego</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>San Luis Obispo</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>South LA</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>South Orange County</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tulare</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Ventura County</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Account_Manager__c</picklist>
+            <values>
+                <fullName>C-N</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>C-T</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>In-House-Fixed</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>In-House-Open</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Account_Type_Detail__c</picklist>
+            <values>
+                <fullName>Barns and Corrals</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Deck Installer</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Fencing</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Metal Buildings</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Mini Storage</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Modular Buildings</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Online Retailer</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Roofing Contractor</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Solar Structures</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Steel Fabricators</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Steel Supply House</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Account_Type__c</picklist>
+            <values>
+                <fullName>Build To Spec</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Design %26 Builders</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Reseller</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Annual_Volume__c</picklist>
+            <values>
+                <fullName>%24100%2C00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>%2425%2C000</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>%24250%2C000</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>%2450%2C000</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>%24500%2C00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>%2475%2C000</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Less than %2425%2C000</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Industry</picklist>
+            <values>
+                <fullName>Agriculture</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Apparel</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Banking</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Biotechnology</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Chemicals</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Communications</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Construction</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Consulting</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Education</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Electronics</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Energy</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Engineering</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Entertainment</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Environmental</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Finance</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Food %26 Beverage</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Government</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Healthcare</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Hospitality</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Insurance</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Machinery</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Manufacturing</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Media</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Not For Profit</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Recreation</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Retail</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Shipping</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Technology</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Telecommunications</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Transportation</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Utilities</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Order_Release_Status__c</picklist>
+            <values>
+                <fullName>Good Credit Standing</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>On hold %E2%80%93 Do Not Release The Order</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Other_Suppliers__c</picklist>
+            <values>
+                <fullName>AFP</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>ASC Profiles</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>ASC Steel Deck</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>CEMCO</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Custom Bilt Metals</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Fabral</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>MBCI</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>McElroy</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Metal Sales</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>New Millenium</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Rollfab</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Steelogic</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Taylor Metals</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Verco Metal Deck</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Western Metal Deck</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Ownership</picklist>
+            <values>
+                <fullName>Other</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Private</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Public</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Subsidiary</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Products_Purchased__c</picklist>
+            <values>
+                <fullName>2W</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3W</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2E2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>B-Deck</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>BoxRib</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>CoroDek</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>EconoRib</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Fasteners</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Flat Sheets</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Insulated Sandwich Panel</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>MetLok</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>MetSeam</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other Structural Deck</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>PBR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Purlin</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>RapidSeam</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Skylights</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Trim</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Utility Panel</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Rating</picklist>
+            <values>
+                <fullName>Cold</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Hot</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Warm</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Terms__c</picklist>
+            <values>
+                <fullName>25%25 Prepay %26 75%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>50%25 Prepay %26 50%25 C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>C%2EO%2ED%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 10 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 15 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 30 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 30%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 45 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 45%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 5 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 60 Days</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Net 60%2C 1%25 off Net 10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Prepay</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Special Terms</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Type</picklist>
+            <values>
+                <fullName>Deck Installer</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Mini Storage</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Modular</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other steel raw material</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Steel Coil</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Steel building components</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Trucking</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Vendor</fullName>
+                <default>true</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingTier_Bdeck__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingTier_customTrim__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingTier_freight__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingTier_panel__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingTier_purlin__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingTier_trim__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>pricingtier_Accessories__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <searchLayouts>
+        <customTabListAdditionalFields>ACCOUNT.NAME</customTabListAdditionalFields>
+        <customTabListAdditionalFields>ACCOUNT.RECORDTYPE</customTabListAdditionalFields>
+        <customTabListAdditionalFields>ACCOUNT.PHONE1</customTabListAdditionalFields>
+        <customTabListAdditionalFields>ACCOUNT.URL</customTabListAdditionalFields>
+        <customTabListAdditionalFields>ACCOUNT.LAST_ACTIVITY</customTabListAdditionalFields>
+        <excludedStandardButtons>New</excludedStandardButtons>
+        <excludedStandardButtons>DataDotComGetAccountsMultiAddAction</excludedStandardButtons>
+        <lookupDialogsAdditionalFields>ACCOUNT.NAME</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>ACCOUNT.RECORDTYPE</lookupDialogsAdditionalFields>
+        <lookupFilterFields>ACCOUNT.NAME</lookupFilterFields>
+        <lookupFilterFields>ACCOUNT.RECORDTYPE</lookupFilterFields>
+        <lookupPhoneDialogsAdditionalFields>ACCOUNT.NAME</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>ACCOUNT.RECORDTYPE</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>ACCOUNT.PHONE1</lookupPhoneDialogsAdditionalFields>
+        <searchFilterFields>ACCOUNT.NAME</searchFilterFields>
+        <searchFilterFields>ACCOUNT.RECORDTYPE</searchFilterFields>
+        <searchFilterFields>ACCOUNT.ADDRESS1_CITY</searchFilterFields>
+        <searchResultsAdditionalFields>ACCOUNT.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>ACCOUNT.RECORDTYPE</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>ACCOUNT.PHONE1</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>Private</sharingModel>
+    <validationRules>
+        <fullName>Only_Override_Users_can_Bypass</fullName>
+        <active>true</active>
+        <errorConditionFormula>IF( AND(
+ISCHANGED( Bypass_Account_Hold_Loading__c ),
+Bypass_Account_Hold_Loading__c,
+!CONTAINS($Label.Override_Permission, $User.Username)),
+true,
+false
+)</errorConditionFormula>
+        <errorMessage>Must be an override user to bypass account credit when releasing orders.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Semi_Colons_not_allowed_in_CCEmails</fullName>
+        <active>true</active>
+        <description>Semi-Colons_not_allowed_in_CCEmails</description>
+        <errorConditionFormula>FIND(&apos;;&apos;, Default_Bill_to_CC_Emails__c) &gt; 0</errorConditionFormula>
+        <errorDisplayField>Default_Bill_to_CC_Emails__c</errorDisplayField>
+        <errorMessage>Semi-colons are not allowed in the CC Emails field.  Please separate emails by a comma instead</errorMessage>
+    </validationRules>
+    <webLinks>
+        <fullName>Account_A_R_Aging</fullName>
+        <availability>online</availability>
+        <description>Used to see any past due balances</description>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Account A/R Aging</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/00O46000004BzSR?pv1={!Account.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Create_Oppt_Quote</fullName>
+        <availability>online</availability>
+        <description>Updated with new flow</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Create Oppt &amp; Quote</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Create_Quick_Quote_with_new_Opportunity?vAccountID={!Account.Id}&amp;retURL=/{!Account.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>GoogleMaps</fullName>
+        <availability>online</availability>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <hasMenubar>false</hasMenubar>
+        <hasScrollbars>true</hasScrollbars>
+        <hasToolbar>false</hasToolbar>
+        <height>600</height>
+        <isResizable>true</isResizable>
+        <linkType>url</linkType>
+        <masterLabel>Google Maps</masterLabel>
+        <openType>newWindow</openType>
+        <position>none</position>
+        <protected>false</protected>
+        <showsLocation>false</showsLocation>
+        <showsStatus>false</showsStatus>
+        <url>http://maps.google.com/maps?f=q&amp;hl=en&amp;q={!Account_BillingStreet}+{!Account_BillingCity}+{!Account_BillingState}&amp;om=1</url>
+    </webLinks>
+    <webLinks>
+        <fullName>GoogleNews</fullName>
+        <availability>online</availability>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <hasMenubar>false</hasMenubar>
+        <hasScrollbars>true</hasScrollbars>
+        <hasToolbar>false</hasToolbar>
+        <height>600</height>
+        <isResizable>true</isResizable>
+        <linkType>url</linkType>
+        <masterLabel>Google News</masterLabel>
+        <openType>newWindow</openType>
+        <position>none</position>
+        <protected>false</protected>
+        <showsLocation>false</showsLocation>
+        <showsStatus>false</showsStatus>
+        <url>http://www.google.com/news?&amp;q={!Account_Name}&amp;btnG=Search+News</url>
+    </webLinks>
+    <webLinks>
+        <fullName>GoogleSearch</fullName>
+        <availability>online</availability>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <hasMenubar>false</hasMenubar>
+        <hasScrollbars>true</hasScrollbars>
+        <hasToolbar>false</hasToolbar>
+        <height>600</height>
+        <isResizable>true</isResizable>
+        <linkType>url</linkType>
+        <masterLabel>Google Search</masterLabel>
+        <openType>newWindow</openType>
+        <position>none</position>
+        <protected>false</protected>
+        <showsLocation>false</showsLocation>
+        <showsStatus>false</showsStatus>
+        <url>http://www.google.com/search?q={!Account_Name}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Open_Order_Overview</fullName>
+        <availability>online</availability>
+        <description>Report includes all open orders, including orders where work orders have NOT been generated</description>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Open Order Overview (Includes Credit &amp; Approval Holds)</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/00O6f000007uRv7?pv1={!Account.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Open_Order_Status</fullName>
+        <availability>online</availability>
+        <description>Display status of current open orders</description>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <hasMenubar>false</hasMenubar>
+        <hasScrollbars>true</hasScrollbars>
+        <hasToolbar>false</hasToolbar>
+        <height>600</height>
+        <isResizable>true</isResizable>
+        <linkType>url</linkType>
+        <masterLabel>Open Order Status (In Production Only)</masterLabel>
+        <openType>newWindow</openType>
+        <position>none</position>
+        <protected>false</protected>
+        <showsLocation>false</showsLocation>
+        <showsStatus>false</showsStatus>
+        <url>/00O6f000008E3GP?pv1={!Account.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Purchase_History</fullName>
+        <availability>online</availability>
+        <description>Customer&apos;s purchase history by product category</description>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Purchase History</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/00O0f0000085ro8?pv0={!Account.Name}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Purchase_History_Lightning</fullName>
+        <availability>online</availability>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <hasMenubar>false</hasMenubar>
+        <hasScrollbars>true</hasScrollbars>
+        <hasToolbar>false</hasToolbar>
+        <height>600</height>
+        <isResizable>true</isResizable>
+        <linkType>url</linkType>
+        <masterLabel>Purchase History</masterLabel>
+        <openType>newWindow</openType>
+        <position>none</position>
+        <protected>false</protected>
+        <showsLocation>false</showsLocation>
+        <showsStatus>false</showsStatus>
+        <url>https://metroll.lightning.force.com/lightning/r/Report/00O0f0000085ro8EAA/view?fv0={!Account.Name}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Quote_History</fullName>
+        <availability>online</availability>
+        <description>Customer&apos;s quote history by product category</description>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Quote History</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/00O6f000007uBAe?pv0={!Account.Name}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Release_For_Loading</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Release For Loading</masterLabel>
+        <openType>sidebar</openType>
+        <protected>false</protected>
+        <url>/apex/ReleaseForLoading?id={!Account.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Unpaid_Invoices_Aging</fullName>
+        <availability>online</availability>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <hasMenubar>false</hasMenubar>
+        <hasScrollbars>true</hasScrollbars>
+        <hasToolbar>false</hasToolbar>
+        <height>600</height>
+        <isResizable>true</isResizable>
+        <linkType>url</linkType>
+        <masterLabel>Unpaid Invoices Aging</masterLabel>
+        <openType>newWindow</openType>
+        <position>none</position>
+        <protected>false</protected>
+        <showsLocation>false</showsLocation>
+        <showsStatus>false</showsStatus>
+        <url>/00O46000004BzRd?pv1={!Account.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Upload_Logo</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <linkType>javascript</linkType>
+        <masterLabel>Upload Logo</masterLabel>
+        <openType>onClickJavaScript</openType>
+        <protected>false</protected>
+        <url>if ({!NOT(ISNULL(Account.Id))}) {
+    window.location.href = &apos;/flow/Account_Logo_Upload?accountID={!Account.Id}&amp;retURL={!Account.Id}&apos;;
+} else {
+    alert(&apos;Unable to launch the flow. Account ID is missing.&apos;);
+}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>pi__Send_Pardot_Emails</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <height>600</height>
+        <linkType>page</linkType>
+        <masterLabel>Send Engage Email</masterLabel>
+        <openType>sidebar</openType>
+        <page>pi__MicroCampaignPersonAccount</page>
+        <protected>false</protected>
+        <requireRowSelection>true</requireRowSelection>
+    </webLinks>
+    <webLinks>
+        <fullName>pi__Send_Single_Pardot_Email</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <height>600</height>
+        <linkType>page</linkType>
+        <masterLabel>Send Engage Email</masterLabel>
+        <openType>sidebar</openType>
+        <page>pi__MicroCampaignSinglePersonAccount</page>
+        <protected>false</protected>
+    </webLinks>
+    <webLinks>
+        <fullName>pi__Send_To_Prospect_Insight</fullName>
+        <availability>online</availability>
+        <description>Send this Person Account to Account Engagement</description>
+        <displayType>button</displayType>
+        <height>600</height>
+        <linkType>page</linkType>
+        <masterLabel>Send To Account Engagement</masterLabel>
+        <openType>sidebar</openType>
+        <page>pi__PardotAccountSendToPardot</page>
+        <protected>false</protected>
+    </webLinks>
+    <webLinks>
+        <fullName>pymt__AuthNet_Recurring_Billing</fullName>
+        <availability>online</availability>
+        <description>Opens the AuthNet recurring billing terminal for person account record types.</description>
+        <displayType>button</displayType>
+        <linkType>javascript</linkType>
+        <masterLabel>AuthNet Recurring Payment</masterLabel>
+        <openType>onClickJavaScript</openType>
+        <protected>false</protected>
+        <url>{!REQUIRESCRIPT(&quot;/soap/ajax/17.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/17.0/apex.js&quot;)} 
+// PayPal recurring billing terminal (for PersonAccounts)
+var accountId = &apos;{!Account.Id}&apos;;
+var contactId = &apos;{!Contact.Id}&apos;;
+var cidParm = &quot;&quot;;
+var aidParm = &quot;&quot;;
+if (contactId == &apos;&apos;) {
+    contactId = checkForPersonContactId(accountId);
+}
+if (contactId !== &apos;&apos;) {
+cidParm = &apos;cid=&apos;+contactId+&apos;&amp;&apos;;
+}
+if (accountId !== &apos;&apos;) {
+aidParm = &apos;aid=&apos;+accountId+&apos;&amp;&apos;;
+} 
+
+if (cidParm == &quot;&quot;) {
+   alert(&apos;This button is configured to work with Person Accounts only.  Please navigate to a Contact under this Account and open the terminal from there.&apos;);
+} else {
+window.location.href=&quot;/apex/pymt__AuthNetARBTerminal?&quot;+cidParm+aidParm+&quot;oid=&amp;cancelURL=%2F&quot;+contactId+&quot;&amp;initialAmount=&amp;amount=&amp;period=&amp;frequency=&amp;occurrences=&amp;invNum=&quot;;
+}
+
+function checkForPersonContactId(aid) {
+    if (aid == null || aid == &apos;&apos;) return &apos;&apos;;
+    try {
+        var connection = sforce.connection; 
+        var q = &quot;Select Id, IsPersonAccount, PersonContactId from Account where Id = &apos;&quot;+aid+&quot;&apos; and IsPersonAccount = true&quot;;
+        var queryResult = sforce.connection.query(q); 
+        var records = queryResult.getArray(&apos;records&apos;); 
+        return records[0].get(&quot;PersonContactId&quot;);
+    } catch(err) {
+         // PersonAccounts not supported or invalid account Id
+    }
+    return &apos;&apos;;
+}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>pymt__PayPal_Recurring_Billing</fullName>
+        <availability>online</availability>
+        <description>Opens the PayPal recurring billing terminal on Person Accounts</description>
+        <displayType>button</displayType>
+        <linkType>javascript</linkType>
+        <masterLabel>PayPal Recurring Payment</masterLabel>
+        <openType>onClickJavaScript</openType>
+        <protected>false</protected>
+        <url>{!REQUIRESCRIPT(&quot;/soap/ajax/17.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/17.0/apex.js&quot;)} 
+// PayPal recurring billing terminal (for PersonAccounts)
+var accountId = &apos;{!Account.Id}&apos;;
+var contactId = &apos;{!Contact.Id}&apos;;
+var cidParm = &quot;&quot;;
+var aidParm = &quot;&quot;;
+if (contactId == &apos;&apos;) {
+    contactId = checkForPersonContactId(accountId);
+}
+if (contactId !== &apos;&apos;) {
+cidParm = &apos;cid=&apos;+contactId+&apos;&amp;&apos;;
+}
+if (accountId !== &apos;&apos;) {
+aidParm = &apos;aid=&apos;+accountId+&apos;&amp;&apos;;
+} 
+
+if (cidParm == &quot;&quot;) {
+   alert(&apos;This button is configured to work with Person Accounts only.  Please navigate to a Contact under this Account and open the terminal from there.&apos;);
+} else {
+window.location.href=&quot;/apex/pymt__PayPalARBTerminal?&quot;+cidParm+aidParm+&quot;oid=&amp;cancelURL=%2F&quot;+contactId+&quot;&amp;initialAmount=&amp;amount=&amp;period=&amp;frequency=&amp;occurrences=&amp;invNum=&quot;;
+}
+
+function checkForPersonContactId(aid) {
+    if (aid == null || aid == &apos;&apos;) return &apos;&apos;;
+    try {
+        var connection = sforce.connection; 
+        var q = &quot;Select Id, IsPersonAccount, PersonContactId from Account where Id = &apos;&quot;+aid+&quot;&apos; and IsPersonAccount = true&quot;;
+        var queryResult = sforce.connection.query(q); 
+        var records = queryResult.getArray(&apos;records&apos;); 
+        return records[0].get(&quot;PersonContactId&quot;);
+    } catch(err) {
+         // PersonAccounts not supported or invalid account Id
+    }
+    return &apos;&apos;;
+}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>pymt__Payment_Terminal</fullName>
+        <availability>online</availability>
+        <description>Opens the PaymentConnect virtual terminal for credit card charges</description>
+        <displayType>button</displayType>
+        <linkType>javascript</linkType>
+        <masterLabel>Payment Terminal</masterLabel>
+        <openType>onClickJavaScript</openType>
+        <protected>false</protected>
+        <url>{!REQUIRESCRIPT(&quot;/soap/ajax/17.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/17.0/apex.js&quot;)} 
+var cid = &apos;&apos;;
+var contactId = &apos;{!Contact.Id}&apos;;
+if (contactId == &apos;&apos;) {
+    contactId = checkForPersonContactId(&apos;{!Account.Id}&apos;);
+}
+if (contactId !== &apos;&apos;) {
+   cid= &apos;&amp;csid=&apos;+contactId;
+}
+window.location.href=&quot;/apex/pymt__PaymentTerminal?aid={!Account.Id}&quot;+cid;
+
+function checkForPersonContactId(aid) {
+    if (aid == null || aid == &apos;&apos;) return &apos;&apos;;
+    try {
+        var connection = sforce.connection; 
+        var q = &quot;Select Id, IsPersonAccount, PersonContactId from Account where Id = &apos;&quot;+aid+&quot;&apos; and IsPersonAccount = true&quot;;
+        var queryResult = sforce.connection.query(q); 
+        var records = queryResult.getArray(&apos;records&apos;); 
+        return records[0].get(&quot;PersonContactId&quot;);
+    } catch(err) {
+         // PersonAccounts not supported or invalid account Id
+    }
+    return &apos;&apos;;
+}</url>
+    </webLinks>
+</CustomObject>

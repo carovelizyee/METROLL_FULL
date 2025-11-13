@@ -1,0 +1,25 @@
+<apex:page standardController="Order_Line_Item__c" recordSetVar="oli" tabStyle="Order_Line_Item__c" extensions="thirtyPageSizeExt">
+    <apex:form >
+        <apex:pageBlock title="Edit Weight" mode="edit">
+        <apex:pageMessages />
+        <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Save" action="{!save}"/>
+                <apex:commandButton value="Cancel" action="{!cancel}"/>
+        </apex:pageBlockButtons>
+        <apex:pageBlockTable value="{!selected}" var="orderline">
+            <apex:column value="{!orderline.Item_Ordered__c}"/>
+            <apex:column value="{!orderline.Order_Line_Description__c}"/>
+            <apex:column value="{!orderline.Qty_Ordered__c}"/>
+
+            <apex:column headerValue="Weight Per UM">
+                    <apex:inputField value="{!orderline.Weight_per_UM__c}"/>
+            </apex:column>  
+            
+            <apex:column value="{!orderline.Total_Estimated_Weight__c}"/>
+                      
+        
+        </apex:pageBlockTable>      
+        
+        </apex:pageBlock>
+      </apex:form>
+</apex:page>

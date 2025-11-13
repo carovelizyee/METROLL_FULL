@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Call_Apex_OrderLineButton</name>
+        <label>Call Apex OrderLineButton</label>
+        <locationX>442</locationX>
+        <locationY>299</locationY>
+        <actionName>OrderLineItemButton</actionName>
+        <actionType>apex</actionType>
+        <inputParameters>
+            <name>orderId</name>
+            <value>
+                <elementReference>IncomingOrderId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>OrderLineItemButton</nameSegment>
+    </actionCalls>
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <interviewLabel>[Order] Refresh OLI Sort Order {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>[Order] Refresh OLI Sort Order</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>82</locationX>
+        <locationY>141</locationY>
+        <connector>
+            <targetReference>Call_Apex_OrderLineButton</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>IncomingOrderId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -1,0 +1,7 @@
+.THIS .no-padding {
+    border: 0px;
+}
+
+.THIS .no-padding section.slds-accordion__section {
+    padding: 0px 0px 20px 0px;
+}

@@ -1,0 +1,315 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="PortalController" access="global">
+
+    <aura:attribute name="baseURL" type="String" />
+
+    <aura:attribute name="recordId" type="String" />
+
+    <aura:attribute name="record" type="Object" />
+
+    <aura:attribute name="working" type="Boolean" default="true" />
+
+    <aura:attribute name="paymentMethod" type="String" />
+
+    <aura:attribute name="payment_intent" type="String" />
+    <aura:attribute name="redirect_status" type="String" />
+    <aura:attribute name="translatedStatus" type="String" />
+
+    <aura:attribute name="amountToPayNow" type="Decimal" default="0" />
+    <aura:attribute name="amountToPayNowConfirmed" type="Boolean" default="false" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div class="checkout">
+        <div class="container heading-container">
+            <div class="heading">
+                <p>Invoice Number: <span class="number">{!v.record.name}</span></p>
+                <aura:if isTrue="{!v.record.orderReferenceNumber != null}">
+                <p>Order Reference Number: <span class="number">{!v.record.orderReferenceNumber}</span></p>
+                </aura:if>
+                <p>Invoice Date: <span class="number"><lightning:formattedDateTime  value="{!v.record.invoiceDate}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></span></p>
+                <p>Order Number: <span class="number">{!v.record.orderNumber}</span></p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-12">
+                    <h3>Your Invoice</h3>
+                    <hr />
+                    <aura:if isTrue="{!v.paymentMethod == 'card'}">
+                        <table class="invoice" style="width: 100%;">
+                            <tr>
+                                <td>Item Total</td>
+                                <td style="text-align: right;"><ui:outputCurrency value="{!v.record.liTotal}" /></td>
+                            </tr>
+                            <tr>
+                                <td>Sales Tax</td>
+                                <td style="text-align: right;">
+                                    <aura:if isTrue="{!v.record.salesTax != null}">
+                                        <ui:outputNumber value="{!v.record.salesTax}" />
+                                        <aura:set attribute="else">
+                                            0%
+                                        </aura:set>
+                                    </aura:if>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Tax Amount</td>
+                                <td style="text-align: right;"><ui:outputCurrency value="{!v.record.tax}" /></td>
+                            </tr>
+                            <tr>
+                                <td>Invoice Total</td>
+                                <td style="text-align: right;"><ui:outputCurrency value="{!v.record.total}" /></td>
+                            </tr>
+                            <aura:if isTrue="{!AND(v.record.paymentDiscount != null, v.record.paymentDiscount != 0)}">
+                                <tr>
+                                    <td>Credits/Discount Amount</td>
+                                    <td style="text-align: right;"><ui:outputCurrency value="{!v.record.paymentDiscount}" /></td>
+                                </tr>
+                                <!--<tr>
+                                    <td>Invoice Amount</td>
+                                    <td style="text-align: right;"><ui:outputCurrency value="{!v.record.amountDue}" /></td>
+                                </tr>-->
+                            </aura:if>
+                            <tr>
+                                <td>Total Payment Received</td>
+                                <td style="text-align: right;"><ui:outputCurrency value="{!v.record.paymentReceived}" /></td>
+                            </tr>
+                            <tr>
+                                <td>Invoice Balance Remaining</td>
+                                <td style="text-align: right;"><ui:outputCurrency value="{!v.record.balanceRemaining}" /></td>
+                            </tr>
+                            <tr>
+                                <td>Transaction Fee</td>
+                                <td style="text-align: right;"><ui:outputCurrency value="{!v.record.ccFee}" /></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Invoice Payment Remaining</strong></td>
+                                <td style="text-align: right;"><strong><ui:outputCurrency value="{!v.record.balanceRemaining + v.record.ccFee}" /></strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Amount To Pay Now</strong></td>
+                                <td style="text-align: right;">
+                                    <aura:if isTrue="{!v.amountToPayNowConfirmed}">
+                                        <strong><ui:outputCurrency value="{!v.amountToPayNow}" /></strong>
+                                        <aura:set attribute="else">
+                                            <ui:inputCurrency value="{!v.amountToPayNow}" class="small-input" />
+                                        </aura:set>
+                                    </aura:if>
+                                </td>
+                            </tr>
+                            <aura:if isTrue="{!v.amountToPayNowConfirmed != true}">
+                                <tr>
+                                    <td colspan="2">
+                                        <a class="button mobile-100" style="background: #00646A;" onclick="{!c.confirmAmount}">CONFIRM AMOUNT</a>
+                                    </td>
+                                </tr>
+                            </aura:if>
+                        </table>
+                    </aura:if>
+                    <aura:if isTrue="{!v.paymentMethod == 'us_bank_account'}">
+                        <table class="invoice" style="width: 100%;">
+                            <tr>
+                                <td>Item Total</td>
+                                <td style="text-align: right;"><ui:outputCurrency value="{!v.record.liTotal}" /></td>
+                            </tr>
+                            <tr>
+                                <td>Sales Tax</td>
+                                <td style="text-align: right;">
+                                    <aura:if isTrue="{!v.record.salesTax != null}">
+                                        <ui:outputNumber value="{!v.record.salesTax}" />
+                                        <aura:set attribute="else">
+                                            0%
+                                        </aura:set>
+                                    </aura:if>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Tax Amount</td>
+                                <td style="text-align: right;"><ui:outputCurrency value="{!v.record.tax}" /></td>
+                            </tr>
+                            <tr>
+                                <td>Invoice Total</td>
+                                <td style="text-align: right;"><ui:outputCurrency value="{!v.record.total}" /></td>
+                            </tr>
+                            <aura:if isTrue="{!AND(v.record.paymentDiscount != null, v.record.paymentDiscount != 0)}">
+                                <tr>
+                                    <td>Credits/Discount Amount</td>
+                                    <td style="text-align: right;"><ui:outputCurrency value="{!v.record.paymentDiscount}" /></td>
+                                </tr>
+                                <!--<tr>
+                                    <td>Invoice Amount</td>
+                                    <td style="text-align: right;"><ui:outputCurrency value="{!v.record.amountDue}" /></td>
+                                </tr>-->
+                            </aura:if>
+                            <tr>
+                                <td>Total Payment Received</td>
+                                <td style="text-align: right;"><ui:outputCurrency value="{!v.record.paymentReceived}" /></td>
+                            </tr>
+                            <tr>
+                                <td>Invoice Balance Remaining</td>
+                                <td style="text-align: right;"><ui:outputCurrency value="{!v.record.balanceRemaining}" /></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Amount To Pay Now</strong></td>
+                                <td style="text-align: right;">
+                                    <aura:if isTrue="{!v.amountToPayNowConfirmed}">
+                                        <strong><ui:outputCurrency value="{!v.amountToPayNow}" /></strong>
+                                        <aura:set attribute="else">
+                                            <ui:inputCurrency value="{!v.amountToPayNow}" class="small-input" />
+                                        </aura:set>
+                                    </aura:if>
+                                </td>
+                            </tr>
+                            <aura:if isTrue="{!v.amountToPayNowConfirmed != true}">
+                                <tr>
+                                    <td colspan="2">
+                                        <a class="button mobile-100" style="background: #00646A;" onclick="{!c.confirmAmount}">CONFIRM AMOUNT</a>
+                                    </td>
+                                </tr>
+                            </aura:if>
+                        </table>
+                    </aura:if>
+                </div>
+                <div class="col-lg-6 col-12">
+                    <h3>Payment</h3>
+                    <hr/>
+
+                    <aura:if isTrue="{!v.amountToPayNowConfirmed}">
+                        <iframe style="width: 100%; height: 600px; border: 0; overflow: auto;"
+                                src="{!'../apex/PortalStripePayment?invoiceId=' + v.recordId + '&amp;paymentMethod=' + v.paymentMethod + '&amp;amount=' + v.amountToPayNow}"></iframe>
+                        <aura:set attribute="else">
+                            <div style="font-size: 120%;">Please confirm the Amount to Pay before entering payment details</div>
+                        </aura:set>
+                    </aura:if>
+                    
+                </div>
+            </div>
+
+            <div class="item-details-container container">
+                <aura:iteration items="{!v.record.lines}" var="line">
+                    <div class="row item-details">
+                        <div class="container item-details-desktop">
+                            <div class="row">
+                                <div class="col-lg-2 col-12">
+                                    <aura:if isTrue="{!not(empty(line.product.photos))}">
+                                        <img src="{!'data:image/jpeg;base64,' + line.product.photos[0]}" alt="placeholder" />
+                                        <aura:set attribute="else">
+                                            <img src="{!$Resource.PortalResources + '/images/Product-Image.jpg'}" alt="placeholder" />
+                                        </aura:set>
+                                    </aura:if>
+                                </div>
+                                <div class="col-lg-10 col-12">
+                                    <div class="row">
+                                        <div class="col-lg-9 col-12 border-bottom">
+                                            <h3>{!line.product.product.Description}</h3>
+                                        </div>
+                                        <div class="row">
+                                        </div>
+                                        <div class="col-3 lead-time d-flex align-items-center justify-content-end mobile-hide">
+                                            <p>Lead Time : {!line.product.leadTime} days</p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="table-container">
+                                            <table class="items-table purchase">
+                                                <thead>
+                                                    <th>Length</th>
+                                                    <th>Punched</th>
+                                                    <th>Drawing</th>
+                                                    <th>Piece Mark</th>
+                                                    <th>Quantity</th>
+                                                    <th>Total Weight</th>
+                                                    <th>Unit Price</th>
+                                                    <th><strong>Total Item Price</strong></th>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>{!line.length}</td>
+                                                        <td>{!if(line.product.product.Punched__c, 'Yes', 'No')}</td>
+                                                        <td>{!if(line.product.product.Work_Order_Attachment_Required__c, 'Yes', 'No')}</td>
+                                                        <td>{!line.mark}</td>
+                                                        <td>{!line.quantity}</td>
+                                                        <td>{!line.weight}</td>
+                                                        <td><ui:outputCurrency value="{!line.SalesPrice}"/></td>
+                                                        <td><strong><ui:outputCurrency value="{!line.total}" /></strong></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="container item-details-mobile">
+                            <div class="row">
+                                <div class="col-12 border-bottom">
+                                    <h3>{!line.product.product.Description}</h3>
+                                </div>
+                                <div class="col-12" style="padding: 0;">
+                                    <div class="container" style="padding-right: 0; padding-left: 0;">
+                                        <div class="row flex-column-reverse flex-md-row">
+                                            <div class="col-md-6 col-12">
+                                                <table>
+                                                    <tr>
+                                                        <th>Length</th>
+                                                        <td>{!line.length}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Punched</th>
+                                                        <td>{!if(line.product.product.Punched__c, 'Yes', 'No')}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Drawing</th>
+                                                        <td>{!if(line.product.product.Work_Order_Attachment_Required__c, 'Yes', 'No')}</td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                            <div class="col-md-6 col-12">
+                                                <aura:if isTrue="{!not(empty(line.product.photos))}">
+                                                    <img src="{!'data:image/jpeg;base64,' + line.product.photos[0]}" alt="placeholder" />
+                                                    <aura:set attribute="else">
+                                                        <img src="{!$Resource.PortalResources + '/images/Product-Image.jpg'}" alt="placeholder" />
+                                                    </aura:set>
+                                                </aura:if>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <table>
+                                                <tr>
+                                                    <th style="width: 120px">Piece Mark</th>
+                                                    <td style="text-align: left">{!line.mark}</td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                        <div class="table-container">
+                                            <table class="items-table purchase">
+                                                <thead>
+                                                    <th>Quantity</th>
+                                                    <th>Total Weight</th>
+                                                    <th>Unit Price</th>
+                                                    <th><strong>Total Item Price</strong></th>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>{!line.quantity}</td>
+                                                        <td>{!line.weight}</td>
+                                                        <td><ui:outputCurrency value="{!line.SalesPrice}"/></td>
+                                                        <td><strong><ui:outputCurrency value="{!line.total}" /></strong></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aura:iteration>
+            </div>
+            
+        </div>
+    </div>
+
+</aura:component>

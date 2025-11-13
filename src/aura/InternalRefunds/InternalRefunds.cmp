@@ -1,0 +1,46 @@
+<aura:component controller="InternalRefunds" implements="force:lightningQuickAction,force:hasRecordId">
+
+    <aura:attribute name="step" type="Integer" default="0" />
+    <aura:attribute name="working" type="Boolean" default="true" />
+
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="payment" type="Object" />
+    <aura:attribute name="refundAmount" type="decimal" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div class="slds-is-relative">
+        <aura:if isTrue="{!v.working}">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </aura:if>
+
+        <aura:if isTrue="{!v.step == 1}">
+            <aura:if isTrue="{!and(v.payment.Stripe_Payment_Intent_Id__c != null, and(v.payment.Status__c == 'succeeded', v.payment.Refunded__c != true))}">
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label">You are about to refund this payment in value of:</label>
+                    <div class="slds-form-element__control">
+                        <ui:outputCurrency value="{!v.refundAmount}" />
+                    </div>
+                </div>
+                <br />
+                <lightning:button variant="brand" label="Continue" title="Continue" onclick="{!c.step1Continue}" />
+            </aura:if>
+            <aura:if isTrue="{!v.payment.Stripe_Payment_Intent_Id__c == null}">
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <h2>This payment was not made using Stripe. Can't refund</h2>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!v.payment.Status__c != 'succeeded'}">
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <h2>Only succeeded payments can be refunded.</h2>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!v.payment.Refunded__c == true}">
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <h2>This payment was already refunded.</h2>
+                </div>
+            </aura:if>
+        </aura:if>
+    </div>
+
+</aura:component>

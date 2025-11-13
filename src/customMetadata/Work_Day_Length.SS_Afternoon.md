@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>SS - Afternoon</label>
+    <protected>false</protected>
+    <values>
+        <field>Day_End_Hours__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Day_End_Minutes__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>End_Hours__c</field>
+        <value xsi:type="xsd:double">23.0</value>
+    </values>
+    <values>
+        <field>End_Minutes__c</field>
+        <value xsi:type="xsd:double">45.0</value>
+    </values>
+    <values>
+        <field>Start_Hours__c</field>
+        <value xsi:type="xsd:double">7.0</value>
+    </values>
+    <values>
+        <field>Start_Minutes__c</field>
+        <value xsi:type="xsd:double">30.0</value>
+    </values>
+</CustomMetadata>

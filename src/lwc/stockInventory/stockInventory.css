@@ -1,0 +1,35 @@
+/* css */
+/* tweak row/header heights if needed to exactly fit 10 rows */
+:host {
+    --row-height: 40px;    /* approximate single row height */
+    --header-height: 45px; /* datatable/header area */
+    --visible-rows: 12;
+    --table-height: calc(var(--header-height) + (var(--row-height) * var(--visible-rows)));
+}
+
+/* top lightning-datatable container */
+.datatableWrapper {
+    height: var(--table-height);
+    overflow: auto;
+}
+
+/* selected items table scroll area */
+.selectedTableWrapper {
+    height: var(--table-height);
+    overflow: auto;
+}
+
+/* ensure table fills container width and keeps rows stable */
+.selectedTableWrapper table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.indent-right {
+    width: 3.5rem !important;      /* reduce label box width */
+    margin-left: 0 !important;     /* remove extra left gap */
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+    text-align: right;
+    box-sizing: border-box;
+}

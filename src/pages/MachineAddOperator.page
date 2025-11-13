@@ -1,0 +1,33 @@
+<apex:page controller="MachineAddOperator" id="MyPage">
+    
+    <apex:form >
+        
+        <apex:pageBlock title="Choose Schedules to add Operator to" mode="edit" rendered="{!step = 0}">
+            <apex:pageMessages />
+            Directions: Please select all schedules to add the operator to, and the automation will add the operator to those schedules.
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Add Operator to Schedule" action="{!confirm}"/>
+                <apex:commandButton value="Select All" action="{!selectAll}"/>
+                <apex:commandButton value="Cancel" action="{!cancel}"/>
+            </apex:pageBlockButtons>
+            <br/><br/><br/>
+            <apex:inputField value="{!newSchedule.Operator__c}" label="Operator"/>
+            
+            <apex:pageblockTable rendered="{!lineItems != null}" value="{!lineItems}" var="orderline" border="1px" cellpadding="5px" width="710px" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                <apex:repeat value="{!fieldNames}" var="names">
+                <apex:column headerClass="headerStyle" rendered="{!names == 'Selected__c'}"><apex:inputField value="{!orderline[Names]}" /> </apex:column>
+                <apex:column value="{!orderline[Names]}" headerClass="headerStyle" rendered="{!names != 'Selected__c'}"/>
+            </apex:repeat>
+            </apex:pageblockTable>
+            
+        </apex:pageBlock>
+        <apex:pageBlock title="Operator is being added" mode="edit" rendered="{!step = 1}">
+            <apex:pageMessages />
+            Please return to view the schedule in 2-4 minutes. The automation is adding the operator to the schedules.
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Exit" action="{!exit}"/>
+            </apex:pageBlockButtons>
+            
+        </apex:pageBlock> 
+    </apex:form>
+</apex:page>

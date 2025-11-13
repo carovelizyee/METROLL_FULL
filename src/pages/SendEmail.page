@@ -1,0 +1,66 @@
+<apex:page controller="SendEmail" standardStylesheets="true">
+    <style>
+        .boldText {
+            font-weight:bold;
+        }
+        .labelText {
+            font-weight:bold;
+            display:inline-block;
+            text-align:right;
+            width:100px;
+        }
+        .wideTextArea {
+            width:400px;
+        }
+        .mediumTextField {
+            width:200px;
+        }
+        .longTextField {
+            width:550px;
+        }
+        .extraDeepTextArea {
+            width:550px;
+            height:200px;
+        }
+        .required {
+            color: red;
+        }
+        .section {
+            background-color: gray;
+        }
+    </style>
+    <apex:form >
+        <apex:pageBlock title="Send an Email">
+            <apex:pageMessages />
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!sendMail}" value="Send Email" />
+                <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton" immediate="true" 
+                    html-formnovalidate="formnovalidate" />
+            </apex:pageBlockButtons>
+    
+            <apex:pageBlockSection title="Edit Email" columns="1">
+                
+                <apex:selectList value="{!selectedEmailTemplateOption}" size="1" required="true" id="list" label="Email Template">
+                    <apex:actionSupport event="onchange" action="{!onTemplateChange}" />
+                    <apex:selectOptions value="{!items}"/>
+                </apex:selectList>
+                
+                <apex:inputText styleClass="longTextField" value="{!toMail}" label="To" />
+                <apex:inputtext styleClass="longTextField" value="{!ccMail}" label="CC" />
+                <apex:inputText styleClass="longTextField" value="{!subject}" label="Subject" disabled="{!selectedEmailTemplateOption != '--None--'}" />
+                <apex:inputTextArea styleClass="extraDeepTextArea" value="{!body}" label="Body" richText="true" disabled="{!selectedEmailTemplateOption != '--None--'}" />
+                
+                <apex:repeat value="{!atts}" var="att">
+                    <apex:pageBlockSectionItem >
+                        <apex:outputLabel value="Attachment" for="listFiles"></apex:outputLabel>
+                        <apex:outputLink value="{!('/'+att.Id)}">{!att.Name}</apex:outputLink>
+                    </apex:pageBlockSectionItem>
+                </apex:repeat>
+                
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+        
+    </apex:form>
+    
+    
+</apex:page>

@@ -1,0 +1,229 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="PortalController">
+
+    <aura:attribute name="forOrderOrQuote" type="String" default="Order" />
+
+    <aura:attribute name="productId" type="String" />
+    <aura:attribute name="itemId" type="String" />
+
+    <aura:attribute name="baseURL" type="String" />
+
+    <aura:attribute name="product" type="Object" />
+
+    <aura:attribute name="lineItem" type="Object" />
+
+    <aura:attribute name="grandTotal" type="Decimal" default="0" />
+
+    <aura:attribute name="working" type="boolean" default="true" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div class="container main-container">
+        <aura:if isTrue="{!v.working}">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </aura:if>
+        
+        <div>
+            <div class="col-lg-7 col-12" style="float: right">
+                <div class="row d-flex align-items-center">
+                    <div class="col-12">
+                        <h1 style="font-size: 30px;">{!v.product.product.Description}</h1>
+                    </div>
+                    <!--
+                    <div class="col-md-7 col-12 lead-time d-flex align-items-center justify-content-md-end justify-content-start">
+                        <p>Lead Time: {!v.product.leadTime} days</p>
+                        <div class="dropdown">
+                            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                               <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">Order</aura:if>
+                               <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}">Quote</aura:if>
+                            </button>
+                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}"><a class="dropdown-item" href="{!v.baseURL + '/product-quote?productId=' + v.productId}">Quote</a></aura:if>
+                                <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}"><a class="dropdown-item" href="{!v.baseURL + '/product-order?productId=' + v.productId}">Order</a></aura:if>
+                            </div>
+                        </div>
+                    </div>
+                    -->
+                </div>
+                <div class="row preset-details">
+                    <div class="col-12">
+                        <span>Gauge: <strong>{!v.product.product.Gauge__c}</strong></span>
+                        <span><strong>{!v.product.product.Sub_Profile_1__c}</strong></span>
+                        <span><strong>{!v.product.product.Sub_Profile_2__c}</strong></span>
+                        <span><strong>{!v.product.product.Sub_Profile_3__c}</strong></span>
+                        <aura:if isTrue="{!v.product.product.Punched__c}">
+                            <span><strong>Punched Purlins</strong></span>
+                        </aura:if>
+                        <hr />
+                        <p>Lead Time: {!v.product.leadTime} days</p>
+                    </div>
+                </div>
+            </div>
+           
+            <div class="col-lg-5 col-12  product-carousel-container" style="float: left">
+                <div id="custCarousel" class="carousel slide product-carousel" data-interval="false" align="center">
+                    <div class="row">
+                        <aura:if isTrue="{!not(empty(v.product.photos))}">
+                            <div class="col-lg-12 col-10">
+                                <div class="carousel-inner">
+                                    <aura:iteration items="{!v.product.photos}" var="photo" indexVar="pindx">
+                                        <div class="{!if(pindx == 0, 'carousel-item active', 'carousel-item')}">
+                                            <img src="{!'data:image/jpeg;base64,' + photo}" alt="Product" />
+                                        </div>
+                                    </aura:iteration>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 col-2 d-flex align-items-center" style="padding: 0;">
+                                <!-- Thumbnails -->
+                                <ol class="carousel-indicators list-inline">
+                                    <aura:iteration items="{!v.product.photos}" var="photo" indexVar="pindx">
+                                        <li class="{!if(pindx == 0, 'list-inline-item active', 'list-inline-item')}">
+                                            <a id="{!'carousel-selector-' + pindx}" class="{!if(pindx == 0, 'selected', '')}" data-slide-to="{!pindx}" data-target="#custCarousel">
+                                                <img src="{!'data:image/jpeg;base64,' + photo}" class="img-fluid" />
+                                            </a>
+                                        </li>
+                                    </aura:iteration>
+                                </ol>
+                            </div>
+                        
+                            <aura:set attribute="else">
+                                <div class="col-lg-12 col-10">
+                                    <div class="carousel-inner">
+                                        <div class="carousel-item active"> <img src="{!$Resource.PortalResources + '/images/product-image-large.jpg'}" alt="Product" /> </div>
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </aura:if>
+                        <!-- slides -->
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix d-none d-sm-block d-lg-none" style="padding: 50px;"></div>
+            <div class="col-lg-7 col-12" style="float: right">
+                <div class="row">
+                    <div class="col-12 preset-details bottom">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <label for="qty">Quantity</label><br />
+                                <lightning:input type="number" variant="label-hidden" value="{!v.lineItem.Quantity}" class="custom-input" onchange="{!c.CalculateTotals}" />
+                            </div>
+                            <div class="col-md-5">
+                                <aura:if isTrue="{!and(v.product.product.Material_Record_Type__c != 'PRODUCT', v.product.product.Material_Record_Type__c != 'Not Applicable')}">
+                                    <label for="length">Choose Length</label><br />
+                                    <div class="row">
+                                        <div class="col-4" style="padding-right: 5px;">
+                                            <lightning:input type="number" variant="label-hidden" value="{!v.lineItem.Feet}" class="custom-input no-margin-bottom" onchange="{!c.CalculateTotals}" />
+                                            <span style="font-size: 10px;">Feet</span>
+                                        </div>
+                                        <div class="col-4" style="padding-right: 5px;padding-left: 5px">
+                                            <lightning:input type="number" variant="label-hidden" value="{!v.lineItem.Inches}" class="custom-input no-margin-bottom" onchange="{!c.CalculateTotals}" />
+                                            <span style="font-size: 10px;">Inches</span>
+                                        </div>
+                                        <div class="col-4" style="padding-left: 5px;">
+                                            <lightning:select class="single custom-input custom-height fraction-input" variant="label-hidden" value="{!v.lineItem.Fraction}" onchange="{!c.CalculateTotals}">
+                                                <option value="0" selected="{!v.lineItem.Fraction == '0'}">0</option>
+                                                <option value="1/16" selected="{!v.lineItem.Fraction == '1/16'}">1/16</option>
+                                                <option value="1/8" selected="{!v.lineItem.Fraction == '1/8'}">1/8</option>
+                                                <option value="3/16" selected="{!v.lineItem.Fraction == '3/16'}">3/16</option>
+                                                <option value="1/4" selected="{!v.lineItem.Fraction == '1/4'}">1/4</option>
+                                                <option value="5/16" selected="{!v.lineItem.Fraction == '5/16'}">5/16</option>
+                                                <option value="3/8" selected="{!v.lineItem.Fraction == '3/8'}">3/8</option>
+                                                <option value="7/16" selected="{!v.lineItem.Fraction == '7/16'}">7/16</option>
+                                                <option value="1/2" selected="{!v.lineItem.Fraction == '1/2'}">1/2</option>
+                                                <option value="9/16" selected="{!v.lineItem.Fraction == '9/16'}">9/16</option>
+                                                <option value="5/8" selected="{!v.lineItem.Fraction == '5/8'}">5/8</option>
+                                                <option value="11/16" selected="{!v.lineItem.Fraction == '11/16'}">11/16</option>
+                                                <option value="3/4" selected="{!v.lineItem.Fraction == '3/4'}">3/4</option>
+                                                <option value="13/16" selected="{!v.lineItem.Fraction == '13/16'}">13/16</option>
+                                                <option value="7/8" selected="{!v.lineItem.Fraction == '7/8'}">7/8</option>
+                                                <option value="15/16" selected="{!v.lineItem.Fraction == '15/16'}">15/16</option>
+                                            </lightning:select>
+                                        </div>
+                                    </div>
+                                </aura:if>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="row">
+                                    <div class="col-4" style="padding-right: 5px;">
+                                        <label for="unit">Unit Price</label><br />
+                                        <div style="padding-top: 12px;">
+                                            <ui:outputCurrency value="{!v.product.price}"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-4" style="padding-right: 5px;padding-left: 5px">
+                                        <label for="total">Total Price</label><br />
+                                        <div style="padding-top: 12px;">
+                                            <ui:outputCurrency value="{!v.lineItem.TotalPrice}"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-3" style="padding-left: 5px;padding-top: 42px;">
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row d-flex align-items-end">
+                            <!--<div class="col-md-4">
+                                <label for="Purlins" class="d-flex align-items-center checkbox" style="margin-bottom: 20px;">
+                                    <aura:if isTrue="{!v.product.product.Punched__c}">
+                                        <input id="Purlins" type="checkbox" value="Purlins" name="Purlins" disabled="true" checked="true" />
+                                        <aura:set attribute="else">
+                                            <input id="Purlins" type="checkbox" value="Purlins" name="Purlins" disabled="true" />
+                                        </aura:set>
+                                    </aura:if>
+                                    <span></span>
+                                    Punched Purlins 
+                                </label>
+                            </div>-->
+                            <div class="col-md-12">
+                                <label for="mark">Piece Mark</label><br />
+                                <lightning:input variant="label-hidden" class="custom-input" name="input1" label="Enter some text" value="{!v.lineItem.PieceMark}" />
+                            </div>
+                        </div>
+                        <div class="row" style="padding: 15px;">
+                            <div class="col-12 custom-requirements">
+                                <div>
+                                    <aura:if isTrue="{!v.product.product.Work_Order_Attachment_Required__c}">
+                                        Drawing Required
+                                    </aura:if>
+                                </div>
+
+                                <div>
+                                    <lightning:fileUpload class="custom-file-upload" label="" name="{!'uploadCtrl-' + indx}" multiple="true" onuploadfinished="{!c.handleUploadFinished}" />
+                                </div>
+
+                                <div>
+                                    <aura:iteration items="{!v.lineItem.Files}" var="file">
+                                        {!file.name} <br />
+                                    </aura:iteration>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                        
+                <div class="row">
+                    <div class="col-12 total-price text-right" style="padding-right: 0;margin-top: 50px;">
+                        <div class="input-field">
+                            Total Order :
+                            <ui:outputCurrency value="{!v.grandTotal}"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="row submit-buttons-container" style="margin-top: 40px;">
+                    <div class="col-md-6 col-12" style="padding-left: 0;margin-top: 10px;" >
+                        <!--<div class="input-field">
+                            <a class="button ltgrey" href="">ADD TO WATCHLIST</a>
+                        </div>-->
+                    </div>
+                    <div class="col-md-6 col-12 text-right" style="padding-right: 0;margin-top: 10px;">
+                        <div class="input-field">
+                            <a class="button turq" onclick="{!c.SaveItem}">Save Line Item</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix" style="padding-bottom: 100px;"></div>
+        </div>
+    </div>
+
+</aura:component>

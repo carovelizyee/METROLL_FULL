@@ -1,0 +1,297 @@
+<apex:page controller="DeliveryDocketLoader" docType="html-5.0">
+    <script>function setFocusOnLoad() {}</script>
+    <style>
+        body .bPageBlock .pbBody .grey .pbSubheader{
+        background-color:#c0c0c0;
+        }
+        body .bPageBlock .pbBody .grey .pbSubheader h3{
+        color:#000;
+        }
+        [id*=myStyling] .headerRow th{
+        background-color:#c0c0c0 !important;
+        }
+        [id*=myStyling2] .headerRow th{
+        background-color:#e3e3e3 !important;
+        }
+        
+    </style>
+      
+    <div class="slds-scope" style="padding: 20px;"  >
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                <apex:form rendered="{!AND(!displayNotes,!driverSignature)}">
+                    <apex:pageBlock >
+                        <apex:outputPanel styleClass="grey" layout="block">
+                            <apex:pageBlockSection collapsible="false" title="Upload Picture" columns="1">
+                                Enter File Description
+                                <apex:inputText value="{!AttachmentName}" />
+                                <apex:inputFile value="{!file}"  accept="image/*;capture=camera" />
+                                <apex:outputText style="color:red" rendered="{!fileUploaded}" value="File/Picture Uploaded"/>
+                                <apex:commandButton StyleClass="btn btn-danger" action="{!uploadPicture}" value="Upload Picture" />
+                            </apex:pageBlockSection>
+                        </apex:outputPanel>
+                    </apex:pageBlock>
+                </apex:form>
+            </div>
+        </div>
+    </div>
+    <apex:outputPanel Id="operatorView" rendered="{!error}">
+        <apex:slds />
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock > 
+                    <apex:pageBlockButtons rendered="{!displayButtons}">
+                        <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    </apex:pageBlockButtons>
+                    <apex:outputPanel styleClass="grey" layout="block">
+                        <apex:pageBlockSection columns="1">
+                            <apex:outputText style="color: red;font-size: 16px" rendered="{!error}" value="{!message}"></apex:outputText>
+                        </apex:pageBlockSection>
+                    </apex:outputPanel>
+                </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="operatorPartialPickupWarning" rendered="{!AND(ord.OLI_Picked_Up_Or_Delivered__c != 0,AND(!error,stepTwo))}">
+        <apex:slds />
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock > 
+                    <apex:outputPanel styleClass="grey" layout="block">
+                        <apex:pageBlockSection columns="1">
+                            <apex:outputText style="color: red;font-size: 16px" value="WARNING: This order has been partially released/picked-up."></apex:outputText>
+                        </apex:pageBlockSection>
+                    </apex:outputPanel>
+                </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="operatorView1" rendered="{!displayNotes}">
+        <apex:slds />
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock title="Order has Loading Notes" id="theBlock"> 
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!save}" value="Save" rerender=""/>
+                        <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    </apex:pageBlockButtons>
+                    <apex:outputPanel styleClass="grey" layout="block">
+                        <apex:pageBlockSection collapsible="false" title="Review notes and type in 'Got it' in the text box" columns="1">
+                            <apex:outputField value="{!ord.Loading_Notes__c}" />
+                            <apex:inputText label="Got it" value="{!gotItText}"/>
+                        </apex:pageBlockSection>
+                    </apex:outputPanel>
+                </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="operatorViewTarp" rendered="{!tarpReq}">
+        <apex:slds />
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock title="Order Needs TARP" id="theTarpBlock"> 
+                    <apex:outputPanel styleClass="grey" layout="block">
+                        <apex:pageBlockSection collapsible="false" title="Order Needs TARP" columns="1">
+                        </apex:pageBlockSection>
+                    </apex:outputPanel>
+                </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="operatorView2" rendered="{!StepTwo}">
+        <apex:slds />
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:repeat value="{!generator.records}" var="record2">
+                    <apex:pageBlock id="theBlock1"> 
+                        <div style="border: 1px solid gray;width:100%;">
+                            <apex:repeat value="{!generator.layout.layoutSections}" var="section">
+                                <apex:pageBlockSection collapsible="false" rendered="{!section.editHeading && NOT(CONTAINS(section.label,'Footer'))}" columns="2">
+                                    
+                                    <apex:facet name="header">
+                                        <div style="background-color:#CCCCCC;width:100%;padding:0px 10px 0px 10px;">
+                                            <span>{!IF(section.detailHeading, SUBSTITUTE(section.label,'Footer-',''), '')}</span>
+                                        </div>
+                                    </apex:facet>
+                                    
+                                    <apex:repeat value="{!section.layoutColumns}" var="column">
+                                        
+                                        <apex:pageBlockSection columns="1">
+                                            
+                                            <apex:repeat value="{!column.layoutItems}" var="item">
+                                                
+                                                <apex:pageBlockSectionItem rendered="{!(item.field != 'Object_Name__c' && item.field != 'BillingAddress' && item.field != 'ShippingAddress' && !CONTAINS(item.field, 'Logo') && item.field != null)}" 
+                                                                           dataStyle="text-align:right;margin-right:20px" 
+                                                                           labelStyle="text-align:right;margin-right:10px">
+                                                    <apex:outputLabel value="{!generator.labelMap[item.field]}" for="val"></apex:outputLabel>
+                                                    <apex:outputField value="{!record2[item.field]}" id="val"></apex:outputField>
+                                                </apex:pageBlockSectionItem>
+                                                
+                                                
+                                                <apex:pageBlockSectionItem rendered="{!(item.field == null)}" dataStyle="text-align:right;margin-right:20px" 
+                                                                           labelStyle="text-align:right;margin-right:10px">
+                                                    <apex:outputLabel value="" for="val"></apex:outputLabel>
+                                                    <p value="" id="val"></p>
+                                                </apex:pageBlockSectionItem>
+                                                
+                                                <apex:pageBlockSectionItem rendered="{!IF(CONTAINS(item.field, 'Logo'), 'true', 'false')}">
+                                                    <apex:outputField value="{!record2[item.field]}" id="val"></apex:outputField>
+                                                    <!--<apex:image value="{!record2[item.field]}" style="width:200px; height:109px;"/>-->
+                                                </apex:pageBlockSectionItem>
+                                                
+                                                <apex:pageBlockSectionItem rendered="{!(item.field == 'Object_Name__c')}">
+                                                    <p style="font-size:20px;text-align:right;margin-right:10px">Picklist</p>
+                                                </apex:pageBlockSectionItem>
+                                                
+                                            </apex:repeat>
+                                            
+                                        </apex:pageBlockSection>
+                                        
+                                    </apex:repeat>
+                                </apex:pageBlockSection>
+                                <!--</div>-->
+                                
+                            </apex:repeat>
+                        </div>
+                    </apex:pageBlock>
+                    
+                    <!--<br/>-->
+                    
+                    <apex:pageBlock id="theBlock3"> 
+                        <apex:repeat value="{!generator.childRecordList}" var="item">
+                            <apex:pageBlockTable id="myStyling" rendered="{!generator.childRecordList != null}" value="{!item}"
+                                                 var="fieldApiName1" border="1px" cellpadding="10px" width="100%" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                                <apex:repeat value="{!generator.childFieldNames}" var="names">
+                                    <apex:column value="{!fieldApiName1[Names]}" style="padding-left: 5px"/>
+                                </apex:repeat>
+                            </apex:pageBlockTable>
+                            <apex:pageBlockTable id="myStyling2" rendered="{!generator.childRecordList != null}" value="{!item[generator.objectRef]}"
+                                                 var="fieldApiName2" border="1px" cellpadding="5px" width="100%" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                                <apex:column style="padding-left: 5px;">
+                                    <apex:facet name="header">Loaded</apex:facet>
+                                    <apex:inputCheckbox label="Loaded" value="{!fieldApiName2.Selected__c}" disabled="{!fieldApiName2.Order_Line_WO_Status__c != 'Work Order Completed'}">
+                                        <apex:actionSupport event="onchange" action="{!updateTally}" reRender="theMetrics">
+                                            <apex:param name="selectedOLIId" value="{!fieldApiName2.Id}" assignTo="{!selectedOLIId}"/>
+                                        </apex:actionSupport>
+                                    </apex:inputCheckbox>
+                                </apex:column>
+                                <apex:repeat value="{!generator.childFieldNames2}" var="names2">
+                                    <apex:column value="{!fieldApiName2[Names2]}" style="padding-left: 5px"/>
+                                </apex:repeat>
+                                
+                            </apex:pageBlockTable>
+                            <div style="width:100%; height:25px; "></div>
+                            
+                        </apex:repeat>
+                    </apex:pageBlock>
+                    
+                    <!--<br/>-->
+                </apex:repeat>
+            </apex:form>
+        </div>
+        <apex:slds />
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form style="Narrow;">
+                <apex:pageBlock id="theMetrics">
+                    <apex:pageBlockSection columns="4">
+                        <apex:outputLabel rendered="{!OLIsToLoad > 0}" style="color:red;font-size:18px" value="Order Lines Items To Load" for="OLIsToLoad"/>
+                        <apex:outputText rendered="{!OLIsToLoad > 0}" style="color:red;font-size:18px" value="{!OLIsToLoad}" id="OLIsToLoad"/>
+                        <apex:outputLabel rendered="{!OLIsToLoad = 0}" style="font-size:18px" value="Order Lines Items To Load" for="OLIsToLoad2"/>
+                        <apex:outputText rendered="{!OLIsToLoad = 0}" style="font-size:18px" value="{!OLIsToLoad}" id="OLIsToLoad2"/>
+                        
+                        <apex:outputLabel style="font-size:18px" value="Order Lines Items Loaded" for="OLIsLoaded"/>
+                        <apex:outputText style="font-size:18px" value="{!OLIsLoaded}" id="OLIsLoaded"/>
+                    </apex:pageBlockSection>
+                    <apex:commandButton action="{!SaveOLIsLoaded}" value="Save Order Lines Items Loaded" onclick="this.onclick=function(){return false;}" styleClass="slds-button slds-button_brand" rerender="" status="actionStatus" />   
+                    <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="operatorView3" rendered="{!stepThree}">
+        <apex:slds />
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock title="Type 'BYPASS' in all caps to generate Packing Slip" id="theBlock"> 
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!GeneratePacking}" value="Generate Packing Slip" rerender=""/>
+                        <apex:commandButton action="{!back}" value="Go Back" rerender=""/>
+                        <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    </apex:pageBlockButtons>
+                    <apex:outputPanel styleClass="grey" layout="block">
+                        <apex:pageBlockSection collapsible="false" columns="1">
+                            <apex:outputPanel style="overflow:hidden; font-size: 24px;background-color:red;width:100%;padding:5px;" >There are items that were not loaded on the truck.</apex:outputPanel>
+                        </apex:pageBlockSection>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <apex:repeat value="{!$ObjectType.Order_Line_Item__c.FieldSets.Generate_Delivery}" var="f">
+                                        <th class="" scope="col">
+                                            <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                        </th>
+                                    </apex:repeat>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                <apex:repeat value="{!OLIsNotSelected}" var="oliNotSelected">
+                                    <tr class="slds-hint-parent">
+                                        <apex:repeat value="{!$ObjectType.Order_Line_Item__c.FieldSets.Generate_Delivery}" var="f">
+                                            <apex:outputPanel layout="none">
+                                                <td data-label="{!f.Label}">
+                                                    <div class="slds-truncate" title="{!oliNotSelected[f]}">
+                                                        <apex:outputField value="{!oliNotSelected[f]}" />
+                                                    </div>
+                                                </td>
+                                            </apex:outputPanel>
+                                        </apex:repeat>
+                                    </tr>
+                                </apex:repeat>
+                            </tbody>
+                        </table>
+                        <apex:pageBlockSection collapsible="false" columns="1">
+                            <apex:inputText label="BYPASS" value="{!bypassText}"/>
+                        </apex:pageBlockSection>
+                    </apex:outputPanel>
+                </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="operatorView4" rendered="{!stepFour}">
+        <apex:slds />
+        
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:outputPanel rendered="{!OLIsToLoad > 0}" style="overflow:hidden; font-size: 24px;background-color:red;width:100%;padding:5px;" >
+                There are {!OLIsToLoad} item(s) that were not loaded on the truck.</apex:outputPanel>
+            <apex:outputPanel rendered="{!OLIsToLoad = 0}" style="overflow:hidden; font-size: 24px;background-color:green;width:100%;padding:5px;" >
+                There are {!OLIsToLoad} item(s) that were not loaded on the truck.</apex:outputPanel>
+            <div style="width:100%; height:25px; "></div>
+            <apex:form >
+                <apex:pageBlock >
+                    <apex:pageBlockButtons >
+                        <apex:commandButton rendered="{!signed}" action="{!saveToOrder}" value="Loading Completed" id="saveButton" onclick="this.onclick=function(){return false;}"/>
+                        <!--<apex:commandButton action="{!send}" value="Save & Email Picklist" id="sendButton"/>-->
+                        <apex:commandButton rendered="{!!signed}" action="{!signAndDate}" value="Driver Sign and Date" id="signAndDate"/>
+                        <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    </apex:pageBlockButtons>
+                    
+                    <apex:iframe src="/apex/DeliveryDocketLoaderPDF?id={!recordId}&packSlip={!packSlipId}"/>
+                    
+                </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="operatorView5" rendered="{!driverSignature}">
+        <apex:slds />
+        <!--<c:SignatureComponent rendered="{!$User.UIThemeDisplayed == "Theme4t"}" parentId="{!recordId}"/>
+        <c:SignatureComponentDesktop rendered="{!$User.UIThemeDisplayed != "Theme4t"}" parentId="{!recordId}" sigAccepted="true"/> -->
+        <apex:include pageName="SignatureApexPage"  />
+        <div class="slds-scope" style="padding: 30px;"/>
+        <apex:form >
+            <apex:inputField label="Signer Name" value="{!ord.Signature_Name__c}" />
+            <apex:commandButton styleClass="slds-button slds-button_success" action="{!acceptName}" value="Accept Name" reRender=""/>
+            <apex:commandButton action="{!backPDF}" value="Back" id="cancelButton" reRender=""/>
+        </apex:form>
+    </apex:outputPanel>
+    
+</apex:page>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Approved</fullName>
+        <default>true</default>
+        <label>Approved</label>
+    </customValue>
+    <customValue>
+        <fullName>WO Created</fullName>
+        <default>false</default>
+        <label>WO Created</label>
+    </customValue>
+    <customValue>
+        <fullName>Ready to Ship</fullName>
+        <default>false</default>
+        <label>Ready to Ship</label>
+    </customValue>
+    <customValue>
+        <fullName>Complete</fullName>
+        <default>false</default>
+        <label>Complete</label>
+    </customValue>
+    <description>Stores different status values for coil and non coil order lines</description>
+    <masterLabel>Order Line Status</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

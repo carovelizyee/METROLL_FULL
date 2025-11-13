@@ -1,0 +1,200 @@
+<apex:page controller="ReleaseForLoading" lightningStylesheets="true" docType="html-5.0">   
+ <apex:includeLightning />
+ <style>
+   
+   table td {word-wrap:break-word;}
+ </style>
+ <apex:form >
+    <apex:outputPanel Id="operatorView" rendered="{!error}">
+        <apex:slds />
+        <div class="slds-scope" style="padding: 20px;" >
+            <!--  <apex:form > --> 
+                <apex:pageBlock > 
+                    <apex:outputPanel styleClass="grey" layout="block">
+                        <apex:pageBlockSection columns="1">
+                            <apex:outputText style="color: red;font-size: 16px" rendered="{!error}" value="{!message}"></apex:outputText>
+                        </apex:pageBlockSection>
+                    </apex:outputPanel>
+                </apex:pageBlock>
+            <!-- </apex:form> -->
+        </div>
+    </apex:outputPanel>
+    <apex:outputPanel Id="operatorView1" rendered="{!firstStep}">
+        <apex:slds />
+        <div class="slds-scope" style="padding: 20px;" >
+            <!-- <apex:form > -->
+                <apex:outputPanel style="overflow:hidden; font-size: 20px;background-color:pink;width:100%;padding:5px;" rendered="{!AccountStatusHold}">Account Status: On hold – Contact Credit Manager to Release Order</apex:outputPanel>
+                <div class="slds-scope" style="padding: 20px;" />
+                <apex:pageBlock title="Running Total Weight of Orders Selected for Loading"  id="theBlock"> 
+                    {!Weight}
+                </apex:pageBlock> 
+                <apex:pageBlock title="Orders for {!AccountName}"  >
+                    <apex:commandButton action="{!selectAll}" value="Select All" /> 
+                    <apex:commandButton action="{!deselectAll}" value="Deselect All" /> 
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Select">Select</div>
+                                </th>
+                                <apex:repeat value="{!$ObjectType.Order.FieldSets.ReleaseForLoading}" var="f">
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                    </th>
+                                </apex:repeat>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <apex:repeat value="{!Orders}" var="ord">
+                                <tr class="slds-hint-parent">
+                                    <th data-label="Select" scope="row">
+                                        <apex:inputCheckbox value="{!ord.Selected__c}" >
+                                            <apex:actionSupport event="onchange" action="{!updateTally}" rerender="theBlock,theBlock2">
+                                                <apex:param name="selectedOrderID" value="{!ord.Id}" assignTo="{!selectedOrderID}"/>
+                                            </apex:actionSupport>
+                                        </apex:inputCheckbox>
+                                    </th>
+                                    <apex:repeat value="{!$ObjectType.Order.FieldSets.ReleaseForLoading}" var="f">
+                                        <apex:outputPanel rendered="{!f.FieldPath == 'OrderNumber'}" layout="none">
+                                            <th data-label="{!f.Label}" scope="row">
+                                                <div class="slds-truncate" title="{!ord[f]}">
+                                                    <a href="/{!ord.Id}" tabindex="-1">
+                                                        <apex:outputField value="{!ord[f]}" />
+                                                    </a>
+                                                </div>
+                                            </th>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel style="width:20px" rendered="{!f.FieldPath == 'Loading Notes'}" layout="none">
+                                            <th style="width:20px" data-label="{!f.Label}" >
+                                                <div title="{!ord[f]}">
+                                                     <apex:outputField style="white-space:normal;" value="{!ord[f]}" />
+                                                </div>
+                                            </th>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel rendered="{!f.FieldPath != 'OrderNumber'}" layout="none">
+                                            <td data-label="{!f.Label}">
+                                                <div class="slds-truncate" title="{!ord[f]}">
+                                                    <apex:outputField value="{!ord[f]}" />
+                                                </div>
+                                            </td>
+                                        </apex:outputPanel>
+                                    </apex:repeat>
+                                </tr>
+                            </apex:repeat>
+                            <apex:outputPanel rendered="{!!hasOrders}" layout="none">
+                                <tr>
+                                    <td colspan="{!noColumns}" style="text-align: center;">
+                                        No Orders to view
+                                    </td>
+                                </tr>
+                            </apex:outputPanel>
+                        </tbody>
+                    </table>
+                </apex:pageBlock>
+                <div class="slds-scope" style="padding: 10px;">
+                </div>
+                <apex:pageBlock title="Running Total Weight of Orders Selected for Loading" id="theBlock2"> 
+                    {!Weight}
+                </apex:pageBlock> 
+                
+                <apex:outputPanel style="overflow:hidden; font-size: 20px;background-color:pink;width:100%;padding:5px;" rendered="{!AccountStatusHold}">Account Status: On hold – Contact Credit Manager to Release Order</apex:outputPanel>
+                <apex:outputPanel style="overflow:hidden; font-size: 20px;background-color:pink;width:100%;padding:5px;" rendered="{!AccountStatusHoldOverrideUser}">Account Status: On hold – Override Mode - Continue?</apex:outputPanel> 
+                <!--when they click this button, Navigate to the DeliveryLoaderWithBundles with one addition mimic the weight functionality of this page-->       
+                <apex:commandButton action="{!ReleaseSelectedOrders}" rendered="{!AND(!AccountStatusHold,!AccountStatusHoldOverrideUser)}" value="Release Selected Orders for Loading" onclick="this.onclick=function(){return false;}" styleClass="slds-button slds-button_brand" rerender="" status="actionStatus" />
+                <apex:commandButton action="{!ReleaseSelectedOrdersOverrideMode}" rendered="{!AccountStatusHoldOverrideUser}" value="Release Selected Orders" onclick="this.onclick=function(){return false;}" styleClass="slds-button slds-button_brand" rerender="" status="actionStatus" />        
+                <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>  
+            <!-- </apex:form> -->
+        </div>
+         <div class="slds-scope" style="padding: 20px;" >
+            <!-- <apex:form > -->
+                <apex:pageBlock title="Orders for '{!AccountName}' {!$Label.OrdersNotRelease}"  >
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <apex:repeat value="{!$ObjectType.Order.FieldSets.ReleaseForLoading}" var="f">
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                    </th>
+                                </apex:repeat>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <apex:repeat value="{!OrdersNotAbleToRelease}" var="ord">
+                                <tr class="slds-hint-parent">
+                                    <apex:repeat value="{!$ObjectType.Order.FieldSets.ReleaseForLoading}" var="f">
+                                        <apex:outputPanel rendered="{!f.FieldPath == 'OrderNumber'}" layout="none">
+                                            <th data-label="{!f.Label}" scope="row">
+                                                <div class="slds-truncate" title="{!ord[f]}">
+                                                    <a href="/{!ord.Id}" tabindex="-1">
+                                                        <apex:outputField value="{!ord[f]}" />
+                                                    </a>
+                                                </div>
+                                            </th>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel style="width:20px" rendered="{!f.FieldPath == 'Loading Notes'}" layout="none">
+                                            <th style="width:20px" data-label="{!f.Label}" >
+                                                <div title="{!ord[f]}">
+                                                     <apex:outputField style="white-space:normal;" value="{!ord[f]}" />
+                                                </div>
+                                            </th>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel rendered="{!f.FieldPath != 'OrderNumber'}" layout="none">
+                                            <td data-label="{!f.Label}">
+                                                <div class="slds-truncate" title="{!ord[f]}">
+                                                    <apex:outputField value="{!ord[f]}" />
+                                                </div>
+                                            </td>
+                                        </apex:outputPanel>
+                                    </apex:repeat>
+                                </tr>
+                            </apex:repeat>
+                            <apex:outputPanel rendered="{!!hasOrdersNotAbleToRelease}" layout="none">
+                                <tr>
+                                    <td colspan="{!noColumns}" style="text-align: center;">
+                                        No Orders to view
+                                    </td>
+                                </tr>
+                            </apex:outputPanel>
+                        </tbody>
+                    </table>
+                </apex:pageBlock> 
+                <div class="slds-scope" style="padding: 10px;">
+                </div>
+            <!-- </apex:form> -->
+        </div>
+    </apex:outputPanel>
+    
+    <apex:outputPanel Id="operatorView2" rendered="{!thirdStep}">
+        <apex:slds >
+        <div class="slds-form-element slds-scope" style="padding: 20px;" >
+            <!-- <apex:form > -->
+                <apex:pageBlock title="Schedule Truck for Loading" id="theBlock4"> 
+                    <style>
+                        body .bPageBlock .pbBody .grey .pbSubheader{
+                        background-color:#c0c0c0;
+                        }
+                        body .bPageBlock .pbBody .grey .pbSubheader h3{
+                        color:#000;
+                        }
+                    </style>
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!save1}" value="Save"/>
+                        <apex:commandButton action="{!back2}" value="Back" /> 
+                        <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    </apex:pageBlockButtons>
+                    <apex:outputPanel styleClass="grey;align:left" layout="block">
+                        <apex:pageBlockSection columns="1">
+                            <apex:inputField required="true" style="align:left" label="Event Subject" value="{!eve.Subject__c}"/>
+                            <apex:input required="true" label="Loading Date" type="date" id="eventstartdate" value="{!startDate}"/>
+                            <apex:input required="true" label="Loading Start time" type="time" value="{!startTime}"/>
+                            <apex:inputField required="true" style="align:left" value="{!eve.Total_Estimated_Time__c}"/>
+                            <apex:inputField required="true" style="align:left" value="{!eve.Production_Loader__c}"/>
+                        </apex:pageBlockSection>
+                    </apex:outputPanel>
+                </apex:pageBlock>
+            <!-- </apex:form> -->
+        </div>
+        </apex:slds>
+    </apex:outputPanel>
+</apex:form>   
+</apex:page>

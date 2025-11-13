@@ -1,0 +1,31 @@
+<apex:page controller="OperatorsPrintAvailCoilsController" lightningStylesheets="true">
+    <html>
+        <head>
+            <style>
+                /*body {*/
+                /*    text-align: center;*/
+                /*}*/
+            </style>
+        </head>
+
+        <body>
+            <apex:form >
+                <apex:pageBlock >
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!done}" value="Done" id="doneButton"/>
+                    </apex:pageBlockButtons>
+                                        
+                    <apex:pageBlockSection title="Print Available Coils for this Work Order" columns="1">
+                      
+                    </apex:pageBlockSection>
+                    
+                    <apex:iframe rendered="{!isGenerated}" src="/apex/OperatorsPrintPDFGenerator?id={!recordId}&recordIds={!recordIds}&fileName={!fileName}"/>
+
+                </apex:pageBlock>
+            </apex:form>
+            
+
+        </body>
+    
+    </html>
+</apex:page>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Design &amp; Build</fullName>
+        <default>false</default>
+        <label>Design &amp; Build</label>
+    </customValue>
+    <customValue>
+        <fullName>Distribution</fullName>
+        <default>false</default>
+        <label>Distribution</label>
+    </customValue>
+    <customValue>
+        <fullName>Fabricate/Build to Spec</fullName>
+        <default>false</default>
+        <label>Fabricate/Build to Spec</label>
+    </customValue>
+    <customValue>
+        <fullName>Solar Structure</fullName>
+        <default>false</default>
+        <label>Solar Structure</label>
+    </customValue>
+    <masterLabel>Industry</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

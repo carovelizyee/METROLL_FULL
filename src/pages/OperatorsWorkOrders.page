@@ -1,0 +1,58 @@
+<apex:page controller="OperatorsWorkOrders">
+
+    <apex:slds />
+
+    <div class="slds-scope" style="padding: 20px;">
+
+        <apex:form >
+            <apex:inputText value="{!workorderSearch}" label="Work Order Search"/>
+        	<apex:commandButton value="Search for Work Order" action="{!search}"/><br/><br/>
+
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <apex:repeat value="{!$ObjectType.WorkOrder__c.FieldSets.Operators_List_View}" var="f">
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                            </th>
+                        </apex:repeat>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:repeat value="{!workOrders}" var="wo">
+                        <tr class="slds-hint-parent">
+                            <apex:repeat value="{!$ObjectType.WorkOrder__c.FieldSets.Operators_List_View}" var="f">
+                                <apex:outputPanel rendered="{!f.FieldPath == 'Name'}" layout="none">
+                                    <th data-label="{!f.Label}" scope="row">
+                                        <div class="slds-truncate" title="{!wo[f]}">
+                                            <a href="/apex/OperatorsWorkOrderDetails?id={!wo.Id}" tabindex="-1">
+                                                <apex:outputField value="{!wo[f]}" />
+                                            </a>
+                                        </div>
+                                    </th>
+                                </apex:outputPanel>
+                                <apex:outputPanel rendered="{!f.FieldPath != 'Name'}" layout="none">
+                                    <td data-label="{!f.Label}">
+                                        <div class="slds-truncate" title="{!wo[f]}">
+                                            <apex:outputField value="{!wo[f]}" />
+                                        </div>
+                                    </td>
+                                </apex:outputPanel>
+                            </apex:repeat>
+                        </tr>
+                    </apex:repeat>
+                    <apex:outputPanel rendered="{!!hasWorkOrders}" layout="none">
+                        <tr>
+                            <td colspan="{!noColumns}" style="text-align: center;">
+                                No Work Orders to view
+                            </td>
+                        </tr>
+                    </apex:outputPanel>
+                </tbody>
+            </table>
+
+        </apex:form>
+
+    </div>
+
+</apex:page>

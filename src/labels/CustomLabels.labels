@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>AccountingEmail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AccountingEmail</shortDescription>
+        <value>accounting@fontana.metroll.com</value>
+    </labels>
+    <labels>
+        <fullName>AutoInvoice_Accounting_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AutoInvoice - Accounting Email</shortDescription>
+        <value>accounting@fontana.metroll.com</value>
+    </labels>
+    <labels>
+        <fullName>AutoInvoice_Email_Template</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AutoInvoice - Email Template</shortDescription>
+        <value>Order Invoice Email</value>
+    </labels>
+    <labels>
+        <fullName>AutoInvoice_Template_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AutoInvoice - Template Name</shortDescription>
+        <value>InvoiceTemplate1</value>
+    </labels>
+    <labels>
+        <fullName>Bottom_CoverSheet_Product_ID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bottom CoverSheet Product ID</shortDescription>
+        <value>01t46000003zEWu</value>
+    </labels>
+    <labels>
+        <fullName>Bulk_Current_Discount_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bulk Current Discount Message</shortDescription>
+        <value>Discount Amount&lt;br /&gt;&lt;b&gt;&lt;span style=&quot;font-size: 26px;&quot;&gt;${!AMOUNT}&lt;/span&gt;&lt;/b&gt;</value>
+    </labels>
+    <labels>
+        <fullName>Bulk_Discount_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bulk Next Discount Message</shortDescription>
+        <value>Add &lt;b&gt;&lt;span style=&quot;font-size: 26px;&quot;&gt;{!FEET} LF&lt;/span&gt;&lt;/b&gt;&lt;br /&gt;to save &lt;span style=&quot;font-size: 26px;&quot;&gt;{!DISCOUNT}%&lt;/span&gt;</value>
+    </labels>
+    <labels>
+        <fullName>BundleLineItemBackfillBatch_CreatedDate_End</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BundleLineItemBackfillBatch CreatedDate End</shortDescription>
+        <value>2025-05-01T00:00:00Z</value>
+    </labels>
+    <labels>
+        <fullName>BundleLineItemBackfillBatch_CreatedDate_Start</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BundleLineItemBackfillBatch CreatedDate Start</shortDescription>
+        <value>2025-01-01T00:00:00Z</value>
+    </labels>
+    <labels>
+        <fullName>Clearance_Product_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Clearance Product Id</shortDescription>
+        <value>01t6f00000OKys1</value>
+    </labels>
+    <labels>
+        <fullName>Clearance_Product_Starting_ID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Clearance Product Starting ID</shortDescription>
+        <value>a1V</value>
+    </labels>
+    <labels>
+        <fullName>Coil_Used_Completely_Threshold</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Coil Used Completely Threshold</shortDescription>
+        <value>-150</value>
+    </labels>
+    <labels>
+        <fullName>Coil_Used_Completely_Threshold_Query</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Coil Used Completely Threshold Query</shortDescription>
+        <value>-150</value>
+    </labels>
+    <labels>
+        <fullName>Delivery_Area_Task</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Delivery Area Task</shortDescription>
+        <value>0056f00000AbxPo</value>
+    </labels>
+    <labels>
+        <fullName>Expedited_Fee_Material_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Expedited Fee Material Id</shortDescription>
+        <value>a0546000009put4AAA</value>
+    </labels>
+    <labels>
+        <fullName>Expedited_Fee_Product_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Expedited Fee Product Id</shortDescription>
+        <value>01t46000003z6SuAAI</value>
+    </labels>
+    <labels>
+        <fullName>Expedited_Fee_Review_User</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Expedited Fee Review User</shortDescription>
+        <value>Ashneel Chand</value>
+    </labels>
+    <labels>
+        <fullName>FS_Freight_ID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Freight-RT ID</shortDescription>
+        <value>01t46000003yyohAAA</value>
+    </labels>
+    <labels>
+        <fullName>Follow_up_task_owner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Follow up task owner</shortDescription>
+        <value>0056f00000AbiKP</value>
+    </labels>
+    <labels>
+        <fullName>Fork_CoverSheet_Product_ID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Fork CoverSheet Product ID</shortDescription>
+        <value>01t6f00000NUkMO</value>
+    </labels>
+    <labels>
+        <fullName>Freight_JD_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Freight-JD Id</shortDescription>
+        <value>01t46000003yyomAAA</value>
+    </labels>
+    <labels>
+        <fullName>ICC_number</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ICC number</shortDescription>
+        <value>ICC #ESR-5364</value>
+    </labels>
+    <labels>
+        <fullName>Inventory_Bypass_Text</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Inventory Bypass Text</shortDescription>
+        <value>Inventory Checked</value>
+    </labels>
+    <labels>
+        <fullName>LightningBaseURL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LightningBaseURL</shortDescription>
+        <value>https://metroll--full.sandbox.lightning.force.com</value>
+    </labels>
+    <labels>
+        <fullName>Maintenance_Record_Type_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Maintenance Record Type Id</shortDescription>
+        <value>012VJ000000dEW9</value>
+    </labels>
+    <labels>
+        <fullName>Maintenance_Work_Order_Product</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Maintenance Work Order Product</shortDescription>
+        <value>a05VJ000001QEhtYAG</value>
+    </labels>
+    <labels>
+        <fullName>Mary_Valles_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mary Valles Email</shortDescription>
+        <value>ash@metroll.com</value>
+    </labels>
+    <labels>
+        <fullName>Monthly_Savings_Error_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Monthly Savings Error Email</shortDescription>
+        <value>carolina@omnivodigital.com</value>
+    </labels>
+    <labels>
+        <fullName>Monthly_Savings_Test_ON</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Monthly Savings Test ON</shortDescription>
+        <value>TRUE</value>
+    </labels>
+    <labels>
+        <fullName>OrderConfirmation_Error_Emails</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OrderConfirmation Error Emails</shortDescription>
+        <value>ash@fontana.metroll.com;diorem@fontana.metroll.com</value>
+    </labels>
+    <labels>
+        <fullName>OrderInvoiceBatchSche_Issues_Emails</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OrderInvoiceBatchSche Issues Emails</shortDescription>
+        <value>carolina@omnivodigital.com</value>
+    </labels>
+    <labels>
+        <fullName>OrderReady_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OrderReady_Email</shortDescription>
+        <value>sales@fontana.metroll.com</value>
+    </labels>
+    <labels>
+        <fullName>OrdersNotRelease</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OrdersNotRelease</shortDescription>
+        <value>NOT able to release for loading due to Account being COD or Prepay and invoice is not paid.</value>
+    </labels>
+    <labels>
+        <fullName>Override_Permission</fullName>
+        <categories>Work Order</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Override Permission</shortDescription>
+        <value>jason@metroll.com,ash@metroll.com,anand@metroll.com,hg@metroll.com,mary@metroll.com,sharon@fontana.metroll.com,diorem@fontana.metroll.com,sergio@fontana.metroll.com,eva.leyva@fontana.metroll.com,carolina@omnivodigital.metroll.full</value>
+    </labels>
+    <labels>
+        <fullName>Override_Permissions_w_oq</fullName>
+        <categories>Work Order</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Override Permissions w/oq</shortDescription>
+        <value>jason@metroll.com,hg@metroll.com,mary@metroll.com,sharon@fontana.metroll.com,diorem@fontana.metroll.com</value>
+    </labels>
+    <labels>
+        <fullName>PO_Reference_Duplicate_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PO Reference Duplicate Error</shortDescription>
+        <value>This PO Reference had already been used, please use a different reference number or enter NA if you don&apos;t have a reference number.</value>
+    </labels>
+    <labels>
+        <fullName>Packaging_Instructions</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Packaging Instructions</shortDescription>
+        <value>Diagnostic specimens must be packed in good quality packaging, which must be strong enough to withstand the shocks and loadings normally encountered during transport, including trans-shipment between transport units and warehouses as well as any removal from a pallet or overpack for subsequent manual or mechanical handling.</value>
+    </labels>
+    <labels>
+        <fullName>Pay_On_Arrival_Task_Owner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Pay On Arrival Task Owner</shortDescription>
+        <value>sharon@fontana.metroll.com.metrollqa</value>
+    </labels>
+    <labels>
+        <fullName>Portal_Profile</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Profile</shortDescription>
+        <value>Portal Plus</value>
+    </labels>
+    <labels>
+        <fullName>Portal_Resources_Text</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Resources Text</shortDescription>
+        <value>Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</value>
+    </labels>
+    <labels>
+        <fullName>Profile_Metroll_Accountant</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Profile: Metroll Accountant</shortDescription>
+        <value>00e6f000000SFdMAAW</value>
+    </labels>
+    <labels>
+        <fullName>Remove_Invoice_Task_Owner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Remove Invoice Task Owner</shortDescription>
+        <value>0056f00000AkJeX</value>
+    </labels>
+    <labels>
+        <fullName>Replacement_Coil_Cost_Percentage_Comparison</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Replacement Coil Cost Percentage Comparison</shortDescription>
+        <value>15</value>
+    </labels>
+    <labels>
+        <fullName>SF_Files_base_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SF Files base URL</shortDescription>
+        <value>https://metroll.file.force.com/</value>
+    </labels>
+    <labels>
+        <fullName>ShutDownTriggers</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ShutDownTriggers</shortDescription>
+        <value>False</value>
+    </labels>
+    <labels>
+        <fullName>Stripe_Card_Fee_Percent</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Stripe Card Fee Percent</shortDescription>
+        <value>2.9</value>
+    </labels>
+    <labels>
+        <fullName>Stripe_Payments_Delay</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Stripe Payments Delay (seconds)</shortDescription>
+        <value>20</value>
+    </labels>
+    <labels>
+        <fullName>Test_User_Portal_community</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Test User - Portal community</shortDescription>
+        <value>005VJ000002OyI1YAK</value>
+    </labels>
+    <labels>
+        <fullName>Tier_1_Will_Call_Accounts_Cadence</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Tier 1 &amp; Will Call Accounts Cadence</shortDescription>
+        <value>Tier 1 &amp; Will Call Accounts</value>
+    </labels>
+    <labels>
+        <fullName>Tier_1_Will_Call_Accounts_Cadence_First_Assignee</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Tier 1 &amp; Will Call Accounts Cadence First Assignee</shortDescription>
+        <value>0056f00000B9AK4AAN</value>
+    </labels>
+    <labels>
+        <fullName>Tier_1_Will_Call_Accounts_Cadence_Second_Assignee</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Tier 1 &amp; Will Call Accounts Cadence Second Assignee</shortDescription>
+        <value>0056f00000AbiNYAAZ</value>
+    </labels>
+    <labels>
+        <fullName>Top_CoverSheet_Product_ID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Top CoverSheet Product ID</shortDescription>
+        <value>01t46000003zEWu</value>
+    </labels>
+    <labels>
+        <fullName>Usage_Detail_Date</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Usage Detail - Date</shortDescription>
+        <value>2023-08-05T00:21:56.000Z</value>
+    </labels>
+    <labels>
+        <fullName>WorkOrder_On_Hold_Statuses</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>WorkOrder On Hold Statuses</shortDescription>
+        <value>On Hold,Credit Hold,Inventory Hold,Production Hold,Approval Hold</value>
+    </labels>
+    <labels>
+        <fullName>WorkOrdersWeekScheduler_EmailError</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>WorkOrdersWeekScheduler EmailError</shortDescription>
+        <value>carolina@omnivodigital.com;megan@omnivodigital.com;metroll@omnivodigital.com;Diorem.Marchan@fontana.metroll.com</value>
+    </labels>
+    <labels>
+        <fullName>enablethrowErrorForAddress_Orders</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>enablethrowErrorForAddress_Orders</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>enablethrowErrorForAddress_Quotes</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>enablethrowErrorForAddress_Quotes</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>ers_CancelButton</fullName>
+        <categories>buttons</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cancel</shortDescription>
+        <value>Cancel</value>
+    </labels>
+    <labels>
+        <fullName>ers_ClearFilterAction</fullName>
+        <categories>actions</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Clear Filter</shortDescription>
+        <value>Clear Filter</value>
+    </labels>
+    <labels>
+        <fullName>ers_ClearSelectionButton</fullName>
+        <categories>buttons</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Clear Selection</shortDescription>
+        <value>Clear Selection</value>
+    </labels>
+    <labels>
+        <fullName>ers_ColumnHeader</fullName>
+        <categories>headers</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column</shortDescription>
+        <value>Column</value>
+    </labels>
+    <labels>
+        <fullName>ers_EmptyTableMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Empty</shortDescription>
+        <value>This table currently has no data to display</value>
+    </labels>
+    <labels>
+        <fullName>ers_ErrorRequiredEntry</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Required</shortDescription>
+        <value>This is a required entry.  At least 1 row must be selected.</value>
+    </labels>
+    <labels>
+        <fullName>ers_FilterHeader</fullName>
+        <categories>headers</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Filter</shortDescription>
+        <value>Filter</value>
+    </labels>
+    <labels>
+        <fullName>ers_LabelHeader</fullName>
+        <categories>headers</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Label</shortDescription>
+        <value>Label</value>
+    </labels>
+    <labels>
+        <fullName>ers_SaveButton</fullName>
+        <categories>buttons</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Save</shortDescription>
+        <value>Save</value>
+    </labels>
+    <labels>
+        <fullName>ers_SetFilterAction</fullName>
+        <categories>actions</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Set Filter</shortDescription>
+        <value>Set Filter</value>
+    </labels>
+    <labels>
+        <fullName>fsc_AccessLevel</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AccessLevel</shortDescription>
+        <value>Access Level</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Back</fullName>
+        <categories>Buttons,Filters,Title</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Back</shortDescription>
+        <value>Back</value>
+    </labels>
+    <labels>
+        <fullName>fsc_ButtonIsNotSupportedMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ButtonIsNotSupportedMessage</shortDescription>
+        <value>Following buttons are note supported:</value>
+    </labels>
+    <labels>
+        <fullName>fsc_ConditionLogicHelpText</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ConditionLogicHelpText</shortDescription>
+        <value>Use parentheses, AND, OR, and NOT to customize the logic. For example, if you enter “(1 AND 2 AND 3) OR 4”, the flow evaluates whether the first three conditions are true or only the fourth condition is true.</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Delete</fullName>
+        <categories>labels, buttons</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Delete</shortDescription>
+        <value>Delete</value>
+    </labels>
+    <labels>
+        <fullName>fsc_FieldIsNotSupportedMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FieldIsNotSupportedMessage</shortDescription>
+        <value>Following fields are not supported:</value>
+    </labels>
+    <labels>
+        <fullName>fsc_FieldTypeNotSuportedMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>fsc_FieldTypeNotSuportedMessage</shortDescription>
+        <value>You provided an unsupported value for the DataTypeFilter input on Object and Field Picker. Currently the only supported value is ’picklist’</value>
+    </labels>
+    <labels>
+        <fullName>fsc_For</fullName>
+        <categories>Buttons</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>For</shortDescription>
+        <value>For</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Key_Label</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Key Label</shortDescription>
+        <value>Key</value>
+    </labels>
+    <labels>
+        <fullName>fsc_LackingPermissions</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LackingPermissions</shortDescription>
+        <value>You don\&apos;t have the proper permissions for ths action</value>
+    </labels>
+    <labels>
+        <fullName>fsc_ManagerEmptyMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ManagerEmptyMessage</shortDescription>
+        <value>&quot;Manager APEX Class&quot; can not be empty</value>
+    </labels>
+    <labels>
+        <fullName>fsc_MultipleGroupsForRole</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MultipleGroupsForRole</shortDescription>
+        <value>There are multiple groups for that role</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Name</fullName>
+        <categories>quicklinks, Labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Name</shortDescription>
+        <value>Name</value>
+    </labels>
+    <labels>
+        <fullName>fsc_NonePicklistValueLabel</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NonePicklistValueLabel</shortDescription>
+        <value>-- None --</value>
+    </labels>
+    <labels>
+        <fullName>fsc_OWDReadWrite</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OWDReadWrite</shortDescription>
+        <value>Sharing Settings must be private or public read/write to enable manual sharing</value>
+    </labels>
+    <labels>
+        <fullName>fsc_OwnerAdminModify</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OwnerAdminModify</shortDescription>
+        <value>Only the record owner or administrators can modify permissions</value>
+    </labels>
+    <labels>
+        <fullName>fsc_PublicGroups</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PublicGroups</shortDescription>
+        <value>Public Groups</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Queues</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Queues</shortDescription>
+        <value>Queues</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Read</fullName>
+        <categories>labels, buttons</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Read</shortDescription>
+        <value>Read</value>
+    </labels>
+    <labels>
+        <fullName>fsc_ReadWrite</fullName>
+        <categories>labels, buttons</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ReadWrite</shortDescription>
+        <value>Read / Write</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Reason</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason</shortDescription>
+        <value>Reason</value>
+    </labels>
+    <labels>
+        <fullName>fsc_RelatedUsers</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RelatedUsers</shortDescription>
+        <value>Related Users</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Roles</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Roles</shortDescription>
+        <value>Roles</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Search</fullName>
+        <categories>Actions,Buttons,quicklinks</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Search in</shortDescription>
+        <value>Search in</value>
+    </labels>
+    <labels>
+        <fullName>fsc_SearchFor</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SearchFor</shortDescription>
+        <value>For</value>
+    </labels>
+    <labels>
+        <fullName>fsc_SetAccessLevel</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SetAccessLevel</shortDescription>
+        <value>Set Access Level</value>
+    </labels>
+    <labels>
+        <fullName>fsc_SupportedAddCapabilitiesEmptyMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SupportedAddCapabilitiesEmptyMessage</shortDescription>
+        <value>&quot;Add Capabilities&quot; can not be empty</value>
+    </labels>
+    <labels>
+        <fullName>fsc_SupportedButtonsEmptyMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SupportedButtonsEmptyMessage</shortDescription>
+        <value>&quot;Supported Buttons&quot; can not be empty</value>
+    </labels>
+    <labels>
+        <fullName>fsc_SupportedEditCapabilitiesEmptyMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SupportedEditCapabilitiesEmptyMessage</shortDescription>
+        <value>&quot;Edit Capabilities&quot; can not be empty</value>
+    </labels>
+    <labels>
+        <fullName>fsc_TooManyResultsMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TooManyResultsMessage</shortDescription>
+        <value>Your search found more than 200 results.  Keep typing to make it more specific</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Type</fullName>
+        <categories>Buttons,Filters,Title</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Type</shortDescription>
+        <value>Type</value>
+    </labels>
+    <labels>
+        <fullName>fsc_UserOrGroup</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UserOrGroup</shortDescription>
+        <value>User Or Group</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Users</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Users</shortDescription>
+        <value>Users</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Value_Label</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Value Label</shortDescription>
+        <value>Value</value>
+    </labels>
+    <labels>
+        <fullName>scheduleSortOrderToggleAllOn</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>scheduleSortOrderToggleAllOn</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>valMaterial_ID_for_Clearance</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>valMaterial ID for Clearance</shortDescription>
+        <value>a056f00003HQZcU</value>
+    </labels>
+</CustomLabels>

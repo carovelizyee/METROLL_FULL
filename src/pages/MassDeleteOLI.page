@@ -1,0 +1,39 @@
+<apex:page controller="MassDeleteCtrl" id="MyPage">
+    
+    <apex:form >
+        
+        <apex:pageBlock title="Mass Delete Lines" mode="edit" rendered="{!step = 0}">
+            <apex:pageMessages />
+            
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Select All" action="{!selectAll}"/>
+                <apex:commandButton value="Delete Selected" action="{!confirm}"/>
+                <apex:commandButton value="Display Next 200 Lines" action="{!Next200}"/>
+                <apex:commandButton value="Cancel" action="{!cancel}"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageblockTable rendered="{!lineItems != null}" value="{!lineItems}" var="orderline" border="1px" cellpadding="5px" width="710px" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                <apex:repeat value="{!fieldNames}" var="names">
+                    <apex:column headerClass="headerStyle" rendered="{!names == 'Selected__c'}"><apex:inputField value="{!orderline[Names]}" /> </apex:column>
+                    <apex:column value="{!orderline[Names]}" headerClass="headerStyle" rendered="{!names != 'Selected__c'}"/>
+                </apex:repeat>
+            </apex:pageblockTable>
+            
+        </apex:pageBlock>
+        <apex:pageBlock title="Mass Delete Lines" mode="edit" rendered="{!step = 1}">
+            <apex:pageMessages />
+            
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Confirm Deletion" action="{!deleteLines}"/>
+                <apex:commandButton value="Cancel" action="{!cancel}"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageblockTable rendered="{!toDeleteLineItems != null}" value="{!toDeleteLineItems}" var="orderline" border="1px" cellpadding="5px" width="710px" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                <apex:repeat value="{!fieldNames}" var="names">
+                    <apex:column value="{!orderline[Names]}" headerClass="headerStyle"/>
+                </apex:repeat>
+            </apex:pageblockTable>
+            
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

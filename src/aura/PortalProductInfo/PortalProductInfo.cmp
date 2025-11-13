@@ -1,0 +1,851 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="PortalController">
+    
+    <aura:attribute name="forOrderOrQuote" type="String" default="Order" />
+    <aura:attribute name="productId" type="String" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="clearanceProducts" type="String" />
+    <aura:attribute name="clearanceCoil" type="boolean" default="false" />
+    <aura:attribute name="helpUrl" type="String" />
+    <aura:attribute name="baseURL" type="String" />
+    
+    <aura:attribute name="product" type="Object" />
+    <aura:attribute name="textCSS" type="String" />
+    
+    <aura:attribute name="lineItems" type="List" default="[]" />
+    <aura:attribute name="SingleLineItem" type="List" default="[]" />
+    
+    <aura:attribute name="grandTotal" type="Decimal" default="0" />
+    <aura:attribute name="productTotalLF" type="Integer" default="0" />
+    <aura:attribute name="grandtotalLF" type="Integer" default="0" />
+    
+    <aura:attribute name="working" type="boolean" default="true" />
+    <aura:attribute name="topsheet" type="boolean" default="false" />
+    <aura:attribute name="bottomsheet" type="boolean" default="false" />
+    <aura:attribute name="bottomforksheet" type="boolean" default="false" />
+    <aura:attribute name="isMobile" type="boolean" default="false" />
+    <aura:attribute name="requiresAttachment" type="boolean" default="false" />
+
+    <aura:attribute name="discountInfo" type="Object" />
+    <aura:attribute name="discountCurrentMessage" type="String" default="" />
+    <aura:attribute name="discountNextMessage" type="String" default="" />
+
+    <aura:attribute name="panProfileOptions" type="List" default="[{'label': 'Flat', 'value': 'Flat'},{'label': 'Striated', 'value': 'Striated'}]"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <div class="container main-container">
+        <aura:if isTrue="{!v.working}">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </aura:if>
+        
+        <div>
+            <div class="col-lg-7 col-12" style="float: right">
+                <div class="row d-flex align-items-center">
+                    <div class="col-12">
+                        <aura:if isTrue="{!AND(v.clearanceProducts,v.product.clearanceCoil.Clearance_Product__c == null)}">
+                            <h1 style="font-size: 30px;">{!v.product.product.Products__c} <span> &nbsp;</span>  {!v.product.product.Pricing_Terms__c} 
+                                <aura:if isTrue="{!v.product.coilGauge != null}">
+                                    - {!v.product.coilGauge} 
+                                </aura:if>
+                                <aura:if isTrue="{!v.product.clearanceProduct.Coil_Grade__c != null}">
+                                    - {!v.product.clearanceProduct.Coil_Grade__c}
+                                </aura:if>
+                            </h1>
+                        </aura:if>
+                        <aura:if isTrue="{!AND(v.clearanceProducts!='',AND(v.product.clearanceCoil != null, v.product.clearanceCoil.Clearance_Product__c != null))}">
+                            <h1 style="font-size: 30px;">{!v.product.product.Products__c} <span> &nbsp;</span>  {!v.product.product.Pricing_Terms__c}
+                                <aura:if isTrue="{!v.product.coilGauge != null}">
+                                    - {!v.product.coilGauge}
+                                </aura:if>
+                                <!--<aura:if isTrue="{!v.product.clearanceCoil.Clearance_Product__r.Coil_Grade__c != null}">
+                                    - {!v.product.clearanceCoil.Clearance_Product__r.Coil_Grade__c}
+                                </aura:if>
+                                <aura:if isTrue="{!v.product.coilPaint != null}">
+                                    - {!v.product.coilPaint} 
+                                </aura:if>
+                                <aura:if isTrue="{!v.product.coilSpeciality != null}">
+                                    - {!v.product.coilSpeciality}
+                                </aura:if>-->
+                                <aura:if isTrue="{!v.product.clearanceCoil.Clearance_Product__r.Coil_Color_Text__c != null}">
+                                    - {!v.product.clearanceCoil.Clearance_Product__r.Coil_Color_Text__c}
+                                </aura:if>
+                            </h1>
+                        </aura:if>  
+                        <aura:if isTrue="{!NOT(v.clearanceProducts)}">
+                            <h1 style="font-size: 30px;">{!v.product.product.Description}</h1>
+                        </aura:if>
+                        <!--<aura:if isTrue="{!AND(!v.clearanceProducts, v.product.clearanceCoil.Clearance_Product__c != null)}">
+                            <h1 style="font-size: 30px;">{!v.product.product.Products__c} <span> &nbsp;</span>  {!v.product.product.Pricing_Terms__c}
+                                <aura:if isTrue="{!v.product.clearanceCoil.Clearance_Product__r.Coil_Gauge__c != null}">
+                                    - {!v.product.clearanceCoil.Clearance_Product__r.Coil_Gauge__c}
+                                </aura:if>
+                                <aura:if isTrue="{!v.product.clearanceCoil.Clearance_Product__r.Coil_Grade__c != null}">
+                                    - {!v.product.clearanceCoil.Clearance_Product__r.Coil_Grade__c}
+                                </aura:if>
+                                <aura:if isTrue="{!v.product.clearanceCoil.Clearance_Product__r.Coil_Paint_System__c != null}">
+                                    - {!v.product.clearanceCoil.Clearance_Product__r.Coil_Paint_System__c} 
+                                </aura:if>
+                                <aura:if isTrue="{!v.product.clearanceCoil.Clearance_Product__r.Coil_Speciality_Finish__c != null}">
+                                    - {!v.product.clearanceCoil.Clearance_Product__r.Coil_Speciality_Finish__c}
+                                </aura:if>
+                            </h1>
+                            <aura:set attribute="else">
+                                <h1 style="font-size: 30px;">{!v.product.product.Description}</h1>
+                            </aura:set>
+                        </aura:if>     -->                                          
+                    </div>                    
+                </div>
+                <div class="row preset-details">
+                    
+                    <div class="col-12">
+                        <aura:if isTrue="{!NOT(v.clearanceProducts)}">
+                            <span>Gauge: <strong>{!v.product.product.Gauge__c}</strong></span>
+                            <span><strong>{!v.product.product.Profile__c}</strong></span>
+                            <span><strong>{!v.product.product.Sub_Profile_1__c}</strong></span>
+                            <span><strong>{!v.product.product.Sub_Profile_2__c}</strong></span>
+                            <span><strong>{!v.product.product.Sub_Profile_3__c}</strong></span>
+                        </aura:if>
+                        <aura:if isTrue="{!or(v.clearanceProducts == null,v.clearanceProducts == '')}">
+                            <aura:if isTrue="{!AND(v.product.product.Products__c != 'Accessories',v.product.product.Products__c != 'Sheds')}">
+                                <span class="{!v.textCSS}"><strong>Inventory: {!v.product.product.Total_LF__c}</strong></span>
+                            </aura:if>
+                        </aura:if>
+                        <aura:if isTrue="{!and(v.clearanceProducts != null,v.clearanceCoil)}">
+                            <span ><strong>Inventory up to: {!v.product.lfAvailable} LF</strong></span>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.product.product.Punched__c}">
+                            <span><strong>Punched Purlins</strong></span>
+                        </aura:if>
+                        <aura:if isTrue="{!v.helpUrl != null}">
+                            <div class="img3 slds-float_right"> 
+                                <a href="{!v.helpUrl}" target="_blank">
+                                    
+                                    <lightning:icon  size="x-small" iconName="utility:info_alt" />
+                                </a>      
+                            </div>
+                        </aura:if>
+                        <hr />
+                        <div class="slds-text-color_error">
+                        <aura:if isTrue="{!and(v.clearanceProducts != null,v.clearanceCoil)}">
+                            <span ><strong>For Clearance Products - must use entire coil - {!v.product.lfAvailable} LF</strong></span>
+                            <hr />
+                            <span ><strong>Disclaimer – Clearance products are secondary materials, canceled orders, or misruns. SOLD AS-IS. No warranties apply. Prices are will-call. Subject to availability. </strong></span>
+                            <hr />
+                        </aura:if>
+                        <aura:if isTrue="{!and(v.clearanceProducts != null,and(v.clearanceProducts != '',not(v.clearanceCoil)))}">
+                            <span ><strong>Disclaimer – Clearance products are secondary materials, canceled orders, or misruns. SOLD AS-IS. No warranties apply. Prices are will-call. Subject to availability.</strong></span>
+                            <hr />
+                        </aura:if>
+                        </div>
+                        
+                        
+                        <aura:if isTrue="{!and(v.product.product.Disclosure__c != null,v.product.product.Disclosure__c != '')}">
+                            <p>Disclosure: {!v.product.product.Disclosure__c}</p>
+                        </aura:if>
+                        <aura:if isTrue="{!NOT(v.clearanceProducts)}">
+                            <aura:if isTrue="{!v.product.leadTime != null}">
+                                <p>Lead Time: {!v.product.leadTime} days</p>
+                            </aura:if>
+                        </aura:if>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="col-lg-5 col-12  product-carousel-container" style="float: left">
+                <div id="custCarousel" class="carousel slide product-carousel" data-interval="false" align="center">
+                    <div class="row">
+                        <aura:if isTrue="{!not(empty(v.product.photos))}">
+                            <div class="col-lg-12 col-10">
+                                <div class="carousel-inner">
+                                    <aura:iteration items="{!v.product.photos}" var="photo" indexVar="pindx">
+                                        <div class="{!if(pindx == 0, 'carousel-item active', 'carousel-item')}">
+                                            <img src="{!'data:image/jpeg;base64,' + photo}" alt="Product" />
+                                        </div>
+                                    </aura:iteration>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 col-2 d-flex align-items-center" style="padding: 0;">
+                                <!-- Thumbnails -->
+                                <ol class="carousel-indicators list-inline">
+                                    <aura:iteration items="{!v.product.photos}" var="photo" indexVar="pindx">
+                                        <li class="{!if(pindx == 0, 'list-inline-item active', 'list-inline-item')}">
+                                            <a id="{!'carousel-selector-' + pindx}" class="{!if(pindx == 0, 'selected', '')}" data-slide-to="{!pindx}" data-target="#custCarousel">
+                                                <img src="{!'data:image/jpeg;base64,' + photo}" class="img-fluid" />
+                                            </a>
+                                        </li>
+                                    </aura:iteration>
+                                </ol>
+                            </div>
+                            
+                            <aura:set attribute="else">
+                                <div class="col-lg-12 col-10">
+                                    <div class="carousel-inner">
+                                        <div class="carousel-item active"> <img src="{!$Resource.PortalResources + '/images/product-image-large.jpg'}" alt="Product" /> </div>
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </aura:if>
+                        <!-- slides -->
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix d-none d-sm-block d-lg-none" style="padding: 50px;"></div>
+            <div class="col-lg-7 col-12" style="float: right">
+                <aura:iteration items="{!v.lineItems}" var="lineItem" indexVar="indx">
+                    <!-- Existing Clearance Product  -->
+                    <aura:if isTrue="{!and(v.clearanceProducts != null, v.clearanceProducts != '')}">
+                        <aura:if isTrue="{!not(v.clearanceCoil)}">
+                            <div class="row">
+                                <div class="col-12 preset-details bottom">
+                                    <div class="row">
+                                        <div class="col-md-2">
+                                            <label for="qty">Quantity</label><br />
+                                            <lightning:formattedNumber value="{!v.product.clearanceProduct.Num_Qty_of_Pieces__c}" class="custom-input" onchange="{!c.CalculateTotals}" />
+                                        </div>
+                                        <div class="col-md-5">
+                                            <aura:if isTrue="{!and(v.product.product.Material_Record_Type__c != 'PRODUCT', v.product.product.Material_Record_Type__c != 'Not Applicable')}">
+                                                <label for="length">Length</label><br />
+                                                <div class="row">
+                                                    <div class="col-4" style="padding-right: 5px;">
+                                                        <lightning:formattedNumber value="{!v.product.clearanceProduct.Length_Feet__c}" class="custom-input no-margin-bottom"  />
+                                                        <!--<span style="font-size: 10px;">Feet</span>-->
+                                                        <div style="font-size: 12px;">Feet</div>
+                                                    </div>
+                                                    <div class="col-4" style="padding-right: 5px;padding-left: 5px">
+                                                        <lightning:formattedNumber value="{!v.product.clearanceProduct.Length_Inches__c}" class="custom-input no-margin-bottom"  />
+                                                        <!--<span style="font-size: 10px;">Inches</span>-->
+                                                        <div style="font-size: 12px;">Inches</div>
+                                                    </div>
+                                                    <div class="col-4" style="padding-left: 5px;">
+                                                        <lightning:formattedText value="{!v.product.clearanceProduct.Length_Fraction_of_an_Inch__c}" class="custom-input no-margin-bottom"  />
+                                                        <span style="font-size: 10px;">Fraction of an Inch</span>
+                                                    </div>
+                                                </div>
+                                            </aura:if>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div class="row">
+                                                <div class="col-4" style="padding-right: 5px;">
+                                                    <label for="unit">Unit Price</label><br />
+                                                    <div style="padding-top: 12px;">
+                                                        <ui:outputCurrency value="{!v.product.clearanceProduct.Sales_Price__c}"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4" style="padding-right: 5px;padding-left: 5px">
+                                                    <label for="total">Total Price</label><br />
+                                                    <div style="padding-top: 12px;">
+                                                        <ui:outputCurrency value="{!v.product.clearanceProduct.Clearance_Item_Total__c}"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>                            
+                        </aura:if>
+                        <aura:if isTrue="{!AND(v.clearanceCoil,lineItem.Deleted != true)}">
+                            <div class="row">
+                                <div class="col-12 preset-details bottom">
+                                    <div class="row">
+                                        <div class="col-md-2">
+                                            <label for="qty">Quantity</label><br />
+                                            <lightning:input type="number" variant="label-hidden" value="{!lineItem.Quantity}" class="custom-input" onchange="{!c.CalculateTotals}" />
+                                        </div>
+                                        <div class="col-md-5">
+                                            <aura:if isTrue="{!and(v.product.product.Material_Record_Type__c != 'PRODUCT', v.product.product.Material_Record_Type__c != 'Not Applicable')}">
+                                                <label for="length">Choose Length</label><br />
+                                                <div class="row">
+                                                    <div class="col-4" style="padding-right: 5px;">
+                                                        <lightning:input type="number" variant="label-hidden" value="{!lineItem.Feet}" class="custom-input no-margin-bottom" onchange="{!c.CalculateTotals}" />
+                                                        <span style="font-size: 10px;">Feet</span>
+                                                    </div>
+                                                    <div class="col-4" style="padding-right: 5px;padding-left: 5px">
+                                                        <lightning:input type="number" variant="label-hidden" value="{!lineItem.Inches}" class="custom-input no-margin-bottom" onchange="{!c.CalculateTotals}" />
+                                                        <span style="font-size: 10px;">Inches</span>
+                                                    </div>
+                                                    <div class="col-4" style="padding-left: 5px;">
+                                                        <lightning:select class="single custom-input custom-height fraction-input" variant="label-hidden" value="{!lineItem.Fraction}" onchange="{!c.CalculateTotals}">
+                                                            <option value="0" selected="{!lineItem.Fraction == '0'}">0</option>
+                                                            <option value="1/16" selected="{!lineItem.Fraction == '1/16'}">1/16</option>
+                                                            <option value="1/8" selected="{!lineItem.Fraction == '1/8'}">1/8</option>
+                                                            <option value="3/16" selected="{!lineItem.Fraction == '3/16'}">3/16</option>
+                                                            <option value="1/4" selected="{!lineItem.Fraction == '1/4'}">1/4</option>
+                                                            <option value="5/16" selected="{!lineItem.Fraction == '5/16'}">5/16</option>
+                                                            <option value="3/8" selected="{!lineItem.Fraction == '3/8'}">3/8</option>
+                                                            <option value="7/16" selected="{!lineItem.Fraction == '7/16'}">7/16</option>
+                                                            <option value="1/2" selected="{!lineItem.Fraction == '1/2'}">1/2</option>
+                                                            <option value="9/16" selected="{!lineItem.Fraction == '9/16'}">9/16</option>
+                                                            <option value="5/8" selected="{!lineItem.Fraction == '5/8'}">5/8</option>
+                                                            <option value="11/16" selected="{!lineItem.Fraction == '11/16'}">11/16</option>
+                                                            <option value="3/4" selected="{!lineItem.Fraction == '3/4'}">3/4</option>
+                                                            <option value="13/16" selected="{!lineItem.Fraction == '13/16'}">13/16</option>
+                                                            <option value="7/8" selected="{!lineItem.Fraction == '7/8'}">7/8</option>
+                                                            <option value="15/16" selected="{!lineItem.Fraction == '15/16'}">15/16</option>
+                                                        </lightning:select>
+                                                    </div>
+                                                </div>
+                                            </aura:if>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div class="row">
+                                                <div class="col-4" style="padding-right: 5px;">
+                                                    <label for="unit">Unit Price</label><br />
+                                                    <div style="padding-top: 12px;">
+                                                        <ui:outputCurrency value="{!v.product.price}"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4" style="padding-right: 5px;padding-left: 5px">
+                                                    <label for="total">Total Price</label><br />
+                                                    <div style="padding-top: 12px;">
+                                                        <ui:outputCurrency value="{!lineItem.TotalPrice}"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-3" style="padding-left: 5px;padding-top: 42px;">
+                                                    <a class="delete" data-index="{!indx}" onclick="{!c.RemoveItem}">
+                                                        <img src="{!$Resource.PortalResources + '/images/trash-icon.svg'}" alt="delete" />
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row d-flex align-items-end">
+                                        <!--<div class="col-md-4">
+                                        <label for="Purlins" class="d-flex align-items-center checkbox" style="margin-bottom: 20px;">
+                                            <aura:if isTrue="{!v.product.product.Punched__c}">
+                                                <input id="Purlins" type="checkbox" value="Purlins" name="Purlins" disabled="true" checked="true" />
+                                                <aura:set attribute="else">
+                                                    <input id="Purlins" type="checkbox" value="Purlins" name="Purlins" disabled="true" />
+                                                </aura:set>
+                                            </aura:if>
+                                            <span></span>
+                                            Punched Purlins 
+                                        </label>
+                                    </div>-->
+                                        <div class="col-md-12">
+                                            <aura:if isTrue="{!v.product.product.Material_Record_Type__c == 'MANUFACTURED'}">
+                                                <label for="mark">Piece Mark</label><br />
+                                                <lightning:input variant="label-hidden" class="custom-input" name="input1" label="Enter some text" value="{!lineItem.PieceMark}" />
+                                            </aura:if>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <aura:if isTrue="{!v.product.product.Sub_Profile_2__c == 'Flat Or Striated'}">
+                                                <abbr class="slds-required" aura:id="required">*											
+            									</abbr>
+                                                <label for="mark">Pan Profile</label>&nbsp;&nbsp;&nbsp;&nbsp;
+                                                <div style="width: 22px; height: 22px; border: solid 2px black; border-radius: 11px; display: inline-block;">
+                                                    <a href="https://www.youtube.com/watch?v=-gmmX7iNj0E" target="_blank">
+                                                        <img src="{!$Resource.PortalResources + '/images/info-icon.svg'}" alt="info-icon" style="height: 16px; width: 16px; vertical-align: baseline; filter: brightness(0) saturate(100%);" />
+                                                    </a>
+                                                </div>
+                                                <br />
+                                                <table style="width: auto;">
+                                                    <tr>
+                                                        <td data-index="{!indx}">
+                                                            <lightning:radioGroup name="{!'panProfile'+indx}" 
+                                                            variant="label-hidden"
+                                                            options="{!v.panProfileOptions}"
+                                                            value="{!lineItem.FlatOrStriated}"
+                                                            onchange="{!c.radioChanged}"
+                                                            type="radio"/>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </aura:if>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <aura:if isTrue="{!v.product.product.Requires_Roof_Pitch__c}">
+                                                <label for="mark">Roof Pitch </label> &nbsp; 
+                                                <a href="{!'https://www.youtube.com/watch?v=N1UM7e115UQ'}" target="_blank" >
+                                                    <lightning:icon class="slds-align-top" size="xx-small" iconName="utility:info_alt" alternativeText="More Info on Roof Pitch" title="More Info" />
+                                                </a>
+                                                <br />
+                                                <lightning:input variant="label-hidden" class="custom-input" placeholder="Example: 3/12" name="input1" label="Enter some text" value="{!lineItem.RoofPitch}" />
+                                            </aura:if>
+                                        </div>
+                                    </div>
+                                    <aura:if isTrue="{!or(v.product.product.Work_Order_Attachment_Required__c,v.product.product.Requires_Roof_Pitch__c)}">
+                                        
+                                        <div class="row" style="padding: 15px;">
+                                            <div class="col-12 custom-requirements">
+                                                <div>                                            
+                                                    Drawing Required                                    
+                                                </div>                                         
+                                                <div>
+                                                    <lightning:fileUpload class="custom-file-upload" label="" name="{!'uploadCtrl-' + indx}" multiple="true" onuploadfinished="{!c.handleUploadFinished}" />
+                                                </div>                              
+                                                <div>
+                                                    <aura:iteration items="{!lineItem.Files}" var="file">
+                                                        {!file.name} <br />
+                                                    </aura:iteration>
+                                                </div>                                            
+                                            </div>
+                                        </div>
+                                    </aura:if>
+                                </div>
+                            </div>
+                        </aura:if>
+                    </aura:if>
+                    <!-- New Product or clearance product  -->
+                    <aura:if isTrue="{!and(lineItem.Deleted != true,v.clearanceProducts == '')}">
+                        <div class="row">
+                            <div class="col-12 preset-details bottom">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <label for="qty">Quantity</label><br />
+                                        <lightning:input type="number" variant="label-hidden" value="{!lineItem.Quantity}" class="custom-input" onchange="{!c.CalculateTotals}" />
+                                    </div>
+                                    <div class="col-md-5">
+                                        <aura:if isTrue="{!and(v.product.product.Material_Record_Type__c != 'PRODUCT', v.product.product.Material_Record_Type__c != 'Not Applicable')}">
+                                            <label for="length">Choose Length</label><br />
+                                            <div class="row">
+                                                <div class="col-4" style="padding-right: 5px;">
+                                                    <lightning:input type="number" variant="label-hidden" value="{!lineItem.Feet}" class="custom-input no-margin-bottom" onchange="{!c.CalculateTotals}" />
+                                                    <span style="font-size: 10px;">Feet</span>
+                                                </div>
+                                                <div class="col-4" style="padding-right: 5px;padding-left: 5px">
+                                                    <lightning:input type="number" variant="label-hidden" value="{!lineItem.Inches}" class="custom-input no-margin-bottom" onchange="{!c.CalculateTotals}" />
+                                                    <span style="font-size: 10px;">Inches</span>
+                                                </div>
+                                                <div class="col-4" style="padding-left: 5px;">
+                                                    <lightning:select class="single custom-input custom-height fraction-input" variant="label-hidden" value="{!lineItem.Fraction}" onchange="{!c.CalculateTotals}">
+                                                        <option value="0" selected="{!lineItem.Fraction == '0'}">0</option>
+                                                        <option value="1/16" selected="{!lineItem.Fraction == '1/16'}">1/16</option>
+                                                        <option value="1/8" selected="{!lineItem.Fraction == '1/8'}">1/8</option>
+                                                        <option value="3/16" selected="{!lineItem.Fraction == '3/16'}">3/16</option>
+                                                        <option value="1/4" selected="{!lineItem.Fraction == '1/4'}">1/4</option>
+                                                        <option value="5/16" selected="{!lineItem.Fraction == '5/16'}">5/16</option>
+                                                        <option value="3/8" selected="{!lineItem.Fraction == '3/8'}">3/8</option>
+                                                        <option value="7/16" selected="{!lineItem.Fraction == '7/16'}">7/16</option>
+                                                        <option value="1/2" selected="{!lineItem.Fraction == '1/2'}">1/2</option>
+                                                        <option value="9/16" selected="{!lineItem.Fraction == '9/16'}">9/16</option>
+                                                        <option value="5/8" selected="{!lineItem.Fraction == '5/8'}">5/8</option>
+                                                        <option value="11/16" selected="{!lineItem.Fraction == '11/16'}">11/16</option>
+                                                        <option value="3/4" selected="{!lineItem.Fraction == '3/4'}">3/4</option>
+                                                        <option value="13/16" selected="{!lineItem.Fraction == '13/16'}">13/16</option>
+                                                        <option value="7/8" selected="{!lineItem.Fraction == '7/8'}">7/8</option>
+                                                        <option value="15/16" selected="{!lineItem.Fraction == '15/16'}">15/16</option>
+                                                    </lightning:select>
+                                                </div>
+                                            </div>
+                                        </aura:if>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="row">
+                                            <div class="col-4" style="padding-right: 5px;">
+                                                <label for="unit">Unit Price</label><br />
+                                                <div style="padding-top: 12px;">
+                                                    <ui:outputCurrency value="{!v.product.price}"/>
+                                                </div>
+                                            </div>
+                                            <div class="col-4" style="padding-right: 5px;padding-left: 5px">
+                                                <label for="total">Total Price</label><br />
+                                                <div style="padding-top: 12px;">
+                                                    <ui:outputCurrency value="{!lineItem.TotalPrice}"/>
+                                                </div>
+                                            </div>
+                                            <div class="col-3" style="padding-left: 5px;padding-top: 42px;">
+                                                <a class="delete" data-index="{!indx}" onclick="{!c.RemoveItem}">
+                                                    <img src="{!$Resource.PortalResources + '/images/trash-icon.svg'}" alt="delete" />
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row d-flex align-items-end">
+                                    <div class="col-md-12">
+                                        <aura:if isTrue="{!v.product.product.Material_Record_Type__c == 'MANUFACTURED'}">
+                                            <label for="mark">Piece Mark</label><br />
+                                            <lightning:input variant="label-hidden" class="custom-input" name="input1" label="Enter some text" value="{!lineItem.PieceMark}" />
+                                        </aura:if>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <aura:if isTrue="{!v.product.product.Sub_Profile_2__c == 'Flat Or Striated'}">
+                                            <abbr class="slds-required" aura:id="required">*											
+            								</abbr>
+                                            <label for="mark">Pan Profile</label>&nbsp;&nbsp;&nbsp;&nbsp;
+                                            <div style="width: 22px; height: 22px; border: solid 2px black; border-radius: 11px; display: inline-block;">
+                                                <a href="https://www.youtube.com/watch?v=-gmmX7iNj0E" target="_blank">
+                                                    <img src="{!$Resource.PortalResources + '/images/info-icon.svg'}" alt="info-icon" style="height: 16px; width: 16px; vertical-align: baseline; filter: brightness(0) saturate(100%);" />
+                                                </a>
+                                            </div>
+                                            <br />
+                                            <table style="width: auto;">
+                                                <tr>
+                                                    <td data-index="{!indx}">
+                                                        <lightning:radioGroup name="{!'panProfile'+indx}" 
+                                                        variant="label-hidden"
+                                                        options="{!v.panProfileOptions}"
+                                                        value="{!lineItem.FlatOrStriated}"
+                                                        onchange="{!c.radioChanged}"
+                                                        type="radio"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </aura:if>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <aura:if isTrue="{!v.product.product.Requires_Roof_Pitch__c}">
+                                            <label for="mark">Roof Pitch </label> &nbsp; 
+                                            <a href="{!'https://www.youtube.com/watch?v=N1UM7e115UQ'}" target="_blank" >
+                                                <lightning:icon class="slds-align-top" size="xx-small" iconName="utility:info_alt" alternativeText="More Info on Roof Pitch" title="More Info" />
+                                            </a>
+                                            <br />
+                                            <lightning:input variant="label-hidden" class="custom-input" placeholder="Example: 3/12" name="input1" label="Enter some text" value="{!lineItem.RoofPitch}" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                                <aura:if isTrue="{!or(v.product.product.Work_Order_Attachment_Required__c,v.product.product.Requires_Roof_Pitch__c)}">
+                                    
+                                    <div class="row" style="padding: 15px;">
+                                        <div class="col-12 custom-requirements">
+                                            <div>                                            
+                                                Drawing Required                                    
+                                            </div>                                         
+                                            <div>
+                                                <lightning:fileUpload class="custom-file-upload" label="" name="{!'uploadCtrl-' + indx}" multiple="true" onuploadfinished="{!c.handleUploadFinished}" />
+                                            </div>                              
+                                            <div>
+                                                <aura:iteration items="{!lineItem.Files}" var="file">
+                                                    {!file.name} <br />
+                                                </aura:iteration>
+                                            </div>                                            
+                                        </div>
+                                    </div>
+                                </aura:if>
+                            </div>
+                        </div>
+                    </aura:if>
+                </aura:iteration>
+                <aura:if isTrue="{!and(v.clearanceProducts != null, v.clearanceProducts != '')}">
+                    <aura:if isTrue="{!v.clearanceCoil}">
+                        <div class="row">
+                            <div class="col-12 add-item">
+                                <a class=" d-flex align-items-center" onclick="{!c.AddItem}">
+                                    <img src="{!$Resource.PortalResources + '/images/plus-icon.svg'}" alt="plus" />
+                                    Add Another Line Item
+                                </a>
+                            </div>
+                        </div>
+                    </aura:if>
+                </aura:if>
+                <aura:if isTrue="{!or(v.clearanceProducts == null, v.clearanceProducts == '')}">
+                    <div class="row">
+                        <div class="col-12 add-item">
+                            <a class=" d-flex align-items-center" onclick="{!c.AddItem}">
+                                <img src="{!$Resource.PortalResources + '/images/plus-icon.svg'}" alt="plus" />
+                                Add Another Line Item
+                            </a>
+                        </div>
+                    </div>
+                </aura:if>
+                
+                <aura:if isTrue="{!and(v.clearanceProducts != null, v.clearanceProducts != '')}">
+                    <aura:if isTrue="{!v.clearanceCoil}">
+                        <aura:if isTrue="{!v.grandtotalLF != 'Invalid number value'}">
+                            <div class="row lfSection">
+                                <div class="col-12 preset-details bottom slds-text-color_error slds-text-heading_large">  
+                                    Remaining LF on Coil to assign a cut length: <ui:outPutNumber aura:id="myNumberFormat" format="#,###,##0" value="{!v.grandtotalLF}"/>
+                                </div>
+                            </div>
+                        </aura:if>
+                    </aura:if>
+                </aura:if>
+                <aura:if isTrue="{!and(v.clearanceProducts != null, v.clearanceProducts != '')}">
+                    <aura:if isTrue="{!v.clearanceCoil}">
+                        <div class="row lfSection">
+                            <div class="col-12 preset-details bottom">  
+                                Any remaining balance of coil to be cut at:
+                            
+                        <aura:iteration items="{!v.SingleLineItem}" var="lineItem" indexVar="indx">
+                            <aura:if isTrue="{!lineItem.Deleted != true}">
+                                <div class="row">
+                                    <div class="col-12 preset-details bottom">
+                                        <div class="row">
+                                            <div class="col-md-2">
+                                                <label for="qty">Run off Quantity</label><br />
+                                                <!--<lightning:input type="number" variant="label-hidden" value="{!lineItem.Quantity}" class="custom-input" onchange="{!c.CalculateTotals}" />-->
+                                            </div>
+                                            <div class="col-md-5">
+                                                <aura:if isTrue="{!and(v.product.product.Material_Record_Type__c != 'PRODUCT', v.product.product.Material_Record_Type__c != 'Not Applicable')}">
+                                                    <label for="length">Choose Length</label><br />
+                                                    <div class="row">
+                                                        <div class="col-4" style="padding-right: 5px;">
+                                                            <lightning:input type="number" variant="label-hidden" value="{!lineItem.Feet}" class="custom-input no-margin-bottom" onchange="{!c.CalculateTotals}" />
+                                                            <span style="font-size: 10px;">Feet</span>
+                                                        </div>
+                                                        <div class="col-4" style="padding-right: 5px;padding-left: 5px">
+                                                            <lightning:input type="number" variant="label-hidden" value="{!lineItem.Inches}" class="custom-input no-margin-bottom" onchange="{!c.CalculateTotals}" />
+                                                            <span style="font-size: 10px;">Inches</span>
+                                                        </div>
+                                                        <div class="col-4" style="padding-left: 5px;">
+                                                            <lightning:select class="single custom-input custom-height fraction-input" variant="label-hidden" value="{!lineItem.Fraction}" onchange="{!c.CalculateTotals}">
+                                                                <option value="0" selected="{!lineItem.Fraction == '0'}">0</option>
+                                                                <option value="1/16" selected="{!lineItem.Fraction == '1/16'}">1/16</option>
+                                                                <option value="1/8" selected="{!lineItem.Fraction == '1/8'}">1/8</option>
+                                                                <option value="3/16" selected="{!lineItem.Fraction == '3/16'}">3/16</option>
+                                                                <option value="1/4" selected="{!lineItem.Fraction == '1/4'}">1/4</option>
+                                                                <option value="5/16" selected="{!lineItem.Fraction == '5/16'}">5/16</option>
+                                                                <option value="3/8" selected="{!lineItem.Fraction == '3/8'}">3/8</option>
+                                                                <option value="7/16" selected="{!lineItem.Fraction == '7/16'}">7/16</option>
+                                                                <option value="1/2" selected="{!lineItem.Fraction == '1/2'}">1/2</option>
+                                                                <option value="9/16" selected="{!lineItem.Fraction == '9/16'}">9/16</option>
+                                                                <option value="5/8" selected="{!lineItem.Fraction == '5/8'}">5/8</option>
+                                                                <option value="11/16" selected="{!lineItem.Fraction == '11/16'}">11/16</option>
+                                                                <option value="3/4" selected="{!lineItem.Fraction == '3/4'}">3/4</option>
+                                                                <option value="13/16" selected="{!lineItem.Fraction == '13/16'}">13/16</option>
+                                                                <option value="7/8" selected="{!lineItem.Fraction == '7/8'}">7/8</option>
+                                                                <option value="15/16" selected="{!lineItem.Fraction == '15/16'}">15/16</option>
+                                                            </lightning:select>
+                                                        </div>
+                                                    </div>
+                                                </aura:if>
+                                            </div>
+                                            <div class="col-md-5">
+                                                <div class="row">
+                                                    <div class="col-4" style="padding-right: 5px;">
+                                                        <label for="unit">Unit Price</label><br />
+                                                        <div style="padding-top: 12px;">
+                                                            <ui:outputCurrency value="{!v.product.price}"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row d-flex align-items-end">
+                                            <div class="col-md-12">
+                                                <aura:if isTrue="{!v.product.product.Material_Record_Type__c == 'MANUFACTURED'}">
+                                                    <label for="mark">Piece Mark</label><br />
+                                                    <lightning:input variant="label-hidden" class="custom-input" name="input1" label="Enter some text" value="{!lineItem.PieceMark}" />
+                                                </aura:if>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <aura:if isTrue="{!v.product.product.Sub_Profile_2__c == 'Flat Or Striated'}">
+                                                    <abbr class="slds-required" aura:id="required">*											
+            										</abbr>
+                                                    <label for="mark">Pan Profile</label>&nbsp;&nbsp;&nbsp;&nbsp;
+                                                    <div style="width: 22px; height: 22px; border: solid 2px black; border-radius: 11px; display: inline-block;">
+                                                        <a href="https://www.youtube.com/watch?v=-gmmX7iNj0E" target="_blank">
+                                                            <img src="{!$Resource.PortalResources + '/images/info-icon.svg'}" alt="info-icon" style="height: 16px; width: 16px; vertical-align: baseline; filter: brightness(0) saturate(100%);" />
+                                                        </a>
+                                                    </div>
+                                                    <br />
+                                                    <table style="width: auto;">
+                                                        <tr>
+                                                            <td data-index="{!indx}">
+                                                                <lightning:radioGroup name="{!'panProfile'+indx}" 
+                                                                variant="label-hidden"
+                                                                options="{!v.panProfileOptions}"
+                                                                value="{!lineItem.FlatOrStriated}"
+                                                                onchange="{!c.radioChanged}"
+                                                                type="radio"/>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </aura:if>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <aura:if isTrue="{!v.product.product.Requires_Roof_Pitch__c}">
+                                                    <label for="mark">Roof Pitch </label> &nbsp; 
+                                                    <a href="{!'https://www.youtube.com/watch?v=N1UM7e115UQ'}" target="_blank" >
+                                                        <lightning:icon class="slds-align-top" size="xx-small" iconName="utility:info_alt" alternativeText="More Info on Roof Pitch" title="More Info" />
+                                                    </a>
+                                                    <br />
+                                                    <lightning:input variant="label-hidden" class="custom-input" placeholder="Example: 3/12" name="input1" label="Enter some text" value="{!lineItem.RoofPitch}" />
+                                                </aura:if>
+                                            </div>
+                                        </div>
+                                        <aura:if isTrue="{!or(v.product.product.Work_Order_Attachment_Required__c,v.product.product.Requires_Roof_Pitch__c)}">
+                                            
+                                            <div class="row" style="padding: 15px;">
+                                                <div class="col-12 custom-requirements">
+                                                    <div>                                            
+                                                        Drawing Required                                    
+                                                    </div>                                         
+                                                    <div>
+                                                        <lightning:fileUpload class="custom-file-upload" label="" name="{!'uploadCtrl-' + indx}" multiple="true" onuploadfinished="{!c.handleUploadFinished}" />
+                                                    </div>                              
+                                                    <div>
+                                                        <aura:iteration items="{!lineItem.Files}" var="file">
+                                                            {!file.name} <br />
+                                                        </aura:iteration>
+                                                    </div>                                            
+                                                </div>
+                                            </div>
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </aura:if>
+                        </aura:iteration>
+                                </div>
+                        </div>
+                    </aura:if>
+                </aura:if>
+
+                <div class="row">
+                    <aura:if isTrue="{!or(v.discountCurrentMessage, v.discountNextMessage)}">
+                        <div style="border: solid 2px #00646A; width: 100%; margin-top: 20px; font-size: 1.5rem; font-weight: 300;">
+
+                            <div style="width: 100%; text-align: center; padding: 10px 0px 0px 0px; font-size:26px;">
+                                <b>Metroll Intelligent Pricing</b>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-evenly; flex-wrap: wrap;">
+                                <aura:if isTrue="{!v.discountCurrentMessage}">
+                                    <div style="padding: 15px; display: flex; justify-content: center; min-width: 270px; justify-content: flex-start;">
+                                        <div>
+                                            <img src="{!$Resource.PortalResources + '/images/save-money.png'}" style="float:left; height: 50px; margin-right: 10px;" />
+                                        </div>
+                                        <div>
+                                            <aura:unescapedHtml value="{!v.discountCurrentMessage}" />
+                                        </div>
+                                    </div>
+                                </aura:if>
+                                <aura:if isTrue="{!v.discountNextMessage}">
+                                    <div style="padding: 15px; display: flex; justify-content: center; min-width: 270px; justify-content: flex-start;">
+                                        <div>
+                                            <img src="{!$Resource.PortalResources + '/images/measurement.png'}" style="float:left; height: 50px; margin-right: 10px;" />
+                                        </div>
+                                        <div>
+                                            <aura:unescapedHtml value="{!v.discountNextMessage}" />
+                                        </div>
+                                    </div>
+                                </aura:if>
+                            </div>
+
+                            <!--<table>
+                                <tr>
+                                    <td colspan="2" style="text-align: center; padding: 10px 0px 0px 0px; font-size:26px;">
+                                        Metroll Intelligent Pricing
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="{!if(v.discountCurrentMessage, '50%', '0%')}" style="padding: 15px;">
+                                        <aura:if isTrue="{!v.discountCurrentMessage}">
+                                            <table>
+                                                <tr>
+                                                    <td></td>
+                                                </tr>
+                                            </table>
+                                            <img src="{!$Resource.PortalResources + '/images/save-money.png'}" style="float:left; height: 50px; margin-right: 10px;" />
+                                            <aura:unescapedHtml value="{!v.discountCurrentMessage}" />
+                                        </aura:if>
+                                    </td>
+                                    <td width="{!if(v.discountNextMessage, '50%', '0%')}" style="padding: 15px;">
+                                        <aura:if isTrue="{!v.discountNextMessage}">
+                                            <img src="{!$Resource.PortalResources + '/images/measurement.png'}" style="float:left; height: 50px; margin-right: 10px;" />
+                                            <aura:unescapedHtml value="{!v.discountNextMessage}" />
+                                        </aura:if>
+                                    </td>
+                                </tr>
+                            </table>-->
+                        </div>
+                    </aura:if>
+                </div>
+                
+                <div class="row">
+                    <aura:if isTrue="{!and(v.clearanceProducts != null, v.clearanceProducts != '')}">
+                        <aura:if isTrue="{!v.clearanceCoil}">
+                            <aura:if isTrue="{!or(v.product.product.Family == 'PANEL', v.product.product.Sub_Family_1__c == 'B-DECK')}">
+                                <aura:if isTrue="{!!v.isMobile}">
+                                    <div class="col-8 custom-label" style="padding-right: 5px; padding-top: 10px;">
+                                        <lightning:input onchange="{!c.topSheetChange}" type="checkbox" label="Add Top Coversheet" value="{!v.topsheet}" />
+                                        <lightning:input onchange="{!c.bottomSheetChange}" type="checkbox" label="Add Bottom Coversheet" value="{!v.bottomsheet}"/>
+                                        <lightning:input onchange="{!c.bottomForkSheetChange}" type="checkbox" label="Add Bottom Fork Coversheet (6')" value="{!v.bottomforksheet}"/>
+                                    </div>
+                                    <div class="col-4 total-price text-right" style="padding-right: 0;margin-top: 50px;">
+                                        <div class="input-field" style="font-size: 1.5rem; font-weight: 700;">
+                                            Total Order :
+                                            <ui:outputCurrency value="{!v.grandTotal}"/>
+                                        </div>
+                                    </div>
+                                </aura:if>
+                                <aura:if isTrue="{!v.isMobile}">
+                                    <div class="col-12 custom-label" style="padding-right: 5px; padding-top: 10px;">
+                                        <lightning:input onchange="{!c.topSheetChange}" type="checkbox" label="Add Top Coversheet" value="{!v.topsheet}" />
+                                        <lightning:input onchange="{!c.bottomSheetChange}" type="checkbox" label="Add Bottom Coversheet" value="{!v.bottomsheet}"/>
+                                        <lightning:input onchange="{!c.bottomForkSheetChange}" type="checkbox" label="Add Bottom Fork Coversheet (6')" value="{!v.bottomforksheet}"/>
+                                    </div>
+                                    <div class="col-12 total-price text-right" style="padding-right: 0;margin-top: 50px;">
+                                        <div class="input-field" style="font-size: 1.5rem; font-weight: 700;">
+                                            Total Order :
+                                            <ui:outputCurrency value="{!v.grandTotal}"/>
+                                        </div>
+                                    </div>
+                                </aura:if>
+                            </aura:if>
+                            <aura:if isTrue="{!and(v.product.product.Family != 'PANEL', v.product.product.Sub_Family_1__c != 'B-DECK')}">
+                                <div class="col-12 total-price text-right" style="padding-right: 0;margin-top: 50px;">
+                                    <div class="input-field" style="font-size: 1.5rem; font-weight: 700;">
+                                        Total Order :
+                                        <ui:outputCurrency value="{!v.grandTotal}"/>
+                                    </div>
+                                </div>
+                            </aura:if>
+                        </aura:if>
+                    </aura:if>
+                    <aura:if isTrue="{!or(v.clearanceProducts == null, v.clearanceProducts == '')}">
+                        <aura:if isTrue="{!or(v.product.product.Family == 'PANEL', v.product.product.Sub_Family_1__c == 'B-DECK')}">
+                            <aura:if isTrue="{!!v.isMobile}">
+                                <div class="col-8 custom-label" style="padding-right: 5px; padding-top: 10px;">
+                                    <lightning:input onchange="{!c.topSheetChange}" type="checkbox" label="Add Top Coversheet" value="{!v.topsheet}" />
+                                    <lightning:input onchange="{!c.bottomSheetChange}" type="checkbox" label="Add Bottom Coversheet" value="{!v.bottomsheet}"/>
+                                    <lightning:input onchange="{!c.bottomForkSheetChange}" type="checkbox" label="Add Bottom Fork Coversheet (6')" value="{!v.bottomforksheet}"/>
+                                </div>
+                                <div class="col-4 total-price text-right" style="padding-right: 0;margin-top: 50px;">
+                                    <div class="input-field" style="font-size: 1.5rem; font-weight: 700;">
+                                        Total Order :
+                                        <ui:outputCurrency value="{!v.grandTotal}"/>
+                                    </div>
+                                </div>
+                            </aura:if>
+                            <aura:if isTrue="{!v.isMobile}">
+                                <div class="col-12 custom-label" style="padding-right: 5px; padding-top: 10px;">
+                                    <lightning:input onchange="{!c.topSheetChange}" type="checkbox" label="Add Top Coversheet" value="{!v.topsheet}" />
+                                    <lightning:input onchange="{!c.bottomSheetChange}" type="checkbox" label="Add Bottom Coversheet" value="{!v.bottomsheet}"/>
+                                    <lightning:input onchange="{!c.bottomForkSheetChange}" type="checkbox" label="Add Bottom Fork Coversheet (6')" value="{!v.bottomforksheet}"/>
+                                </div>
+                                <div class="col-12 total-price text-right" style="padding-right: 0;margin-top: 50px;">
+                                    <div class="input-field" style="font-size: 1.5rem; font-weight: 700;">
+                                        Total Order :
+                                        <ui:outputCurrency value="{!v.grandTotal}"/>
+                                    </div>
+                                </div>
+                            </aura:if>
+                        </aura:if>
+                        <aura:if isTrue="{!and(v.product.product.Family != 'PANEL', v.product.product.Sub_Family_1__c != 'B-DECK')}">
+                            <div class="col-12 total-price text-right" style="padding-right: 0;margin-top: 50px;">
+                                <div class="input-field" style="font-size: 1.5rem; font-weight: 700;">
+                                    Total Order :
+                                    <ui:outputCurrency value="{!v.grandTotal}"/>
+                                </div>
+                            </div>
+                        </aura:if>
+                    </aura:if>
+                </div>
+                <div class="row submit-buttons-container" style="margin-top: 40px;">
+                    <div class="col-md-6 col-12" style="padding-left: 0;margin-top: 10px;" >
+                        <!--<div class="input-field">
+                            <a class="button ltgrey" href="">ADD TO WATCHLIST</a>
+                        </div>-->
+                        
+                    </div>
+                    <div class="col-md-6 col-12 text-right" style="padding-right: 0;margin-top: 10px;">
+                        <div class="input-field">
+                            <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">
+                                <a class="button turq" onclick="{!c.AddItemsToOrder}">ADD TO ORDER</a>
+                            </aura:if>
+                            <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}">
+                                <a class="button turq" onclick="{!c.AddItemsToQuote}">ADD TO QUOTE</a>
+                            </aura:if>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix" style="padding-bottom: 100px;"></div>
+        </div>
+    </div>
+    
+</aura:component>

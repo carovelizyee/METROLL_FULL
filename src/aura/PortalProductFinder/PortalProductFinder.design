@@ -1,0 +1,5 @@
+<design:component >
+    <design:attribute name="preSel" label="Pre Selected Products" />
+    <design:attribute name="forOrderOrQuote" label="Used For" datasource="Order,Quote" />
+    <design:attribute name="recordId" label="Quote Or Order Id" />
+</design:component>

@@ -1,0 +1,25 @@
+<apex:page cache="true" controller="InventoryDataExcelPageController" contentType="application/vnd.ms-excel#{!filename}">
+
+    <apex:pageBlock title="Items">
+        <apex:pageBlockTable value="{!listData}" var="Item">
+            <apex:column value="{!Item.readyToShipLocal}" headerValue="Ready to Ship Local" />
+            <apex:column value="{!Item.fullName}" headerValue="Full Name" />
+            <apex:column value="{!Item.minimumAtMetrollFloor}" headerValue="Min at Metroll Floor" />
+            <apex:column value="{!Item.reorderAmount}" headerValue="Reorder amount" />
+            <apex:column value="{!Item.color}" headerValue="Color" />
+            <apex:column value="{!Item.availableDistant}" headerValue="Available Distant" />
+            <apex:column value="{!Item.currentlyAvailabletoMetroll}" headerValue="Currenty @ metroll" />
+            <apex:column value="{!Item.pendingProduction}" headerValue="Pending Production" />
+            <apex:column value="{!Item.Total}" headerValue="Total" />
+            <apex:column value="{!Item.averageMonthStock}" headerValue="Average Month stock" />
+            <apex:column value="{!Item.reorder}" headerValue="Reorder" />
+            <apex:column value="{!Item.amountToReorder}" headerValue="Amount to Reorder" />
+
+
+
+
+
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+
+</apex:page>

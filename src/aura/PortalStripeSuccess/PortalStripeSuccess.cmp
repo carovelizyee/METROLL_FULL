@@ -1,0 +1,73 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="PortalController">
+
+    <aura:attribute name="recordId" type="String" />
+
+    <aura:attribute name="baseURL" type="String" />
+    <aura:attribute name="record" type="Object" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <aura:attribute name="payment_intent" type="String" />
+    <aura:attribute name="redirect_status" type="String" />
+    <aura:attribute name="paymentMethod" type="String" />
+    <aura:attribute name="translatedStatus" type="String" />
+
+    <aura:attribute name="successful" type="Boolean" />
+
+    <aura:attribute name="working" type="Boolean" default="true" />
+
+    <div class="products-5">
+        <aura:if isTrue="{!v.working}">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </aura:if>
+
+        <div class="subheading-bar container">
+            Payment Result
+        </div>
+        <div class="container text-center">
+            <aura:if isTrue="{!v.successful}">
+                <img src="{!$Resource.PortalResources + '/images/blue-checkmark.svg'}" />
+
+                <aura:if isTrue="{!v.paymentMethod == 'us_bank_account'}">
+
+                    <h1 style="font-size:32px;margin-top: 10px;font-weight: 300">Your ACH payment has been processed</h1>
+                    <h1 style="font-size:32px;margin-top: 10px;font-weight: 700; color: #04545c;">SUCCESSFULLY!</h1>
+                    <br /><br />
+                    <span style="font-size:24px; color: #F0951D; font-weight: 300;">
+                        * ACH payments typically take 1-5 business days to post.
+                        Orders will be released AFTER the payment clears.
+                        Please account for this processing time into your lead time.
+                    </span>
+
+                    <aura:set attribute="else">
+
+                        <aura:if isTrue="{!v.paymentMethod == 'card'}">
+
+                            <h1 style="font-size:32px;margin-top: 10px;font-weight: 300">Your card payment has been processed</h1>
+                            <h1 style="font-size:32px;margin-top: 10px;font-weight: 700; color: #04545c;">SUCCESSFULLY!</h1>
+
+                            <aura:set attribute="else">
+                                <h1 style="font-size:32px;margin-top: 10px;font-weight: 300">{!v.translatedStatus}</h1>
+                            </aura:set>
+                            
+                        </aura:if>
+
+                    </aura:set>
+                </aura:if>
+
+                <aura:set attribute="else">
+                    <h1 style="font-size:32px;margin-top: 10px;font-weight: 300">
+                        {!v.translatedStatus}
+                    </h1>
+                </aura:set>
+            </aura:if>
+        </div>
+        <div class="container action-container">
+            <div class="col-12 d-md-flex justify-content-end left">
+                <a class="button" href="{!v.baseURL + '/order-view?orderId=' + v.record.orderId}"><img src="{!$Resource.PortalResources + '/images/view-icon.svg'}" />VIEW ORDER</a>
+                <a class="button" href="{!v.baseURL + '/invoice-view?invoiceId=' + v.recordId}"><img src="{!$Resource.PortalResources + '/images/view-icon.svg'}" />VIEW INVOICE</a>
+            </div>
+        </div>
+    </div>
+
+</aura:component>

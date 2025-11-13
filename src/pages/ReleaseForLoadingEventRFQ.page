@@ -1,0 +1,34 @@
+<apex:page standardController="Shipment__c" extensions="ReleaseForLoadingRFQ" lightningStylesheets="true" docType="html-5.0">
+    
+    <apex:outputPanel Id="releaseRFQ" >
+        <apex:slds >
+        <div class="slds-form-element slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock title="Schedule Truck for Loading" id="theBlock3"> 
+                    <style>
+                        body .bPageBlock .pbBody .grey .pbSubheader{
+                        background-color:#c0c0c0;
+                        }
+                        body .bPageBlock .pbBody .grey .pbSubheader h3{
+                        color:#000;
+                        }
+                    </style>
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!saveEvent}" value="Save"/>
+                        <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    </apex:pageBlockButtons>
+                    <apex:outputPanel styleClass="grey;align:left" layout="block">
+                        <apex:pageBlockSection columns="1">
+                            <apex:inputField required="true" style="align:left" label="Event Subject" value="{!eve.Subject__c}"/>
+                            <apex:input required="true" label="Loading Date" type="date" id="eventstartdate" value="{!startDate}"/>
+                            <apex:input required="true" label="Loading Start time" type="time" value="{!startTime}"/>
+                            <apex:inputField required="true" style="align:left" value="{!eve.Total_Estimated_Time__c}"/>
+                            <apex:inputField required="true" style="align:left" value="{!eve.Production_Loader__c}"/>
+                        </apex:pageBlockSection>
+                    </apex:outputPanel>
+                </apex:pageBlock>
+            </apex:form>
+        </div>
+        </apex:slds>
+    </apex:outputPanel>
+</apex:page>

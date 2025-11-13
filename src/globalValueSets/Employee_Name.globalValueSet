@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Alvarez, Michael</fullName>
+        <default>false</default>
+        <label>Alvarez, Michael</label>
+    </customValue>
+    <customValue>
+        <fullName>Avila, Miguel</fullName>
+        <default>false</default>
+        <label>Avila, Miguel</label>
+    </customValue>
+    <customValue>
+        <fullName>Barrera, Felipe</fullName>
+        <default>false</default>
+        <label>Barrera, Felipe</label>
+    </customValue>
+    <customValue>
+        <fullName>Borbon, Guillermo</fullName>
+        <default>false</default>
+        <label>Borbon, Guillermo</label>
+    </customValue>
+    <customValue>
+        <fullName>Camacho, Erick</fullName>
+        <default>false</default>
+        <label>Camacho, Erick</label>
+    </customValue>
+    <customValue>
+        <fullName>Castrejon, Maricela</fullName>
+        <default>false</default>
+        <label>Castrejon, Maricela</label>
+    </customValue>
+    <customValue>
+        <fullName>Chand, Ash</fullName>
+        <default>false</default>
+        <label>Chand, Ash</label>
+    </customValue>
+    <customValue>
+        <fullName>Cordero, Guadalupe</fullName>
+        <default>false</default>
+        <label>Cordero, Guadalupe</label>
+    </customValue>
+    <customValue>
+        <fullName>Cruz, Manuel</fullName>
+        <default>false</default>
+        <label>Cruz, Manuel</label>
+    </customValue>
+    <customValue>
+        <fullName>Gutierrez, Manuel</fullName>
+        <default>false</default>
+        <label>Gutierrez, Manuel</label>
+    </customValue>
+    <customValue>
+        <fullName>Jurado, Sergio</fullName>
+        <default>false</default>
+        <label>Jurado, Sergio</label>
+    </customValue>
+    <customValue>
+        <fullName>Leyva, Eva</fullName>
+        <default>false</default>
+        <label>Leyva, Eva</label>
+    </customValue>
+    <customValue>
+        <fullName>Lopez, Edgar</fullName>
+        <default>false</default>
+        <label>Lopez, Edgar</label>
+    </customValue>
+    <customValue>
+        <fullName>Marchan, Diorem</fullName>
+        <default>false</default>
+        <label>Marchan, Diorem</label>
+    </customValue>
+    <customValue>
+        <fullName>Navarro, Manuel</fullName>
+        <default>false</default>
+        <label>Navarro, Manuel</label>
+    </customValue>
+    <customValue>
+        <fullName>Patel, Anand</fullName>
+        <default>false</default>
+        <label>Patel, Anand</label>
+    </customValue>
+    <customValue>
+        <fullName>Rodriguez, Isidro</fullName>
+        <default>false</default>
+        <label>Rodriguez, Isidro</label>
+    </customValue>
+    <customValue>
+        <fullName>Roman, Alfredo</fullName>
+        <default>false</default>
+        <label>Roman, Alfredo</label>
+    </customValue>
+    <customValue>
+        <fullName>SH</fullName>
+        <default>false</default>
+        <label>SH</label>
+    </customValue>
+    <customValue>
+        <fullName>Soto, Gabino</fullName>
+        <default>false</default>
+        <label>Soto, Gabino</label>
+    </customValue>
+    <customValue>
+        <fullName>Valenzuela, Karen</fullName>
+        <default>false</default>
+        <label>Valenzuela, Karen</label>
+    </customValue>
+    <customValue>
+        <fullName>Vela, Arturo</fullName>
+        <default>false</default>
+        <label>Vela, Arturo</label>
+    </customValue>
+    <customValue>
+        <fullName>Zhong, Sharon</fullName>
+        <default>false</default>
+        <label>Zhong, Sharon</label>
+    </customValue>
+    <customValue>
+        <fullName>Palomo, Nicolas</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Palomo, Nicolas</label>
+    </customValue>
+    <customValue>
+        <fullName>Taale, Jacob</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Taale, Jacob</label>
+    </customValue>
+    <customValue>
+        <fullName>Cipran, Fernando</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Cipran, Fernando</label>
+    </customValue>
+    <customValue>
+        <fullName>Castro, Moises</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Castro, Moises</label>
+    </customValue>
+    <customValue>
+        <fullName>Eric Ceron</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Ceron, Eric</label>
+    </customValue>
+    <customValue>
+        <fullName>Pena, Ernesto</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Pena, Ernesto</label>
+    </customValue>
+    <customValue>
+        <fullName>Ruelas, Amaury</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Ruelas, Amaury</label>
+    </customValue>
+    <customValue>
+        <fullName>Tafolla, Marcos</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Tafolla, Marcos</label>
+    </customValue>
+    <customValue>
+        <fullName>Miranda, Erika</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Miranda, Erika</label>
+    </customValue>
+    <customValue>
+        <fullName>Arballo, John</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Arballo, John</label>
+    </customValue>
+    <customValue>
+        <fullName>Garcia, Jose</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Garcia, Jose</label>
+    </customValue>
+    <customValue>
+        <fullName>Rodriguez, Javier</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Rodriguez, Javier</label>
+    </customValue>
+    <customValue>
+        <fullName>Borbon, Steven</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Borbon, Steven</label>
+    </customValue>
+    <customValue>
+        <fullName>Francis, Jessie</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Francis, Jessie</label>
+    </customValue>
+    <customValue>
+        <fullName>Moore, James</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Moore, James</label>
+    </customValue>
+    <customValue>
+        <fullName>Salas, Edward</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Salas, Edward</label>
+    </customValue>
+    <customValue>
+        <fullName>Jimenez, Christopher</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Jimenez, Christopher</label>
+    </customValue>
+    <customValue>
+        <fullName>Eddy</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Eddy</label>
+    </customValue>
+    <customValue>
+        <fullName>Garrido, Duane</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Garrido, Duane</label>
+    </customValue>
+    <customValue>
+        <fullName>Claire, David</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Claire, David</label>
+    </customValue>
+    <customValue>
+        <fullName>Aguilar, Jesus</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Aguilar, Jesus</label>
+    </customValue>
+    <customValue>
+        <fullName>Barahona, Nestor</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Barahona, Nestor</label>
+    </customValue>
+    <customValue>
+        <fullName>Hernandez, Jose</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Hernandez, Jose</label>
+    </customValue>
+    <customValue>
+        <fullName>Galan, Rodrigo</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Galan, Rodrigo</label>
+    </customValue>
+    <customValue>
+        <fullName>Ellis, Mark</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Ellis, Mark</label>
+    </customValue>
+    <customValue>
+        <fullName>Thomas, Robert</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Thomas, Robert</label>
+    </customValue>
+    <customValue>
+        <fullName>Caruso, Anthony</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Caruso, Anthony</label>
+    </customValue>
+    <customValue>
+        <fullName>Marquez, Ivan</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Marquez, Ivan</label>
+    </customValue>
+    <customValue>
+        <fullName>Pinon, Alexander</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Pinon, Alexander</label>
+    </customValue>
+    <customValue>
+        <fullName>Renova, Anthony</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Renova, Anthony</label>
+    </customValue>
+    <customValue>
+        <fullName>Cortez, Christian</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Cortez, Christian</label>
+    </customValue>
+    <customValue>
+        <fullName>Jimenez, Jason</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Jimenez, Jason</label>
+    </customValue>
+    <customValue>
+        <fullName>Miguel Avila</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Miguel Avila</label>
+    </customValue>
+    <customValue>
+        <fullName>Sanchez, Monica</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Sanchez, Monica</label>
+    </customValue>
+    <customValue>
+        <fullName>Gokani, Hriman</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Gokani, Hriman</label>
+    </customValue>
+    <customValue>
+        <fullName>Cruz, Christian</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Cruz, Christian</label>
+    </customValue>
+    <customValue>
+        <fullName>Bauer, Steve</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Bauer, Steve</label>
+    </customValue>
+    <customValue>
+        <fullName>Pandya, Sandip</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Pandya, Sandip</label>
+    </customValue>
+    <customValue>
+        <fullName>Employee 2</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Employee 2</label>
+    </customValue>
+    <customValue>
+        <fullName>Employee 3</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Employee 3</label>
+    </customValue>
+    <customValue>
+        <fullName>Employee 4</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Employee 4</label>
+    </customValue>
+    <customValue>
+        <fullName>Banuelos, Art</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Banuelos, Art</label>
+    </customValue>
+    <customValue>
+        <fullName>Orozco, Jose</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Orozco, Jose</label>
+    </customValue>
+    <customValue>
+        <fullName>Gandhi, Manu</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Gandhi, Manu</label>
+    </customValue>
+    <customValue>
+        <fullName>Portillo, Jose</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Portillo, Jose</label>
+    </customValue>
+    <customValue>
+        <fullName>Gutierrez, Cuahutli</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Gutierrez, Cuahutli</label>
+    </customValue>
+    <customValue>
+        <fullName>Gonzalez, Rafael</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Gonzalez, Rafael</label>
+    </customValue>
+    <customValue>
+        <fullName>Monzon, Ernesto</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Monzon, Ernesto</label>
+    </customValue>
+    <customValue>
+        <fullName>Aroche, Jose</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Aroche, Jose</label>
+    </customValue>
+    <customValue>
+        <fullName>Cervantes, Roque</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Cervantes, Roque</label>
+    </customValue>
+    <customValue>
+        <fullName>Joshua Kolas</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Kolas, Joshua</label>
+    </customValue>
+    <customValue>
+        <fullName>Miranda, Matthew</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Miranda, Matthew</label>
+    </customValue>
+    <customValue>
+        <fullName>Williams, Travis</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Williams, Travis</label>
+    </customValue>
+    <customValue>
+        <fullName>Rajput, Rahul</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Rajput, Rahul</label>
+    </customValue>
+    <customValue>
+        <fullName>Leos, Skyy</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Leos, Skyy</label>
+    </customValue>
+    <customValue>
+        <fullName>Contreras, Cesar</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Contreras, Cesar</label>
+    </customValue>
+    <masterLabel>Employee Name</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

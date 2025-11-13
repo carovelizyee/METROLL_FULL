@@ -1,0 +1,4 @@
+<design:component >
+    <design:attribute name="productId" label="Product Id" />
+    <design:attribute name="clearanceProducts" label="Clearance Product" />
+</design:component>

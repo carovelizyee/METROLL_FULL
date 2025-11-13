@@ -1,0 +1,1325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>true</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <compactLayouts>
+        <fullName>Operator_Coil_POLine_Layout</fullName>
+        <fields>Metroll_PO_Number__c</fields>
+        <fields>Material_Name__c</fields>
+        <fields>Material_Description__c</fields>
+        <fields>Vendor_Name__c</fields>
+        <fields>Vendor_Order_Number__c</fields>
+        <fields>Vendor_Product_Name__c</fields>
+        <fields>Net_Weight_on_Order__c</fields>
+        <fields>Net_Weight_Received__c</fields>
+        <fields>Net_Linear_Ft_on_Order__c</fields>
+        <fields>Net_Linear_Ft_Received__c</fields>
+        <label>Operator Coil POLine Layout</label>
+    </compactLayouts>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Object to store details about purchase order line items that can be added to inventory</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableEnhancedLookup>true</enableEnhancedLookup>
+    <enableFeeds>true</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <fields>
+        <fullName>Adjusted_COG_CoilPrice__c</fullName>
+        <description>Adjusted coil price reflected based on adding other po cost by weight</description>
+        <formula>( Metroll_PO_Number__r.PO_Other_Cost_Rate__c  *  Weight_Ordered__c ) +   (Qty__c  *  Unit_Price__c )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Qty * Unit Price + (PO Other Rate * Weight Ordered)</inlineHelpText>
+        <label>Adjusted COG Coil Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Amount__c</fullName>
+        <formula>( Qty__c  *  Unit_Price__c ) +  Other_Cost__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Unit Rate * Qty + Other Cost</inlineHelpText>
+        <label>Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Calculated_Linear_Ft_on_Order__c</fullName>
+        <description>Calculates Linear Ft on order based on metroll formula and nett weight remaining on order.</description>
+        <externalId>false</externalId>
+        <formula>Net_Weight_on_Order__c / ( (VALUE( valuetxtCoilWidth__c )/12) * 40.8 *  Gauge_in_Inches__c )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Calculated Linear Ft on Order </label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Clearance_Product__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Clearance Product</label>
+        <referenceTo>Clearance_Product__c</referenceTo>
+        <relationshipLabel>Coil PO Line Items</relationshipLabel>
+        <relationshipName>Coil_PO_Line_Items</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Coil_Id__c</fullName>
+        <externalId>false</externalId>
+        <label>Coil Id</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Coil_Location__c</fullName>
+        <label>Coil Location</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>AFP</fullName>
+                    <default>false</default>
+                    <label>AFP</label>
+                </value>
+                <value>
+                    <fullName>Meridian</fullName>
+                    <default>false</default>
+                    <label>Meridian</label>
+                </value>
+                <value>
+                    <fullName>Merit</fullName>
+                    <default>false</default>
+                    <label>Merit</label>
+                </value>
+                <value>
+                    <fullName>PMT</fullName>
+                    <default>false</default>
+                    <label>PMT</label>
+                </value>
+                <value>
+                    <fullName>PMT - Offshore</fullName>
+                    <default>false</default>
+                    <label>PMT - Offshore</label>
+                </value>
+                <value>
+                    <fullName>Steelscape</fullName>
+                    <default>false</default>
+                    <label>Steelscape</label>
+                </value>
+                <value>
+                    <fullName>Wind Transport</fullName>
+                    <default>false</default>
+                    <label>Wind Transport</label>
+                </value>
+                <value>
+                    <fullName>Other Local</fullName>
+                    <default>false</default>
+                    <label>Other Local</label>
+                </value>
+                <value>
+                    <fullName>Other Distant</fullName>
+                    <default>false</default>
+                    <label>Other Distant</label>
+                </value>
+                <value>
+                    <fullName>Granite City</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>Granite City</label>
+                </value>
+                <value>
+                    <fullName>Houston Pre Coat</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>Houston Pre Coat</label>
+                </value>
+                <value>
+                    <fullName>Houston Steelhouse</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>Houston Steelhouse</label>
+                </value>
+                <value>
+                    <fullName>Kloeckner</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>Kloeckner</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Coil_Price__c</fullName>
+        <description>Stores the price/cost of the coil</description>
+        <inlineHelpText>Enter the cost/price of the coil from vendor.</inlineHelpText>
+        <label>Coil Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Coil_Qty_Received__c</fullName>
+        <description>Displays the quantity of coils recieved from the PO Line</description>
+        <externalId>false</externalId>
+        <formula>valueCoilQtyReceived__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Number of coils received and added to inventory from this PO Line</inlineHelpText>
+        <label>Coil Qty Received</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Cost_per_LF__c</fullName>
+        <formula>Amount__c   /  Calculated_Linear_Ft_on_Order__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Cost per LF</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Date_Expected__c</fullName>
+        <description>Enter the date the coil will be ready for shipment or delivered</description>
+        <inlineHelpText>Enter the date the coil will be ready for shipment or delivered</inlineHelpText>
+        <label>Date Expected</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Gauge_in_Inches__c</fullName>
+        <description>Stores the gauge in inches value of the coil to be used to calculate Metroll Formula Estimated Linear Feet</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter the gauge in inches of the coil, so linear feet can be estimated based on Metroll formula</inlineHelpText>
+        <label>Gauge in Inches</label>
+        <precision>6</precision>
+        <required>false</required>
+        <scale>5</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Generated_Metroll_Coil_ID__c</fullName>
+        <description>Copies the coil id number when added to inventory to PO line for future reference</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Copies the coil id number when added to inventory to PO line for future reference</inlineHelpText>
+        <label>Generated Metroll Coil ID</label>
+        <length>30</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Is_Clearance__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Is Clearance</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Line_Item_Description__c</fullName>
+        <description>Custom line item description for Coil that can be used for output</description>
+        <label>Description</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Linear_Ft_Ordered__c</fullName>
+        <description>Stores value of Linear Feet ordered if provided by the Vendor</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter the Linear Feet Ordered if Vendor provided the information</inlineHelpText>
+        <label>Linear Ft Ordered</label>
+        <precision>6</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Material_Description__c</fullName>
+        <description>Stores Material Description from Material object</description>
+        <externalId>false</externalId>
+        <formula>Material_Name__r.Material_Description__c</formula>
+        <label>Material Description</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Material_Name__c</fullName>
+        <description>Stores the material name that is being bought</description>
+        <inlineHelpText>Select the material name that is being purchase.  If this is COIL line item, please make sure you are only selecting COIL and vice-versa for Finished Product.</inlineHelpText>
+        <label>Material Name</label>
+        <lookupFilter>
+            <active>true</active>
+            <errorMessage>The material you have selected is marked as no longer available.  Please verify if this is the correct material, or update the Product Active status in Material Tab.</errorMessage>
+            <filterItems>
+                <field>Material__c.Product_is_Active__c</field>
+                <operation>equals</operation>
+                <value>True</value>
+            </filterItems>
+            <filterItems>
+                <field>Material__c.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Coil</value>
+            </filterItems>
+            <isOptional>false</isOptional>
+        </lookupFilter>
+        <referenceTo>Material__c</referenceTo>
+        <relationshipName>PO_Line_Items</relationshipName>
+        <relationshipOrder>1</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Material_to_Mimic__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Material to Mimic</label>
+        <referenceTo>Material__c</referenceTo>
+        <relationshipLabel>Coil PO Line Items (Material to Mimic)</relationshipLabel>
+        <relationshipName>Coil_PO_Line_Items</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Metroll_Item__c</fullName>
+        <externalId>false</externalId>
+        <formula>Material_Name__r.Name</formula>
+        <label>Metroll Item</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Metroll_PO_Number__c</fullName>
+        <description>Stores the Metroll PO number that the PO line is associated with</description>
+        <inlineHelpText>Select the Metroll Purhcase Order number the line item needs to be added to.</inlineHelpText>
+        <label>Metroll PO Number</label>
+        <referenceTo>Purchase_Order__c</referenceTo>
+        <relationshipName>PO_Line_Items</relationshipName>
+        <relationshipOrder>0</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Net_Linear_Ft_Received__c</fullName>
+        <description>Displays the total linear feet received</description>
+        <externalId>false</externalId>
+        <formula>valueLinearFtReceived__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Displays the total linear feet received</inlineHelpText>
+        <label>Net Linear Ft Received</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Net_Linear_Ft_on_Order__c</fullName>
+        <description>Stores the amount of linear feet on order minus what is received</description>
+        <externalId>false</externalId>
+        <formula>Linear_Ft_Ordered__c  -  valueLinearFtReceived__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Net Linear Ft on Order</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Net_Qty_on_Order__c</fullName>
+        <description>Calculates the remaining quantity on order after subtracted received from ordered</description>
+        <externalId>false</externalId>
+        <formula>Quantity_Ordered__c  -  valuePrdQtyReceived__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Remaining quantity to be received</inlineHelpText>
+        <label>DELETE Net Qty on Order</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Net_Weight_Received__c</fullName>
+        <description>Displays the total weight received</description>
+        <externalId>false</externalId>
+        <formula>valueWeightReceived__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Displays the total weight received</inlineHelpText>
+        <label>Net Weight Received</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Net_Weight_on_Order__c</fullName>
+        <description>Calculates and displays the value of weight ordered minus weight received</description>
+        <externalId>false</externalId>
+        <formula>if(   Is_Clearance__c , valueWeightReceived__c ,Weight_Ordered__c  -  valueWeightReceived__c )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Net Weight on Order</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>On_Consignment__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>If checked, the po line is tracked as on consignment thru reporting of inventory and coil inventory</description>
+        <inlineHelpText>Check the box if this PO Line item is on consignment.</inlineHelpText>
+        <label>On Consignment</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Other_Cost__c</fullName>
+        <defaultValue>0</defaultValue>
+        <inlineHelpText>Enter any additional cost related to shipment, delivery, rush, or any fees that you want to distribute the cost to this coil</inlineHelpText>
+        <label>Other Cost</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>PO_Line_Notes__c</fullName>
+        <description>Store free text for PO Lines</description>
+        <label>PO Line Notes</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>PO_Line_Status__c</fullName>
+        <description>Stores the status of the PO Line</description>
+        <inlineHelpText>Select Return if the PO line material has been returned and perform a material adjustment if it was added to inventory.</inlineHelpText>
+        <label>PO Line Status</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Pending Production</fullName>
+                    <default>true</default>
+                    <label>Pending Production</label>
+                </value>
+                <value>
+                    <fullName>Ordered</fullName>
+                    <default>false</default>
+                    <label>Ordered</label>
+                </value>
+                <value>
+                    <fullName>Received</fullName>
+                    <default>false</default>
+                    <label>Received</label>
+                </value>
+                <value>
+                    <fullName>Returned</fullName>
+                    <default>false</default>
+                    <label>Returned</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Qty__c</fullName>
+        <defaultValue>0</defaultValue>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter a quantity that should be used to multiple by Unit Price</inlineHelpText>
+        <label>Qty</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Quantity_Ordered__c</fullName>
+        <description>Stores the quantity ordered for finished product</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter the quantity ordered</inlineHelpText>
+        <label>DELETE Quantity Ordered</label>
+        <precision>3</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Reference_Vendor_Coil_ID__c</fullName>
+        <description>Stores reference coil id or other order number for particular line item</description>
+        <externalId>true</externalId>
+        <inlineHelpText>Enter the reference vendor coil ID number or order number specifically for this line item</inlineHelpText>
+        <label>Reference Vendor Coil ID</label>
+        <length>100</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <description>Displays the PO line status</description>
+        <externalId>false</externalId>
+        <formula>TEXT( PO_Line_Status__c )</formula>
+        <inlineHelpText>Displays the PO Line status</inlineHelpText>
+        <label>Status</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>U_M__c</fullName>
+        <defaultValue>&quot;LB&quot;</defaultValue>
+        <externalId>false</externalId>
+        <inlineHelpText>Unit of Measure</inlineHelpText>
+        <label>U/M</label>
+        <length>2</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Unit_Price__c</fullName>
+        <defaultValue>0</defaultValue>
+        <description>Coil Unit Price</description>
+        <inlineHelpText>Enter Unit Price of the Coil</inlineHelpText>
+        <label>Unit Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>4</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Vendor_Invoice_Number__c</fullName>
+        <description>11/10 - added to allow Anand to store the Invoice number this COIL was associated to during billing/invoice process</description>
+        <externalId>false</externalId>
+        <label>Vendor Invoice Number</label>
+        <length>30</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Vendor_Name__c</fullName>
+        <description>Copies Vendor Name to PO Line field from Purchase Order</description>
+        <externalId>false</externalId>
+        <formula>Metroll_PO_Number__r.Vendor_Account_Name__r.Name</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Vendor Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Vendor_Order_Number__c</fullName>
+        <description>Copies Vendor Order # to PO Line Field from Purchase Order</description>
+        <externalId>false</externalId>
+        <formula>Metroll_PO_Number__r.Vendor_Order_Number__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Vendor Order Number</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Vendor_Product_Name__c</fullName>
+        <description>Stores the name or description of the product that appears on a Vendor Packing Slip or sales order</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter the name or description of the product as listed on Vendor Customer Order or Packing Slip</inlineHelpText>
+        <label>Vendor Product Name</label>
+        <length>150</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Weight_Ordered__c</fullName>
+        <description>Stores the weight ordered for a coil</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter the weight ordered for the coil</inlineHelpText>
+        <label>Weight Ordered</label>
+        <precision>7</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>sfxId__c</fullName>
+        <externalId>true</externalId>
+        <label>sfxId</label>
+        <length>18</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valueCoilQtyReceived__c</fullName>
+        <defaultValue>0</defaultValue>
+        <description>Stores the quantity received of coil from a PO Line, from FLOW.  Field is not displayed on any layouts as it should not be edited by user manually to maintain integrity of data.</description>
+        <externalId>false</externalId>
+        <label>valueCoilQtyReceived</label>
+        <precision>3</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valueLinearFtReceived__c</fullName>
+        <defaultValue>0</defaultValue>
+        <description>Stores the amount of linear feet received against linear ft ordered</description>
+        <externalId>false</externalId>
+        <inlineHelpText>hidden field on page layout, to be used with Flow</inlineHelpText>
+        <label>valueLinearFtReceived</label>
+        <precision>6</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valueNumCoilWidthInFeet__c</fullName>
+        <description>Converts Coil width value from text to number and divides by 12 to get the width in feet</description>
+        <externalId>false</externalId>
+        <formula>VALUE( valuetxtCoilWidth__c ) / 12</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Converts Coil width value from text to number and divides by 12 to get the width in feet</inlineHelpText>
+        <label>valueNumCoilWidthInFeet</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valuePrdQtyReceived__c</fullName>
+        <defaultValue>0</defaultValue>
+        <description>Stores the quanity received of finished product, from FLOW.  This field is not displayed on page layout, as it should not be edited by a user</description>
+        <externalId>false</externalId>
+        <label>DELETE valuePrdQtyReceived</label>
+        <precision>3</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valueWeightReceived__c</fullName>
+        <defaultValue>0</defaultValue>
+        <description>Stores the amount of weight recieved against weight ordered.  Hidden field on page layout.  Used to store value from flow and should not be modified by user.</description>
+        <externalId>false</externalId>
+        <label>valueWeightReceived</label>
+        <precision>7</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valuetxtCoilWidth__c</fullName>
+        <description>Stores coil width in inches.  Field is hidden and populated thru workflow rule to copy picklist value to a number field to be used in calculations and flow</description>
+        <externalId>false</externalId>
+        <label>valuetxtCoilWidth</label>
+        <length>8</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <label>Coil PO Line Item</label>
+    <listViews>
+        <fullName>All</fullName>
+        <columns>NAME</columns>
+        <columns>Status__c</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Material_Description__c</columns>
+        <columns>Metroll_PO_Number__c</columns>
+        <columns>Vendor_Order_Number__c</columns>
+        <columns>Vendor_Product_Name__c</columns>
+        <columns>Quantity_Ordered__c</columns>
+        <columns>Coil_Qty_Received__c</columns>
+        <columns>Net_Weight_on_Order__c</columns>
+        <columns>Net_Weight_Received__c</columns>
+        <columns>Net_Linear_Ft_on_Order__c</columns>
+        <columns>Net_Linear_Ft_Received__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Vendor_Name__c</field>
+            <operation>notEqual</operation>
+            <value>Metroll US</value>
+        </filters>
+        <label>All</label>
+    </listViews>
+    <listViews>
+        <fullName>Clearance_Coils</fullName>
+        <columns>NAME</columns>
+        <columns>Clearance_Product__c</columns>
+        <columns>Status__c</columns>
+        <columns>Coil_Location__c</columns>
+        <columns>Date_Expected__c</columns>
+        <columns>CREATED_DATE</columns>
+        <columns>CREATEDBY_USER</columns>
+        <columns>LAST_UPDATE</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Clearance_Product__c</field>
+            <operation>notEqual</operation>
+        </filters>
+        <label>Clearance Coils</label>
+    </listViews>
+    <listViews>
+        <fullName>Coil_PO_Lines</fullName>
+        <columns>NAME</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Coil_Qty_Received__c</columns>
+        <columns>Net_Linear_Ft_on_Order__c</columns>
+        <columns>Net_Linear_Ft_Received__c</columns>
+        <columns>Net_Weight_on_Order__c</columns>
+        <columns>Net_Weight_Received__c</columns>
+        <columns>On_Consignment__c</columns>
+        <columns>LAST_UPDATE</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>PO_Line_Item__c.Coil</value>
+        </filters>
+        <label>Coil PO Lines</label>
+    </listViews>
+    <listViews>
+        <fullName>PO_Line_Pending_Production</fullName>
+        <columns>NAME</columns>
+        <columns>Metroll_PO_Number__c</columns>
+        <columns>Material_Description__c</columns>
+        <columns>PO_Line_Status__c</columns>
+        <columns>Weight_Ordered__c</columns>
+        <columns>Calculated_Linear_Ft_on_Order__c</columns>
+        <columns>Date_Expected__c</columns>
+        <columns>Vendor_Name__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>PO_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>Pending Production</value>
+        </filters>
+        <label>PO Line Pending Production</label>
+    </listViews>
+    <listViews>
+        <fullName>PO_Line_Pending_Production1</fullName>
+        <columns>Metroll_PO_Number__c</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Material_Description__c</columns>
+        <columns>Weight_Ordered__c</columns>
+        <columns>PO_Line_Status__c</columns>
+        <columns>Vendor_Name__c</columns>
+        <columns>NAME</columns>
+        <columns>Date_Expected__c</columns>
+        <columns>Calculated_Linear_Ft_on_Order__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>PO_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>Pending Production</value>
+        </filters>
+        <label>PO Line Pending Production</label>
+    </listViews>
+    <listViews>
+        <fullName>PO_Line_Status_Ordered</fullName>
+        <columns>NAME</columns>
+        <columns>Material_Name__c</columns>
+        <columns>On_Consignment__c</columns>
+        <columns>Net_Linear_Ft_on_Order__c</columns>
+        <columns>Net_Linear_Ft_Received__c</columns>
+        <columns>Net_Weight_on_Order__c</columns>
+        <columns>Net_Weight_Received__c</columns>
+        <columns>PO_Line_Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>PO_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>Ordered</value>
+        </filters>
+        <label>PO Line Status Ordered</label>
+    </listViews>
+    <listViews>
+        <fullName>Receive_PO_Line</fullName>
+        <columns>NAME</columns>
+        <columns>Vendor_Name__c</columns>
+        <columns>Vendor_Order_Number__c</columns>
+        <columns>Vendor_Product_Name__c</columns>
+        <columns>Metroll_PO_Number__c</columns>
+        <columns>Material_Name__c</columns>
+        <columns>Material_Description__c</columns>
+        <columns>Reference_Vendor_Coil_ID__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>PO_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>Ordered</value>
+        </filters>
+        <filters>
+            <field>Vendor_Name__c</field>
+            <operation>notEqual</operation>
+            <value>Metroll US</value>
+        </filters>
+        <label>Receive PO Line</label>
+    </listViews>
+    <nameField>
+        <displayFormat>POL-{0000}</displayFormat>
+        <label>PO Line No</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Coil PO Line Items</pluralLabel>
+    <recordTypeTrackFeedHistory>false</recordTypeTrackFeedHistory>
+    <recordTypeTrackHistory>false</recordTypeTrackHistory>
+    <recordTypes>
+        <fullName>Coil</fullName>
+        <active>true</active>
+        <compactLayoutAssignment>Operator_Coil_POLine_Layout</compactLayoutAssignment>
+        <description>PO Line is an order for a Coil</description>
+        <label>Coil</label>
+        <picklistValues>
+            <picklist>Coil_Location__c</picklist>
+            <values>
+                <fullName>AFP</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Meridian</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Merit</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other Distant</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other Local</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>PMT</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>PMT - Offshore</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Steelscape</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Wind Transport</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>PO_Line_Status__c</picklist>
+            <values>
+                <fullName>Ordered</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Pending Production</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Received</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Returned</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <recordTypes>
+        <fullName>Product</fullName>
+        <active>false</active>
+        <description>PO Line is an order for a Finished Product</description>
+        <label>Product</label>
+        <picklistValues>
+            <picklist>Coil_Location__c</picklist>
+            <values>
+                <fullName>Other Distant</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other Local</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Steelscape</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Wind Transport</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>PO_Line_Status__c</picklist>
+            <values>
+                <fullName>Ordered</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Received</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Returned</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <searchLayouts>
+        <customTabListAdditionalFields>Reference_Vendor_Coil_ID__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>PO_Line_Status__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Material_Name__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Metroll_PO_Number__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Vendor_Name__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Vendor_Order_Number__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Vendor_Product_Name__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Weight_Ordered__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Net_Weight_on_Order__c</customTabListAdditionalFields>
+        <lookupDialogsAdditionalFields>Metroll_PO_Number__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Material_Name__c</lookupDialogsAdditionalFields>
+        <lookupFilterFields>Material_Name__c</lookupFilterFields>
+        <lookupFilterFields>Vendor_Name__c</lookupFilterFields>
+        <lookupFilterFields>Vendor_Order_Number__c</lookupFilterFields>
+        <lookupPhoneDialogsAdditionalFields>Metroll_PO_Number__c</lookupPhoneDialogsAdditionalFields>
+        <searchFilterFields>Material_Name__c</searchFilterFields>
+        <searchFilterFields>Metroll_PO_Number__c</searchFilterFields>
+        <searchFilterFields>Vendor_Name__c</searchFilterFields>
+        <searchFilterFields>Vendor_Order_Number__c</searchFilterFields>
+        <searchResultsAdditionalFields>Reference_Vendor_Coil_ID__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Material_Name__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Metroll_PO_Number__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Vendor_Name__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Vendor_Order_Number__c</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>ControlledByParent</sharingModel>
+    <validationRules>
+        <fullName>Match_Record_Type_for_Coil</fullName>
+        <active>true</active>
+        <description>If PO Line record type is coil, material record type must be coil.</description>
+        <errorConditionFormula>AND( 
+RecordType.DeveloperName = &apos;Coil&apos;, 
+OR( 
+Material_Name__r.RecordType.DeveloperName != &apos;Coil&apos; 
+) 
+)</errorConditionFormula>
+        <errorDisplayField>Material_Name__c</errorDisplayField>
+        <errorMessage>If you selected a PO Line record type of Coil, the material you selected must be a Record Type of Coil</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Match_Record_Type_of_Product</fullName>
+        <active>false</active>
+        <description>If PO Line record type is product, material record type must be product</description>
+        <errorConditionFormula>AND( 
+RecordType.DeveloperName = &apos;Product&apos;, 
+OR( 
+Material_Name__r.RecordType.DeveloperName != &apos;Product&apos; 
+) 
+)</errorConditionFormula>
+        <errorDisplayField>Material_Name__c</errorDisplayField>
+        <errorMessage>If you selected a PO Line record type of Product, the material you selected must be a Record Type of Product</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>POline_Status_cannot_be_changed_once_rec</fullName>
+        <active>false</active>
+        <description>A PO Line Status cannot be changed once it has been received as its added to inventory.  Use material adjustment to adjust finished product quantity or use coil inventory to delete the record or mark it as not available.</description>
+        <errorConditionFormula>OR(
+AND(
+ISPICKVAL(PRIORVALUE( PO_Line_Status__c ),&quot;Received&quot;),NOT(ISPICKVAL(PO_Line_Status__c, &quot;Ordered&quot;))
+),
+AND(
+ISPICKVAL(PRIORVALUE( PO_Line_Status__c ),&quot;Received&quot;),NOT(ISPICKVAL(PO_Line_Status__c, &quot;Returned&quot;))
+)
+)</errorConditionFormula>
+        <errorMessage>A PO Line Status cannot be changed once it has been received. If there was an error, please contact your supervisor.</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+    <webLinks>
+        <fullName>Add_Coil_to_Inventory</fullName>
+        <availability>online</availability>
+        <description>Adds coil to inventory and determines if PO line can be marked received or not</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Add Coil to Inventory</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Add_Coil_to_Inventory?vPOLineRecordID={!PO_Line_Item__c.Id}&amp;retURL={!PO_Line_Item__c.Metroll_PO_NumberId__c}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Add_Product_to_Inventory</fullName>
+        <availability>online</availability>
+        <description>Adds product to inventory and udpate PO Line status to received if order is complete</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Add Product to Inventory</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Add_Product_to_Inventory?vPOLineRecordID={!PO_Line_Item__c.Id}&amp;retURL=a0E/o</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Coil_Ready_to_Ship</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Coil Ready to Ship</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Coil_Ready_to_Ship?varPOlineID={!PO_Line_Item__c.Id}&amp;retURL={!PO_Line_Item__c.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Edit_Coil_Lines</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <height>600</height>
+        <linkType>page</linkType>
+        <masterLabel>Edit Coil Lines</masterLabel>
+        <openType>sidebar</openType>
+        <page>coilPOLineEdit</page>
+        <protected>false</protected>
+        <requireRowSelection>true</requireRowSelection>
+    </webLinks>
+    <webLinks>
+        <fullName>Receive_Coil</fullName>
+        <availability>online</availability>
+        <description>Launches simplified flow to receive coil to inventory</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Receive Coil</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Add_Coil_to_Inventory_Simplified?vPOLineRecordID={!PO_Line_Item__c.Id}&amp;retURL={!PO_Line_Item__c.Metroll_PO_NumberId__c}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Return_to_PO</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Return to PO</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/{!PO_Line_Item__c.Metroll_PO_NumberId__c}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Setup_Secondary_Coil</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Setup Secondary Coil</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Add_Coil_to_Inventory_Clearance?RecordId={!PO_Line_Item__c.Id}&amp;retURL={!PO_Line_Item__c.Id}</url>
+    </webLinks>
+</CustomObject>

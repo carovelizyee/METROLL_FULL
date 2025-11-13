@@ -1,0 +1,72 @@
+<apex:page standardController="Shipment__c" extensions="RFQAddRemoveOLIsCtrl" lightningStylesheets="true" docType="html-5.0">
+    <apex:slds />
+    <apex:pageMessages />
+    <apex:outputPanel Id="removalStage" rendered="{!step = 0}">
+        <apex:form >
+            <apex:pageBlock title="Remove OLIs from this RFQ" >
+                <apex:pageBlockButtons >
+                    <apex:commandButton value="Select All" action="{!selectAllDel}"/>
+                    <apex:commandButton value="Deselect All" action="{!DEselectAllDel}"/>
+                    <apex:commandButton value="Remove Selected" action="{!removeOLIs}"/>
+                    <apex:commandButton value="Skip Removal" action="{!skipRemoval}"/>
+                    <apex:commandButton value="Cancel" action="{!cancel}"/>
+                    <apex:commandButton value="Back Ten" action="{!backHundredDel}" rendered="{!offsetAdd>0}"/>
+                    <apex:commandButton value="Next Ten" action="{!nextHundredDel}" rendered="{!hasDelOLIs}"/>
+                </apex:pageBlockButtons>
+                <apex:outputPanel rendered="{!!hasDelOLIs}" layout="none">
+                    
+                    Either no more OLIs to remove or go back 100.
+                    
+                </apex:outputPanel>
+                <apex:pageBlockTable id="myStyling2" value="{!delOLI}"
+                                     var="fieldApiName2" border="1px" cellpadding="5px" width="100%" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                    <apex:column headerValue="Select" >
+                        <apex:inputField value="{!fieldApiName2.Selected__c}" >
+                            <apex:actionSupport event="onchange" rerender="theBlock3"> <!--action="{!updateTally}" -->
+                                <apex:param name="selectedOrderID" value="{!fieldApiName2.Id}" assignTo="{!selectedOrderID}"/>
+                            </apex:actionSupport>
+                        </apex:inputField>
+                    </apex:column>
+                    <apex:repeat value="{!$ObjectType.Order_Line_Item__c.FieldSets.Logistics_Table}"  var="names2">
+                        <apex:column value="{!fieldApiName2[Names2]}" style="padding-left: 5px"  />
+                    </apex:repeat>
+                    
+                </apex:pageBlockTable>
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+    <apex:outputPanel Id="additionalStage" rendered="{!step = 1}">
+        <apex:form >
+            <apex:pageBlock title="Add OLIs to this RFQ" >
+                <apex:pageBlockButtons >
+                    <apex:commandButton value="Select All" action="{!selectAll}"/>
+                    <apex:commandButton value="Deselect All" action="{!DEselectAll}"/>
+                    <apex:commandButton value="Add Selected" action="{!addOLIs}"/>
+                    <apex:commandButton value="Skip Add" action="{!skipAdd}"/>
+                    <apex:commandButton value="Cancel" action="{!cancel}"/>
+                    <apex:commandButton value="Back Ten" action="{!backHundredAdd}" rendered="{!offsetAdd>0}"/>
+                    <apex:commandButton value="Next Ten" action="{!nextHundredAdd}" rendered="{!hasAddOLIs}"/>
+                </apex:pageBlockButtons>
+                <apex:outputPanel rendered="{!!hasAddOLIs}" layout="none">
+                    
+                    Either no more OLIs to add or go back 100.
+                    
+                </apex:outputPanel>
+                <apex:pageBlockTable id="myStyling2" value="{!addOLI}"
+                                     var="fieldApiName2" border="1px" cellpadding="5px" width="100%" style="margin-top: 20px; -fs-table-paginate: paginate;">
+                    <apex:column headerValue="Select" >
+                        <apex:inputField value="{!fieldApiName2.Selected__c}" >
+                            <apex:actionSupport event="onchange" rerender="theBlock3"> <!--action="{!updateTally}" -->
+                                <apex:param name="selectedOrderID" value="{!fieldApiName2.Id}" assignTo="{!selectedOrderID}"/>
+                            </apex:actionSupport>
+                        </apex:inputField>
+                    </apex:column>
+                    <apex:repeat value="{!$ObjectType.Order_Line_Item__c.FieldSets.Logistics_Table}"  var="names2">
+                        <apex:column value="{!fieldApiName2[Names2]}" style="padding-left: 5px"  />
+                    </apex:repeat>
+                    
+                </apex:pageBlockTable>
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+</apex:page>

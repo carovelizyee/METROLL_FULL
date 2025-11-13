@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Does_record_exists</name>
+        <label>Does record exists</label>
+        <locationX>260</locationX>
+        <locationY>52</locationY>
+        <defaultConnectorLabel>[Default Outcome]</defaultConnectorLabel>
+        <rules>
+            <name>No_its_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varInvoiceQBLineToDelete</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>No its null</label>
+        </rules>
+        <rules>
+            <name>Yes_delete_item</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varInvoiceQBLineToDelete</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_QB_item</targetReference>
+            </connector>
+            <label>Yes delete item</label>
+        </rules>
+    </decisions>
+    <interviewLabel>[INVOICE] - Delete Payment Discount QB Entry {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>[INVOICE] - Delete Payment Discount QB Entry</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordDeletes>
+        <name>Delete_QB_item</name>
+        <label>Delete QB item</label>
+        <locationX>622</locationX>
+        <locationY>64</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varInvoiceQBLineToDelete</elementReference>
+            </value>
+        </filters>
+        <object>Invoice_QB_Item__c</object>
+    </recordDeletes>
+    <recordLookups>
+        <name>Get_Invoice_QB_for_Payment_Discount</name>
+        <label>Get Invoice QB for Payment Discount</label>
+        <locationX>65</locationX>
+        <locationY>52</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Does_record_exists</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>InvoiceID__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vInvoiceID</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>QB_Invoice_Item_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>SF Payment Discount</stringValue>
+            </value>
+        </filters>
+        <object>Invoice_QB_Item__c</object>
+        <outputAssignments>
+            <assignToReference>varInvoiceQBLineToDelete</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <startElementReference>Get_Invoice_QB_for_Payment_Discount</startElementReference>
+    <status>Obsolete</status>
+    <variables>
+        <name>varInvoiceQBLineToDelete</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>vInvoiceID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

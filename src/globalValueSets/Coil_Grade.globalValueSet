@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>30 GR</fullName>
+        <default>false</default>
+        <label>30 GR</label>
+    </customValue>
+    <customValue>
+        <fullName>40 GR</fullName>
+        <default>false</default>
+        <label>40 GR</label>
+    </customValue>
+    <customValue>
+        <fullName>50 GR</fullName>
+        <default>false</default>
+        <label>50 GR</label>
+    </customValue>
+    <customValue>
+        <fullName>55 GR</fullName>
+        <default>false</default>
+        <label>55 GR</label>
+    </customValue>
+    <customValue>
+        <fullName>60 GR</fullName>
+        <default>false</default>
+        <label>60 GR</label>
+    </customValue>
+    <customValue>
+        <fullName>65 GR</fullName>
+        <default>false</default>
+        <label>65 GR</label>
+    </customValue>
+    <customValue>
+        <fullName>80 GR</fullName>
+        <default>false</default>
+        <label>80 GR</label>
+    </customValue>
+    <customValue>
+        <fullName>90 GR</fullName>
+        <default>false</default>
+        <label>90 GR</label>
+    </customValue>
+    <customValue>
+        <fullName>CQ</fullName>
+        <default>false</default>
+        <label>CQ</label>
+    </customValue>
+    <customValue>
+        <fullName>N/A</fullName>
+        <default>false</default>
+        <label>N/A</label>
+    </customValue>
+    <customValue>
+        <fullName>70 GR</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>70 GR</label>
+    </customValue>
+    <description>Coil grade values</description>
+    <masterLabel>Coil Grade</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

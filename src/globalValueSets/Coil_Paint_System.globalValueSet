@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Polyester</fullName>
+        <default>false</default>
+        <label>Polyester</label>
+    </customValue>
+    <customValue>
+        <fullName>PVDF</fullName>
+        <default>false</default>
+        <label>PVDF</label>
+    </customValue>
+    <customValue>
+        <fullName>SMP</fullName>
+        <default>false</default>
+        <label>SMP</label>
+    </customValue>
+    <customValue>
+        <fullName>N/A</fullName>
+        <default>false</default>
+        <label>N/A</label>
+    </customValue>
+    <description>Coil paint system values</description>
+    <masterLabel>Coil Paint System</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,53 @@
+.slds-modal__header {
+    border-bottom-color: #2D6496 !important;
+}
+
+.body-style {
+    color: black;
+    min-height: 20vh;
+    font-size: 15px;
+    font-weight: 400;
+    padding: 3%;
+}
+
+.accept-button {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-fields{
+    max-width: 50%;
+    margin-left: 25%;
+    margin-right: 25%;
+}
+
+.button-color {
+    --slds-c-button-brand-color-background: #2D6496;
+}
+
+.field {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+
+
+.field-name {
+    width: 40%;
+}
+
+.field-value {
+    font-size: 10px;
+}
+
+.description {
+    display: contents !important;
+}
+
+.table-wrapper {
+    min-height: 15vh;
+    margin: 5%;
+}

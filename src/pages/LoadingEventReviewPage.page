@@ -1,0 +1,43 @@
+<apex:page controller="LoadingEventReviewController" action="{!stampDate}">
+    <apex:form id="mainForm">
+        <apex:actionStatus id="spinnerStatus" layout="block">
+            <apex:facet name="start">
+                <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.5); z-index: 10000;">
+                    <img src="/img/loading.gif" alt="Loading..." style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);" />
+                </div>
+            </apex:facet>
+            <apex:facet name="stop">
+                <!-- leave this empty to hide the spinner when request is complete -->
+            </apex:facet>
+        </apex:actionStatus>
+
+        <apex:pageBlock title="Order Line Items for Manager Review">
+            <apex:pageBlockSection title="Current Order">
+                <apex:outputText value="{!currentOrder.OrderNumber}"/>
+            </apex:pageBlockSection>
+            <apex:pageBlockSection title="By Pass Notes">
+                <apex:inputTextarea value="{!eve.Notes_as_to_why_bypassed__c}" rows="10"/>
+            </apex:pageBlockSection>
+            <apex:pageBlockTable value="{!orderLineItems}" var="oli">
+                <apex:column headerValue="ByPass Loading Event">
+                    <apex:inputCheckbox value="{!oli.Bypass_Loading_Event__c}" rendered="{!oli.Quantity_Remaining__c > 0 || oli.Order_Line_WO_Status__c != 'Picked Up or Delivered'}"/>
+                </apex:column>
+                <apex:column headerValue="Sort Order" value="{!oli.Sort_Order__c}" />
+                <apex:column headerValue="Name">
+                    <apex:outputLink value="{!URLFOR($Action.Order_Line_Item__c.View, oli.Id)}">{!oli.Name}</apex:outputLink>
+                </apex:column>
+                <apex:column headerValue="Order Line Description" value="{!oli.Order_Line_Description__c}" />
+                <apex:column headerValue="Quantity Ordered" value="{!oli.Qty_Ordered__c}" />
+                <apex:column headerValue="Order Line WO Status" value="{!oli.Order_Line_WO_Status__c}" />
+                <apex:column headerValue="Total Weight" value="{!oli.Total_Estimated_Weight__c}" />
+            </apex:pageBlockTable>
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Select All" action="{!selectAll}" rendered="{!hasMoreOrders}" />
+                <apex:commandButton value="Deselect All" action="{!deselectAll}" rendered="{!hasMoreOrders}" />
+                <apex:commandButton value="Review Next Order" action="{!nextOrder}" reRender="mainForm" status="spinnerStatus" rendered="{!hasMoreOrders}" />
+                <apex:outputText value="All Orders Have Been Reviewed - Thank You" style="color:green;font-weight:bold" rendered="{!NOT(hasMoreOrders)}"/>
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+        
+    </apex:form>
+</apex:page>

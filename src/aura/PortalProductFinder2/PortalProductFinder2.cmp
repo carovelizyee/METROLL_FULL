@@ -1,0 +1,684 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="PortalProductFinder2">
+    
+    <aura:attribute name="working" type="boolean" default="true" />
+    <aura:attribute name="baseURL" type="String" />
+    <aura:attribute name="isMobile" type="boolean" default="false" />
+    
+    <aura:attribute name="forOrderOrQuote" type="String" default="Order" />
+    <aura:attribute name="recordId" type="String" />
+
+    <aura:attribute name="activeSections" type="List" default="['Profile','Gauge','FilterBy','FilterBy1','FilterBy2','Color']" />
+
+    <aura:attribute name="isSOSL" type="boolean" default="false" />
+    <aura:attribute name="clearanceProducts" type="boolean" default="false" />
+    <aura:attribute name="mobileClearanceProducts" type="boolean" default="false" />
+    <aura:attribute name="accountSpecific" type="boolean" default="false" />
+    <aura:attribute name="orderType" type="string" default="Price" />
+    
+    <aura:attribute name="searchText" type="String" />
+
+    <aura:attribute name="serverObject" type="Object" />
+
+    <aura:attribute name="filteredproducts" type="List" />
+
+    <aura:attribute name="pageSize" type="integer" default="18" />
+    <aura:attribute name="currentPage" type="integer" default="1" />
+    <aura:attribute name="noPages" type="integer" />
+
+    <aura:attribute name="preSel" type="String" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div class="container sidebar-container scroller-wrapper" >
+        <div class="row">
+            <aura:if isTrue="{!v.isMobile}">
+                <div class="col-md-2 col-12 sidebar-filters" style="overflow-y: scroll;">
+                    <aura:if isTrue="{!not(v.isSOSL)}">
+                        <div class="select-product" >
+                            <p class="filter-checkbox-label">Select Product
+                                <ui:inputSelect aura:id="ProductsMobileInput" change="{!c.mobileFiltersChanged}">
+                                    <ui:inputSelectOption text="--None--" value="" />
+                                    <aura:iteration items="{!v.serverObject.categories}" var="category">
+                                        <aura:if isTrue="{!or(v.mobileClearanceProducts, category.Visible)}">
+                                            <ui:inputSelectOption text="{!category.Title__c}" value="{!category.Selected2}"  />
+                                        </aura:if>
+                                    </aura:iteration>
+                                    <ui:inputSelectOption text="Clearance Products" value="{!v.mobileClearanceProducts}" />
+                                </ui:inputSelect>
+                            </p>
+                            <div id="form-filter-2" class="widget_filter">
+                                <aura:iteration items="{!v.serverObject.categories}" var="category">
+                                    <aura:if isTrue="{!category.Visible}">
+                                        <p class="filter-checkbox-paragraph products-check">
+                                            <label for="{!$Component.selCB}" class="d-flex">
+                                                <ui:inputCheckbox aura:id="selCB" value="{!category.Selected}" change="{!c.filtersChanged}" />
+                                                <span></span>
+                                                {!category.Title__c}
+                                            </label>
+                                        </p>
+                                    </aura:if>
+                                </aura:iteration>
+                            </div>
+                            <hr />
+                        </div>
+                    </aura:if>
+                    <aura:if isTrue="{!and(v.serverObject.refineSelection,not(v.serverObject.isSOSL))}">
+                        <div class="select-product bottom-filters">
+                            
+                            <p class="mobile-hide-only" style="margin-bottom: 20px;">Refine Selection</p>
+                            <lightning:accordion
+                                                    allowMultipleSectionsOpen="true"
+                                                    activeSectionName="{! v.activeSections }"
+                                                    >
+                                <aura:if isTrue="{!v.serverObject.refineProfiles}">
+                                    <lightning:accordionSection name="Profile" label="Profile">
+                                        <p class="filter-checkbox-label2">
+                                            <ui:inputSelect change="{!c.filtersChanged}">
+                                                <ui:inputSelectOption text="--None--" value="" />
+                                                <aura:iteration items="{!v.serverObject.profileSelList}" var="filterItem">
+                                                    <aura:if isTrue="{!filterItem.Visible}">
+                                                        <ui:inputSelectOption text="{!filterItem.label}" value="{!filterItem.Selected2}"  />
+                                                    </aura:if>
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                        </p>    
+                                        <div id="form-filter-profile" class="widget_filter">
+                                            <aura:iteration items="{!v.serverObject.profileSelList}" var="filterItem">
+                                                <aura:if isTrue="{!filterItem.Visible}">
+                                                    <p class="filter-checkbox-paragraph2">
+                                                        <label for="{!$Component.selCB}" class="d-flex">
+                                                            <ui:inputCheckbox aura:id="selCB" value="{!filterItem.Selected}" change="{!c.filtersChanged}" />
+                                                            <span></span>
+                                                            {!filterItem.label}
+                                                        </label>
+                                                    </p>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                    </lightning:accordionSection>
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.serverObject.refineGauges}">
+                                    <lightning:accordionSection name="Gauge" label="Gauge">
+                                        <p class="filter-checkbox-label3">
+                                            <ui:inputSelect change="{!c.filtersChanged}">
+                                                <ui:inputSelectOption text="--None--" value="" />
+                                                <aura:iteration items="{!v.serverObject.gaugeSelList}" var="filterItem">
+                                                    <aura:if isTrue="{!filterItem.Visible}">
+                                                        <ui:inputSelectOption text="{!filterItem.label}" value="{!filterItem.Selected2}"  />
+                                                    </aura:if>
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                        </p>
+                                        <div id="form-filter-profile" class="widget_filter">
+                                            <aura:iteration items="{!v.serverObject.gaugeSelList}" var="filterItem">
+                                                <aura:if isTrue="{!filterItem.Visible}">
+                                                    <p class="filter-checkbox-paragraph3">
+                                                        <label for="{!$Component.selCB}" class="d-flex">
+                                                            <ui:inputCheckbox aura:id="selCB" value="{!filterItem.Selected}" change="{!c.filtersChanged}" />
+                                                            <span></span>
+                                                            {!filterItem.label}
+                                                        </label>
+                                                    </p>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                    </lightning:accordionSection>  
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.serverObject.refineSubProfiles1}">
+                                    <lightning:accordionSection name="FilterBy" label="Filter By">
+                                        <p class="filter-checkbox-label4">
+                                            <ui:inputSelect change="{!c.filtersChanged}">
+                                                <ui:inputSelectOption text="--None--" value="" />
+                                                <aura:iteration items="{!v.serverObject.subProfile1SelList}" var="filterItem">
+                                                    <aura:if isTrue="{!filterItem.Visible}">
+                                                        <ui:inputSelectOption text="{!filterItem.label}" value="{!filterItem.Selected2}"  />
+                                                    </aura:if>
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                        </p>
+                                        <div id="form-filter-profile" class="widget_filter" render="{!!v.isMobile}" action="#filter" method="post">
+                                            <aura:iteration items="{!v.serverObject.subProfile1SelList}" var="filterItem">
+                                                <aura:if isTrue="{!filterItem.Visible}">
+                                                    <p class="filter-checkbox-paragraph4">
+                                                        <label for="{!$Component.selCB}" class="d-flex">
+                                                            <ui:inputCheckbox aura:id="selCB" value="{!filterItem.Selected}" change="{!c.filtersChanged}" />
+                                                            <span></span>
+                                                            {!filterItem.label}
+                                                        </label>
+                                                    </p>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                    </lightning:accordionSection>
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.serverObject.refineSubProfiles2}">
+                                    <lightning:accordionSection name="FilterBy1" label="Filter By">
+                                        <p class="filter-checkbox-label5">
+                                            <ui:inputSelect change="{!c.filtersChanged}">
+                                                <ui:inputSelectOption text="--None--" value="" />
+                                                <aura:iteration items="{!v.serverObject.subProfile2SelList}" var="filterItem">
+                                                    <aura:if isTrue="{!filterItem.Visible}">
+                                                        <ui:inputSelectOption text="{!filterItem.label}" value="{!filterItem.Selected2}"  />
+                                                    </aura:if>
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                        </p>
+                                        <div id="form-filter-profile" class="widget_filter" render="{!!v.isMobile}" action="#filter" method="post">
+                                            <aura:iteration items="{!v.serverObject.subProfile2SelList}" var="filterItem">
+                                                <aura:if isTrue="{!filterItem.Visible}">
+                                                    <p class="filter-checkbox-paragraph5">
+                                                        <label for="{!$Component.selCB}" class="d-flex">
+                                                            <ui:inputCheckbox aura:id="selCB" value="{!filterItem.Selected}" change="{!c.filtersChanged}" />
+                                                            <span></span>
+                                                            {!filterItem.label}
+                                                        </label>
+                                                    </p>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                    </lightning:accordionSection>
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.serverObject.refineSubProfiles3}">
+                                    <lightning:accordionSection name="FilterBy2" label="Filter By">
+                                        <p class="filter-checkbox-label6">
+                                            <ui:inputSelect change="{!c.filtersChanged}">
+                                                <ui:inputSelectOption text="--None--" value="" />
+                                                <aura:iteration items="{!v.serverObject.subProfile3SelList}" var="filterItem">
+                                                    <aura:if isTrue="{!filterItem.Visible}">
+                                                        <ui:inputSelectOption text="{!filterItem.label}" value="{!filterItem.Selected2}"  />
+                                                    </aura:if>
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                        </p>
+                                        <div id="form-filter-profile" class="widget_filter" render="{!!v.isMobile}" action="#filter" method="post">
+                                            <aura:iteration items="{!v.serverObject.subProfile3SelList}" var="filterItem">
+                                                <aura:if isTrue="{!filterItem.Visible}">
+                                                    <p class="filter-checkbox-paragraph3">
+                                                        <label for="{!$Component.selCB}" class="d-flex">
+                                                            <ui:inputCheckbox aura:id="selCB" value="{!filterItem.Selected}" change="{!c.filtersChanged}" />
+                                                            <span></span>
+                                                            {!filterItem.label}
+                                                        </label>
+                                                    </p>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                    </lightning:accordionSection>
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.serverObject.refineColors}">
+                                    <lightning:accordionSection name="Color" label="Color">
+                                        <p class="filter-checkbox-label7">
+                                            <ui:inputSelect change="{!c.filtersChanged}">
+                                                <ui:inputSelectOption text="--None--" value="" />
+                                                <aura:iteration items="{!v.serverObject.colorSelList}" var="filterItem">
+                                                    <aura:if isTrue="{!filterItem.Visible}">
+                                                        <ui:inputSelectOption text="{!filterItem.label}" value="{!filterItem.Selected2}"  />
+                                                    </aura:if>
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                        </p>
+                                        <div id="form-filter-profile" class="widget_filter" render="{!!v.isMobile}">
+                                            <aura:iteration items="{!v.serverObject.colorSelList}" var="filterItem">
+                                                <aura:if isTrue="{!filterItem.Visible}">
+                                                    <p class="filter-checkbox-paragraph3">
+                                                        <label for="{!$Component.selCB}" class="d-flex">
+                                                            <ui:inputCheckbox aura:id="selCB" value="{!filterItem.Selected}" change="{!c.filtersChanged}" />
+                                                            <span></span>
+                                                            {!filterItem.label}
+                                                        </label>
+                                                    </p>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                    </lightning:accordionSection>
+                                </aura:if>
+                            </lightning:accordion>
+                        </div>
+                    </aura:if>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!!v.isMobile}">
+                <div class="col-md-2 col-12 sidebar-filters" style="height: 1000px; overflow-y: scroll;">
+                    
+                    <aura:if isTrue="{!v.serverObject.hasAccountSpecificProducts}">
+                        <aura:if isTrue="{!!v.clearanceProducts}">
+                            <p class="filter-checkbox-paragraph products-check">
+                                <label class="d-flex">
+                                    <ui:inputCheckbox value="{!v.accountSpecific}" change="{!c.filtersChanged}" />
+                                    <span></span>
+                                    Account Specific Products
+                                </label>
+                            </p>
+                        </aura:if>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">
+                        <p class="filter-checkbox-paragraph products-check; slds-text-color_error" style="{!if(v.clearanceProducts, '', 'display:none;')}">
+                            <label class="d-flex; ">
+                                <ui:inputCheckbox value="{!v.clearanceProducts}" change="{!c.clearanceChanged}" />
+                                <span></span>
+                                Clearance Products
+                            </label>
+                        </p>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!not(v.isSOSL)}">
+                        <div class="select-product" >
+                            
+                            <p class="mobile-hide-only" style="{!if(v.clearanceProducts, 'margin-bottom: 20px;', 'margin-bottom: 20px; display:none;')}">Refine Selection</p>
+                            
+                            <p class="filter-checkbox-label">Select Product
+                                <ui:inputSelect aura:id="ProductsMobileInput2" change="{!c.filtersChanged}">
+                                    <ui:inputSelectOption text="--None--" value="" />
+                                    <aura:iteration items="{!v.serverObject.categories}" var="category">
+                                        <aura:if isTrue="{!category.Visible}">
+                                            <ui:inputSelectOption text="{!category.Title__c}" value="{!category.Selected2}"  />
+                                        </aura:if>
+                                    </aura:iteration>
+                                </ui:inputSelect>
+                            </p>
+                            <div id="form-filter-2" class="widget_filter">
+                                <aura:iteration items="{!v.serverObject.categories}" var="category">
+                                    <aura:if isTrue="{!category.Visible}">
+                                        <p class="filter-checkbox-paragraph products-check">
+                                            <label for="{!$Component.selCB}" class="d-flex">
+                                                <ui:inputCheckbox aura:id="selCB" value="{!category.Selected}" change="{!c.filtersChanged}" />
+                                                <span></span>
+                                                {!category.Title__c}
+                                            </label>
+                                        </p>
+                                    </aura:if>
+                                </aura:iteration>
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">
+                        <hr style="{!if(v.clearanceProducts, 'display:none;', '')}" />
+                        <p class="filter-checkbox-paragraph products-check; slds-text-color_error" style="{!if(v.clearanceProducts, 'display:none;', '')}">
+                            <label class="d-flex; ">
+                                <ui:inputCheckbox value="{!v.clearanceProducts}" change="{!c.clearanceChanged}" />
+                                <span></span>
+                                Clearance Products
+                            </label>
+                        </p>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!and(v.serverObject.refineSelection,not(v.isSOSL))}">
+                        <div class="select-product bottom-filters">
+                            
+                            <br />
+                            
+                            <p class="mobile-hide-only" style="{!if(v.clearanceProducts, 'margin-bottom: 20px; display:none;', 'margin-bottom: 20px;')}">Refine Selection</p>
+                            <lightning:accordion
+                                                 allowMultipleSectionsOpen="true"
+                                                 activeSectionName="{! v.activeSections }"
+                                                 >
+                                <aura:if isTrue="{!v.serverObject.refineProfiles}">
+                                    <lightning:accordionSection name="Profile" label="Profile">
+                                        <p class="filter-checkbox-label2">
+                                            <ui:inputSelect change="{!c.filtersChanged}">
+                                                <ui:inputSelectOption text="--None--" value="" />
+                                                <aura:iteration items="{!v.serverObject.profileSelList}" var="filterItem">
+                                                    <aura:if isTrue="{!filterItem.Visible}">
+                                                        <ui:inputSelectOption text="{!filterItem.label}" value="{!filterItem.Selected2}"  />
+                                                    </aura:if>
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                        </p>    
+                                        <div id="form-filter-profile" class="widget_filter">
+                                            <aura:iteration items="{!v.serverObject.profileSelList}" var="filterItem">
+                                                <aura:if isTrue="{!filterItem.Visible}">
+                                                    <p class="filter-checkbox-paragraph2">
+                                                        <label for="{!$Component.selCB}" class="d-flex">
+                                                            <ui:inputCheckbox aura:id="selCB" value="{!filterItem.Selected}" change="{!c.filtersChanged}" />
+                                                            <span></span>
+                                                            {!filterItem.label}
+                                                        </label>
+                                                    </p>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                    </lightning:accordionSection>      
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.serverObject.refineGauges}">
+                                    <lightning:accordionSection name="Gauge" label="Gauge">
+                                        <p class="filter-checkbox-label3">
+                                            <ui:inputSelect change="{!c.filtersChanged}">
+                                                <ui:inputSelectOption text="--None--" value="" />
+                                                <aura:iteration items="{!v.serverObject.gaugeSelList}" var="filterItem">
+                                                    <aura:if isTrue="{!filterItem.Visible}">
+                                                        <ui:inputSelectOption text="{!filterItem.label}" value="{!filterItem.Selected2}"  />
+                                                    </aura:if>
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                        </p>
+                                        <div id="form-filter-profile" class="widget_filter">
+                                            <aura:iteration items="{!v.serverObject.gaugeSelList}" var="filterItem">
+                                                <aura:if isTrue="{!filterItem.Visible}">
+                                                    <p class="filter-checkbox-paragraph3">
+                                                        <label for="{!$Component.selCB}" class="d-flex">
+                                                            <ui:inputCheckbox aura:id="selCB" value="{!filterItem.Selected}" change="{!c.filtersChanged}" />
+                                                            <span></span>
+                                                            {!filterItem.label}
+                                                        </label>
+                                                    </p>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                    </lightning:accordionSection>  
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.serverObject.refineSubProfiles1}">
+                                    <lightning:accordionSection name="FilterBy" label="Filter By">
+                                        <p class="filter-checkbox-label4">
+                                            <ui:inputSelect change="{!c.filtersChanged}">
+                                                <ui:inputSelectOption text="--None--" value="" />
+                                                <aura:iteration items="{!v.serverObject.subProfile1SelList}" var="filterItem">
+                                                    <aura:if isTrue="{!filterItem.Visible}">
+                                                        <ui:inputSelectOption text="{!filterItem.label}" value="{!filterItem.Selected2}"  />
+                                                    </aura:if>
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                        </p>
+                                        <div id="form-filter-profile" class="widget_filter" render="{!!v.isMobile}" action="#filter" method="post">
+                                            <aura:iteration items="{!v.serverObject.subProfile1SelList}" var="filterItem">
+                                                <aura:if isTrue="{!filterItem.Visible}">
+                                                    <p class="filter-checkbox-paragraph4">
+                                                        <label for="{!$Component.selCB}" class="d-flex">
+                                                            <ui:inputCheckbox aura:id="selCB" value="{!filterItem.Selected}" change="{!c.filtersChanged}" />
+                                                            <span></span>
+                                                            {!filterItem.label}
+                                                        </label>
+                                                    </p>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                    </lightning:accordionSection>
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.serverObject.refineSubProfiles2}">
+                                    <lightning:accordionSection name="FilterBy1" label="Filter By">
+                                        <p class="filter-checkbox-label5">
+                                            <ui:inputSelect change="{!c.filtersChanged}">
+                                                <ui:inputSelectOption text="--None--" value="" />
+                                                <aura:iteration items="{!v.serverObject.subProfile2SelList}" var="filterItem">
+                                                    <aura:if isTrue="{!filterItem.Visible}">
+                                                        <ui:inputSelectOption text="{!filterItem.label}" value="{!filterItem.Selected2}"  />
+                                                    </aura:if>
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                        </p>
+                                        <div id="form-filter-profile" class="widget_filter" render="{!!v.isMobile}" action="#filter" method="post">
+                                            <aura:iteration items="{!v.serverObject.subProfile2SelList}" var="filterItem">
+                                                <aura:if isTrue="{!filterItem.Visible}">
+                                                    <p class="filter-checkbox-paragraph5">
+                                                        <label for="{!$Component.selCB}" class="d-flex">
+                                                            <ui:inputCheckbox aura:id="selCB" value="{!filterItem.Selected}" change="{!c.filtersChanged}" />
+                                                            <span></span>
+                                                            {!filterItem.label}
+                                                        </label>
+                                                    </p>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                    </lightning:accordionSection>
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.serverObject.refineSubProfiles3}">
+                                    <lightning:accordionSection name="FilterBy2" label="Filter By">
+                                        <p class="filter-checkbox-label6">
+                                            <ui:inputSelect change="{!c.filtersChanged}">
+                                                <ui:inputSelectOption text="--None--" value="" />
+                                                <aura:iteration items="{!v.serverObject.subProfile3SelList}" var="filterItem">
+                                                    <aura:if isTrue="{!filterItem.Visible}">
+                                                        <ui:inputSelectOption text="{!filterItem.label}" value="{!filterItem.Selected2}"  />
+                                                    </aura:if>
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                        </p>
+                                        <div id="form-filter-profile" class="widget_filter" render="{!!v.isMobile}" action="#filter" method="post">
+                                            <aura:iteration items="{!v.serverObject.subProfile3SelList}" var="filterItem">
+                                                <aura:if isTrue="{!filterItem.Visible}">
+                                                    <p class="filter-checkbox-paragraph3">
+                                                        <label for="{!$Component.selCB}" class="d-flex">
+                                                            <ui:inputCheckbox aura:id="selCB" value="{!filterItem.Selected}" change="{!c.filtersChanged}" />
+                                                            <span></span>
+                                                            {!filterItem.label}
+                                                        </label>
+                                                    </p>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                    </lightning:accordionSection>
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.serverObject.refineColors}">
+                                    <lightning:accordionSection name="Color" label="Color">
+                                        <p class="filter-checkbox-label7">
+                                            <ui:inputSelect change="{!c.filtersChanged}">
+                                                <ui:inputSelectOption text="--None--" value="" />
+                                                <aura:iteration items="{!v.serverObject.colorSelList}" var="filterItem">
+                                                    <ui:inputSelectOption text="{!filterItem.label}" value="{!filterItem.Selected2}"  />
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                        </p>
+                                        <div id="form-filter-profile" class="widget_filter" render="{!!v.isMobile}">
+                                            <aura:iteration items="{!v.serverObject.colorSelList}" var="filterItem">
+                                                <aura:if isTrue="{!filterItem.Visible}">
+                                                    <p class="filter-checkbox-paragraph3">
+                                                        <label for="{!$Component.selCB}" class="d-flex">
+                                                            <ui:inputCheckbox aura:id="selCB" value="{!filterItem.Selected}" change="{!c.filtersChanged}" />
+                                                            <span></span>
+                                                            {!filterItem.label}
+                                                        </label>
+                                                    </p>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                    </lightning:accordionSection>
+                                </aura:if>
+                            </lightning:accordion>
+                        </div>
+                    </aura:if>
+                    
+                </div>
+            </aura:if>
+            <div class="col-md-10 col-12 products-container scroller-content" id="div-id">
+                <div class="row ">
+                    
+                    <div class="col-5 d-flex justify-content-md-start justify-content-start align-items-center filters">
+                        <ui:inputText value="{!v.searchText}" placeholder="Search" keyup="{!c.searchChange}" updateOn="keyup" />
+                        
+                    </div>
+                    <div class="col-3 d-flex justify-content-md-start justify-content-start align-items-center filters">
+                        <aura:if isTrue="{!v.isSOSL}">
+                            <a onclick="{!c.cancelSearch}">Cancel Search</a>
+                        </aura:if>
+                    </div>
+                </div>
+                <div class="container">
+                    <aura:if isTrue="{!v.isMobile}">
+                        <div class="row products-sort">
+                            <div class="col-12 d-flex justify-content-md-start justify-content-start align-items-center filters">
+                                <p>Sort By</p>&nbsp;
+                                <ui:inputSelect change="{!c.filtersChanged}" value="{!v.orderType}">
+                                    <ui:inputSelectOption text="Alphabetical" value="Alphabetical" />
+                                    <ui:inputSelectOption text="Price" value="Price" />
+                                </ui:inputSelect>&nbsp;&nbsp;
+                                <p>Show</p>&nbsp;
+                                <ui:inputSelect change="{!c.filtersChanged}" value="{!v.pageSize}">
+                                    <ui:inputSelectOption text="9" value="9" />
+                                    <ui:inputSelectOption text="18" value="18" />
+                                    <ui:inputSelectOption text="27" value="27" />
+                                    <ui:inputSelectOption text="36" value="36" />
+                                </ui:inputSelect>&nbsp;&nbsp;
+                            </div>
+                            <div class="col-12 d-flex justify-content-md-end justify-content-end align-items-center filters">
+                                <aura:if isTrue="{!v.currentPage != 1}">
+                                    <a onclick="{!c.prevPage}">&lt;&lt;</a>
+                                    &nbsp;&nbsp;
+                                </aura:if>
+                                <p>Page {!v.currentPage} / {!v.noPages}</p>
+                                <aura:if isTrue="{!and(v.currentPage != v.noPages, v.noPages != 0)}">
+                                    &nbsp;&nbsp;
+                                    <a onclick="{!c.nextPage}">&gt;&gt;</a>
+                                </aura:if>
+                            </div>
+                        </div>
+                    </aura:if>
+                    <aura:if isTrue="{!!v.isMobile}">
+                        <div class="row products-sort">
+                            <div class="col-9 d-flex justify-content-md-start justify-content-start align-items-center filters">
+                                <p>Sort By</p>&nbsp;
+                                <ui:inputSelect change="{!c.filtersChanged}" value="{!v.orderType}">
+                                    <ui:inputSelectOption text="Alphabetical" value="Alphabetical" />
+                                    <ui:inputSelectOption text="Price" value="Price" />
+                                </ui:inputSelect>&nbsp;&nbsp;
+                                <p>Show</p>&nbsp;
+                                <ui:inputSelect change="{!c.filtersChanged}" value="{!v.pageSize}">
+                                    <ui:inputSelectOption text="9" value="9" />
+                                    <ui:inputSelectOption text="18" value="18" />
+                                    <ui:inputSelectOption text="27" value="27" />
+                                    <ui:inputSelectOption text="36" value="36" />
+                                </ui:inputSelect>&nbsp;&nbsp;
+                            </div>
+                            <div class="col-3 d-flex justify-content-md-end justify-content-end align-items-center filters">
+                                <aura:if isTrue="{!v.currentPage != 1}">
+                                    <a onclick="{!c.prevPage}">&lt;&lt;</a>
+                                    &nbsp;&nbsp;
+                                </aura:if>
+                                <p>Page {!v.currentPage} / {!v.noPages}</p>
+                                <aura:if isTrue="{!and(v.currentPage != v.noPages, v.noPages != 0)}">
+                                    &nbsp;&nbsp;
+                                    <a onclick="{!c.nextPage}">&gt;&gt;</a>
+                                </aura:if>
+                            </div>
+                        </div>
+                    </aura:if>
+                    <div class="-container" style="position: relative;">
+                        
+                        <aura:if isTrue="{!v.working}">
+                            <lightning:spinner alternativeText="Loading" size="large" style="position:fixed"/>
+                        </aura:if>
+                        
+                        <aura:iteration items="{!v.filteredproducts}" var="prod">
+                            <aura:if isTrue="{!and(prod.price != null,prod.price != 0)}">
+                                <div class="product-block-2">
+                                    <a href="{!v.baseURL + '/product-' + (v.forOrderOrQuote == 'Order' ? 'order' : 'quote') + '?productId=' + prod.product.Id + '&amp;recordId=' + v.recordId + '&amp;clearanceProducts=' + prod.cc2pId +prod.cpId  }">
+                                        <div class="row">
+                                            <div class="col-md-12 col-4">
+                                                <aura:if isTrue="{!not(empty(prod.photos))}">
+                                                    <img src="{!'data:image/jpeg;base64,' + prod.photos[0]}" alt="product-placeholder" />
+                                                    <aura:set attribute="else">
+                                                        <img src="{!$Resource.PortalResources + '/images/Product-Image.jpg'}" alt="product-placeholder" />
+                                                    </aura:set>
+                                                </aura:if>
+                                            </div>
+                                            <div class="col-md-12 col-8">
+                                                <aura:if isTrue="{!prod.isClearance!=true}">
+                                                    <div class="row">
+                                                        <div class="col-7">
+                                                            <aura:if isTrue="{!prod.product.Products__c != 'Trim'}">
+                                                                <strong>{!prod.product.Products__c}</strong><br />
+                                                            </aura:if>
+                                                            <aura:if isTrue="{!prod.product.Products__c == 'Trim'}">
+                                                                <strong>{!prod.product.Description}</strong><br />
+                                                            </aura:if>
+                                                            <p class="small">{!prod.product.Profile__c}</p>
+                                                        </div>
+                                                        <div class="col-5 text-right">
+                                                            <p class="small">
+                                                                <aura:if isTrue="{!and(prod.product.Gauge__c != null,prod.product.Gauge__c != 'N/A')}">
+                                                                    <strong>{!prod.product.Gauge__c}</strong><br />
+                                                                </aura:if>
+                                                                <aura:if isTrue="{!prod.product.Sub_Profile_1__c != null}">
+                                                                    <strong>{!prod.product.Sub_Profile_1__c}</strong><br />
+                                                                </aura:if>
+                                                                <aura:if isTrue="{!prod.product.Sub_Profile_2__c != null}">
+                                                                    <strong>{!prod.product.Sub_Profile_2__c}</strong><br />
+                                                                </aura:if>
+                                                                <aura:if isTrue="{!prod.product.Sub_Profile_3__c != null}">
+                                                                    <strong>{!prod.product.Sub_Profile_3__c}</strong><br />
+                                                                </aura:if>
+                                                                <aura:if isTrue="{!prod.product.Punched__c == true}">
+                                                                    <strong>Punched</strong><br />
+                                                                </aura:if>
+                                                                <aura:if isTrue="{!prod.product.Color__c != null}">
+                                                                    <strong>{!prod.product.Color__c}</strong>
+                                                                </aura:if>
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </aura:if>
+                                                <aura:if isTrue="{!prod.isClearance==true}">
+                                                    <div class="row">
+                                                        <div class="col-7">
+                                                            <aura:if isTrue="{!prod.product.Products__c != 'Trim'}">
+                                                                <strong>{!prod.product.Products__c}</strong><br />
+                                                            </aura:if>
+                                                            <aura:if isTrue="{!prod.product.Products__c == 'Trim'}">
+                                                                <strong>{!prod.product.Description}</strong><br />
+                                                            </aura:if>
+                                                            <aura:if isTrue="{!prod.coilId != null}">
+                                                                <strong>Coil Id: {!prod.coilId}</strong><br />
+                                                            </aura:if>
+                                                            <p class="small">{!prod.product.Profile__c}</p>
+                                                        </div>
+                                                        <div class="col-5 text-right">
+                                                            <p class="small">
+                                                                <aura:if isTrue="{!and(prod.coilGauge != null,prod.coilGauge != 'N/A')}">
+                                                                    <strong>{!prod.coilGauge}</strong><br />
+                                                                </aura:if>
+                                                                <aura:if isTrue="{!prod.product.Sub_Profile_1__c != null}">
+                                                                    <strong>{!prod.product.Sub_Profile_1__c}</strong><br />
+                                                                </aura:if>
+                                                                <aura:if isTrue="{!prod.product.Sub_Profile_2__c != null}">
+                                                                    <strong>{!prod.product.Sub_Profile_2__c}</strong><br />
+                                                                </aura:if>
+                                                                <aura:if isTrue="{!prod.product.Sub_Profile_3__c != null}">
+                                                                    <strong>{!prod.product.Sub_Profile_3__c}</strong><br />
+                                                                </aura:if>
+                                                                <aura:if isTrue="{!prod.product.Punched__c == true}">
+                                                                    <strong>Punched</strong><br />
+                                                                </aura:if>
+                                                                <aura:if isTrue="{!prod.coilColor != null}">
+                                                                    <strong>{!prod.coilColor}</strong><br />
+                                                                </aura:if>
+                                                                <aura:if isTrue="{!prod.clearanceProduct.Estimated_Value_in_Coil_Inventory__c != null}">
+                                                                    <strong>LF Available: {!prod.clearanceProduct.Estimated_Value_in_Coil_Inventory__c}</strong><br />
+                                                                </aura:if>
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </aura:if>
+                                                
+                                                <p><strong><ui:outputCurrency value="{!prod.price}"/></strong>/{!prod.product.QuantityUnitOfMeasure}</p>
+                                            </div>
+                                        </div> 
+                                    </a> 
+                                </div>
+                            </aura:if>
+                        </aura:iteration>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        
+                        <div class="slds-align_absolute-center">
+                            <aura:if isTrue="{!and(v.currentPage != v.noPages, v.noPages != 0)}">
+                                <lightning:button variant="brand-outline" label="Load More" title="Load more" onclick="{!c.loadMore}" />
+                            </aura:if>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</aura:component>

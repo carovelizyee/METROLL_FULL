@@ -1,0 +1,28 @@
+<template>
+   <div class="login-form">
+    <div class="login-section">
+        <div class="title">
+            Login 
+        </div>
+        <div class="login-fields">
+            <div class="field-wrapper">
+                <input class="input-field" placeholder="Username" type="text" id="username" name="username" onchange={handelUserNameChange}>
+            </div>
+            <div class="field-wrapper">
+                <input class="input-field" placeholder="Password" type={getPasswordFieldType} name="password" onchange={handlePasswordChange}>
+                <div class="checkbox-wrapper">
+                    <label>Show password <input class="checkbox-field" type="checkbox" name="showpassword" onclick={handleShowPassword}></label>
+                </div>
+            </div>
+        </div>
+        <div class="login-button">
+            <template if:true={enableButtom}>
+                <lightning-button class="button-style" variant="brand" label="Sign In" title="Sign In" onclick={handleSignInClick}></lightning-button>
+            </template>
+           <template if:false={enableButtom}>
+                <lightning-button class="button-style" variant="brand" label="Sign In" title="Sign In" disabled="true"></lightning-button>
+           </template>
+        </div>
+    </div>
+   </div>
+</template>

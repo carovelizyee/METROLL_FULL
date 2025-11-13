@@ -1,0 +1,192 @@
+<aura:component controller="InternalPayments" implements="force:lightningQuickAction,force:hasRecordId">
+<ltng:require styles="{!$Resource.ModalWidthCSS}"/>
+    <aura:attribute name="step" type="Integer" default="0" />
+    <aura:attribute name="working" type="Boolean" default="true" />
+
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="fieldSet" type="List" />
+    <aura:attribute name="invoices" type="List" />
+
+    <aura:attribute name="selectedTotal" type="decimal" default="0" />
+    <aura:attribute name="paymentType" type="String" default="Money Order or Check" />
+    <aura:attribute name="paymentSecret" type="String" />
+    <aura:attribute name="checkNo" type="String" />
+    <aura:attribute name="creditCardFee" type="decimal" default="0" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div class="slds-is-relative">
+        <aura:if isTrue="{!v.working}">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </aura:if>
+
+        <aura:if isTrue="{!v.step == 1}">
+
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label">Total Payment</label>
+                        <div class="slds-form-element__control">
+                            <ui:outputCurrency value="{!v.selectedTotal}" />
+                        </div>
+                    </div>
+                </div>
+                <aura:if isTrue="{!or(v.paymentType == 'Money Order or Check',
+                                 	or(v.paymentType == 'Credit Memo',
+                                 		or(v.paymentType == 'Zelle',
+                                 			or(v.paymentType == 'Electronic Funds Transfer',
+                                 				v.paymentType == 'Cash'
+                                 			)
+                                 		)
+                                 	)
+                                 )}">
+                    <div class="slds-col">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label">Reference No.</label>
+                            <div class="slds-form-element__control">
+                                <ui:inputText value="{!v.checkNo}" />
+                            </div>
+                        </div>
+                    </div>
+                </aura:if>
+                <aura:if isTrue="{!v.paymentType == 'Card'}">
+                    <div class="slds-col">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label">Credit Card Fee</label>
+                            <div class="slds-form-element__control">
+                                <ui:outputCurrency value="{!v.creditCardFee}" />
+                            </div>
+                        </div>
+                    </div>
+                </aura:if>
+                <div class="slds-col">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label">Payment Type</label>
+                        <div class="slds-form-element__control">
+                            <ui:inputSelect aura:id="paymentTypeSelector" change="{!c.paymentTypeChanged}">
+                                <ui:inputSelectOption value="{!v.paymentType == 'Money Order or Check'}" text="Money Order or Check" />
+                                <ui:inputSelectOption value="{!v.paymentType == 'Cash'}" text="Cash" />
+                                <ui:inputSelectOption value="{!v.paymentType == 'Credit Memo'}" text="Credit Memo" />
+                                <ui:inputSelectOption value="{!v.paymentType == 'Zelle'}" text="Zelle" />
+                                <ui:inputSelectOption value="{!v.paymentType == 'Electronic Funds Transfer'}" text="Electronic Funds Transfer" />
+                                <ui:inputSelectOption value="{!v.paymentType == 'Card'}" text="Card" />
+                                <ui:inputSelectOption value="{!v.paymentType == 'ACH'}" text="ACH" />
+                            </ui:inputSelect>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+
+            <table class="invoices-table">
+                <thead>
+                    <th></th>
+                    <aura:iteration items="{!v.fieldSet}" var="field">
+                        <th>{!field.label}</th>
+                    </aura:iteration>
+                    <th>Payment</th>
+                </thead>
+                <tbody>
+                    <aura:iteration items="{!v.invoices}" var="invoice">
+                        <tr>
+                            <td>
+                                <ui:inputCheckbox value="{!invoice.selected}" change="{!c.checkedChanged}" />
+                            </td>
+                            <aura:iteration items="{!v.fieldSet}" var="field">
+                                <td>
+                                    <c:InternalPaymentsField invoice="{!invoice}" field="{!field}" />
+                                </td>
+                            </aura:iteration>
+                            <td>
+                                <ui:inputCurrency value="{!invoice.payment}" change="{!c.paymentChanged}" />
+                            </td>
+                        </tr>
+                    </aura:iteration>
+                </tbody>
+            </table>
+            <br />
+
+            <lightning:button variant="brand" label="Continue" title="Continue" onclick="{!c.step1Continue}" />
+
+        </aura:if>
+
+        <aura:if isTrue="{!v.step == 2}">
+
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label">Total Payment</label>
+                        <div class="slds-form-element__control">
+                            <ui:outputCurrency value="{!v.selectedTotal}" />
+                        </div>
+                    </div>
+                </div>
+                <aura:if isTrue="{!v.paymentType == 'Check'}">
+                    <div class="slds-col">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label">Check Number</label>
+                            <div class="slds-form-element__control">
+                                <ui:outputText value="{!v.checkNo}" />
+                            </div>
+                        </div>
+                    </div>
+                </aura:if>
+                <aura:if isTrue="{!v.paymentType == 'Card'}">
+                    <div class="slds-col">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label">Credit Card Fee</label>
+                            <div class="slds-form-element__control">
+                                <ui:outputCurrency value="{!v.creditCardFee}" />
+                            </div>
+                        </div>
+                    </div>
+                </aura:if>
+                <div class="slds-col">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label">Payment Type</label>
+                        <div class="slds-form-element__control">
+                            {!v.paymentType}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+
+            <table class="invoices-table">
+                <thead>
+                    <aura:iteration items="{!v.fieldSet}" var="field">
+                        <th>{!field.label}</th>
+                    </aura:iteration>
+                    <th>Payment</th>
+                </thead>
+                <tbody>
+                    <aura:iteration items="{!v.invoices}" var="invoice">
+                        <aura:if isTrue="{!invoice.selected}">
+                            <tr>
+                                <aura:iteration items="{!v.fieldSet}" var="field">
+                                    <td>
+                                        <c:InternalPaymentsField invoice="{!invoice}" field="{!field}" />
+                                    </td>
+                                </aura:iteration>
+                                <td>
+                                    <ui:outputCurrency value="{!invoice.payment}" />
+                                </td>
+                            </tr>
+                        </aura:if>
+                    </aura:iteration>
+                </tbody>
+            </table>
+            <br />
+
+            <lightning:button variant="brand" label="Make Payment" title="Make Payment" onclick="{!c.step2Continue}" />
+
+        </aura:if>
+
+        <aura:if isTrue="{!v.step == 3}">
+
+            <iframe style="width: 100%; height: 600px; border: 0; overflow: auto;" src="{!'/apex/InternalStripePayment?accountId=' + v.recordId + '&amp;secret=' + v.paymentSecret}"></iframe>
+        </aura:if>
+
+    </div>
+
+</aura:component>

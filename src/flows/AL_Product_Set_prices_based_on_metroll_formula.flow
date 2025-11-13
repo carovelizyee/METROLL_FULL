@@ -1,0 +1,784 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Trim_is_custom_or_standard_length</name>
+        <label>Trim is custom or standard length</label>
+        <locationX>236</locationX>
+        <locationY>157</locationY>
+        <defaultConnectorLabel>[Default Outcome]</defaultConnectorLabel>
+        <rules>
+            <name>Product_is_marked_as_custom_length</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>sObjProduct.Trim_Pricing_Formula_Custom_Length__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Which_custom_length_adder_to_use</targetReference>
+            </connector>
+            <label>Product is marked as custom length</label>
+        </rules>
+        <rules>
+            <name>It_is_a_standard_length_trim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>sObjProduct.Trim_Pricing_Formula_Custom_Length__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_pricing_using_f03_formula</targetReference>
+            </connector>
+            <label>It is a standard length trim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Which_custom_length_adder_to_use</name>
+        <label>Which custom length adder to use</label>
+        <locationX>54</locationX>
+        <locationY>272</locationY>
+        <defaultConnectorLabel>[Default Outcome]</defaultConnectorLabel>
+        <rules>
+            <name>Trim_girth_is_less_than_20_B13</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>sObjProduct.Trim_Girth__c</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <numberValue>20.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_pricing_using_f03a_formula_with_trim_girth_less_than_20</targetReference>
+            </connector>
+            <label>Trim girth is less than 20 (B13)</label>
+        </rules>
+        <rules>
+            <name>Trim_girth_is_greather_than_20_B14</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>sObjProduct.Trim_Girth__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>20.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_pricing_using_f03b_formula_with_trim_girth_more_than_20</targetReference>
+            </connector>
+            <label>Trim girth is greather than 20 (B14)</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Which_Formula_to_use</name>
+        <label>Which Formula to use</label>
+        <locationX>448</locationX>
+        <locationY>40</locationY>
+        <defaultConnectorLabel>[Default Outcome]</defaultConnectorLabel>
+        <rules>
+            <name>f01</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>sObj_MetrollPriceFormula.Formula_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>F01 - $/(1-T%)</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_pricing_using_f01_formula</targetReference>
+            </connector>
+            <label>f01</label>
+        </rules>
+        <rules>
+            <name>f02</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>sObj_MetrollPriceFormula.Formula_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>F02 - z * $/(1-T%)</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_using_f02_Purlin</targetReference>
+            </connector>
+            <label>f02</label>
+        </rules>
+        <rules>
+            <name>f03</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>sObj_MetrollPriceFormula.Formula_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>F03 - Metroll Trims</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Trim_is_custom_or_standard_length</targetReference>
+            </connector>
+            <label>f03</label>
+        </rules>
+        <rules>
+            <name>f04</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>sObj_MetrollPriceFormula.Formula_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>F04 - (y * $)/(1-T%)</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_using_f04</targetReference>
+            </connector>
+            <label>f04 bdeck</label>
+        </rules>
+    </decisions>
+    <description>6/10/2021 - updated field: Mother Weight/LB (Purlin)
+9/25/2018 - connected flow to set/update pricebook entries
+9/28/2018 - removed the connected flow as changing pricebook entry process
+10/1/2018 - updated F03 std length trim formula to scale from 2 to 15</description>
+    <formulas>
+        <name>fx_f01_T0_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!sObj_MetrollPriceFormula.Product_Base_Cost__c} / (1-{!sObj_MetrollPriceFormula.T0_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fx_f01_T1_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!sObj_MetrollPriceFormula.Product_Base_Cost__c} / (1-{!sObj_MetrollPriceFormula.T1_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fx_f01_T2_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!sObj_MetrollPriceFormula.Product_Base_Cost__c} / (1-{!sObj_MetrollPriceFormula.T2_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fx_f01_T3_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!sObj_MetrollPriceFormula.Product_Base_Cost__c} / (1-{!sObj_MetrollPriceFormula.T3_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fx_f01_T4_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!sObj_MetrollPriceFormula.Product_Base_Cost__c} / (1-{!sObj_MetrollPriceFormula.T4_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fx_f02_purlin_base_cost</name>
+        <dataType>Currency</dataType>
+        <expression>{!sObjProduct.Mother_Weight__c} * {!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fx_f02_Tier0Pricing</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObjProduct.Mother_Weight__c} * {!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c})/(1-{!sObj_MetrollPriceFormula.T0_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fx_f02_Tier1Pricing</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObjProduct.Mother_Weight__c} * {!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c})/(1-{!sObj_MetrollPriceFormula.T1_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fx_f02_Tier2Pricing</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObjProduct.Mother_Weight__c} * {!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c})/(1-{!sObj_MetrollPriceFormula.T2_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fx_f02_Tier3Pricing</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObjProduct.Mother_Weight__c} * {!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c})/(1-{!sObj_MetrollPriceFormula.T3_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>fx_f02_Tier4Pricing</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObjProduct.Mother_Weight__c} * {!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c})/(1-{!sObj_MetrollPriceFormula.T4_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>For Std Length Trim</description>
+        <name>fx_f03_T0_price</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObjProduct.Trim_Girth__c} / {!sObj_MetrollPriceFormula.valCoilWidth__c} * {!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c})/(1-{!sObj_MetrollPriceFormula.T0_Markup_Percentage__c})</expression>
+        <scale>15</scale>
+    </formulas>
+    <formulas>
+        <description>For Std Length Trim</description>
+        <name>fx_f03_T1_price</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObjProduct.Trim_Girth__c} / {!sObj_MetrollPriceFormula.valCoilWidth__c} * {!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c})/(1-{!sObj_MetrollPriceFormula.T1_Markup_Percentage__c})</expression>
+        <scale>15</scale>
+    </formulas>
+    <formulas>
+        <description>For Std Length Trim</description>
+        <name>fx_f03_T2_price</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObjProduct.Trim_Girth__c} / {!sObj_MetrollPriceFormula.valCoilWidth__c} * {!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c})/(1-{!sObj_MetrollPriceFormula.T2_Markup_Percentage__c})</expression>
+        <scale>15</scale>
+    </formulas>
+    <formulas>
+        <description>For Std Length Trim</description>
+        <name>fx_f03_T3_price</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObjProduct.Trim_Girth__c} / {!sObj_MetrollPriceFormula.valCoilWidth__c} * {!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c})/(1-{!sObj_MetrollPriceFormula.T3_Markup_Percentage__c})</expression>
+        <scale>15</scale>
+    </formulas>
+    <formulas>
+        <description>For Std Length Trim</description>
+        <name>fx_f03_T4_price</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObjProduct.Trim_Girth__c} / {!sObj_MetrollPriceFormula.valCoilWidth__c} * {!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c})/(1-{!sObj_MetrollPriceFormula.T4_Markup_Percentage__c})</expression>
+        <scale>15</scale>
+    </formulas>
+    <formulas>
+        <description>Custom Length Adder (Trim girth less than 20 inches)</description>
+        <name>fx_f03a_T0_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!fx_f03_T0_price} / (1-{!sObj_MetrollPriceFormula.trim_cst_length_adder_greater__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Trim formula with custom lenght adder for trims girths less than 20&quot;</description>
+        <name>fx_f03a_T1_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!fx_f03_T1_price} / (1-{!sObj_MetrollPriceFormula.trim_cst_length_adder_greater__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Trim formula with custom length adder for trims girths less than 20&quot;</description>
+        <name>fx_f03a_T2_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!fx_f03_T2_price} / (1-{!sObj_MetrollPriceFormula.trim_cst_length_adder_greater__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Trim formula with custom length adder for trims girths less than 20&quot;</description>
+        <name>fx_f03a_T3_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!fx_f03_T3_price} / (1-{!sObj_MetrollPriceFormula.trim_cst_length_adder_greater__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Trim formula with custom length adder for trims girths less than 20&quot;</description>
+        <name>fx_f03a_T4_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!fx_f03_T4_price} / (1-{!sObj_MetrollPriceFormula.trim_cst_length_adder_greater__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Custom Length Adder (Trim grith greather than 20 inches)</description>
+        <name>fx_f03b_T0_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!fx_f03_T0_price} / (1 - {!sObj_MetrollPriceFormula.trim_cst_length_adder_lessthan__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Trim formula with custom length adder for trims girths greater than 20&quot;</description>
+        <name>fx_f03b_T1_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!fx_f03_T1_price} / (1 - {!sObj_MetrollPriceFormula.trim_cst_length_adder_lessthan__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Trim formula with custom length adder for trims girths greater than 20&quot;</description>
+        <name>fx_f03b_T2_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!fx_f03_T2_price} / (1 - {!sObj_MetrollPriceFormula.trim_cst_length_adder_lessthan__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Trim formula with custom length adder for trims girths greater than 20&quot;</description>
+        <name>fx_f03b_T3_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!fx_f03_T3_price} / (1 - {!sObj_MetrollPriceFormula.trim_cst_length_adder_lessthan__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Trim formula with custom length adder for trims girths greater than 20&quot;</description>
+        <name>fx_f03b_T4_price</name>
+        <dataType>Currency</dataType>
+        <expression>{!fx_f03_T4_price} / (1 - {!sObj_MetrollPriceFormula.trim_cst_length_adder_lessthan__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>B-Deck base product cost = Coil Cost Per LF * Product Length in LF</description>
+        <name>fx_f04_bdeck_basecost</name>
+        <dataType>Currency</dataType>
+        <expression>{!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c} * {!sObjProduct.LF_Per_Fixed_Length_Piece__c}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Formula for b-deck 
+T# = (Coil Cost Per LF * Product Length in LF)/(1-T#)</description>
+        <name>fx_f04_T0_price</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c} * {!sObjProduct.LF_Per_Fixed_Length_Piece__c})/(1-{!sObj_MetrollPriceFormula.T0_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Formula for b-deck 
+T# = (Coil Cost Per LF * Product Length in LF)/(1-T#)</description>
+        <name>fx_f04_T1_price</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c} * {!sObjProduct.LF_Per_Fixed_Length_Piece__c})/(1-{!sObj_MetrollPriceFormula.T1_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Formula for b-deck 
+T# = (Coil Cost Per LF * Product Length in LF)/(1-T#)</description>
+        <name>fx_f04_T2_price</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c} * {!sObjProduct.LF_Per_Fixed_Length_Piece__c})/(1-{!sObj_MetrollPriceFormula.T2_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Formula for b-deck 
+T# = (Coil Cost Per LF * Product Length in LF)/(1-T#)</description>
+        <name>fx_f04_T3_price</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c} * {!sObjProduct.LF_Per_Fixed_Length_Piece__c})/(1-{!sObj_MetrollPriceFormula.T3_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Formula for b-deck 
+T# = (Coil Cost Per LF * Product Length in LF)/(1-T#)</description>
+        <name>fx_f04_T4_price</name>
+        <dataType>Currency</dataType>
+        <expression>({!sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c} * {!sObjProduct.LF_Per_Fixed_Length_Piece__c})/(1-{!sObj_MetrollPriceFormula.T4_Markup_Percentage__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>AL - Product - Set prices based on metroll formula {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>AL - Product - Set prices based on metroll formula</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Metroll_Pricing_Formulas</name>
+        <label>Get Metroll Pricing Formulas</label>
+        <locationX>241</locationX>
+        <locationY>39</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Which_Formula_to_use</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>sObjProduct.Metroll_Pricing_Formula__c</elementReference>
+            </value>
+        </filters>
+        <object>Metroll_Pricing_Formulas__c</object>
+        <outputReference>sObj_MetrollPriceFormula</outputReference>
+        <queriedFields>Coil_Cost_Per_LF__c</queriedFields>
+        <queriedFields>T0_Markup_Percentage__c</queriedFields>
+        <queriedFields>T1_Markup_Percentage__c</queriedFields>
+        <queriedFields>T2_Markup_Percentage__c</queriedFields>
+        <queriedFields>T3_Markup_Percentage__c</queriedFields>
+        <queriedFields>T4_Markup_Percentage__c</queriedFields>
+        <queriedFields>Product_Base_Cost__c</queriedFields>
+        <queriedFields>Official_Date_Updated__c</queriedFields>
+        <queriedFields>Formula_Type__c</queriedFields>
+        <queriedFields>RecordTypeId</queriedFields>
+        <queriedFields>valCoilWidth__c</queriedFields>
+        <queriedFields>trim_cst_length_adder_greater__c</queriedFields>
+        <queriedFields>trim_cst_length_adder_lessthan__c</queriedFields>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Product_Fields</name>
+        <label>Get Product Fields</label>
+        <locationX>53</locationX>
+        <locationY>40</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Metroll_Pricing_Formulas</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vProductID</elementReference>
+            </value>
+        </filters>
+        <object>Product2</object>
+        <outputReference>sObjProduct</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>defaultUnitPriceTier0__c</queriedFields>
+        <queriedFields>defaultUnitPriceTier1__c</queriedFields>
+        <queriedFields>defaultUnitPriceTier2__c</queriedFields>
+        <queriedFields>defaultUnitPriceTier3__c</queriedFields>
+        <queriedFields>defaultUnitPriceTier4__c</queriedFields>
+        <queriedFields>Mother_Weight_LB_Purlin__c</queriedFields>
+        <queriedFields>Metroll_Pricing_Formula__c</queriedFields>
+        <queriedFields>Trim_Girth__c</queriedFields>
+        <queriedFields>Trim_Pricing_Formula_Custom_Length__c</queriedFields>
+        <queriedFields>LF_Per_Fixed_Length_Piece__c</queriedFields>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_pricing_using_f01_formula</name>
+        <label>Update pricing using f01 formula</label>
+        <locationX>771</locationX>
+        <locationY>40</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vProductID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Current_Cost_Price__c</field>
+            <value>
+                <elementReference>sObj_MetrollPriceFormula.Product_Base_Cost__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier0__c</field>
+            <value>
+                <elementReference>fx_f01_T0_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier1__c</field>
+            <value>
+                <elementReference>fx_f01_T1_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier2__c</field>
+            <value>
+                <elementReference>fx_f01_T2_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier3__c</field>
+            <value>
+                <elementReference>fx_f01_T3_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier4__c</field>
+            <value>
+                <elementReference>fx_f01_T4_price</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Product2</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_pricing_using_f03_formula</name>
+        <label>Update pricing using f03 formula</label>
+        <locationX>316</locationX>
+        <locationY>338</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vProductID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Current_Cost_Price__c</field>
+            <value>
+                <elementReference>sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier0__c</field>
+            <value>
+                <elementReference>fx_f03_T0_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier1__c</field>
+            <value>
+                <elementReference>fx_f03_T1_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier2__c</field>
+            <value>
+                <elementReference>fx_f03_T2_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier3__c</field>
+            <value>
+                <elementReference>fx_f03_T3_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier4__c</field>
+            <value>
+                <elementReference>fx_f03_T4_price</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Product2</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_pricing_using_f03a_formula_with_trim_girth_less_than_20</name>
+        <label>Update pricing using f03a formula with trim girth less than 20&quot;</label>
+        <locationX>68</locationX>
+        <locationY>489</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vProductID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Current_Cost_Price__c</field>
+            <value>
+                <elementReference>sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier0__c</field>
+            <value>
+                <elementReference>fx_f03a_T0_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier1__c</field>
+            <value>
+                <elementReference>fx_f03a_T1_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier2__c</field>
+            <value>
+                <elementReference>fx_f03a_T2_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier3__c</field>
+            <value>
+                <elementReference>fx_f03a_T3_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier4__c</field>
+            <value>
+                <elementReference>fx_f03a_T4_price</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Product2</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_pricing_using_f03b_formula_with_trim_girth_more_than_20</name>
+        <label>Update pricing using f03b formula with trim girth more than 20&quot;</label>
+        <locationX>176</locationX>
+        <locationY>418</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vProductID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Current_Cost_Price__c</field>
+            <value>
+                <elementReference>sObj_MetrollPriceFormula.Coil_Cost_Per_LF__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier0__c</field>
+            <value>
+                <elementReference>fx_f03b_T0_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier1__c</field>
+            <value>
+                <elementReference>fx_f03b_T1_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier2__c</field>
+            <value>
+                <elementReference>fx_f03b_T2_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier3__c</field>
+            <value>
+                <elementReference>fx_f03b_T3_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier4__c</field>
+            <value>
+                <elementReference>fx_f03b_T4_price</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Product2</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_using_f02_Purlin</name>
+        <label>Update using f02 (Purlin)</label>
+        <locationX>767</locationX>
+        <locationY>136</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vProductID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Current_Cost_Price__c</field>
+            <value>
+                <elementReference>fx_f02_purlin_base_cost</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier0__c</field>
+            <value>
+                <elementReference>fx_f02_Tier0Pricing</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier1__c</field>
+            <value>
+                <elementReference>fx_f02_Tier1Pricing</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier2__c</field>
+            <value>
+                <elementReference>fx_f02_Tier2Pricing</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier3__c</field>
+            <value>
+                <elementReference>fx_f02_Tier3Pricing</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier4__c</field>
+            <value>
+                <elementReference>fx_f02_Tier4Pricing</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Product2</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_using_f04</name>
+        <label>Update using f04 (bdeck)</label>
+        <locationX>642</locationX>
+        <locationY>261</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vProductID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Current_Cost_Price__c</field>
+            <value>
+                <elementReference>fx_f04_bdeck_basecost</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier0__c</field>
+            <value>
+                <elementReference>fx_f04_T0_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier1__c</field>
+            <value>
+                <elementReference>fx_f04_T1_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier2__c</field>
+            <value>
+                <elementReference>fx_f04_T2_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier3__c</field>
+            <value>
+                <elementReference>fx_f04_T3_price</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>defaultUnitPriceTier4__c</field>
+            <value>
+                <elementReference>fx_f04_T4_price</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Product2</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Get_Product_Fields</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>sObj_MetrollPriceFormula</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Metroll_Pricing_Formulas__c</objectType>
+    </variables>
+    <variables>
+        <name>sObjProduct</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Product2</objectType>
+    </variables>
+    <variables>
+        <name>vProductID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

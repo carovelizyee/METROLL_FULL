@@ -1,0 +1,59 @@
+<template>
+    <div class="view-list-wrapper">
+        <template if:true={showLogOut}>
+            <div style="width: 100%; display: flex; justify-content:center; padding-top:5%;">
+                <lightning-button variant="brand" label="Log Out" name="logout" onclick={handleLogOut}></lightning-button>
+            </div>
+        </template>
+        <div class="header-text">
+            <h2  class="slds-text-heading_medium slds-hyphenate">Filter</h2>
+        </div>
+        
+       
+        <div style="padding: 5%;">
+            <lightning-combobox
+                name="time"
+                label="Time"
+                value={value}
+                placeholder="Select Calendar Type"
+                options={options}
+                onchange={handleChange} >
+            </lightning-combobox>
+        </div>
+        
+        <div class="machine-list">
+            <template for:each={machines} for:item="machine">
+                <template if:false={machine.isChosen}>
+                    <div key={machine.Id} class="machine-wrapper" data-id={machine.Id} onclick={hadleSortByMachine}>
+                        <div  data-id={machine.Id} style="width: 20%;">
+                            <!--<lightning-icon  data-id={machine.Id} icon-name="utility:diamond" size="small" style={machine.style}></lightning-icon>-->
+                            <lightning-icon  data-id={machine.Id} icon-name="utility:diamond" size="small" class="slds-current-color" style={machine.style}></lightning-icon>
+
+                        </div>
+                        <div class="machine-name"  data-id={machine.Id}>
+                            {machine.Name}
+                        </div>
+                    </div>
+                </template>
+                <template if:true={machine.isChosen}>
+                    <div key={machine.Id} class="machine-wrapper chosen-machine" data-id={machine.Id} onclick={hadleSortByMachine}>
+                        <div  data-id={machine.Id} style="width: 20%;">
+                            <!--<lightning-icon  data-id={machine.Id} icon-name="utility:diamond" size="samll" style={machine.style}></lightning-icon>-->
+                            <lightning-icon  data-id={machine.Id} icon-name="utility:diamond" size="small" class="slds-current-color" style={machine.style}></lightning-icon>
+                        </div>
+                        <div class="machine-name"  data-id={machine.Id}>
+                            {machine.Name}
+                        </div>
+                        <div style="width: 20%;">
+                            <lightning-icon icon-name="utility:check" style="--lwc-colorTextIconDefault: green;" size="xx-small"></lightning-icon>
+                        </div>
+                    </div>
+                </template>
+                
+            </template>
+        </div>
+            
+    </div>
+
+    
+</template>

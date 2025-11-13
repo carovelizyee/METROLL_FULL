@@ -1,0 +1,8 @@
+<apex:page standardController="Quote" >
+    <base target="_top" />
+    <apex:outputPanel rendered="{! $User.UIThemeDisplayed == 'Theme3' }">
+        <apex:outputPanel style="overflow:hidden; font-size: 40px;background-color:red;width:100%;padding:10px;" rendered="{!Quote.Num_Quote_Line_Estimates_with_0_Amount__c > 0}">
+            {!FLOOR(Quote.Num_Quote_Line_Estimates_with_0_Amount__c)} Quote Line Estimates With 0 Amount
+        </apex:outputPanel>
+    </apex:outputPanel>
+</apex:page>

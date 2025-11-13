@@ -1,0 +1,896 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="PortalController" access="global">
+
+    <aura:attribute name="forOrderOrQuote" type="String" default="Quote" />
+    <aura:attribute name="recordId" type="String" />
+
+    <aura:attribute name="record" type="Object" />
+    <aura:attribute name="refNo" type="String" />
+
+    <aura:attribute name="lineItems" type="List" default="[]"/>
+	<aura:attribute name="fileName" type="String" default="No File Selected.." />
+    <aura:attribute name="lineItemFileList" type="List" default="[]"/>
+    <aura:attribute name="roofPitchReqLineItems" type="List" default="[]"/>
+    <aura:attribute name="roofPitchReqLIList" type="List" default="[]"/>
+    <aura:attribute name="baseURL" type="String" />
+    <aura:attribute name="accept" type="Boolean" default="false" />
+
+    <aura:attribute name="showInvoices" type="Boolean" default="false" />
+    <aura:attribute name="showPODs" type="Boolean" default="false" />
+
+    <aura:attribute name="working" type="Boolean" default="true" />
+    
+    <aura:attribute name="isModalOpen" type="boolean" default="false"/>
+    <aura:attribute name="isRoofPitchModalOpen" type="boolean" default="false"/>
+    
+    <aura:attribute name="showModal" type="boolean" default="false"/>
+    
+    <aura:attribute name="isPOModalOpen" type="boolean" default="false"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <aura:attribute name="schedulePickup" type="boolean" default="false"/>
+    <aura:attribute name="enableTimeZone" type="boolean" default="false"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <aura:attribute name="openSchedulePickup" type="boolean" default="false"/>
+    <aura:attribute name="recQuoteId" type="String" />
+    <aura:attribute name="recOrderId" type="String" />
+    
+    <aura:attribute name="openmodel" type="boolean" default="false"/>
+    <aura:attribute name="quoteId" type="String" default="" />
+    <aura:attribute name="options" type="List"/>
+    <aura:attribute name="option1" type="String" default="" />
+    <aura:attribute name="isOtherSelectedFromEvent" type="Boolean" />
+    <aura:attribute name="isSelectedValuesFromEvent" type="string" />
+    <aura:attribute name="selectDate" type="Date" />
+    <aura:attribute name="quoteOtherResoan" type="String" default="" />
+    <!--for time picker -->
+    <aura:attribute name="value"         type="string" default="0" />
+    <aura:attribute name="formattedValue" type="string" default="" />
+    <aura:attribute name="selectedHour" type="string" default="" access="private" />
+    <aura:attribute name="selectedMinute" type="String"   default="" access="private" />
+    <aura:attribute name="selectedMeridiem" type="String"   default="" access="private" />
+    <aura:attribute name="timeHourList"     type="List"     access="private" default="[]" />
+    <aura:attribute name="timeMinuteList"   type="List"     access="private" default="[]" />
+    <aura:attribute name="listOfHoliday" type="List" default="[]"/>
+    <aura:attribute name="listOfBusinessHours" type="string" default="[]"/>
+    <aura:attribute name="orderReadyDate" type="Date" />
+    <aura:attribute name="datePickerSelectDate" type="Date" />
+    <aura:attribute name="timeSlotMap" type="Map"  />
+
+    <aura:attribute name="setScheduleDate" type="date" />
+    <aura:attribute name="setScheduleTime" type="time" />
+
+    <aura:attribute name="paymentType" type="String" />
+    <aura:attribute name="paymentTypeModal" type="Boolean" default="false" />
+
+    <aura:attribute name="invoicesToPayModal" type="Boolean" default="false" />
+    <aura:attribute name="invoicesToPay" type="List" default="[]" />
+    <aura:attribute name="invoicesToPayMessage" type="String" />
+    <aura:attribute name="invoicesToPayId" type="String" />
+
+    <aura:handler name="cmpEvent" event="c:childParentParamPassing" action="{!c.handleComponentEvent}"/>
+
+    <div class="quote-view">
+        <aura:if isTrue="{!v.working}">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </aura:if>
+
+        <div class="container heading-container">
+            <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">
+                <div class="heading">
+                    <p>Order # <span class="number">{!v.record.name}</span></p>
+                    <aura:if isTrue="{!v.record.refNo != null}">
+                    	<p>Order Reference <span class="number">{!v.record.refNo}</span></p>
+                    </aura:if>
+                    <p>Order Total <span class="number"><ui:outputCurrency value="{!v.record.total}" /></span></p>
+                    <p>Order Created Date <span class="number"><lightning:formattedDateTime  value="{!v.record.xDate}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></span></p>
+                    <aura:if isTrue="{!v.record.showDueDate}">
+                        <p>Order Ready Date <span class="number"><lightning:formattedDateTime value="{!v.record.readyDate}" year="numeric" month="numeric" day="numeric" timeZone="UTC" /></span></p>
+                        <aura:set attribute="else">
+                            <p>Lead Time <span class="number">{!v.record.leadTime} days</span></p>
+                        </aura:set>
+                    </aura:if>
+                    <aura:if isTrue="{!v.record.status == 'In Creation'}"> <p>WARNING: Order is not placed, to accept order select "EDIT"</p>
+                        <aura:set attribute="else">
+                            <p>Order Status <span class="number">{!v.record.status}</span></p>
+                        </aura:set>
+                    </aura:if>
+                   
+                   
+                    
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}">
+                <div class="heading">
+                    <p>Quote # <span class="number">{!v.record.name}</span></p>
+                    <aura:if isTrue="{!v.record.refNo != null}">
+                    	<p>Quote Reference <span class="number">{!v.record.refNo}</span></p>
+                    </aura:if>
+                    <p>Quote Created Date <span class="number"><lightning:formattedDateTime value="{!v.record.xDate}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></span></p>
+                    <!--V2 display longest lead time: <p>Quote Lead Time <span class="number"><lightning:formattedDateTime value="{!v.record.readyDate}" year="numeric" month="numeric" day="numeric" /></span></p>-->
+                	<p>Total Quote Price <span class="number"><ui:outputCurrency value="{!v.record.total}" /></span></p>
+                </div>
+            </aura:if>
+        </div> 
+        <div class="item-details-container container">
+            <aura:iteration items="{!v.record.lines}" var="line">
+                <div class="row item-details">
+                    <div class="container item-details-desktop">
+                        <div class="row">
+                            <div class="col-lg-2 col-12">
+                                <aura:if isTrue="{!not(empty(line.product.photos))}">
+                                    <img src="{!'data:image/jpeg;base64,' + line.product.photos[0]}" alt="placeholder" />
+                                    <aura:set attribute="else">
+                                        <img src="{!$Resource.PortalResources + '/images/Product-Image.jpg'}" alt="placeholder" />
+                                    </aura:set>
+                                </aura:if>
+                            </div>
+                            <div class="col-lg-10 col-12">
+                                <div class="row">
+                                    <div class="col-lg-9 col-12 border-bottom">
+                                        <h3>{!line.product.product.Description}</h3>
+                                    </div>
+                                    <div class="row">
+                                    </div>
+                                    <div class="col-3 lead-time d-flex align-items-center justify-content-end mobile-hide">
+                                        <p>Lead Time : {!line.product.leadTime} days</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <aura:if isTrue="{!line.Clearance}">
+                                        <div class="table-container">
+                                            <table class="items-table purchase">
+                                                <thead>
+                                                    <th>Description</th>
+                                                    <!--<th>Punched</th>
+                                                    <th>Drawing</th>
+                                                    <th>Piece Mark</th>
+                                                    <th>Quantity</th>-->
+                                                    <th>Unit Price</th>
+                                                    <th><strong>Total Item Price</strong></th>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td><lightning:formattedRichText value="{!line.OLIDesc}" /></td>
+                                                        <!--<td>{!if(line.product.product.Punched__c, 'Yes', 'No')}</td>
+                                                        <td>{!if(line.product.product.Work_Order_Attachment_Required__c, 'Yes', 'No')}</td>
+                                                        <td>{!line.mark}</td>
+                                                        <td>{!line.quantity}</td>-->
+                                                        <td><ui:outputCurrency value="{!line.SalesPrice}"/></td>
+                                                        <td><strong><ui:outputCurrency value="{!line.total}" /></strong></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <aura:set attribute="else">
+                                            <div class="table-container">
+                                                <table class="items-table purchase">
+                                                    <thead>
+                                                        <th>Length</th>
+                                                        <th>Punched</th>
+                                                        <th>Drawing</th>
+                                                        <th>Flat or Striated</th>
+                                                        <th>Piece Mark</th>
+                                                        <th>Roof Pitch</th>
+                                                        <th>Quantity</th>
+                                                        <th>Total Weight</th>
+                                                        <th>Unit Price</th>
+                                                        <th><strong>Total Item Price</strong></th>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><lightning:formattedRichText value="{!line.length}" /></td>
+                                                            <td>{!if(line.product.product.Punched__c, 'Yes', 'No')}</td>
+                                                            <td>{!if(line.product.product.Work_Order_Attachment_Required__c, 'Yes', 'No')}</td>
+                                                            <td>{!line.FlatOrStriated}</td>
+                                                            <td>{!line.mark}</td>
+                                                            <td>{!line.roofPitch}</td>
+                                                            <td>{!line.quantity}</td>
+                                                            <td>{!line.weight}</td>
+                                                            <td><ui:outputCurrency value="{!line.SalesPrice}"/></td>
+                                                            <td><strong><ui:outputCurrency value="{!line.total}" /></strong></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </aura:set>
+                                    </aura:if>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container item-details-mobile">
+                        <div class="row">
+                            <div class="col-12 border-bottom">
+                                <h3>{!line.product.product.Description}</h3>
+                            </div>
+                            <aura:if isTrue="{!line.product.product.Description == 'Clearance Product'}">
+                                <div class="col-12" style="padding: 0;">
+                                    <div class="container" style="padding-right: 0; padding-left: 0;">
+                                        <div class="row flex-column-reverse flex-md-row">
+                                            <div class="col-md-6 col-12">
+                                                <lightning:formattedRichText value="{!line.OLIDesc}" />
+                                            </div>
+                                            <div class="col-md-6 col-12">
+                                                <aura:if isTrue="{!not(empty(line.product.photos))}">
+                                                    <img src="{!'data:image/jpeg;base64,' + line.product.photos[0]}" alt="placeholder" />
+                                                    <aura:set attribute="else">
+                                                        <img src="{!$Resource.PortalResources + '/images/Product-Image.jpg'}" alt="placeholder" />
+                                                    </aura:set>
+                                                </aura:if>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="table-container">
+                                            <table class="items-table purchase">
+                                                <thead>
+                                                    <th>Unit Price</th>
+                                                    <th><strong>Total Item Price</strong></th>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td><ui:outputCurrency value="{!line.SalesPrice}"/></td>
+                                                        <td><strong><ui:outputCurrency value="{!line.total}" /></strong></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <aura:set attribute="else">
+                                    <div class="col-12" style="padding: 0;">
+                                        <div class="container" style="padding-right: 0; padding-left: 0;">
+                                            <div class="row flex-column-reverse flex-md-row">
+                                                <div class="col-md-6 col-12">
+                                                    <table>
+                                                        <tr>
+                                                            <th>Length</th>
+                                                            <td>{!line.length}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Punched</th>
+                                                            <td>{!if(line.product.product.Punched__c, 'Yes', 'No')}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Drawing</th>
+                                                            <td>{!if(line.product.product.Work_Order_Attachment_Required__c, 'Yes', 'No')}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Flat or Striated</th>
+                                                            <td>{!line.FlatOrStriated}</td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                <div class="col-md-6 col-12">
+                                                    <aura:if isTrue="{!not(empty(line.product.photos))}">
+                                                        <img src="{!'data:image/jpeg;base64,' + line.product.photos[0]}" alt="placeholder" />
+                                                        <aura:set attribute="else">
+                                                            <img src="{!$Resource.PortalResources + '/images/Product-Image.jpg'}" alt="placeholder" />
+                                                        </aura:set>
+                                                    </aura:if>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <table>
+                                                    <tr>
+                                                        <th style="width: 120px">Piece Mark</th>
+                                                        <td style="text-align: left">{!line.mark}</td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                            <div class="table-container">
+                                                <table class="items-table purchase">
+                                                    <thead>
+                                                        <th>Quantity</th>
+                                                        <th>Total Weight</th>
+                                                        <th>Unit Price</th>
+                                                        <th><strong>Total Item Price</strong></th>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>{!line.quantity}</td>
+                                                            <td>{!line.weight}</td>
+                                                            <td><ui:outputCurrency value="{!line.SalesPrice}"/></td>
+                                                            <td><strong><ui:outputCurrency value="{!line.total}" /></strong></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </aura:set>
+                            </aura:if>
+                        </div>
+                    </div>
+                </div>
+            </aura:iteration>
+        </div>
+        <div class="container customer-details-container">
+            <div class="row">
+                <div class="col-md-6 col-12">
+                    <h3 class="border-bottom">Contact Details</h3>
+                    <div class="row">
+                        <div class="col-md-6 col-12 contact-details">
+                            <p>First Name: <span class="contact-details-entry">{!v.record.firstName}</span></p>
+                        </div>
+                        <div class="col-md-6 col-12 contact-details">
+                            <p>Last Name: <span class="contact-details-entry">{!v.record.lastName}</span></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-12 contact-details">
+                            <p>Phone Number: <span class="contact-details-entry">{!v.record.phone}</span></p>
+                        </div>
+                        <div class="col-md-6 col-12 contact-details">
+                            <p>Email: <span class="contact-details-entry">{!v.record.email}</span></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-12 contact-details">
+                            <p>PO Reference/Number: <span class="contact-details-entry" style="font-weight: bold; color: #F0951D;">{!v.record.refNo}</span></p>
+                        </div>
+                        <div class="col-md-6 col-12 contact-details">
+                            <p>
+                                Pick Up: <span class="contact-details-entry" style="margin-right: 10px;">{!if(v.record.pickup, 'Yes', 'No')}</span>
+                                Delivery: <span class="contact-details-entry">{!if(v.record.delivery, 'Yes', 'No')}</span>
+                            </p>
+                        </div>
+                    </div>
+                    <aura:if isTrue="{!v.record.delivery}">
+                        <h3 class="border-bottom" style="margin-top: 30px;">Shipping Details</h3>
+                        <div class="row">
+                            <div class="col-12 contact-details">
+                                <p>Shipping Address: <span class="contact-details-entry">{!v.record.street}</span></p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 col-12 contact-details">
+                                <p>City/Town: <span class="contact-details-entry">{!v.record.city}</span></p>
+                            </div>
+                            <div class="col-md-6 col-12 contact-details">
+                                <p>State/Province: <span class="contact-details-entry">{!v.record.state}</span></p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 col-12 contact-details">
+                                <p>Postal Code: <span class="contact-details-entry">{!v.record.zip}</span></p>
+                            </div>
+                            <div class="col-md-6 col-12 contact-details">
+                                <p>Country: <span class="contact-details-entry">{!v.record.country}</span></p>
+                            </div>
+                        </div>
+                        <aura:set attribute="else">
+                            <div style="height: 120px;"></div>
+                        </aura:set>
+                    </aura:if>
+                </div>
+                <div class="col-md-6 col-12 price-totals">
+                    <div class="row d-flex align-items-center justify-content-end lead-time" style="padding-top: 6px; padding-bottom: 6px;">
+                        <p>Total Weight (lbs)</p>
+                        <ui:outputNumber value="{!v.record.weight}" />
+                    </div>
+                    <div class="row d-flex align-items-center justify-content-end lead-time" style="padding-top: 6px; padding-bottom: 6px;">
+                        <p>Discount</p>
+                        <ui:outputCurrency value="{!v.record.discount}" />
+                    </div>
+                    <div class="row d-flex align-items-center justify-content-end lead-time" style="padding-top: 6px; padding-bottom: 6px;">
+                        <p>Shipping</p>
+                        <ui:outputCurrency value="{!v.record.shipping}" />
+                    </div>
+                    <div class="row d-flex align-items-center justify-content-end lead-time" style="padding-top: 6px; padding-bottom: 6px;">
+                        <p>Tax</p>
+                        <ui:outputCurrency value="{!v.record.tax}" />
+                    </div>
+                    <div class="row d-flex align-items-center justify-content-end lead-time total-quote" style="padding-top: 6px; padding-bottom: 6px;">
+                        <p>
+                            <strong>
+                                <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">Total Order</aura:if>
+                                <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}">Total Quote</aura:if>
+                            </strong>
+                        </p>
+                        <ui:outputCurrency value="{!v.record.total}" />
+                    </div>
+                    <div class="row action-container">
+                        
+                            <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">
+                                <div class="col-12 d-lg-flex justify-content-end left">
+                                    <aura:if isTrue="{!v.record.status == 'In Creation'}">
+                                        <a class="button last" href="{!v.baseURL + '/order-details?orderId=' + v.recordId}"><img src="{!$Resource.PortalResources + '/images/edit-icon.svg'}" />EDIT AND CONFIRM ORDER</a>
+                                    </aura:if>
+                                    
+                                    <aura:if isTrue="{!v.record.invoices.length > 0}">
+                                        <a class="button mobile-100" onclick="{!c.viewInvoice}">VIEW INVOICE</a>
+                                    </aura:if>
+                                    <aura:if isTrue="{!v.record.PODs.length > 0}">
+                                        <a class="button mobile-100" onclick="{!c.viewPOD}">SIGNED POD</a>
+                                    </aura:if>
+                                    <aura:if isTrue="{!v.record.quoteId != null}">
+                                        <a class="button mobile-100" href="{!v.baseURL + '/quote-print?quoteId=' + v.record.quoteId}">VIEW QUOTE</a>
+                                    </aura:if>
+                                    
+                                    <aura:if isTrue="{!v.record.status == 'Completed'}">
+                                        <aura:if isTrue="{!AND(v.record.shipPickupDate != null, v.record.pickupTime != null, v.record.orderSchedule)}">
+                                            <a class="button mobile-100 slds-grid_vertical" onclick="{!c.SchedulPichupDatePopup}"><p>Pickup</p>
+                                                <div class="date-format">
+                                                    <aura:if isTrue="{!v.record.shipPickupDate != null}">
+                                                        <lightning:formattedDateTime value="{!v.record.shipPickupDate}" year="numeric" month="numeric" day="numeric" timeZone="UTC" />
+                                                    </aura:if>
+                                                    <aura:if isTrue="{!v.record.pickupTime != null}">
+                                                        <span>&nbsp;</span>
+                                                        <lightning:formattedDateTime value="{!v.record.pickupTime }" hour="2-digit" minute="2-digit" timeZone="UTC" />
+                                                    </aura:if>
+                                                </div>
+                                            </a>
+                                            <aura:set attribute="else">
+                                                <a class="button mobile-100" onclick="{!c.SchedulPichupDatePopup}">Schedule Pickup</a>
+                                            </aura:set>
+                                        </aura:if>
+                                    </aura:if>
+
+                                    <a class="button" href="{!v.baseURL + '/order-print?orderId=' + v.recordId}"><img src="{!$Resource.PortalResources + '/images/print-icon.svg'}" />PRINT</a>
+                                </div>
+                                <div class="col-12 d-lg-flex justify-content-end left">
+                                    <!--<p>Schedule Date and Time : </p>
+                                    <aura:if isTrue="{!v.record.shipPickupDate != null}">
+                                        <lightning:formattedDateTime value="{!v.record.shipPickupDate}" year="numeric" month="numeric" day="numeric" timeZone="UTC" />
+                                    </aura:if>
+                                    <aura:if isTrue="{!v.record.pickupTime != null}">
+                                        ,<lightning:formattedDateTime value="{!v.record.pickupTime }" hour="2-digit" minute="2-digit" timeZone="UTC" />
+                                    </aura:if>-->                                 
+                                </div>
+                            </aura:if>
+                            <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}">
+                                <aura:if isTrue="{!!v.record.orderGenerated}">
+                                    <div class="col-12 price-total-container d-flex flex-md-row flex-column align-items-md-center align-items-end justify-content-end">
+                                
+                                        <p class="small mr-md-auto order-md-1 order-3" style="font-weight: 300;">*By converting this quote you are agreeing to our <a target="_blank" href="{!v.baseURL + '/terms-and-conditions'}" style="font-size: inherit; padding: 0px; background-color: inherit; color: blue;">Terms and Conditions of Trade</a></p>
+                                        <label for="accept" class="d-flex align-items-center justify-content-end checkbox order-md-2 order-1" style="margin-right: 10px;">
+                                            <input id="accept" type="checkbox" value="accept" name="accept" checked="{!v.accept}" onchange="{!c.acceptChanged}" />
+                                            <span></span>
+                                            I accept the order*
+                                        </label>
+                                    </div>
+                                    <a class="button last" href="{!v.baseURL + '/quote-details?quoteId=' + v.recordId}"><img src="{!$Resource.PortalResources + '/images/edit-icon.svg'}" />EDIT</a>
+                                    <a class="button" href="{!v.baseURL + '/quote-print?quoteId=' + v.recordId}"><img src="{!$Resource.PortalResources + '/images/print-icon.svg'}" />PRINT</a>
+                                    <a class="button mobile-100" onclick="{!c.convertToOrderClicked}"><img src="{!$Resource.PortalResources + '/images/reorder-icon.svg'}" />CONVERT TO ORDER</a>
+                                    <a class="button mobile-200 redBtn" onclick="{!c.closeQuotePopup}">CLOSE QUOTE</a>
+                                </aura:if>
+                                <aura:if isTrue="{!v.record.orderGenerated}">
+                                    <a class="button mobile-100" href="{!v.baseURL + '/order-view?orderId=' + v.record.orderId}">VIEW ORDER</a>
+                                </aura:if>
+                                
+                                <!-- Created for Model/popup-->
+                                
+                                <aura:if isTrue="{!v.showModal}">
+                                    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                                        <div class="slds-modal__container">
+                                            <header class="slds-modal__header">
+                                                <lightning:buttonIcon iconName="utility:close"
+                                                                      onclick="{! c.hideModel }"
+                                                                      alternativeText="close"
+                                                                      variant="bare-inverse"
+                                                                      class="slds-modal__close"/>
+                                            </header>
+                                            <!--Modal/Popup Box Body Starts here-->
+                                            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                                <p><b>This quote has expired. To continue click "Update Pricing" and re-convert the quote into an order.</b></p>
+                                            </div>
+                                            <!--Modal/Popup Box Footer Starts here-->
+                                            <footer class="slds-modal__footer">
+                                                <lightning:button variant="neutral"
+                                                                  label="Cancel"
+                                                                  title="Cancel"
+                                                                  onclick="{! c.hideModel }"/>
+                                                <lightning:button variant="brand"
+                                                                  label="Update Pricing"
+                                                                  title="Update Pricing"
+                                                                  onclick="{!c.updatePricing}"/>
+                                            </footer>
+                                        </div>
+                                    </section>
+                                    <div class="slds-backdrop slds-backdrop_open"></div>
+                                </aura:if>
+                                
+                                <!-- Modal/Popup for upload file -->   
+                                <aura:if isTrue="{!v.isModalOpen}">
+                                    
+                                    <!-- Modal/Popup Box starts here-->
+                                    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                                        <div class="slds-modal__container">
+                                            <!-- Modal/Popup Box Header Starts here-->
+                                            <header class="slds-modal__header">
+                                                <lightning:buttonIcon iconName="utility:close"
+                                                                      onclick="{! c.closeModel }"
+                                                                      alternativeText="close"
+                                                                      variant="bare-inverse"
+                                                                      class="slds-modal__close"/>
+                                                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate"></h2>
+                                            </header>
+                                            <!--Modal/Popup Box Body Starts here-->
+                                            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                                <table>
+                                                      <aura:iteration items="{!v.lineItems}" var="quoteLineEstimate" indexVar="indx">
+                                                        <tr>
+                                                            <td>{!quoteLineEstimate.Product__r.Description}</td>
+                                                            <td>
+                                                                <div>
+                                                                    <lightning:fileUpload class="custom-file-upload" label="" name="{!quoteLineEstimate.Id +' - ' + indx}" multiple="true" onuploadfinished="{!c.handleUploadFinished}" />
+                                                                </div>                              
+                                                                <div>
+                                                                    <aura:iteration items="{!quoteLineEstimate.Files}" var="file">
+                                                                        {!file.name} <br />
+                                                                    </aura:iteration>
+                                                                </div>                
+                                                            </td>
+                                                            <!--<td>
+                                                                <aura:iteration items="{!quoteLineEstimate.Files}" var="file">
+                                                                    {!file.name} <br />
+                                                                </aura:iteration>
+                                                            </td>-->
+                                                        </tr>
+                                                    </aura:iteration>
+                                                </table>
+                                            </div>
+                                            <!--Modal/Popup Box Footer Starts here-->
+                                            <footer class="slds-modal__footer">
+                                                <lightning:button variant="neutral"
+                                                                  label="Cancel"
+                                                                  title="Cancel"
+                                                                  onclick="{! c.closeModel }"/>
+                                                <lightning:button variant="brand"
+                                                                  label="Save"
+                                                                  title="Save"
+                                                                  onclick="{!c.saveFiles}"/>
+                                            </footer>
+                                        </div>
+                                    </section>
+                                    <div class="slds-backdrop slds-backdrop_open"></div>
+                                </aura:if>
+
+                                <!-- Modal/Popup for PO -->   
+                                <aura:if isTrue="{!v.isPOModalOpen}">
+                                    
+                                    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                                        <div class="slds-modal__container">
+                                            <!-- Modal/Popup Box Header Starts here-->
+                                            <header class="slds-modal__header">
+                                                <lightning:buttonIcon iconName="utility:close"
+                                                                      onclick="{! c.closePOModal }"
+                                                                      alternativeText="close"
+                                                                      variant="bare-inverse"
+                                                                      class="slds-modal__close"/>
+                                                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate"></h2>
+                                            </header>
+                                            <!--Modal/Popup Box Body Starts here-->
+                                            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                                <lightning:input class="inputclass" label="PO Reference/Number:"  placeholder="Enter PO Reference/Number" value="{!v.refNo}" />
+                                            </div>
+                                            <!--Modal/Popup Box Footer Starts here-->
+                                            <footer class="slds-modal__footer">
+                                                <lightning:button variant="neutral"
+                                                                  label="Cancel"
+                                                                  title="Cancel"
+                                                                  onclick="{! c.closePOModal }"/>
+                                                <lightning:button variant="brand"
+                                                                  label="Continue"
+                                                                  title="Continue"
+                                                                  onclick="{!c.convertToOrderClicked}"/>
+                                            </footer>
+                                        </div>
+                                    </section>
+                                    <div class="slds-backdrop slds-backdrop_open"></div>
+                                </aura:if>
+                                
+                                
+                                 <!-- Modal/Popup for roofpitch -->   
+                                <aura:if isTrue="{!v.isRoofPitchModalOpen}">
+                                    
+                                    <!-- Modal/Popup Box starts here-->
+                                    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                                        <div class="slds-modal__container">
+                                            <!-- Modal/Popup Box Header Starts here-->
+                                            <header class="slds-modal__header">
+                                                <lightning:buttonIcon iconName="utility:close"
+                                                                      onclick="{! c.closeRoofPitchModel }"
+                                                                      alternativeText="close"
+                                                                      variant="bare-inverse"
+                                                                      class="slds-modal__close"/>
+                                                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate"></h2>
+                                            </header>
+                                            <!--Modal/Popup Box Body Starts here-->
+                                            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                                <table>
+                                                      <aura:iteration items="{!v.roofPitchReqLineItems}" var="quoteLineEstimate" indexVar="indx">
+                                                        <tr>
+                                                            <td>{!quoteLineEstimate.Product__r.Description}</td>
+                                                            <td>
+                                                                <div>
+                                                                    <lightning:input class="inputclass" aura:id="roofpitch" label="Roof Pitch"  maxlength="50" placeholder="Enter Roof Pitch" name="{!quoteLineEstimate.Id +' - ' + indx}" onchange="{! c.handleRoofPitchOnChange}" />
+                                                                </div>                              
+                                                                              
+                                                            </td>
+                                                           
+                                                        </tr>
+                                                    </aura:iteration>
+                                                </table>
+                                            </div>
+                                            <!--Modal/Popup Box Footer Starts here-->
+                                            <footer class="slds-modal__footer">
+                                                <lightning:button variant="neutral"
+                                                                  label="Cancel"
+                                                                  title="Cancel"
+                                                                  onclick="{! c.closeRoofPitchModel }"/>
+                                                <lightning:button variant="brand"
+                                                                  label="Save"
+                                                                  title="Save"
+                                                                  onclick="{!c.saveRoofPitchInDb}"/>
+                                            </footer>
+                                        </div>
+                                    </section>
+                                    <div class="slds-backdrop slds-backdrop_open"></div>
+                                </aura:if>
+
+                        </aura:if>
+                        
+                        <!-- TODO
+                            
+                            <a class="button" href="#"><img src="{!$Resource.PortalResources + '/images/email-icon.svg'}" />EMAIL</a>
+                            -->
+                    </div>
+                </div>
+            </div>
+
+            <aura:if isTrue="{!v.showInvoices}">
+                <table class="account-table purchase">
+                    <thead>
+                        <th style="display:none;"></th>
+                        <th>Invoice #</th>
+                        <th>Invoice Status</th>
+                        <th>Date</th>
+                        <th>Total Invoice</th>
+                    </thead>
+                    <tbody>
+                        <aura:iteration items="{!v.record.invoices}" var="invoice">
+                            <tr>
+                                <td style="display:none;"></td>
+                                <td class="order-number"><a href="{!v.baseURL + '/invoice-view?invoiceId=' + invoice.Id}">{!invoice.Name}</a></td>
+                                <td>{!invoice.Invoice_Status__c}</td>
+                                <td><lightning:formattedDateTime value="{!invoice.Date_Invoiced__c}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></td>
+                                <td><ui:outputCurrency value="{!invoice.Invoice_Amount_Due__c}"/></td>
+                            </tr>
+                        </aura:iteration>
+                    </tbody>
+                </table>
+            </aura:if>
+
+            <aura:if isTrue="{!v.showPODs}">
+                <table class="account-table purchase">
+                    <thead>
+                        <th style="display:none;"></th>
+                        <th>ID</th>
+                        <th>Date Created</th>
+                    </thead>
+                    <tbody>
+                        <aura:iteration items="{!v.record.PODs}" var="pod">
+                            <tr>
+                                <td style="display:none;"></td>
+                                <td class="order-number"><a href="{!v.baseURL + '/pod-print?podId=' + pod.Id}">{!pod.Name}</a></td>
+                                <td><lightning:formattedDateTime value="{!pod.Date_Created__c}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></td>
+                            </tr>
+                        </aura:iteration>
+                    </tbody>
+                </table>
+            </aura:if>
+            <aura:If isTrue="{!v.openSchedulePickup}">
+                <!--loading spinner start-->
+                <div class="exampleHolder">
+                    <lightning:spinner aura:id="mySpinner" alternativeText="Please Wait.."/>
+                </div>
+                <!-- Loading spinner end-->
+                <div aura:id="editDialog" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open slds-backdrop " >
+                    <div class="slds-modal__container quote-modal-wraper">
+                        <div class="slds-modal__header">
+                            <h2 class="slds-text-heading--medium">Pickup Scheduled Date and Time</h2>
+                            <button class="slds-button slds-modal__close slds-button--icon clBtn" title="Close" onclick="{!c.closeScheduleModal}">
+                                <lightning:icon iconName="utility:close" size="medium" />
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                        </div>
+                        <div class="slds-modal__content slds-p-around--medium quote-modal" style="height:300px;" >
+                            <div class="">
+                                <!--  Write Your Content here  -->
+                                <div class="" >  
+                                    
+                                    <ltng:require styles="{! $Resource.jQuery_UI + '/jquery-ui-1.12.1/jquery-ui.min.css'}" 
+                                                    scripts="{!join(',', 
+                                                            $Resource.datePickerBlock_jquery ,   
+                                                            $Resource.jQuery_UI + '/jquery-ui-1.12.1/jquery-ui.min.js')
+                                                            }" afterScriptsLoaded="{!c.scriptsLoaded}" />                                                                                                             
+                                    <!--<lightning:input type="date" label="Date" id="datepickerId" disabled= "{!v.schedulePickup}"/>-->
+                                    <div class="slds-grid slds-grid_vertical-align-start">
+                                        <div class="slds-col">
+                                            <label class="slds-form-element__label"> Select Date</label>
+                                            <div class="elementDate caret">
+                                                <input type="text" lable="Date" class="slds-input noMargin"  aura-id="DateId" id="datepickerId" value="{!v.setScheduleDate}" />
+                                            </div>
+                                            <aura:If isTrue="{!v.enableTimeZone}">
+                                                <div class="timePickerBox slds-m-top_medium" width="50%" >
+                                                    <label class="slds-form-element__label">Select Time</label>
+                                                    <div class="slds-grid slds-grid_vertical-align-end" >
+                                                        <lightning:combobox class="timePick timePickerBox1 " onchange="{!c.handleHourChange}" value="{!v.selectedHour}" placeholder="{!v.selectedHour}" options="{!v.timeHourList}" name="progress" variant="label-hidden" />
+                                                        <span class="slds-m-horizontal_small" style="line-height: 30px;"> : </span>
+                                                        <lightning:combobox class="timePick timePickerBox3" onchange="{!c.handleTimeChange}" value="{!v.selectedMinute}" placeholder="{!v.selectedMinute}" options="{!v.timeMinuteList}" name="progress" variant="label-hidden" />
+                                                    </div>
+                                                </div>
+                                            </aura:If>
+                                        </div>
+                                        <div class="slds-col">
+                                            <button onclick="{!c.onchangemodelfunction}" label="Get Time Slot" class="timeBtn">Get Time Slot</button>
+                                        </div>
+                                    </div>
+                                    <!--<lightning:spinner aura:id="mySpinner" alternativeText="Processing.." title="Processing.." variant="brand" size="large" class="slds-hide"/>-->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-modal__footer">
+                            <lightning:button  variant="brand" label="Schedule Pickup Date" title="Schedule Pickup Date" class="slds-m-top_small"  onclick="{!c.updatePickupDateTime}" />
+                        </div>
+                    </div>
+                </div>
+            </aura:If>
+
+            <aura:If isTrue="{!v.openmodel}">
+                <div aura:id="editDialog" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open slds-backdrop quote-modal">
+                    <div class="slds-modal__container quote-modal-wraper">
+                        <div class="slds-modal__header modal__header">
+                            <h2 class="slds-text-heading--medium">Close Quote</h2>
+                            <button class="slds-button slds-modal__close slds-button--icon clBtn" title="Close" onclick="{!c.closeModal}">
+                                <lightning:icon iconName="utility:close" size="medium" class="clBtn"/>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                        </div>
+                        <div class="slds-modal__content slds-p-around--medium slds-grid slds-wrap quote-modal" style="height:350px;" >
+                            <!--  Write Your Content here  -->
+                            <div class="slds-size--1-of-1 slds-large-size--1-of-1">
+                                <div class="slds-text-heading_large">
+                                    We always strive to serve you better. Your feedback will help us improve our products and services.
+                                    <c:MultiSelect aura:id="multipleOptions" mslabel="Reason(s) For Closing The Quote:" msoptions="{!v.options}"/>
+                                    <!--<lightning:dualListbox name="multipleOptions"  
+                                                            label= "Select Options " 
+                                                            sourceLabel="Available" 
+                                                            selectedLabel="Selected" 
+                                                            options="{!v.options}" 
+                                                            value="{!v.values}" 
+                                                            requiredOptions="{!v.requiredOptions}" 
+                                                            onchange="{! c.handleChangeMultiPicklist }"/>-->
+                                    <aura:if isTrue="{!v.option1}">
+                                        <lightning:input aura:id="otherReasonId" label="Other Reason" required="true" value="{!v.quoteOtherResoan}"/>
+                                    </aura:if>      
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-modal__footer">
+                            <a class="button mobile-200 redBtn" onclick="{!c.getAllFields}">CLOSE QUOTE</a>
+                            <!--<lightning:button  variant="brand" label="Close Quote" title="Close Quote" onclick="{!c.getAllFields}" class="slds-m-top_small" /> -->
+                        </div>
+                    </div>
+                </div>
+            </aura:If>
+            <!--<aura:If isTrue="{!v.openSchedulePickup}">
+                 <div aura:id="editDialog" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open slds-backdrop " >
+                    <div class="slds-modal__container quote-modal-wraper">
+                        <c:ShceduleOrderPickup orderIdSchedule="{!v.recordID}"></c:ShceduleOrderPickup>
+                    </div>
+                </div>
+            </aura:If>-->
+        </div>
+
+        <aura:if isTrue="{!v.invoicesToPayModal}">
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container" style="width: 75%; max-width: 75%;">
+                    <header class="slds-modal__header">
+                        <lightning:buttonIcon iconName="utility:close"
+                                                onclick="{!c.closeInvoicesToPayModal}"
+                                                alternativeText="close"
+                                                variant="bare-inverse"
+                                                class="slds-modal__close"/>
+                    </header>
+                    <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+
+                        <p><b>{!v.invoicesToPayMessage}</b></p>
+                        <table class="account-table purchase">
+                            <thead>
+                                <th style="display:none;"></th>
+                                <th>Invoice #</th>
+                                <th>Order #</th>
+                                <th>Order Reference Number</th>
+                                <th>Invoice Status</th>
+                                <th>Date</th>
+                                <th>Total Invoice</th>
+                                <th>Balance Remaining</th>
+                                <th></th>
+                            </thead>
+                            <tbody>
+                                <aura:iteration items="{!v.invoicesToPay}" var="invoice">
+                                    <tr>
+                                        <td style="display:none;"></td>
+                                        <td class="order-number"><a href="{!v.baseURL + '/invoice-view?invoiceId=' + invoice.Id}">{!invoice.Name}</a></td>
+                                        <td class="order-number"><a href="{!v.baseURL + '/order-view?orderId=' + invoice.Customer_Order_ID__c}">{!invoice.Order_Number__c}</a></td>
+                                        <td>{!invoice.Order_Reference_Number__c}</td>
+                                        <td>{!invoice.Invoice_Status__c}</td>
+                                        <td><lightning:formattedDateTime value="{!invoice.Date_Invoiced__c}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></td>
+                                        <td><ui:outputCurrency value="{!invoice.Invoice_Amount_Due__c}"/></td>
+                                        <td><ui:outputCurrency value="{!invoice.Invoice_Balance_Remaining__c}"/></td>
+                                        <td>
+                                            <aura:if isTrue="{!invoice.Invoice_Balance_Remaining__c > 0}">
+                                                <a class="button mobile-100" style="background: #00646A; display: inline-block;" data-invoiceid="{!invoice.Id}" onclick="{!c.makePayment2}">PAY&nbsp;NOW</a>
+                                                <aura:set attribute="else">
+                                                    <aura:if isTrue="{!invoice.ACH_Processing__c > 0}">
+                                                        <strong>ACH Is Processing</strong>
+                                                    </aura:if>
+                                                </aura:set>
+                                            </aura:if>
+                                        </td>
+                                    </tr>
+                                </aura:iteration>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+
+        <!-- Modal/Popup to choose payment type -->
+        <aura:if isTrue="{!v.paymentTypeModal}">
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning:buttonIcon iconName="utility:close"
+                                                onclick="{!c.closePaymentTypeModal}"
+                                                alternativeText="close"
+                                                variant="bare-inverse"
+                                                class="slds-modal__close"/>
+                    </header>
+                    <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p><b>Please select payment type</b></p>
+
+                        <div style="color: #F0951D;">
+                            ACH payments may take up to 5–7 business days to clear.
+                            For faster processing, please contact Metroll for wire transfer instructions or send Zelle payments to zellepay@fontana.metroll.com.
+                            <br />
+                            Credit Card-Payments will post the same day. There is a 2.9% fee for all credit and debit card payments.
+                        </div>
+                    </div>
+                    <!--Modal/Popup Box Footer Starts here-->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand"
+                                            label="Card"
+                                            title="Card"
+                                            onclick="{!c.makePaymentCard}"/>
+                        <lightning:button variant="brand"
+                                            label="ACH"
+                                            title="ACH"
+                                            onclick="{!c.makePaymentACH}"/>
+                        <aura:if isTrue="{!v.record.paymentTerms == 'C.O.D.'}">
+                            <lightning:button variant="brand"
+                                                label="Pay on arrival"
+                                                title="Pay on arrival"
+                                                onclick="{!c.makePaymentArrival}"/>
+                        </aura:if>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+        
+    </div>
+
+</aura:component>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_sync_fields_for_quote_and_opportunity</name>
+        <label>Assign sync fields for quote and opportunity</label>
+        <locationX>267</locationX>
+        <locationY>44</locationY>
+        <assignmentItems>
+            <assignToReference>oOpportunity.SyncedQuoteId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>vQuoteID</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>oOpportunity.Amount</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>oQuote.Quote_Subtotal__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>oQuote.IsSyncing</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Quote</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Is_Opportunity_Already_Won</name>
+        <label>Is Opportunity Already Won</label>
+        <locationX>53</locationX>
+        <locationY>294</locationY>
+        <defaultConnector>
+            <targetReference>Assign_sync_fields_for_quote_and_opportunity</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Okay to sync</defaultConnectorLabel>
+        <rules>
+            <name>Stage_is_won_and_order_is_generated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>oOpportunity.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed Won</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>oOpportunity.Order_Generated__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Stage is won and order is generated</label>
+        </rules>
+    </decisions>
+    <description>Sync&apos;s ONLY quote id and quote subtotal amount to opportunity.  Created to address performance issues of QLI and QLE sync</description>
+    <interviewLabel>[QUOTE] - Custom Sync to Opportunity {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>[QUOTE] - Custom Sync to Opportunity</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Opportunity_Status</name>
+        <label>Get Opportunity Status</label>
+        <locationX>55</locationX>
+        <locationY>170</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Opportunity_Already_Won</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>oQuote.OpportunityId</elementReference>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <outputReference>oOpportunity</outputReference>
+        <queriedFields>StageName</queriedFields>
+        <queriedFields>Order_Generated__c</queriedFields>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Quote_Fields</name>
+        <label>Get Quote Fields</label>
+        <locationX>54</locationX>
+        <locationY>48</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Opportunity_Status</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vQuoteID</elementReference>
+            </value>
+        </filters>
+        <object>Quote</object>
+        <outputReference>oQuote</outputReference>
+        <queriedFields>Quote_Total__c</queriedFields>
+        <queriedFields>Quote_Subtotal__c</queriedFields>
+        <queriedFields>IsSyncing</queriedFields>
+        <queriedFields>OpportunityId</queriedFields>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Opportunity</name>
+        <label>Update Opportunity</label>
+        <locationX>373</locationX>
+        <locationY>309</locationY>
+        <inputReference>oOpportunity</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Quote</name>
+        <label>Update Quote</label>
+        <locationX>361</locationX>
+        <locationY>173</locationY>
+        <connector>
+            <targetReference>Update_Opportunity</targetReference>
+        </connector>
+        <inputReference>oQuote</inputReference>
+    </recordUpdates>
+    <startElementReference>Get_Quote_Fields</startElementReference>
+    <status>Active</status>
+    <variables>
+        <name>oOpportunity</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+    <variables>
+        <name>oQuote</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Quote</objectType>
+    </variables>
+    <variables>
+        <name>vQuoteID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

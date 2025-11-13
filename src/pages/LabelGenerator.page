@@ -1,0 +1,122 @@
+<apex:page showHeader="false" sidebar="false"  controller="LabelGeneratorController" 
+    renderAs="advanced_pdf" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false">
+    
+    <html>
+        <head>
+            <apex:stylesheet value="{!$Resource.LabelGenerator}"/>
+        </head>
+
+        <body>
+
+            <apex:repeat value="{!pages}" var="page">
+                    <table cellspacing="0">
+
+                        <tr>
+                            <td rowspan="1" colspan="2" class="title" style="width: 85px">
+                                <apex:image value="{!URLFOR($Resource.LogoBlack)}" styleClass="logo"/>
+                            </td>
+                            <td rowspan="2" colspan="5">
+                                <label class="justify bold">Description: </label>
+                                <label class="justify">{!record['PO_Line_Description__c']}</label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="coil-gauge" rowspan="2" colspan="2">{!record['Coil_Gauge__c']}</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Weight</td>
+                            <td class="center">{!record['Coil_Weight__c']} lbs</td>
+                            <td class="label">Vendor</td>
+                            <td class="center" colspan="2">{!record['Coil_Vendor_Name__c']}</td>
+                        </tr>
+                        <tr>
+                            <td class="coil-width" colspan="2">{!record['Coil_Width__c']}</td>
+                            <td class="label">LF</td>
+                            <td class="center">{!record['Estimated_Linear_Ft__c']} LF</td>
+                            <td class="label">Vendor ID</td>
+                            <td class="center" colspan="2">{!record['Reference_Vendor_Coil_ID__c']}</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3" colspan="7" class="footer">
+                                {!record['Name']}
+                                <img class="qr-code" src="{!'http://api.qrserver.com/v1/create-qr-code/?data=' & (LEFT($Api.Enterprise_Server_URL_210, FIND( '/services', $Api.Enterprise_Server_URL_210) -1) & '/' & recordId)}" width="70" height="70"></img>
+                            </td>
+                        </tr>
+                    </table>
+                <div class="{!IF(page == numPages, 'hidden', 'page-break') }"></div>
+            </apex:repeat>
+
+            <!-- <apex:repeat value="{!pages}" var="page">
+                <apex:image value="{!URLFOR($Resource.LogoBlack)}" styleClass="logo"/>
+                <apex:repeat value="{!records}" var="record">
+                    <apex:pageBlock>
+                            <apex:repeat value="{!layout.layoutSections}" var="section">
+                                <apex:pageBlockSection rendered="{!section.editHeading && CONTAINS(section.label,'Left Panel')}" columns="2">
+                                    <apex:repeat value="{!section.layoutColumns}" var="column">
+                                        <apex:pageBlockSection columns="1">
+                                            <apex:repeat value="{!column.layoutItems}" var="item">
+                                                <apex:pageBlockSectionItem rendered="{!(item.field != 'Object_Name__c' && item.field != 'BillingAddress' && item.field != 'ShippingAddress' && !CONTAINS(item.field, 'Logo') && item.field != null)}" 
+                                                labelStyleClass="label"    
+                                                dataStyleClass="data">
+                                                    <label><b>{!labelMap[item.field]}: </b>{!record[item.field]}</label>
+                                                </apex:pageBlockSectionItem>
+                                            </apex:repeat>
+                                        </apex:pageBlockSection>
+                                    </apex:repeat>
+                                </apex:pageBlockSection>
+
+                                <apex:pageBlockSection rendered="{!section.editHeading && NOT(CONTAINS(section.label,'Footer')) && NOT(CONTAINS(section.label,'Left Panel'))}" columns="2">
+                                    <apex:repeat value="{!section.layoutColumns}" var="column">
+                                        <apex:pageBlockSection columns="1">
+                                            <apex:repeat value="{!column.layoutItems}" var="item">
+                                                <apex:pageBlockSectionItem rendered="{!(item.field != 'Object_Name__c' && item.field != 'BillingAddress' && item.field != 'ShippingAddress' && !CONTAINS(item.field, 'Logo') && item.field != null)}" 
+                                                labelStyleClass="label"    
+                                                dataStyleClass="data">
+                                                    <label><b>{!labelMap[item.field]}: </b>{!record[item.field]}</label>
+                                                </apex:pageBlockSectionItem>
+                                                
+                                                <apex:pageBlockSectionItem rendered="{!(item.field == 'BillingAddress' && item.field != null)}" 
+                                                    dataStyleClass="data">
+                                                    <span id="val">{!billingAddressStreet + ', '}</span><br/>
+                                                    <span id="val">{!billingAddressCity + ', ' + billingAddressState + ' ' + billingAddressPostalCode}</span><br/>
+                                                    <span id="val">{!billingAddressCountry + ' '}</span>
+                                                </apex:pageBlockSectionItem>
+                                                
+                                                <apex:pageBlockSectionItem rendered="{!(item.field == 'ShippingAddress' && item.field != null)}" 
+                                                    dataStyleClass="data">
+                                                    <span id="val">{!shippingAddressStreet + ', '}</span><br/>
+                                                    <span id="val">{!shippingAddressCity + ', ' + shippingAddressState + ' ' + shippingAddressPostalCode}</span><br/>
+                                                    <span id="val">{!shippingAddressCountry + ' '}</span>
+                                                </apex:pageBlockSectionItem>
+                                                
+                                                <apex:pageBlockSectionItem rendered="{!(item.field == null)}" 
+                                                    dataStyleClass="data">
+                                                    <p value="" id="val"></p>
+                                                </apex:pageBlockSectionItem>
+                                                
+                                            </apex:repeat>
+                                        
+                                        </apex:pageBlockSection>
+                    
+                                    </apex:repeat>
+                                
+                                </apex:pageBlockSection>
+                    
+                            </apex:repeat>
+                    </apex:pageBlock>
+                    
+                    <div class="bottom">
+                        <label class="number-code">{!record[footerFieldName]}</label>
+                        <img class="right" src="{!'http://api.qrserver.com/v1/create-qr-code/?data=' & (LEFT($Api.Enterprise_Server_URL_210, FIND( '/services', $Api.Enterprise_Server_URL_210) -1) & '/' & recordId)}" width="70" height="70"></img>
+                    </div>
+                    <div class="{!IF(page == numPages, 'hidden', 'page-break') }"></div>
+
+                </apex:repeat>
+
+            </apex:repeat> -->
+
+        </body>
+
+    </html>
+
+</apex:page>

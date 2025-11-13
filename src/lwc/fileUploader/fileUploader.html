@@ -1,0 +1,16 @@
+<template>
+    <lightning-card>
+        <div class="slds-m-around_medium">
+            <lightning-input type="file" 
+            accept=".jpg, .jpeg, .png, .gif, .bmp, .tiff, .tif"
+            label="Bundle Pictures" onchange={openfileUpload} multiple></lightning-input>
+        </div>
+        
+            <template for:each={fileData} for:item="file">
+                <p key={file.filename}>{file.filename}</p>
+            </template>
+            
+      
+        <!--<lightning-button variant="brand" label="submit" title="Submit" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>-->
+    </lightning-card>
+</template>

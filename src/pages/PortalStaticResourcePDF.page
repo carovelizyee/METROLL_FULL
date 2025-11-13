@@ -1,0 +1,8 @@
+<apex:page >
+    <apex:iframe src="{!URLFOR($Resource.PortalTerms)}" />
+    <style>
+        body {
+            padding: 0px !important;
+        }
+    </style>
+</apex:page>

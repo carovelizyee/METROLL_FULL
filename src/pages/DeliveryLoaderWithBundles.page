@@ -1,0 +1,497 @@
+<apex:page controller="DeliveryDocketLoaderBundles" docType="html-5.0" lightningStylesheets="true" action="{!loadStartTime}"> 
+    <apex:slds />
+    <script>function setFocusOnLoad() {}</script>
+    <style>
+        body .bPageBlock .pbBody .grey .pbSubheader{
+        background-color:#c0c0c0;
+        }
+        body .bPageBlock .pbBody .grey .pbSubheader h3{
+        color:#000;
+        }
+        [id*=myStyling] .headerRow th{
+        background-color:#c0c0c0 !important;
+        }
+        [id*=myStyling2] .headerRow th{
+        background-color:#e3e3e3 !important;
+        }
+
+        .loading {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
+
+        .loading .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .big-button {
+            font-size: 20px;
+            padding: 10px;
+        }
+
+        .spaced-element {
+            margin-bottom: 20px; 
+        }
+
+        .spinnerBg{
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background-color: #000;
+            opacity: 0.2;
+            z-index: 999999;
+        }
+        .spinner{
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background-image: url("/img/loading32.gif");
+            background-size: 16px;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            z-index: 9999999;
+            opacity: 1;
+        }
+    </style>
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+
+    <apex:actionStatus id="pageStatus">
+        <apex:facet name="start">
+            <apex:outputPanel >
+                <img src="/img/loading32.gif" width="25" height="25" />
+                <apex:outputLabel value="Loading..."/>
+            </apex:outputPanel>
+        </apex:facet>
+    </apex:actionStatus>
+
+    <div class="slds-scope" style="padding: 20px;">
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                <apex:form >
+                    <apex:pageMessages />
+                    <apex:pageBlock >
+
+                        <apex:outputPanel styleClass="grey" layout="block">
+
+                            <apex:pageBlockSection collapsible="false" title="Upload Picture Before Signing" columns="1">
+                                <!--
+                                This has the issue that we cannot upload files greater than 2-3 mb
+                                <apex:inputText value="{!AttachmentName}" />
+                                <input type="file" name="files[]" multiple="multiple" onchange="uploadFiles(this);" accept="image/*;capture=camera" />-->
+                            </apex:pageBlockSection>
+                            <table>
+                                <tbody>
+                                <tr>
+                                    <td style="width:100px"><apex:outputLabel value="File Description" /></td>
+                                    <td style="width:80px"><apex:inputText value="{!AttachmentName1}" /></td>
+                                    <td><apex:inputFile value="{!file1}"  accept="image/*;capture=camera"/></td>
+                                </tr>
+                                <tr>
+                                    <td><apex:outputLabel value="File Description" /></td>
+                                    <td><apex:inputText label="Description" value="{!AttachmentName2}" /></td>
+                                    <td><apex:inputFile value="{!file2}"  accept="image/*;capture=camera"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="width:30px"><apex:outputLabel value="File Description" /></td>
+                                    <td><apex:inputText label="Description" value="{!AttachmentName3}" /></td>
+                                    <td><apex:inputFile value="{!file3}"  accept="image/*;capture=camera"/></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                            <apex:commandButton value="Import files" action="{!uploadFileV1}" status="pageStatus"/>
+
+                        </apex:outputPanel>
+                    </apex:pageBlock>
+                </apex:form>
+            </div>
+        </div>
+    </div>
+    
+    <apex:outputPanel Id="operatorView" rendered="{!error}">
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:form >
+                <apex:pageBlock > 
+                    <apex:pageBlockButtons rendered="{!displayButtons}">
+                        <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    </apex:pageBlockButtons>
+                    <apex:outputPanel styleClass="grey" layout="block">
+                        <apex:pageBlockSection columns="1">
+                            <apex:outputText style="color: red;font-size: 16px" rendered="{!error}" value="{!message}"></apex:outputText>
+                        </apex:pageBlockSection>
+                    </apex:outputPanel>
+                </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+
+    <apex:outputPanel rendered="{!showMessage}">
+    <div class="slds-scope" style="padding: 20px;">
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                <apex:pageBlock >
+                    <p>Thank you for Attempting to Load this truck, but there are OLIs that are not in bundles on these orders that need approval to not be loaded. Please see <b>Sergio</b>, <b>John</b>, or <b>Diorem</b> about this loading event, {!eve.Name}</p>
+                </apex:pageBlock>
+            </div>
+        </div>
+    </div>
+</apex:outputPanel>
+
+<apex:outputPanel rendered="{!refreshMessage}">
+    <div class="slds-scope" style="padding: 20px;">
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                <apex:pageBlock >
+                    <p>Loader, please check with <b>Sergio</b>, <b>John</b>, or <b>Diorem</b> as the following Order Line Items could potentially need a Bundle:</p>
+                    <apex:repeat value="{!oliDisplayList}" var="item">
+                        <p>{!item.Name}</p>
+                    </apex:repeat>
+                </apex:pageBlock>
+            </div>
+        </div>
+    </div>
+</apex:outputPanel>
+
+
+<apex:outputPanel rendered="{!refreshMessageBundles}">
+    <div class="slds-scope" style="padding: 20px;">
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                <apex:pageBlock >
+                    <p>Loader, please refresh the page and check if any new bundles have been added to the loading event.</p>
+                </apex:pageBlock>
+            </div>
+        </div>
+    </div>
+</apex:outputPanel>
+    <div>
+                <apex:outputPanel Id="operatorViewTarp" rendered="{!tarpReq}">
+                    <div class="slds-scope" style="padding: 20px;" >
+                        <apex:form >
+                            <apex:pageBlock title="Order Needs TARP" id="theTarpBlock"> 
+                                <apex:outputPanel styleClass="grey" layout="block">
+                                    <apex:pageBlockSection collapsible="false" title="Order Needs TARP" columns="1">
+                                    </apex:pageBlockSection>
+                                </apex:outputPanel>
+                            </apex:pageBlock>
+                        </apex:form>
+                    </div>
+                </apex:outputPanel>
+                <apex:outputPanel id="bundlePanel">
+                    <apex:form >
+                        <apex:pageBlock id="bundleBlock" title="Bundles" rendered="{!display}">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th class="" scope="col">
+                                            <div class="slds-truncate" title="Select">Scan</div>
+                                        </th>
+                                        <apex:repeat value="{!$ObjectType.Bundle__c.FieldSets.Load}" var="f">
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                            </th>
+                                        </apex:repeat>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <apex:repeat value="{!wrappedBundles}" var="bund">
+                                        <tr class="slds-hint-parent">
+                                            <th data-label="Scan" scope="row">
+                                                <apex:commandButton title="Scan" value="Scan" onclick="openModal('{!bund.thisBundle.Id}'); return false;"/>
+                                            </th>
+
+                                            <apex:repeat value="{!$ObjectType.Bundle__c.FieldSets.Load}" var="f">
+                                                <apex:outputPanel rendered="{!f.FieldPath == 'Name'}" layout="none">
+                                                    <th data-label="{!f.Label}" scope="row">
+                                                        <div class="slds-truncate" title="{!bund.thisBundle[f]}">
+                                                            <a href="/{!bund.thisBundle.Id}" tabindex="-1">
+                                                                <apex:outputField value="{!bund.thisBundle[f]}" />
+                                                            </a>
+                                                        </div>
+                                                    </th>
+                                                </apex:outputPanel>
+                                                <apex:outputPanel rendered="{!f.FieldPath != 'Name'}" layout="none">
+                                                    <td data-label="{!f.Label}">
+                                                        <div class="slds-truncate" title="{!bund.thisBundle[f]}">
+                                                            <apex:outputField value="{!bund.thisBundle[f]}" />
+                                                        </div>
+                                                    </td>
+                                                </apex:outputPanel>
+                                            </apex:repeat>
+                                        </tr>
+                                    </apex:repeat>
+                                </tbody>
+                            </table>
+                        </apex:pageBlock>
+                    </apex:form>
+                </apex:outputPanel>
+            
+            <script>
+                for ( let i = 0; i < {!wrapperOrders.size}; i++ ) {
+                    twistSection(document.getElementById('{!$Component.pb}').getElementsByTagName('img')[i]);
+                }
+            </script>
+        <!--</apex:pageBlock>-->
+    <!--</apex:repeat>-->
+    <apex:pageBlock title="Running Total Weight of Bundles"  id="theWeight" rendered="{!display}"> 
+        {!Weight}
+    </apex:pageBlock> 
+    </div>
+    <div class="slds-scope" style="padding: 20px;" >
+        <apex:form style="Narrow;">
+            <apex:pageBlock id="theBlock" rendered="{!display}">
+                <apex:pageBlockSection columns="4">
+                    <apex:outputLabel rendered="{!BundlesToLoad > 0}" style="color:red;font-size:18px" value="Bundles To Load" for="OLIsToLoad"/>
+                    <apex:outputText rendered="{!BundlesToLoad > 0}" style="color:red;font-size:18px" value="{!BundlesToLoad}" id="OLIsToLoad"/>
+                    <apex:outputLabel rendered="{!BundlesToLoad = 0}" style="font-size:18px" value="Bundles To Load" for="OLIsToLoad2"/>
+                    <apex:outputText rendered="{!BundlesToLoad = 0}" style="font-size:18px" value="{!BundlesToLoad}" id="OLIsToLoad2"/>
+                    
+                    <apex:outputLabel style="font-size:18px" value="Bundles Loaded" for="OLIsLoaded"/>
+                    <apex:outputText style="font-size:18px" value="{!BundlesLoaded}" id="OLIsLoaded"/>
+                </apex:pageBlockSection>
+                <apex:commandButton action="{!SaveOLIsLoaded}" value="Save Bundles Loaded" onclick="this.onclick=function(){return false;}" styleClass="slds-button slds-button_brand" rerender="" status="actionStatus" />   
+                <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+            </apex:pageBlock>
+        </apex:form>
+    </div>
+
+    
+
+    <apex:outputPanel Id="operatorView4" rendered="{!stepFour}">        
+        <div class="slds-scope" style="padding: 20px;" >
+            <apex:outputPanel rendered="{!BundlesToLoad > 0}" style="overflow:hidden; font-size: 24px;background-color:red;width:100%;padding:5px;" >
+                There are {!BundlesToLoad} bundle(s) that were not loaded on the truck.</apex:outputPanel>
+            <apex:outputPanel rendered="{!BundlesToLoad = 0}" style="overflow:hidden; font-size: 24px;background-color:green;width:100%;padding:5px;" >
+                There are {!BundlesToLoad} bundle(s) that were not loaded on the truck.</apex:outputPanel>
+            <div style="width:100%; height:25px; "></div>
+            <apex:form >
+                <apex:pageBlock rendered="{!BundlesToLoad = 0}" id="buttonBannerBlock">
+                        
+                        <div class="spaced-element">
+                            <apex:outputPanel rendered="{!!signed}" style="overflow:hidden; font-size: 24px;background-color:red;width:100%;padding:5px;" >
+                                Loading is not completed until driver signature is captured
+                            </apex:outputPanel>
+                        </div>
+                        <div class="spaced-element">
+                            <apex:commandButton rendered="{!!signed}" action="{!signAndDate}" value="Driver Sign and Date" id="signAndDate" styleClass="big-button" />
+                        </div>
+                        <div class="spaced-element">
+                            <apex:outputPanel rendered="{!!fileUploaded}" style="overflow:hidden; font-size: 24px;background-color:red;width:100%;padding:5px;" >
+                                Loading is not completed until photo(s) are uploaded
+                            </apex:outputPanel>
+                        </div>
+                        <div class="spaced-element">
+                            <apex:commandButton rendered="{!AND(fileUploaded, signed)}" action="{!saveToOrder}" value="Loading Completed" id="saveButton" onclick="this.onclick=function(){return false;}" styleClass="big-button" />
+                        </div>
+                        <div class="spaced-element">
+                            <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton" styleClass="big-button" />
+                        </div>
+                        <apex:iframe src="/apex/PackingSlipPageWithDeliveryAddresses?id={!recordId}"/>
+                </apex:pageBlock>
+            </apex:form>
+        </div>
+    </apex:outputPanel>
+
+    <apex:outputPanel Id="operatorView5" rendered="{!driverSignature}">
+        <apex:include pageName="SignatureApexPage"  />
+        <div class="slds-scope" style="padding: 30px;"/>
+        <apex:form >
+            <apex:inputField label="Signer Name" value="{!eve.Signature_Name__c}" />
+            <apex:commandButton styleClass="slds-button slds-button_success" action="{!acceptName}" value="Accept Name" reRender=""/>
+            <apex:commandButton action="{!backPDF}" value="Back" id="cancelButton" reRender=""/>
+        </apex:form>
+    </apex:outputPanel>
+
+    <!--The following Block is for the Modal for the QR Scanner-->
+    <!-- Maybe wrap this in an apex page block with rendered attribute instead of using display:none-->
+    <div class="slds-scope">
+        <div id="scannerModal" style="display:none">
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container" style="max-width: 400px;">
+                    <div class="slds-modal__header">
+                        <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Scan Bundle Label</h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <div class="slds-grid slds-grid_align-center">
+                            <script type="text/javascript" src="/support/api/51.0/lightning/opencti.js"></script>
+                            <div id="qr-block" style="align-items: center;">
+                                <script src="https://unpkg.com/html5-qrcode"></script>
+                                <div id="qr-reader"></div>
+                                <div id="qr-reader-results"></div>
+                            </div>
+                        
+                            <script>
+                                let html5QrcodeScanner;
+                                function openLwc(bundleId){
+                                    console.log('within open LWC with ' + bundleId);
+                                    var currentBundleId = bundleId;
+                                    var isValidate = false;
+                                    /*if (html5QrcodeScanner) {
+                                        html5QrcodeScanner.resume();
+                                    } else*/ {
+                                        html5QrcodeScanner = new Html5QrcodeScanner("qr-reader", { fps: 10, qrbox: 250 });
+                                    }
+                                    html5QrcodeScanner.render(onScanSuccess);
+                                    var resultContainer = document.getElementById('qr-reader-results');
+                                    var lastResult, countResults = 0;
+
+                                    function onScanSuccess(decodedText, decodedResult) {
+                                        if (decodedText !== lastResult) {
+                                            ++countResults;
+                                            lastResult = decodedText;
+                                            console.log(`Scan result ${decodedText}`, decodedResult, currentBundleId );
+                                            if(decodedText.includes(currentBundleId)) {
+                                                console.log('match');
+                                                html5QrcodeScanner.pause(true);
+                                                callScan(currentBundleId);
+                                            }
+                                        }
+                                    }
+                                }
+                                function turnOffScanner() {
+                                    html5QrcodeScanner.clear();
+                                }
+                                function readFiles(input) {
+                                    return new Promise((resolve, reject) => {
+                                        var filesToUpload = [];
+                                        var files = input.files;
+                                        if(files.length === 0) {
+                                            resolve(filesToUpload);
+                                        }
+                                        var readCount = 0;
+                                        for(var i = 0; i < files.length; i++) {
+                                            var file = files[i];
+                                            var reader = new FileReader();  
+                                            reader.onload = function(e) {  
+                                                var contents = e.target.result;
+                                                console.log('here contents');
+                                                console.log(contents);
+                                                console.log(contents.length);
+                                                //console.log(contents.split(',')[1]);
+                                                var base64String = contents.split(',')[1];
+                                                console.log('base64String.length');
+                                                console.log(base64String.length);
+                                                filesToUpload.push({
+                                                    fileName: file.name,
+                                                    base64: base64String
+                                                });
+                                                readCount++;
+                                                if(readCount === files.length) {
+                                                    resolve(filesToUpload);
+                                                }
+                                            };
+                                            reader.onerror = function(e) {
+                                                reject('Error reading file');
+                                            };
+                                            reader.readAsDataURL(file);
+                                        }  
+                                    });
+                                }
+
+                                function uploadToServer(filesToUpload, recordId) {
+                                    // Upload is complete, now make the remote call
+                                    Visualforce.remoting.Manager.invokeAction(
+                                        '{!$RemoteAction.DeliveryDocketLoaderBundles.uploadFiles}',
+                                        filesToUpload, recordId,
+                                        function(result, event) {
+                                            if (event.status) {
+                                                var response = result;
+                                                if (response.success) {
+                                                    console.log('success!!')
+                                                    // File was uploaded, update page accordingly
+                                                    alert(response.message);
+                                                    updateFileUploaded();
+                                                } else {
+                                                    // Handle error
+                                                    alert(response.message);
+                                                }
+                                            } else {
+                                                // Handle error
+                                                alert('An error occurred while uploading files: ' + event.message);
+                                            }
+                                        },
+                                        {buffer: true, escape: true, timeout: 30000}
+                                    );
+                                }
+
+                                function uploadFiles(input) {
+                                    var recordId = '{!recordId}';
+                                    readFiles(input).then(function(filesToUpload) {
+                                        uploadToServer(filesToUpload, recordId);
+                                    }).catch(function(error) {
+                                        alert('An error occurred while reading files: ' + error);
+                                    });
+                                }
+
+                                
+
+                            </script>
+
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <div class="slds-grid slds-grid_align-center">
+                            <button role="button" class="slds-button slds-button_neutral" onclick="closeModal()">Close</button>
+                        </div>
+                    </footer>
+                </div>
+            </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </div>
+        <script>
+            function openModal(bundleId){
+                console.log('bundle id before pass ' + bundleId);
+                document.getElementById("scannerModal").style.display = 'flex';
+                openLwc(bundleId);
+            }
+            function closeModal(){
+                document.getElementById("scannerModal").style.display = 'none';
+                turnOffScanner();
+                updateBooleanAndRefreshList();
+            }
+
+            function showLoading() {
+                console.log('showLoading Called')
+                document.getElementById('loading').style.display = 'block';
+            }
+
+            function hideLoading() {
+                console.log('hideloading called');
+                document.getElementById('loading').style.display = 'none';
+            }
+
+            function updateBooleanAndRefreshList() {
+                // Update the boolean here
+                refreshList();
+            }
+
+
+
+        </script>
+    </div>
+    <apex:form >
+        <apex:actionFunction name="callScan" action="{!updateScannedFieldOnBundle}" onComplete="closeModal();" reRender="bundlePanel">
+            <apex:param name="bundleId" value=""/>
+        </apex:actionFunction>
+        <apex:actionFunction name="refreshList" action="{!refreshBundles}" reRender="bundleBlock, theWeight, theBlock, bundlePanel" />
+        <apex:actionFunction name="updateFileUploaded" rerender="buttonBannerBlock" action="{!confirmFileUpload}"/>
+    </apex:form>
+    
+</apex:page>

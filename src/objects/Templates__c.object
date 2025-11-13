@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>List</customSettingsType>
+    <description>Used by PDF Generator to list PDF Templates by Object.</description>
+    <enableFeeds>false</enableFeeds>
+    <fields>
+        <fullName>Page_Layouts__c</fullName>
+        <description>Page Layout names separated by comma.</description>
+        <inlineHelpText>Page Layout names separated by comma.</inlineHelpText>
+        <label>Page Layouts</label>
+        <required>true</required>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <label>Templates</label>
+    <visibility>Public</visibility>
+</CustomObject>

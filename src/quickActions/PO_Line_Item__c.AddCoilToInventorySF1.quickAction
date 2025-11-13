@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Add Coil to Inventory SF1</description>
+    <height>250</height>
+    <label>AddCoilToInventorySF1</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <page>AddCoilToInventory</page>
+    <type>VisualforcePage</type>
+    <width>-100</width>
+</QuickAction>

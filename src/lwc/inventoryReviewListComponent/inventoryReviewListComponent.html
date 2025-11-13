@@ -1,0 +1,56 @@
+<template>
+    <article class="slds-card">
+        <div class="slds-clearfix">
+            <lightning-button  icon-name="doctype:excel" label="Download Inventory Data Excel File"  onclick={handleExcelClick}></lightning-button>
+            <br/>
+            <lightning-button  icon-name="utility:bundle_config" label="Generate Data"  onclick={onGenerateData}></lightning-button>
+            <br/>
+            
+        </div>
+        <br/>
+    <lightning-tabset>
+        <lightning-tab label="Overall Inventory">
+        <br/>
+        
+        <lightning-input type="toggle" label="Show Only Reorder Required" name="input1" onchange={handleTogglechange}></lightning-input><br/>
+        <lightning-input type="toggle" checked={checked} label="Show Release Columns" name="input2" onchange={handleAllColumns}></lightning-input><br/>
+        <lightning-input type="toggle" label="Show Pending Breakdown" name="input3" onchange={handlePending}></lightning-input><br/>
+        <div style="height: 400px;">
+            <lightning-datatable
+                key-field="id"
+                data={data}
+                columns={columns2}
+                hide-checkbox-column="true"
+                sorted-by={sortBy}
+                sorted-direction={sortDirection}
+                onsort={doSorting}
+                min-column-width="200"
+                >
+
+                
+            </lightning-datatable>
+        </div>
+        </lightning-tab>
+        
+        <lightning-tab label="Release Info" title="2nd tab extended title">
+            <div style="height: 400px;">
+            <lightning-datatable
+            key-field="id"
+            data={data}
+            columns={columnsRelease}
+            hide-checkbox-column="true"
+            min-column-width="200"
+            sorted-by={sortBy2}
+            sorted-direction={sortDirection2}
+            onsort={doSorting2}
+            >
+        </lightning-datatable> 
+        </div>
+        </lightning-tab>
+        
+    </lightning-tabset>
+    
+       
+      
+    </article>
+</template>

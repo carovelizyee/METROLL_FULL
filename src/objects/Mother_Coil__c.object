@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Used for pricing for off-gauge panel price calculator</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableEnhancedLookup>true</enableEnhancedLookup>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ReadWrite</externalSharingModel>
+    <fields>
+        <fullName>Desired_Panel__c</fullName>
+        <description>Stores the desired panel that can be made from the mother coil</description>
+        <inlineHelpText>Stores the desired panel that can be made from the mother coil</inlineHelpText>
+        <label>Desired Panel</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>MultiselectPicklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>PBR - 24GA - PVDF Color</fullName>
+                    <default>false</default>
+                    <label>PBR - 24GA - PVDF Color</label>
+                </value>
+                <value>
+                    <fullName>PBR - 24GA - Cold Rolled Bare</fullName>
+                    <default>false</default>
+                    <label>PBR - 24GA - Cold Rolled Bare</label>
+                </value>
+                <value>
+                    <fullName>PBR - 24GA - Bonderized Bare</fullName>
+                    <default>false</default>
+                    <label>PBR - 24GA - Bonderized Bare</label>
+                </value>
+                <value>
+                    <fullName>EconoRib - 24GA - PVDF Color</fullName>
+                    <default>false</default>
+                    <label>EconoRib - 24GA - PVDF Color</label>
+                </value>
+                <value>
+                    <fullName>EconoRib - 24GA - Bare AZ</fullName>
+                    <default>false</default>
+                    <label>EconoRib - 24GA - Bare AZ</label>
+                </value>
+                <value>
+                    <fullName>EconoRib - 24GA - Bonderized Bare</fullName>
+                    <default>false</default>
+                    <label>EconoRib - 24GA - Bonderized Bare</label>
+                </value>
+                <value>
+                    <fullName>7.2 LongSpan - 24GA - PVDF Color</fullName>
+                    <default>false</default>
+                    <label>7.2 LongSpan - 24GA - PVDF Color</label>
+                </value>
+                <value>
+                    <fullName>7.2 LongSpan - 24GA - Bare AZ</fullName>
+                    <default>false</default>
+                    <label>7.2 LongSpan - 24GA - Bare AZ</label>
+                </value>
+                <value>
+                    <fullName>7.2 LongSpan - 24GA - Bonderized Bare</fullName>
+                    <default>false</default>
+                    <label>7.2 LongSpan - 24GA - Bonderized Bare</label>
+                </value>
+                <value>
+                    <fullName>CoroDek - 29GA - SMP Color</fullName>
+                    <default>false</default>
+                    <label>CoroDek - 29GA - SMP Color</label>
+                </value>
+                <value>
+                    <fullName>CoroDek - 26GA - SMP Color</fullName>
+                    <default>false</default>
+                    <label>CoroDek - 26GA - SMP Color</label>
+                </value>
+                <value>
+                    <fullName>CoroDek - 24GA - PVDF Color</fullName>
+                    <default>false</default>
+                    <label>CoroDek - 24GA - PVDF Color</label>
+                </value>
+                <value>
+                    <fullName>CoroDek - 24GA - Bare AZ</fullName>
+                    <default>false</default>
+                    <label>CoroDek - 24GA - Bare AZ</label>
+                </value>
+                <value>
+                    <fullName>CoroDek - 24GA - Bonderized Bare</fullName>
+                    <default>false</default>
+                    <label>CoroDek - 24GA - Bonderized Bare</label>
+                </value>
+                <value>
+                    <fullName>CoroDek - 22GA - Bare AZ</fullName>
+                    <default>false</default>
+                    <label>CoroDek - 22GA - Bare AZ</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+        <visibleLines>10</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Hide_this_Mother_Coil__c</fullName>
+        <defaultValue>false</defaultValue>
+        <inlineHelpText>Check this box if you want to prevent this coil from be selected during quoting</inlineHelpText>
+        <label>Hide this Mother Coil</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Mother_Coil_Cost_Per_LF__c</fullName>
+        <description>Stores the mother coil cost per LF for desired panel for master off-gauge panel price calculator</description>
+        <inlineHelpText>Stores the mother coil cost per LF for desired panel for master off-gauge panel price calculator</inlineHelpText>
+        <label>Mother Coil Cost Per LF</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Official_Date_Updated__c</fullName>
+        <description>Store the date of when the pricing was published (Excel file name contains the date)</description>
+        <inlineHelpText>Store the date of when the pricing was published (Excel file name contains the date)</inlineHelpText>
+        <label>Official Date Updated</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>T1_Factor__c</fullName>
+        <description>Value used in formula for T1 price.</description>
+        <inlineHelpText>Value used in formula for T1 price.</inlineHelpText>
+        <label>T1 Factor</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>T2_Factor__c</fullName>
+        <description>Value used in formula for T2 price</description>
+        <inlineHelpText>Value used in formula for T2 price</inlineHelpText>
+        <label>T2 Factor</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>T3_Factor__c</fullName>
+        <description>Value used in formula for T3 price</description>
+        <inlineHelpText>Value used in formula for T3 price</inlineHelpText>
+        <label>T3 Factor</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>T4_Factor__c</fullName>
+        <description>Value used in formula for T4 price</description>
+        <inlineHelpText>Value used in formula for T4 price</inlineHelpText>
+        <label>T4 Factor</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Percent</type>
+    </fields>
+    <label>Mother Coil</label>
+    <listViews>
+        <fullName>All</fullName>
+        <columns>NAME</columns>
+        <columns>Mother_Coil_Cost_Per_LF__c</columns>
+        <columns>Hide_this_Mother_Coil__c</columns>
+        <columns>Official_Date_Updated__c</columns>
+        <columns>Desired_Panel__c</columns>
+        <columns>T1_Factor__c</columns>
+        <columns>T2_Factor__c</columns>
+        <columns>T3_Factor__c</columns>
+        <columns>T4_Factor__c</columns>
+        <columns>LAST_UPDATE</columns>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <nameField>
+        <label>Mother Coil Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Mother Coils</pluralLabel>
+    <searchLayouts>
+        <customTabListAdditionalFields>Mother_Coil_Cost_Per_LF__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Official_Date_Updated__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Desired_Panel__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>UPDATEDBY_USER</customTabListAdditionalFields>
+        <customTabListAdditionalFields>LAST_UPDATE</customTabListAdditionalFields>
+        <excludedStandardButtons>ChangeOwner</excludedStandardButtons>
+        <lookupDialogsAdditionalFields>Desired_Panel__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Mother_Coil_Cost_Per_LF__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Official_Date_Updated__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>LAST_UPDATE</lookupDialogsAdditionalFields>
+        <lookupFilterFields>NAME</lookupFilterFields>
+        <lookupFilterFields>Desired_Panel__c</lookupFilterFields>
+        <lookupPhoneDialogsAdditionalFields>Desired_Panel__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>Mother_Coil_Cost_Per_LF__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>Official_Date_Updated__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>LAST_UPDATE</lookupPhoneDialogsAdditionalFields>
+        <searchFilterFields>NAME</searchFilterFields>
+        <searchFilterFields>Desired_Panel__c</searchFilterFields>
+        <searchResultsAdditionalFields>Mother_Coil_Cost_Per_LF__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Desired_Panel__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Official_Date_Updated__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>LAST_UPDATE</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

@@ -1,0 +1,75 @@
+<apex:page controller="DocketPDFGeneratorPageController" lightningStylesheets="true">
+    <html>
+        <head>
+            <style>
+                /*body {*/
+                /*    text-align: center;*/
+                /*}*/
+            </style>
+        </head>
+        
+        <body>
+            <apex:form rendered="{!loadOverride}">
+                <apex:pageBlock >
+                    <h1>
+                        
+                    
+                    <font color="red"><b>
+                    In override mode: Either the Account is not in good standing or a work order is not complete. 
+                    </b></font>
+                        </h1>                
+                </apex:pageBlock>
+            </apex:form>
+            <apex:form rendered="{!loadPage}">
+                <apex:pageBlock >
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!save}" rendered="{!isGenerated}" value="Save to {!objLabel}" id="saveButton"/>
+                        <apex:commandButton action="{!send}" rendered="{!isGenerated}" value="Save & Email Picklist" id="sendButton"/>
+                        <apex:commandButton action="{!generate}" value="{!IF(isGenerated, 'Regenerate', 'Generate')}" id="generateButton"/>
+                        <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    </apex:pageBlockButtons>
+                    
+                    <apex:pageBlockSection title="Select a template to generate the PDF" columns="1">
+                        
+                        <apex:pageBlockSectionItem >
+                            <apex:outputLabel value="Template" for="list"></apex:outputLabel>
+                            <apex:selectList value="{!templateName}" size="1" required="true" id="list">
+                                <apex:selectOptions value="{!items}"/>
+                            </apex:selectList>
+                        </apex:pageBlockSectionItem>
+                        
+                        
+                    </apex:pageBlockSection>
+                    
+                    <apex:iframe rendered="{!isGenerated}" src="/apex/DocketPDFGenerator?id={!recordId}&templateName={!templateName}&recordIds={!recordIds}&fileName={!fileName}"/>
+                    
+                </apex:pageBlock>
+            </apex:form>
+            <apex:form rendered="{!!isWorkOrderComplete}">
+                <apex:pageBlock >
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    </apex:pageBlockButtons>
+                    
+                    All workorders need to be completed before Delivery Docket is generated
+                    
+                                        
+                </apex:pageBlock>
+            </apex:form>
+            <apex:form rendered="{!!accountStatusGood}">
+                <apex:pageBlock >
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!cancel}" value="Cancel" id="cancelButton"/>
+                    </apex:pageBlockButtons>
+                    
+                    Account status needs to be 'In Good Standing' to generate Delivery Docket
+                    
+                                        
+                </apex:pageBlock>
+            </apex:form>
+            
+            
+        </body>
+        
+    </html>
+</apex:page>

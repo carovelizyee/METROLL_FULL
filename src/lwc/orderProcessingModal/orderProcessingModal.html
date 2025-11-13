@@ -1,0 +1,78 @@
+<template>
+    <!-- Modal/Popup Box LWC starts here -->
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Modal/Popup Box LWC header here -->
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Order Processing</h2>
+            </header>
+            <!-- Modal/Popup Box LWC body starts here -->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <div class="buttons-wrapper"> 
+                    <template if:true={validationData.qr}>
+                        <div class="validation-buttons">
+                            <button type="button" class="validated" data-name="qr">Scan Coils</button>
+                       </div>
+                    </template>
+                    <template if:false={validationData.qr}>
+                        <div class="validation-buttons">
+                            <button type="button" data-name="qr" onclick={handleValidationButtonClick}>Scan Coils</button>
+                       </div>
+                    </template>
+                    <template if:true={machineSettingsValue}>
+                        <div class="validation-buttons">
+                            <button type="button" class="validated" >Machine Settings</button>
+                       </div>
+                    </template>
+                    <template if:false={machineSettingsValue}>
+                        <div class="validation-buttons">
+                            <button type="button" data-name="machine" onclick={handleValidationButtonClick}>Machine Settings</button>
+                       </div>
+                    </template>
+                    <template if:true={instructionValue}>
+                        <div class="validation-buttons">
+                            <button type="button" class="validated">Packaging Instruction</button>
+                       </div>
+                    </template>
+                    <template if:false={instructionValue}>
+                        <div class="validation-buttons">
+                            <button type="button" data-name="instruction" onclick={handleValidationButtonClick}>Packaging Instructions</button>
+                       </div>
+                    </template>
+                </div>
+                <div>
+                    <div style="font-size: 20px; display: flex; justify-content: center;">Operators</div>
+                    <ul>
+                    <template for:each={validationData.workOrder.operators} for:item="name">
+                        
+                            <li key={name}>{name}</li>
+                         
+                    </template>
+                </ul>
+                </div>
+                <template if:true={validData}>
+                    <div class="check-vlidation-button">
+                        <lightning-button name="Validate" data-id={validationData.scheduleId} label="Validate" onclick={handleValidation}></lightning-button>
+                    </div>
+                </template>
+                <template if:false={validData}>
+                    <div class="check-vlidation-button">
+                        <lightning-button name="Validate"  label="Validate" disabled="true"></lightning-button>
+                    </div>
+                </template>
+               
+                
+                
+            </div>
+            
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

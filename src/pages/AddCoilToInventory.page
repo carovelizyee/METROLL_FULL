@@ -1,0 +1,7 @@
+<apex:page standardController="PO_Line_Item__c" standardStylesheets="false" showHeader="false" sidebar="false" >
+    <apex:stylesheet value="{!URLFOR($Resource.s1flow,'s1flow.css')}" />     
+    <apex:includeScript value="{!URLFOR($Resource.s1flow,'datehandler.js')}" />
+    <flow:interview name="Add_Coil_to_Inventory" finishLocation="/{!PO_Line_Item__c.Id}">
+        <apex:param name="vPOLineRecordID" value="{!PO_Line_Item__c.Id}"/>
+    </flow:interview>    
+</apex:page>

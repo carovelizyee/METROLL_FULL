@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Tier_0_Will_Call_Pricing</name>
+        <label>Assign Tier 0/Will Call Pricing</label>
+        <locationX>578</locationX>
+        <locationY>1451</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sales_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Product_Tier_Pricing_Info.defaultUnitPriceTier0__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Mother_Coil_Set</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Tier_1_Pricing</name>
+        <label>Assign Tier 1 Pricing</label>
+        <locationX>842</locationX>
+        <locationY>1451</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sales_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Product_Tier_Pricing_Info.defaultUnitPriceTier1__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Mother_Coil_Set</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Tier_2_Pricing</name>
+        <label>Assign Tier 2 Pricing</label>
+        <locationX>1106</locationX>
+        <locationY>1451</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sales_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Product_Tier_Pricing_Info.defaultUnitPriceTier2__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Mother_Coil_Set</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Tier_3_Pricing</name>
+        <label>Assign Tier 3 Pricing</label>
+        <locationX>1370</locationX>
+        <locationY>1451</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sales_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Product_Tier_Pricing_Info.defaultUnitPriceTier3__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Mother_Coil_Set</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Tier_4_Pricing</name>
+        <label>Assign Tier 4 Pricing</label>
+        <locationX>1634</locationX>
+        <locationY>1451</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sales_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Product_Tier_Pricing_Info.defaultUnitPriceTier4__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Mother_Coil_Set</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Update_Packing_Instructions</name>
+        <label>Assign/Update Packing Instructions</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Special_Packaging_Instructions__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PackingInstructionsField</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Copy over some values from the Product to the QLE record</description>
+        <name>Copy_Product_values_to_QLE</name>
+        <label>Copy Product values to QLE</label>
+        <locationX>1106</locationX>
+        <locationY>1235</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Assigned_Pricing_Tier__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>AccountTierValue</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Tax_Exempt__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Product_Tier_Pricing_Info.Tax_Exempt__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Weight_per_UM__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Product_Tier_Pricing_Info.Weight_per_UM__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.t0price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Product_Tier_Pricing_Info.T0_Price__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.t1price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Product_Tier_Pricing_Info.T1_Price__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Base_Cost_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Product_Tier_Pricing_Info.Current_Cost_Price__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Material_ID__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Material_Record_for_Product.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Determined_Pricing_Tier_Value</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Overwrite Sales Price, Base Cost values from Mother Coil</description>
+        <name>Overwrite_with_Mother_Coil_Values_to_QLE</name>
+        <label>Overwrite with Mother Coil Values to QLE</label>
+        <locationX>974</locationX>
+        <locationY>1751</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Base_Cost_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Mother_Coil_Pricing_Info.Mother_Coil_Cost_Per_LF__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Sales_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>MotherCoilDeterminedSalesPrice</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Check_if_Sheet_Fields_Changed</name>
+        <label>Check if Sheet Fields Changed</label>
+        <locationX>380</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Overwrite_System_Pricing</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>One_of_the_Sheets_Changed</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Top_Sheet_Requested__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Bottom_Sheet_Requested__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Bottom_Fork_Coversheets_Requested__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Update_Packing_Instructions</targetReference>
+            </connector>
+            <label>One of the Sheets Changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Pricing Tier Value determined from Account Tier Value formula</description>
+        <name>Determined_Pricing_Tier_Value</name>
+        <label>Determined Pricing Tier Value</label>
+        <locationX>1106</locationX>
+        <locationY>1343</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Tier_4_Pricing</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Tier 4</defaultConnectorLabel>
+        <rules>
+            <name>Tier_0_Will_Call</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>AccountTierValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Will Call</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>AccountTierValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Tier 0</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Tier_0_Will_Call_Pricing</targetReference>
+            </connector>
+            <label>Tier 0/Will Call</label>
+        </rules>
+        <rules>
+            <name>Tier_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>AccountTierValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Tier 1</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Tier_1_Pricing</targetReference>
+            </connector>
+            <label>Tier 1</label>
+        </rules>
+        <rules>
+            <name>Tier_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>AccountTierValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Tier 2</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Tier_2_Pricing</targetReference>
+            </connector>
+            <label>Tier 2</label>
+        </rules>
+        <rules>
+            <name>Tier_3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>AccountTierValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Tier 3</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Tier_3_Pricing</targetReference>
+            </connector>
+            <label>Tier 3</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Mother_Coil_Set</name>
+        <label>Mother Coil Set?</label>
+        <locationX>1106</locationX>
+        <locationY>1643</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Mother_Coil_Set_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Off_Gauge_Mother_Coil__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Overwrite_with_Mother_Coil_Values_to_QLE</targetReference>
+            </connector>
+            <label>Mother Coil Set Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>When Off Gauge Mother Coil is set, use it instead of Product to pull pricing information</description>
+        <name>Off_Gauge_Mother_Coil_Set</name>
+        <label>Off Gauge Mother Coil Set?</label>
+        <locationX>1106</locationX>
+        <locationY>719</locationY>
+        <defaultConnector>
+            <targetReference>Get_Quote_Account_Pricing_Tiers</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Condition</defaultConnectorLabel>
+        <rules>
+            <name>Off_Gauge_Mother_Coil_Set_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Off_Gauge_Mother_Coil__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Mother_Coil_Pricing_Info</targetReference>
+            </connector>
+            <label>Off Gauge Mother Coil Set Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Overwrite System Pricing checkbox is checked</description>
+        <name>Overwrite_System_Pricing</name>
+        <label>Overwrite System Pricing?</label>
+        <locationX>710</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Get_Parent_Quote_Record</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>System Calculates Pricing</defaultConnectorLabel>
+        <rules>
+            <name>Overwrite_System_Pricing_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Overwrite_System_Price__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Overwrite System Pricing Yes</label>
+        </rules>
+    </decisions>
+    <description>Added material assignment logic</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Gets Tier Text Value from Account Pricing Tier fields and Product Pricing Term</description>
+        <name>AccountTierValue</name>
+        <dataType>String</dataType>
+        <expression>IF( !ISBLANK(TEXT({!$Record.Select_Different_Price_Tier__c})),TEXT({!$Record.Select_Different_Price_Tier__c}),
+CASE({!ProductPricingTerm}, 
+&apos;Accessories&apos;, TEXT({!Get_Quote_Account_Pricing_Tiers.pricingtier_Accessories__c}), 
+&apos;Panel&apos;, TEXT({!Get_Quote_Account_Pricing_Tiers.pricingTier_panel__c}),
+&apos;Trim&apos;, TEXT({!Get_Quote_Account_Pricing_Tiers.pricingTier_trim__c}),
+&apos;Custom Trim&apos;, TEXT({!Get_Quote_Account_Pricing_Tiers.pricingTier_customTrim__c}),
+&apos;Purlin&apos;, TEXT({!Get_Quote_Account_Pricing_Tiers.pricingTier_purlin__c}),
+&apos;Freight&apos;,TEXT({!Get_Quote_Account_Pricing_Tiers.pricingTier_freight__c}),
+&apos;B-Deck&apos;,TEXT({!Get_Quote_Account_Pricing_Tiers.pricingTier_Bdeck__c}),
+&apos;Tier 4&apos;)
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Sales Price Determined from Mother Coil and Tier Value</description>
+        <name>MotherCoilDeterminedSalesPrice</name>
+        <dataType>Currency</dataType>
+        <expression>{!Get_Mother_Coil_Pricing_Info.Mother_Coil_Cost_Per_LF__c} /
+CASE({!AccountTierValue}, 
+&apos;Tier 1&apos;,{!Get_Mother_Coil_Pricing_Info.T1_Factor__c}, 
+&apos;Tier 2&apos;,{!Get_Mother_Coil_Pricing_Info.T2_Factor__c},
+&apos;Tier 3&apos;, {!Get_Mother_Coil_Pricing_Info.T3_Factor__c},
+{!Get_Mother_Coil_Pricing_Info.T4_Factor__c})
++
+(((50+50*({!$Record.valQty__c}/500)))/{!$Record.valQty__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Formula for the Packing Instructions</description>
+        <name>PackingInstructionsField</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT({!$Record.Top_Sheet_Requested__c}), &quot;&quot;,&quot;*** FULL TOP COVER SHEET ***&quot; &amp; BR()) &amp;
+IF(NOT({!$Record.Bottom_Sheet_Requested__c}), &quot;&quot;,&quot;*** FULL BOTTOM COVER SHEET ***&quot; &amp; BR()) &amp;
+IF(NOT({!$Record.Bottom_Fork_Coversheets_Requested__c}), &quot;&quot;,&quot;*** BOTTOM (6&apos;) COVER SHEET ***&quot; &amp; BR())</expression>
+    </formulas>
+    <interviewLabel>Quote Line Estimate Insert/Update Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Quote Line Estimate Insert/Update Flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Material_Record_for_Product</name>
+        <label>Get Material Record for Product</label>
+        <locationX>1106</locationX>
+        <locationY>1127</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Copy_Product_values_to_QLE</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Product_Catalog_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Product_Tier_Pricing_Info.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Material__c</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Mother_Coil_Pricing_Info</name>
+        <label>Get Mother Coil Pricing Info</label>
+        <locationX>974</locationX>
+        <locationY>827</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Quote_Account_Pricing_Tiers</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Off_Gauge_Mother_Coil__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Mother_Coil__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Parent_Quote_Record</name>
+        <label>Get Parent Quote Record</label>
+        <locationX>1106</locationX>
+        <locationY>503</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Product_Tier_Pricing_Info</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Quote__c</elementReference>
+            </value>
+        </filters>
+        <object>Quote</object>
+        <outputAssignments>
+            <assignToReference>quoteAccountId</assignToReference>
+            <field>AccountId</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Product_Tier_Pricing_Info</name>
+        <label>Get Product Tier Pricing Info</label>
+        <locationX>1106</locationX>
+        <locationY>611</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Off_Gauge_Mother_Coil_Set</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Product__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Product2</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Pricing_Terms__c</queriedFields>
+        <queriedFields>defaultUnitPriceTier0__c</queriedFields>
+        <queriedFields>defaultUnitPriceTier1__c</queriedFields>
+        <queriedFields>defaultUnitPriceTier2__c</queriedFields>
+        <queriedFields>defaultUnitPriceTier3__c</queriedFields>
+        <queriedFields>defaultUnitPriceTier4__c</queriedFields>
+        <queriedFields>Tax_Exempt__c</queriedFields>
+        <queriedFields>Weight_per_UM__c</queriedFields>
+        <queriedFields>T0_Price__c</queriedFields>
+        <queriedFields>T1_Price__c</queriedFields>
+        <queriedFields>Current_Cost_Price__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Quote_Account_Pricing_Tiers</name>
+        <label>Get Quote Account Pricing Tiers</label>
+        <locationX>1106</locationX>
+        <locationY>1019</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Material_Record_for_Product</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>quoteAccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>pricingtier_Accessories__c</queriedFields>
+        <queriedFields>pricingTier_Bdeck__c</queriedFields>
+        <queriedFields>pricingTier_customTrim__c</queriedFields>
+        <queriedFields>pricingTier_freight__c</queriedFields>
+        <queriedFields>pricingTier_panel__c</queriedFields>
+        <queriedFields>pricingTier_purlin__c</queriedFields>
+        <queriedFields>pricingTier_trim__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>254</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_if_Sheet_Fields_Changed</targetReference>
+        </connector>
+        <object>Quote_Line_Estimate__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Accessories, Panel, Trim, Custom Trim, Purlin, Freight, B-Deck</description>
+        <name>ProductPricingTerm</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <elementReference>Get_Product_Tier_Pricing_Info.Pricing_Terms__c</elementReference>
+        </value>
+    </variables>
+    <variables>
+        <name>quoteAccountId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

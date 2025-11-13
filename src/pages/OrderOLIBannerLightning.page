@@ -1,0 +1,5 @@
+<apex:page standardController="Order" >
+    <base target="_top" />
+    <apex:outputPanel style="overflow:hidden; font-size: 40px;background-color:red;" rendered="{!Order.OLI_Count_Without_WO__c > 0}">{!FLOOR(Order.OLI_Count_Without_WO__c)} Order Line Items Without Work Order</apex:outputPanel>
+    <apex:outputPanel style="overflow:hidden; font-size: 40px;background-color:green;" rendered="{!Order.OLI_Count_Without_WO__c = 0}">{!FLOOR(Order.OLI_Count_Without_WO__c)} Order Line Items Without Work Order</apex:outputPanel>
+</apex:page>

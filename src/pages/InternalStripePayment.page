@@ -1,0 +1,75 @@
+<apex:page controller="InternalPayments" standardStylesheets="false" showHeader="false" sidebar="false">
+
+    <script src="https://js.stripe.com/v3/"></script>
+    
+    <div id="payment-element"></div>
+
+    <br />
+
+    <div id="errors" style="color:red;"></div>
+
+    <br />
+
+    <button style="background: #00646A; width: 100%; color: #fff; border: 1px solid #fff; padding: 15px 30px; font-size: 16px; line-height: 21px;
+                   letter-spacing: 0.2em; text-transform: uppercase; transition: 300ms;" onclick="finalizePayment();" id="pay-button">PAY NOW</button>
+    <div id="loading-div" style="display:none;">
+        <div style="position: fixed; top: 0px; bottom: 0px; left: 0px; right: 0px; background-color: white; opacity: 0.6; text-align: center; padding-top: 10px; z-index: 1000;">
+            <img src="/img/loading32.gif" />
+        </div>
+    </div>
+
+    <script>
+
+        function working(enable) {
+            if (enable) {
+                document.getElementById('loading-div').style.display = 'block';
+                document.getElementById('pay-button').style.display = 'none';
+            } else {
+                document.getElementById('loading-div').style.display = 'none';
+                document.getElementById('pay-button').style.display = 'block';
+            }
+        }
+
+        working(true);
+
+        const stripe = Stripe("{!publicKey}");
+
+        const clientSecret = '{!$CurrentPage.parameters.secret}';
+
+        const appearance = {
+            theme: 'stripe',
+        };
+        let elements = stripe.elements({ appearance, clientSecret });
+
+        const paymentElement = elements.create("payment");
+        paymentElement.mount("#payment-element");
+
+        working(false);
+
+        function finalizePayment() {
+
+            document.getElementById('errors').innerHTML = '';
+            working(true);
+
+            stripe.confirmPayment({
+                elements,
+                confirmParams: {
+                    return_url: "{!URLFOR($Page.InternalStripePaymentResult) + '?accountId=' + $CurrentPage.parameters.accountId}"
+                },
+            })
+            .then(function(result) {
+                if (result.error) {
+                    if (result.error.type === "card_error" || result.error.type === "validation_error") {
+                        document.getElementById('errors').innerHTML = result.error.message;
+                    } else {
+                        document.getElementById('errors').innerHTML = "An unexpected error occurred: [" + result.error.type + "] " + result.error.message;
+                    }
+                }
+                working(false);
+            });
+
+        }
+
+    </script>
+
+</apex:page>

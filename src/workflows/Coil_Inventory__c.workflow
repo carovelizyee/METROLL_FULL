@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Consignment_Coil_Used</fullName>
+        <description>Consignment Coil Used</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>ash@metroll.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Consignment_Coil_Used</template>
+    </alerts>
+    <alerts>
+        <fullName>Meridian_Steel</fullName>
+        <ccEmails>steve@meridiansteel.com</ccEmails>
+        <ccEmails>monique@meridiansteel.com</ccEmails>
+        <description>Send notification to Meridian Steel</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>sharon@fontana.metroll.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Consignment_Coil_Used</template>
+    </alerts>
+    <alerts>
+        <fullName>New_coil_added_to_inventory</fullName>
+        <description>New coil added to inventory</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>ash@metroll.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Coil_ID_Print_Out</template>
+    </alerts>
+    <alerts>
+        <fullName>Pacific_Metals</fullName>
+        <ccEmails>kevin.choi@thepmtinc.com</ccEmails>
+        <ccEmails>justin.choi@thepmtinc.com</ccEmails>
+        <description>Send notification to Pacific Metals</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>ash@metroll.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Consignment_Coil_Used</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_notification_to_Diverse_and_Internal_Team</fullName>
+        <ccEmails>mbucur@diversesteelsales.com</ccEmails>
+        <ccEmails>briley@diversesteelsales.com</ccEmails>
+        <ccEmails>cpeedle@diversesteelsales.com</ccEmails>
+        <ccEmails>dfuller@diversesteelsales.com</ccEmails>
+        <description>Send notification to Diverse and Internal Team</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>ash@metroll.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Consignment_Coil_Used</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_notification_to_Flack_Kenwood_and_Internal_Team</fullName>
+        <ccEmails>cmarich@flackglobalmetals.com</ccEmails>
+        <description>Send notification to Flack/Kenwood and Internal Team</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>ash@metroll.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Consignment_Coil_Used</template>
+    </alerts>
+    <alerts>
+        <fullName>Vergola_Coils</fullName>
+        <ccEmails>smaher@vergola.com</ccEmails>
+        <description>Send Notification to Vergola</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>ash@metroll.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Vergola</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Change_consignment_status</fullName>
+        <field>On_Consignment__c</field>
+        <literalValue>0</literalValue>
+        <name>Change consignment status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Coil Inventory LF used</fullName>
+        <actions>
+            <name>Consignment_Coil_Used</name>
+            <type>Alert</type>
+        </actions>
+        <actions>
+            <name>Change_consignment_status</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Coil_Inventory__c.On_Consignment__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Total_Linear_Ft_used__c</field>
+            <operation>greaterThan</operation>
+            <value>0</value>
+        </criteriaItems>
+        <description>Coil inventory reported its first  usage</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Consignment Coil Used for Diverse Steel</fullName>
+        <actions>
+            <name>Send_notification_to_Diverse_and_Internal_Team</name>
+            <type>Alert</type>
+        </actions>
+        <actions>
+            <name>Change_consignment_status</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Coil_Inventory__c.On_Consignment__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Total_Linear_Ft_used__c</field>
+            <operation>greaterThan</operation>
+            <value>0</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Coil_Vendor_Name__c</field>
+            <operation>equals</operation>
+            <value>Diverse Steel</value>
+        </criteriaItems>
+        <description>Consigment Coil inventory reported its first  usage for Diverse</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Consignment Coil Used for Flack Global</fullName>
+        <actions>
+            <name>Send_notification_to_Flack_Kenwood_and_Internal_Team</name>
+            <type>Alert</type>
+        </actions>
+        <actions>
+            <name>Change_consignment_status</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Coil_Inventory__c.On_Consignment__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Total_Linear_Ft_used__c</field>
+            <operation>greaterThan</operation>
+            <value>0</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Coil_Vendor_Name__c</field>
+            <operation>equals</operation>
+            <value>Flack Global Metals</value>
+        </criteriaItems>
+        <description>Consigment Coil inventory reported its first  usage for Flack</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Consignment Coil Used for Meridian Steel</fullName>
+        <actions>
+            <name>Meridian_Steel</name>
+            <type>Alert</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Coil_Inventory__c.On_Consignment__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Total_Linear_Ft_used__c</field>
+            <operation>greaterThan</operation>
+            <value>0</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Coil_Vendor_Name__c</field>
+            <operation>equals</operation>
+            <value>Meridian Steel</value>
+        </criteriaItems>
+        <description>Consigment Coil inventory reported its first  usage for Meridian Steel</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Consignment Coil Used for Pacific Metals</fullName>
+        <actions>
+            <name>Pacific_Metals</name>
+            <type>Alert</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Coil_Inventory__c.On_Consignment__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Total_Linear_Ft_used__c</field>
+            <operation>greaterThan</operation>
+            <value>0</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Coil_Vendor_Name__c</field>
+            <operation>equals</operation>
+            <value>Pacific Metals Trading Company</value>
+        </criteriaItems>
+        <description>Consigment Coil inventory reported its first  usage for Pacific Metals</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>New coil inventory created</fullName>
+        <actions>
+            <name>New_coil_added_to_inventory</name>
+            <type>Alert</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Name</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Notification to Vergola</fullName>
+        <actions>
+            <name>Vergola_Coils</name>
+            <type>Alert</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Material_Description__c</field>
+            <operation>contains</operation>
+            <value>vergola</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Coil_Used_Completely__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Coil_Inventory__c.Coil_Vendor_Name__c</field>
+            <operation>contains</operation>
+            <value>vergola</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

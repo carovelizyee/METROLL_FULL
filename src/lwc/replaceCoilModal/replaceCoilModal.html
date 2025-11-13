@@ -1,0 +1,42 @@
+<template>
+    <lightning-spinner if:true={loading} alternative-text="Loading..." size="medium"></lightning-spinner>
+
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <template if:true={isReplaceCoil}>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Replace Coil</h2>
+                </template>
+                <template if:false={isReplaceCoil}>
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Add Coil</h2>
+                </template>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <template if:true={coil}>
+                    <div style="width: 40%; margin-left: 30%; margin-right: 30%;">
+                        <div style="font-size: 15px;">Existing Coil ID:  {coil.name}</div>
+                    </div>
+                </template>
+                <div style="width: 40%; margin-left: 30%; margin-right: 30%;">
+                    <lightning-input type="text" label="New Coil ID" value={newCoilName} onchange={handleNewCoilChange}></lightning-input>
+                </div>
+
+                <!--<div style="width: 500px; height: 500px; background: white;"></div>-->
+                <template if:true={displayError}>
+                    <div style="width: 40%; margin-left: 30%; margin-right: 30%; color: red; font-size: 15px;">{errorMessage}</div>
+                </template>
+                <div style="display: flex; justify-content:center; margin-top: 1rem;">
+                    <lightning-button label="Done" name="Done" onclick={handleDoneButton}></lightning-button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

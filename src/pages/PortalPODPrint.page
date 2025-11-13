@@ -1,0 +1,17 @@
+<apex:page standardController="Packing_Slip__c" extensions="PortalPODPrint">
+
+    <apex:outputPanel layout="none" rendered="{!hasAttachments}">
+        <apex:iframe src="../servlet/servlet.FileDownload?file={!slip.Attachments[0].Id}" />
+    </apex:outputPanel>
+
+    <apex:outputPanel layout="none" rendered="{!!hasAttachments}">
+        <!--<apex:iframe src="PDFGenerator?id={!Packing_Slip__c.Id}&templateName=Template&recordIds=%5B%22{!Packing_Slip__c.Id}%22%5D&fileName=PackingSlip.pdf" />-->
+        <apex:iframe src="PackingSlipPageWithDeliveryAddresses?id={!Packing_Slip__c.Id}" />
+    </apex:outputPanel>
+
+    <style>
+        body {
+            padding: 0px !important;
+        }
+    </style>
+</apex:page>

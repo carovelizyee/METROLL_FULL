@@ -1,0 +1,5 @@
+<apex:page standardController="WorkOrder__c"
+  recordSetVar="workOrders"
+  extensions="PDFGeneratorList"
+  action="{!doSomething}">
+</apex:page>

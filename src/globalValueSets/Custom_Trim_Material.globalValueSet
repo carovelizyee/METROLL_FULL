@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>22GA BARE</fullName>
+        <default>false</default>
+        <label>22GA BARE</label>
+    </customValue>
+    <customValue>
+        <fullName>24GA BONDERIZED</fullName>
+        <default>false</default>
+        <label>24GA BONDERIZED</label>
+    </customValue>
+    <customValue>
+        <fullName>24GA BARE</fullName>
+        <default>false</default>
+        <label>24GA BARE</label>
+    </customValue>
+    <customValue>
+        <fullName>24GA COLOR</fullName>
+        <default>false</default>
+        <label>24GA COLOR</label>
+    </customValue>
+    <customValue>
+        <fullName>26GA BARE</fullName>
+        <default>false</default>
+        <label>26GA BARE</label>
+    </customValue>
+    <customValue>
+        <fullName>26GA COLOR</fullName>
+        <default>false</default>
+        <label>26GA COLOR</label>
+    </customValue>
+    <customValue>
+        <fullName>29GA BARE</fullName>
+        <default>false</default>
+        <label>29GA BARE</label>
+    </customValue>
+    <customValue>
+        <fullName>29GA COLOR</fullName>
+        <default>false</default>
+        <label>29GA COLOR</label>
+    </customValue>
+    <description>Custom Trim Price Matrix Material</description>
+    <masterLabel>Custom Trim Material</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

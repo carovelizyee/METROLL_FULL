@@ -1,0 +1,22 @@
+.slds-modal__content {
+    padding: 20px !important;
+    min-height: 15rem;
+}
+
+.section {
+    position: absolute;
+    display: flex;
+    justify-content: space-around;
+    width: 95%;
+}
+
+.spinner {
+    height: 38%;
+    width: 100%;
+    background: white;
+    top: 29%;
+    border-radius: 4px;
+}
+.second-section {
+    top: 48%;
+}

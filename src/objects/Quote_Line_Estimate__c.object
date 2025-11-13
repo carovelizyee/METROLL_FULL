@@ -1,0 +1,2033 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>QLE_Compact_Layout</compactLayoutAssignment>
+    <compactLayouts>
+        <fullName>QLE_Compact_Layout</fullName>
+        <fields>Product__c</fields>
+        <fields>valQty__c</fields>
+        <fields>Sales_Price__c</fields>
+        <fields>Special_Notes__c</fields>
+        <label>QLE Compact Layout</label>
+    </compactLayouts>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Custom estimates for Quote to be added to Quote Line Items</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableEnhancedLookup>true</enableEnhancedLookup>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <fields>
+        <fullName>Assigned_Pricing_Tier__c</fullName>
+        <description>Value copied from Account Pricing terms if applicable when quote line item created or edited flow</description>
+        <externalId>false</externalId>
+        <label>Assigned Pricing Tier</label>
+        <length>10</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Base_Cost_Price__c</fullName>
+        <description>Stores the cost price of the product as stored in Product object at the time of create/edit.  Will be used for reporting puproses.  This likely to be only material cost.</description>
+        <label>Base Cost Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Bottom_Fork_Coversheets_Requested__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Bottom Fork Coversheets Requested</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Bottom_Sheet_Requested__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Bottom Sheet Requested</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Bypassed_Inventory_Warning__c</fullName>
+        <label>Bypassed Inventory Warning</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Custom_Trim_Bends__c</fullName>
+        <label>Custom Trim Bends</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Custom_Trim_Bends</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Custom_Trim_Girth__c</fullName>
+        <label>Custom Trim Girth</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <controllingField>Custom_Trim_Material__c</controllingField>
+            <restricted>true</restricted>
+            <valueSetName>Custom_Trim_Girth</valueSetName>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>4.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>6.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>8.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>10.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>12.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>14.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>16.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>18.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>20.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>24.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>28.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>32.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>22GA BARE</controllingFieldValue>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA BARE</controllingFieldValue>
+                <valueName>43.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <valueName>36.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>29GA BARE</controllingFieldValue>
+                <controllingFieldValue>29GA COLOR</controllingFieldValue>
+                <valueName>40.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>26GA BARE</controllingFieldValue>
+                <controllingFieldValue>26GA COLOR</controllingFieldValue>
+                <valueName>42.75</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <valueName>48.00</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>24GA BONDERIZED</controllingFieldValue>
+                <controllingFieldValue>24GA COLOR</controllingFieldValue>
+                <valueName>48.38</valueName>
+            </valueSettings>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Custom_Trim_Material__c</fullName>
+        <label>Custom Trim Material</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Custom_Trim_Material</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Disclosure__c</fullName>
+        <label>Disclosure</label>
+        <length>32768</length>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Discount_Amount__c</fullName>
+        <description>Calculate Discount Amount</description>
+        <formula>Line_Item_Subtotal__c  *  Discount__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Discount Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Discount__c</fullName>
+        <defaultValue>0</defaultValue>
+        <description>Enter a percentage to discount subtotal by</description>
+        <label>Discount %</label>
+        <precision>4</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Does_not_require_a_WO__c</fullName>
+        <description>Field created so value can be copied as part of create order</description>
+        <formula>Product__r.Does_not_require_a_workorder__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Does not require a WO</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Estimated_Total_Weight__c</fullName>
+        <description>Multiple quantity times weight to get a total weight of the line item</description>
+        <externalId>false</externalId>
+        <formula>valQty__c  *  Weight_per_UM__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Estimated Total Weight</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Flat_or_Striated__c</fullName>
+        <label>Flat or Striated</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Flat</fullName>
+                    <default>false</default>
+                    <label>Flat</label>
+                </value>
+                <value>
+                    <fullName>Striated</fullName>
+                    <default>false</default>
+                    <label>Striated</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Item_Ordered__c</fullName>
+        <description>Displays product name in formula field</description>
+        <externalId>false</externalId>
+        <formula>Product__r.Name</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Item Ordered</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>LF_Per_Fixed_Length_Piece__c</fullName>
+        <externalId>false</externalId>
+        <formula>Product__r.LF_Per_Fixed_Length_Piece__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>LF Per Fixed Length Piece</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>3</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Lead_Time_In_Days__c</fullName>
+        <externalId>false</externalId>
+        <label>Lead Time In Days</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Length_Dimensions__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(Length_Feet__c) &amp; &quot;&apos; &quot; &amp; BLANKVALUE(Text(Length_Inches__c), &apos;0&apos;) &amp;
+if( ISPICKVAL(Length_Fraction_of_Inches__c, &apos;0&apos;) , &apos;&quot;&apos;,
+&apos; &apos; &amp; TEXT(Length_Fraction_of_Inches__c) &amp; &apos;&quot;&apos;)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Length Dimensions</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Length_Feet__c</fullName>
+        <defaultValue>0</defaultValue>
+        <externalId>false</externalId>
+        <label>Length (Feet)</label>
+        <precision>2</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Length_Fraction_of_Inches__c</fullName>
+        <label>Length (Fraction of Inches)</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Length_Fraction_of_Inches</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Length_Inches__c</fullName>
+        <defaultValue>0</defaultValue>
+        <externalId>false</externalId>
+        <label>Length (Inches)</label>
+        <precision>9</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Line_Item_Description__c</fullName>
+        <description>By default it stores the selected product description concatenated with special notes, that is editable.  The concatenation happens during flow to set sales price.
+By default it stores the selected product description concatenated with special notes.  You can edit this information as needed.  Any additional information added in this box will not be stored if the product changes on the line item.</description>
+        <label>Line Item Description</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Line_Item_Number__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(Sort_Order__c)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Line Item Number</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Line_Item_Subtotal__c</fullName>
+        <description>quote qty times sales price before discount</description>
+        <formula>valQty__c    *  Sales_Price__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Line Item Subtotal</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Line_Item_Total_After_Discount__c</fullName>
+        <formula>(valQty__c  *  Sales_Price__c) - ( valQty__c  *  Sales_Price__c  *  Discount__c )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Line Item Total After Discount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Manager_Approved__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Manager Approved</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Material_ID__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>Relationship populated so inventory can be displayed for quote line item for non manufactured goods</description>
+        <label>Material ID</label>
+        <referenceTo>Material__c</referenceTo>
+        <relationshipLabel>Quote Line Estimates</relationshipLabel>
+        <relationshipName>Quote_Line_Estimates</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>New_Sales_Price__c</fullName>
+        <label>New Sales Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Num_Qty_of_Pieces__c</fullName>
+        <description>Enter the number of _____ product needed at a specific length</description>
+        <externalId>false</externalId>
+        <label>Num (Qty) of Pieces</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Off_Gauge_Mother_Coil__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>Store Mother Coil used in Off Gauge Calculator</description>
+        <label>Off Gauge Mother Coil</label>
+        <lookupFilter>
+            <active>true</active>
+            <filterItems>
+                <field>Mother_Coil__c.Hide_this_Mother_Coil__c</field>
+                <operation>notEqual</operation>
+                <value>True</value>
+            </filterItems>
+            <isOptional>false</isOptional>
+        </lookupFilter>
+        <referenceTo>Mother_Coil__c</referenceTo>
+        <relationshipLabel>Quote Line Estimates</relationshipLabel>
+        <relationshipName>Quote_Line_Estimates</relationshipName>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>OneTimeUpdate__c</fullName>
+        <defaultValue>true</defaultValue>
+        <label>OneTimeUpdate</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Outsourced_Product__c</fullName>
+        <description>Field used in flow for create order</description>
+        <formula>Product__r.Outsourced_Product__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Outsourced Product</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Overwrite_Calculated_Quantity__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Check this box if you need to adjust the quantity amount and prevent the system from overwriting it with the calculated amount</description>
+        <inlineHelpText>Check this box if you need to adjust the quantity amount and prevent the system from overwriting it with the calculated amount</inlineHelpText>
+        <label>Overwrite Calculated Quantity</label>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Overwrite_System_Price__c</fullName>
+        <defaultValue>false</defaultValue>
+        <inlineHelpText>Check this box if you want to use the price you entered.  If you do not check the box, the price will get updated based on system price anytime this record is edited.</inlineHelpText>
+        <label>Overwrite System Price</label>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Piece_Mark__c</fullName>
+        <externalId>false</externalId>
+        <label>Piece Mark</label>
+        <length>50</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Product_Name_RELATEDLIST__c</fullName>
+        <externalId>false</externalId>
+        <formula>Product__r.Name</formula>
+        <label>Product Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Product__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Product</label>
+        <lookupFilter>
+            <active>true</active>
+            <errorMessage>Product is not Active</errorMessage>
+            <filterItems>
+                <field>Product2.IsActive</field>
+                <operation>equals</operation>
+                <value>True</value>
+            </filterItems>
+            <isOptional>false</isOptional>
+        </lookupFilter>
+        <referenceTo>Product2</referenceTo>
+        <relationshipLabel>Quote Line Estimates</relationshipLabel>
+        <relationshipName>Quote_Line_Estimates</relationshipName>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Punch__c</fullName>
+        <externalId>false</externalId>
+        <label>Punch</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>QLE_Bottom_CoverSheet__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>QLE Bottom CoverSheet</label>
+        <referenceTo>Quote_Line_Estimate__c</referenceTo>
+        <relationshipLabel>Quote Line Estimates (QLE Bottom CoverSheet)</relationshipLabel>
+        <relationshipName>Quote_Line_Estimates1</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>QLE_Top_CoverSheet__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>QLE Top CoverSheet</label>
+        <referenceTo>Quote_Line_Estimate__c</referenceTo>
+        <relationshipLabel>Quote Line Estimates</relationshipLabel>
+        <relationshipName>Quote_Line_Estimates</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Quote_Quantity__c</fullName>
+        <description>Performs calculations operations on quantity to be used for line item total based on product dimensions and record type.</description>
+        <externalId>false</externalId>
+        <formula>IF(RecordType.DeveloperName = &quot;LENGTHxQTY&quot;, (Total_Length_in_Inches__c/12) * Num_Qty_of_Pieces__c, 
+IF(RecordType.DeveloperName = &quot;QTY&quot;, Num_Qty_of_Pieces__c,
+IF(RecordType.DeveloperName = &quot;M_STOCK&quot;, Num_Qty_of_Pieces__c * LF_Per_Fixed_Length_Piece__c ,
+IF(RecordType.DeveloperName = &quot;CUSTOMTRIM&quot;, (Total_Length_in_Inches__c/12) * Num_Qty_of_Pieces__c, null
+)
+)
+)
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Calculates total quantity based on quote line estimate record type and dimensions to get the quantity amount that would be used to multiple by the sales price.  You can adjust the quantity manually by checking the box Overwrite Calculated Quantity.</inlineHelpText>
+        <label>Calculated Quote Quantity</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Quote__c</fullName>
+        <label>Quote</label>
+        <referenceTo>Quote</referenceTo>
+        <relationshipLabel>Quote Line Estimates</relationshipLabel>
+        <relationshipName>Quote_Line_Estimates</relationshipName>
+        <relationshipOrder>0</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Roof_Pitch__c</fullName>
+        <externalId>false</externalId>
+        <label>Roof Pitch</label>
+        <length>50</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Sales_Price__c</fullName>
+        <defaultValue>0</defaultValue>
+        <description>Manually enter or look up and store product price based on conditions</description>
+        <label>Sales Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Select_Different_Price_Tier__c</fullName>
+        <label>Select Different Price Tier</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Customer_Pricing_Tier</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Selected__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Selected</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Sort_Order__c</fullName>
+        <description>Used by the Sort functionality</description>
+        <externalId>false</externalId>
+        <label>Sort Order</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Special_Notes__c</fullName>
+        <description>Enter any notes that should be added to Line Item Description
+
+Enter any special notes that should be concatenated with the product description.  This combined value will be set in the default Line Item Description, which you can then edit further.  There is a 255 character limitation on Line Item description.</description>
+        <externalId>false</externalId>
+        <label>Special Notes</label>
+        <length>150</length>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Special_Packaging_Instructions__c</fullName>
+        <description>Enter any specific instructions for packaging for line items</description>
+        <label>Special Packaging Instructions</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Tax_Exempt__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Check this box if this product/service should not be taxed.  By default, this box is pre filled after record is created</description>
+        <label>Tax Exempt</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Top_Sheet_Requested__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Top Sheet Requested</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Total_Length_in_Inches__c</fullName>
+        <externalId>false</externalId>
+        <formula>CASE(
+( Length_Fraction_of_Inches__c ),
+&quot;0&quot;, (Length_Feet__c*12)+0,
+&quot;1/2&quot;,(Length_Feet__c*12)+ (1/2),
+&quot;1/4&quot;,(Length_Feet__c*12)+ (1/4),
+&quot;3/4&quot;,(Length_Feet__c*12)+ (3/4),
+&quot;1/8&quot;,(Length_Feet__c*12)+ (1/8),
+&quot;3/8&quot;,(Length_Feet__c*12)+ (3/8),
+&quot;5/8&quot;,(Length_Feet__c*12)+ (5/8),
+&quot;7/8&quot;,(Length_Feet__c*12)+ (7/8),
+&quot;1/16&quot;,(Length_Feet__c*12)+ (1/16),
+&quot;3/16&quot;,(Length_Feet__c*12)+ (3/16),
+&quot;5/16&quot;,(Length_Feet__c*12)+ (5/16),
+&quot;7/16&quot;,(Length_Feet__c*12)+ (7/16),
+&quot;9/16&quot;,(Length_Feet__c*12)+ (9/16),
+&quot;11/16&quot;,(Length_Feet__c*12)+ (11/16),
+&quot;13/16&quot;,(Length_Feet__c*12)+ (13/16),
+&quot;15/16&quot;,(Length_Feet__c*12)+ (15/16),
+0) + Length_Inches__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Total Length in Inches</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>3</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>U_M__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(Product__r.QuantityUnitOfMeasure)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>U/M</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Weight_per_UM__c</fullName>
+        <description>Stores the weight per unit measure of the selected product</description>
+        <externalId>false</externalId>
+        <label>Weight per UM</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>4</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>t0price__c</fullName>
+        <label>t0price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>t1price__c</fullName>
+        <label>t1price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>tempFlag__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>tempFlag</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>valCustomTrimBends__c</fullName>
+        <description>Store the picklist value as a number</description>
+        <externalId>false</externalId>
+        <formula>VALUE(text( Custom_Trim_Bends__c ))</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>valCustomTrimBends</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valCustomTrimGirth__c</fullName>
+        <description>Stores the numerical value of girl to be referenced for calculation</description>
+        <externalId>false</externalId>
+        <formula>value(text( Custom_Trim_Girth__c ))</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>valCustomTrimGirth</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valQty__c</fullName>
+        <description>Stores the value that is used to multiply by the sales price.   This field is automatically populated for calculated quantity.  To manually adjust it, you must check the box to overwrite the quantity field for some quote line estimates
+
+Stores the value that is used to multiply by the sales price.   This field is automatically populated for calculated quantity.  To manually adjust it, you must check the box to overwrite the quantity field for some quote line estimates.</description>
+        <externalId>false</externalId>
+        <label>Quote Quantity</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>valQuoteLineItemID__c</fullName>
+        <description>Stores the newly created Quote Line Item Record ID to be used in flow to sync updates.</description>
+        <externalId>false</externalId>
+        <label>valQuoteLineItemID</label>
+        <length>200</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <label>Quote Line Estimate</label>
+    <nameField>
+        <displayFormat>QLE-{0}</displayFormat>
+        <label>QLE</label>
+        <trackHistory>false</trackHistory>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Quote Line Estimates</pluralLabel>
+    <recordTypeTrackHistory>false</recordTypeTrackHistory>
+    <recordTypes>
+        <fullName>CUSTOMTRIM</fullName>
+        <active>true</active>
+        <description>Trim configuration and pricing based on bends, girth, and length</description>
+        <label>CUSTOMTRIM</label>
+        <picklistValues>
+            <picklist>Custom_Trim_Bends__c</picklist>
+            <values>
+                <fullName>0</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>11</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>12</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>6</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>9</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Custom_Trim_Girth__c</picklist>
+            <values>
+                <fullName>10%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>12%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>14%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>16%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>18%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>20%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>28%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>32%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>36%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>4%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>40%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>42%2E75</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>43%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>48%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>48%2E38</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>6%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>8%2E00</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Custom_Trim_Material__c</picklist>
+            <values>
+                <fullName>22GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA BONDERIZED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA COLOR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>26GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>26GA COLOR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>29GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>29GA COLOR</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Flat_or_Striated__c</picklist>
+            <values>
+                <fullName>Flat</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Striated</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Length_Fraction_of_Inches__c</picklist>
+            <values>
+                <fullName>0</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>1%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>11%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>13%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>15%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>9%2F16</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Select_Different_Price_Tier__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <recordTypes>
+        <fullName>LENGTHxQTY</fullName>
+        <active>true</active>
+        <description>Enter length and quantity to get Total LF</description>
+        <label>LENGTHxQTY</label>
+        <picklistValues>
+            <picklist>Custom_Trim_Bends__c</picklist>
+            <values>
+                <fullName>0</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>11</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>12</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>6</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>9</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Custom_Trim_Girth__c</picklist>
+            <values>
+                <fullName>10%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>12%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>14%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>16%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>18%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>20%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>28%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>32%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>36%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>4%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>40%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>42%2E75</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>43%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>48%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>48%2E38</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>6%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>8%2E00</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Custom_Trim_Material__c</picklist>
+            <values>
+                <fullName>22GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA BONDERIZED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA COLOR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>26GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>26GA COLOR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>29GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>29GA COLOR</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Flat_or_Striated__c</picklist>
+            <values>
+                <fullName>Flat</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Striated</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Length_Fraction_of_Inches__c</picklist>
+            <values>
+                <fullName>0</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>1%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>11%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>13%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>15%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>9%2F16</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Select_Different_Price_Tier__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <recordTypes>
+        <fullName>QTY</fullName>
+        <active>true</active>
+        <description>Based on Qty times Unit Price</description>
+        <label>QTY</label>
+        <picklistValues>
+            <picklist>Custom_Trim_Bends__c</picklist>
+            <values>
+                <fullName>0</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>10</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>11</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>12</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>6</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>9</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Custom_Trim_Girth__c</picklist>
+            <values>
+                <fullName>10%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>12%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>14%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>16%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>18%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>20%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>28%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>32%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>36%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>4%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>40%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>42%2E75</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>43%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>48%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>48%2E38</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>6%2E00</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>8%2E00</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Custom_Trim_Material__c</picklist>
+            <values>
+                <fullName>22GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA BONDERIZED</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>24GA COLOR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>26GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>26GA COLOR</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>29GA BARE</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>29GA COLOR</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Flat_or_Striated__c</picklist>
+            <values>
+                <fullName>Flat</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Striated</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Length_Fraction_of_Inches__c</picklist>
+            <values>
+                <fullName>0</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>1%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>1%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>11%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>13%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>15%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>3%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>5%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2F16</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>7%2F8</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>9%2F16</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Select_Different_Price_Tier__c</picklist>
+            <values>
+                <fullName>Tier 1</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 2</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 3</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Tier 4</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Will Call</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <searchLayouts>
+        <customTabListAdditionalFields>Quote__c</customTabListAdditionalFields>
+        <searchResultsAdditionalFields>Line_Item_Description__c</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>ControlledByParent</sharingModel>
+    <validationRules>
+        <fullName>Order_is_ALREADY_generated</fullName>
+        <active>true</active>
+        <description>To prevent a new quote line estimate from being created when quote already has an order generated</description>
+        <errorConditionFormula>Quote__r.Order_Generated__c = TRUE</errorConditionFormula>
+        <errorMessage>This quote already has been generated into an order.  You cannot add new line items</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Prevent_Product_from_being_changed</fullName>
+        <active>true</active>
+        <description>Instead of changing the product, it is best to clone it and change the product so correct information is stored.  You can then delete the line item you no longer need.</description>
+        <errorConditionFormula>ISCHANGED( Product__c )</errorConditionFormula>
+        <errorDisplayField>Product__c</errorDisplayField>
+        <errorMessage>Instead of changing the product, it is best to clone it and change the product so correct information is stored.  You can then delete the line item you no longer need.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Prevent_non_trim_for_custom_trim_RT</fullName>
+        <active>true</active>
+        <description>Run rule to see if its custom trim record type and make sure the product family trim/flashing.  Prevent other products from being added here.</description>
+        <errorConditionFormula>AND(
+ RecordType.DeveloperName = &quot;CUSTOMTRIM&quot;,
+ TEXT(Product__r.Family)  &lt;&gt; &quot;TRIM/FLASHING&quot;
+)</errorConditionFormula>
+        <errorDisplayField>Product__c</errorDisplayField>
+        <errorMessage>You cannot use CUSTOMTRIM for NON-TRIM products</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+    <webLinks>
+        <fullName>Edit_Price</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <linkType>page</linkType>
+        <masterLabel>Edit Price</masterLabel>
+        <openType>replace</openType>
+        <page>qleEditSalesPrice</page>
+        <protected>false</protected>
+        <requireRowSelection>true</requireRowSelection>
+    </webLinks>
+    <webLinks>
+        <fullName>Mass_Delete</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Mass Delete</masterLabel>
+        <openType>noSidebar</openType>
+        <protected>false</protected>
+        <requireRowSelection>false</requireRowSelection>
+        <url>/apex/MassDeleteOLI?recordId={!Quote.Id}&amp;sObjectName=Quote_Line_Estimate__c&amp;lookupField=Quote__c&amp;displayField= Line_Item_Description__c&amp;sortField=Sort_Order__c</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Mass_Update_Pricing</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Mass Update Pricing</masterLabel>
+        <openType>noSidebar</openType>
+        <protected>false</protected>
+        <requireRowSelection>false</requireRowSelection>
+        <url>/apex/MassUpdatePricingOLI?recordId={!Quote.Id}&amp;sObjectName=Quote_Line_Estimate__c&amp;lookupField=Quote__c&amp;displayField= Line_Item_Description__c&amp;sortField=Sort_Order__c</url>
+    </webLinks>
+    <webLinks>
+        <fullName>New_QLE</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>New Quote Line Estimate</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <requireRowSelection>false</requireRowSelection>
+        <url>/apex/QuoteNewQLEButton?Id={!Quote.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Refresh_Line_Sort_Order</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Refresh Line Sort Order</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <requireRowSelection>true</requireRowSelection>
+        <url>/flow/QUOTE_Refresh_QLE_Sort_Order_Button?IncomingQuoteId={!Quote.Id}&amp;retURL={!Quote.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Return_to_Quote</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Return to Quote</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/{!Quote_Line_Estimate__c.QuoteId__c}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Sort</fullName>
+        <availability>online</availability>
+        <displayType>massActionButton</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Sort</masterLabel>
+        <openType>sidebar</openType>
+        <protected>false</protected>
+        <requireRowSelection>true</requireRowSelection>
+        <url>/apex/Sort?recordId={!Quote.Id}&amp;sObjectName=Quote_Line_Estimate__c&amp;lookupField=Quote__c&amp;displayField=Line_Item_Description__c&amp;sortField=Sort_Order__c</url>
+    </webLinks>
+</CustomObject>

@@ -1,0 +1,65 @@
+<template>
+    <!-- Modal/Popup Box LWC starts here -->
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Modal/Popup Box LWC header here -->
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Order Details</h2>
+            </header>
+            <!-- Modal/Popup Box LWC body starts here -->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <div class="product-fields">
+                    <div class="field">
+                        <div class="field-name">Product Name</div>
+                        <div class="field-value">{orderDetails.productName}</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-name">Profile</div>
+                        <div class="field-value">{orderDetails.profile}</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-name">Sub Profile 1</div>
+                        <div class="field-value">{orderDetails.subProfile1}</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-name">Sub Profile 2</div>
+                        <div class="field-value">{orderDetails.subProfile2}</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-name">Sub Profile 3</div>
+                        <div class="field-value">{orderDetails.subProfile3}</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-name">Color</div>
+                        <div class="field-value">{orderDetails.color}</div>
+                    </div>
+                    <div class="field description">
+                        <div class="field-name">Description</div>
+                        <div class="field-value">{orderDetails.description}</div>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <lightning-datatable
+                        key-field="id"
+                        data={orderDetails.orderLineItems}
+                        hide-checkbox-column
+                        columns={columns}>
+                    </lightning-datatable>
+                </div>
+                <div class="accept-button">
+                    <lightning-button class="button-color" label="Done" name="Done" variant="Brand" onclick={handleDone}></lightning-button>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

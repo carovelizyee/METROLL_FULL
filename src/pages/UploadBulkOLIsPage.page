@@ -1,0 +1,45 @@
+<apex:page standardController="Order" extensions="UploadBulkOLIsCtrl" >
+    <apex:includeLightning />
+    
+    <div id="lightning"></div> 
+    <div class="slds-scope" style="padding: 20px;"  >
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                <apex:form >
+                    <apex:pageBlock >
+                        <apex:outputPanel styleClass="grey" layout="block">
+                            <apex:pageBlockSection collapsible="false" title="Upload CSV" columns="1">
+                                Enter File Description
+                                <apex:inputText value="{!AttachmentName}" html-data-skipFocus="true" />
+                                <apex:inputFile value="{!file}"  accept=".csv" />
+                                <apex:outputText style="color:red" rendered="{!fileUploaded}" value="File/CSV Uploaded"/>
+                                <apex:commandButton StyleClass="btn btn-danger" action="{!uploadCSV}" value="Upload csv" />
+                                <apex:commandButton StyleClass="btn btn-danger" action="{!returntoorder}" value="Return to Order" />
+                            </apex:pageBlockSection>
+                        </apex:outputPanel>
+                    </apex:pageBlock>
+                </apex:form>
+            </div>
+        </div>
+    </div>
+   <!--
+    <script>
+    // Here 'VfApp' Is Lightning Application Name
+    $Lightning.use("c:UploadBulkOLIsApp", function() {
+        $Lightning.createComponent("c:UploadBulkOLIs",
+                                   { 
+                                       // Set Lightning Component Attributes Property before creating Lightning Component In Visualforce page 
+                                       // textColor : "Red",
+                                       // currentUserName : '{!$User.FirstName} {!$User.LastName}' 
+                                   },
+                                   "lightning",
+                                   function(component) {
+                                       // create component Callback, Lightning Component has been Created,
+                                       // Now you can set more lightning Component attributes here,
+                                       // and do more cool stuff here
+                                       //component.set("v.accId" , '{!$CurrentPage.parameters.recId}');
+                                   });
+    });
+    </script>
+--->
+</apex:page>

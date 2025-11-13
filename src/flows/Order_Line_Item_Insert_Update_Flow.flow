@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_if_Sheet_Fields_Changed</name>
+        <label>Check if Sheet Fields Changed</label>
+        <locationX>182</locationX>
+        <locationY>311</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>One_of_the_Sheets_Changed</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Top_Sheet_Requested__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Bottom_Sheet_Requested__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Bottom_Fork_Coversheets_Requested__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_the_Packing_Instructions</targetReference>
+            </connector>
+            <label>One of the Sheets Changed</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <description>Formula for the Packing Instructions</description>
+        <name>PackingInstructionsField</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT({!$Record.Top_Sheet_Requested__c}), &quot;&quot;,&quot;*** FULL TOP COVER SHEET ***&quot; &amp; BR()) &amp;
+IF(NOT({!$Record.Bottom_Sheet_Requested__c}), &quot;&quot;,&quot;*** FULL BOTTOM COVER SHEET ***&quot; &amp; BR()) &amp;
+IF(NOT({!$Record.Bottom_Fork_Coversheets_Requested__c}), &quot;&quot;,&quot;*** BOTTOM (6&apos;) COVER SHEET ***&quot; &amp; BR())</expression>
+    </formulas>
+    <interviewLabel>Order Line Item Insert/Update Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Order Line Item Insert/Update Flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_the_Packing_Instructions</name>
+        <label>Update the Packing Instructions</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Special_Packaging_Instructions__c</field>
+            <value>
+                <elementReference>PackingInstructionsField</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_if_Sheet_Fields_Changed</targetReference>
+        </connector>
+        <object>Order_Line_Item__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

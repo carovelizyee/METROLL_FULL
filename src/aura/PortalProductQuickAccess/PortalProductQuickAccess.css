@@ -1,0 +1,6 @@
+@media only screen and (max-width: 767px) {
+    .THIS .home .product-block img {
+        height: 360px;
+        object-fit: contain;
+    }
+}

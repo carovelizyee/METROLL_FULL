@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Button created for work order page layout that sets the work order status field to completed.  Designed for Oeprator role so Jose can update status</description>
+    <interviewLabel>Work Order - Mark work order complete {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Work Order - Mark work order complete</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_WorkOrder</name>
+        <label>Get WorkOrder</label>
+        <locationX>114</locationX>
+        <locationY>31</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Status_to_Complete</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vWorkOrderID</elementReference>
+            </value>
+        </filters>
+        <object>WorkOrder__c</object>
+        <outputReference>oWorkOrder</outputReference>
+        <queriedFields>Status__c</queriedFields>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Status_to_Complete</name>
+        <label>Update Status to Complete</label>
+        <locationX>119</locationX>
+        <locationY>173</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vWorkOrderID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>WorkOrder__c</object>
+    </recordUpdates>
+    <startElementReference>Get_WorkOrder</startElementReference>
+    <status>Active</status>
+    <variables>
+        <name>oWorkOrder</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>WorkOrder__c</objectType>
+    </variables>
+    <variables>
+        <name>vWorkOrderID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

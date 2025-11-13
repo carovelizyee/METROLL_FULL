@@ -1,0 +1,41 @@
+.view-list-wrapper {
+    width: 240px;
+    min-height: 100%;
+    background-color: white;
+    position: sticky;
+}
+
+.header-text {
+    padding: 5%;
+}
+
+.machine-wrapper {
+    padding: 5%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    cursor: pointer;
+}
+.machine-wrapper:hover {
+    background:#f2f4f7 
+}
+
+.chosen-machine {
+    background:#f2f4f7 ;
+}
+
+.machine-name {
+    /* margin-left: 5%; */
+    /* font-size: 1rem; */
+    width: 60%;
+}
+
+.machine-list {
+    height: 70%;
+    margin-top: 10%;
+}
+
+.my-icon {
+    --slds-c-icon-color-foreground: orange;
+    --slds-c-icon-color-background: gray;
+}

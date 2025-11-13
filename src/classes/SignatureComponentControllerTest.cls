@@ -1,0 +1,103 @@
+@isTest
+public class SignatureComponentControllerTest {
+	@isTest
+    private static void testSignature() {
+        // Data setup
+		Product2 prod1 = new Product2();
+        prod1.Name = 'Test983743';
+        prod1.IsActive = true;
+        prod1.Family = 'PANEL';
+        prod1.Sub_Family_1__c = 'OTHER';
+        prod1.Material_Record_Type__c = 'MANUFACTURED';
+        prod1.QuantityUnitOfMeasure = 'Each';
+		Product2 prod2 = new Product2();
+        prod2.Name = 'Test983744';
+        prod2.IsActive = true;
+        prod2.Family = 'SERVICES';
+        prod2.Sub_Family_1__c = 'PACKAGING';
+        prod2.Material_Record_Type__c = 'Not Applicable';
+        prod2.QuantityUnitOfMeasure = 'Each';
+		Product2 prod3 = new Product2();
+        prod3.Name = 'Test983745';
+        prod3.IsActive = true;
+        prod3.Family = 'SERVICES';
+        prod3.Sub_Family_1__c = 'FREIGHT';
+        prod3.Material_Record_Type__c = 'Not Applicable';
+        prod3.QuantityUnitOfMeasure = 'Each';
+        insert new List<product2> { prod1, prod2, prod3 };
+        
+        Account acc = new Account();
+        acc.Name = 'Test932623';
+        acc.Terms__c = 'Net 30 Days';
+        acc.Email__c = 'test873682@test.com';
+        acc.RecordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('Customer').getRecordTypeId();
+        insert acc;
+        
+        Contact cnt = new Contact();
+        cnt.accountId = acc.Id;
+        cnt.LastName = 'Test897233';
+        cnt.Email = 'test@test.com';
+        insert cnt;
+        
+        acc.Default_Bill_to_Contact__c = cnt.Id;
+        update acc;
+        
+        Order ord = new Order();
+        ord.AccountId = acc.Id;
+        ord.Payment_Terms__c = 'Net 30 Days';
+        ord.EffectiveDate = Date.today().addDays(-1);
+        ord.Status = 'Created';
+        ord.BillToContactId = cnt.Id;
+        ord.Bill_To_CC_Emails__c ='test2@test.com';
+        insert ord;        
+        
+        Material__c mat1 = new Material__c();
+        mat1.RecordTypeId = Schema.SObjectType.Material__c.getRecordTypeInfosByDeveloperName().get('Manufactured').getRecordTypeId();
+        mat1.Product_Catalog_Name__c = prod1.Id;
+        mat1.Product_is_Active__c = true;
+        insert new List<Material__c> { mat1 };        
+        
+        WorkOrder__c wo = new WorkOrder__c();
+        wo.RecordTypeId = Schema.SObjectType.WorkOrder__c.getRecordTypeInfosByDeveloperName().get('Manufactured').getRecordTypeId();
+        wo.Order_No_SF__c = ord.Id;
+        wo.Product_to_Manufacture__c = mat1.Id;
+        wo.Status__c = 'New';
+        wo.Customer_Account__c = acc.Id;
+        wo.Priority__c = 'Medium';
+        insert wo;        
+        
+        Order_Line_Item__c oli1 = new Order_Line_Item__c();
+        oli1.Order__c = ord.Id;
+        oli1.ProductID__c = prod1.Id;
+        oli1.Work_Order_Number__c = wo.Id;        
+        oli1.Sales_Price__c = 100;
+        oli1.Qty_Ordered__c = 5;
+        oli1.RecordTypeId = Schema.SObjectType.Order_Line_Item__c.getRecordTypeInfosByDeveloperName().get('QTY').getRecordTypeId();
+        oli1.Order_Line_WO_Status__c = 'Work Order Created';
+        Order_Line_Item__c oli2 = new Order_Line_Item__c();
+        oli2.Order__c = ord.Id;
+        oli2.ProductID__c = prod2.Id;
+        oli2.Work_Order_Number__c = wo.Id;        
+        oli2.Sales_Price__c = 100;
+        oli2.Qty_Ordered__c = 5;
+        oli2.RecordTypeId = Schema.SObjectType.Order_Line_Item__c.getRecordTypeInfosByDeveloperName().get('QTY').getRecordTypeId();
+        oli2.Order_Line_WO_Status__c = 'Work Order Created';
+        Order_Line_Item__c oli3 = new Order_Line_Item__c();
+        oli3.Order__c = ord.Id;
+        oli3.ProductID__c = prod3.Id;
+        oli3.Work_Order_Number__c = wo.Id;        
+        oli3.Sales_Price__c = 100;
+        oli3.Qty_Ordered__c = 5;
+        oli3.RecordTypeId = Schema.SObjectType.Order_Line_Item__c.getRecordTypeInfosByDeveloperName().get('QTY').getRecordTypeId();
+        oli3.Order_Line_WO_Status__c = 'Work Order Created';
+        insert new List<Order_Line_Item__c> { oli1, oli2, oli3 };   
+		// Run the code
+		Test.startTest();
+        String ordid = (String)ord.id;
+        SignatureComponentController.saveSignature('Signature', ordid);
+        SignatureComponentController.uploadSignature('Signature', ordid);
+        
+        //ext.uploadPicture();
+        Test.stopTest();
+    }
+}

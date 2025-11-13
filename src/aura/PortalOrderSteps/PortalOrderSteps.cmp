@@ -1,0 +1,22 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes">
+
+    <aura:attribute name="step" type="Integer" default="1" />
+    <aura:attribute name="forOrderOrQuote" type="String" default="Order" />
+
+    <div class="container steps-container mobile-hide">
+        <div class="heading">
+            <p class="{!if(v.step >= 1, 'blue', '')}">
+                <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">Create an Order</aura:if>
+                <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}">Create a Quote</aura:if>
+            </p>
+            <p class="{!if(v.step >= 2, 'blue', '')}">Browse Products</p>
+            <p class="{!if(v.step >= 3, 'blue', '')}">Cutlist Details</p>
+            <p class="{!if(v.step >= 4, 'blue', '')}">Shipping Information</p>
+            <p class="{!if(v.step >= 5, 'blue', '')}">
+                <aura:if isTrue="{!v.forOrderOrQuote == 'Order'}">Order Confirmation</aura:if>
+                <aura:if isTrue="{!v.forOrderOrQuote == 'Quote'}">Generate Quote</aura:if>
+            </p>
+        </div>
+    </div>
+
+</aura:component>

@@ -1,0 +1,8 @@
+<aura:component implements="force:hasRecordId,force:lightningQuickAction" access="global" >
+    
+    <BGSIGCAP:SignatureCapture recordId="{!v.recordId}" 
+                               enterMsg="Put your John Hancock here"
+                               completeMsg="Signature Uploaded"
+                               saveButtonLabel="Accept Signature"
+                               clearButtonLabel="Clear Signature"/>
+</aura:component>

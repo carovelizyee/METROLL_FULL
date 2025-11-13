@@ -1,0 +1,282 @@
+<apex:page controller="PackingSlipController" showHeader="false" sidebar="false" 
+    renderAs="PDF" applyBodyTag="false" applyHtmlTag="false" lightningStylesheets="true">
+<!-- Begin Default Content REMOVE THIS -->
+<apex:form >
+<apex:repeat value="{!types}" var="type">
+    <div>   
+        <html>
+            <head>
+                <style type="text/css" media="print">
+                    @page {
+                    margin-bottom: 3cm;
+                    /*@top-center {*/
+                    /*    content: "Sample";*/
+                    /*}*/
+                    @bottom-center {
+                    /*content: "Page " counter(page) " of " counter(pages);*/
+                    content: element(footer);
+                    font-family: Arial Unicode MS;
+                    font-size: 11px;
+                    page-break-after: always;
+                    }
+                    }
+                    .hidden {
+                    display:none;
+                    }
+                    .page-break {
+                    display:block;
+                    page-break-after:always;
+                    }
+                    body {
+                    font-family: Arial Unicode MS;
+                    font-size: 11px;
+                    }
+                    
+                    .headerStyle{
+                    background-color:#CCC;
+                    }
+                    .label {
+                    vertical-align: top;
+                    text-align:left;
+                    width:250px; 
+                    padding:2px 5px 2px 5px;
+                    font-weight: bold;!important
+                    color: "#CCC"!important;
+                    }
+                    .data {
+                    vertical-align: top;
+                    text-align:left;
+                    width:250px;
+                    padding:2px 5px 2px 5px;
+                    }
+                    .header {
+                    text-align: right;
+                    }
+                    .section-header {
+                    background-color:#CCCCCC;
+                    width:75px;
+                    padding:2px 5px 2px 5px;
+                    }
+                    table{
+                    -fs-table-paginate: paginate;
+                    }
+                    div.footer {
+                    display: block;
+                    /*padding: 5px;*/
+                    position: running(footer);
+                    
+                    font-size: 6px;
+                    }
+                    .container {
+                        border: 1px solid black; /* add border to container */
+                        padding: 5px;
+                        display: flex; /* use flexbox for layout */
+                    }
+                    .wrapper {
+                        display: flex;
+                        justify-content: space-between;
+                    }
+                    .left, .right {
+                        width: 45%;
+                    }
+                    .my-label {
+                        font-size: 10px;
+                        font-weight: normal;
+                        }
+                    .page-break {
+                        page-break-after: always;
+                    }
+
+                    .no-page-break {
+                        page-break-after: avoid;
+                    }
+                </style>
+            </head>
+            <apex:repeat value="{!wrapperOrders}" var="thisOrders">
+                <!-- Here we need an if condition to render if we display this section. Would only display on Customer Copy and Metroll Copy if RFP Purchase Order is not null-->
+                <apex:outputPanel >
+                    <div style="border: 1px solid gray;width:710px;">
+                        <div class="main">
+                            <div class="content">
+                                <apex:pageBlock >
+                                    <apex:pageblockSection columns="2" collapsible="false">
+                                        <apex:pageBlockSectionItem >
+                                            <apex:outputField label="" value="{!thisOrders.thisOrder.Logo__c}" />
+                                        </apex:pageBlockSectionItem>
+                                            <apex:pageBlockSectionItem dataStyle="width:5%" labelStyle="width:30%">
+                                            <apex:outputLabel value="{!type} Packing Slip" />
+                                        </apex:pageBlockSectionItem>
+                                        <apex:pageBlockSectionItem dataStyle="width:35%" labelStyle="width:20%">
+                                            <apex:outputLabel value="Delivery Address" for="address" style="font-weight:normal; font-size:14px; padding-left:5px;"></apex:outputLabel>
+                                            <apex:outputText value="{!thisOrders.address}" id="address" style="font-weight:normal; font-size:14px; padding-left:1px;"/>
+                                        </apex:pageBlockSectionItem>
+                                        
+                                        <apex:pageBlockSectionItem dataStyle="width:20%" labelStyle="width:15%">
+                                            <apex:outputLabel value="Order Number" for="OrderNumber" style="font-weight:normal; font-size:14px;"></apex:outputLabel>
+                                            <apex:outputField value="{!thisOrders.thisOrder.OrderNumber}" id="OrderNumber" style="font-weight:normal; font-size:14px;"/>
+                                        </apex:pageBlockSectionItem>
+                                        <apex:pageBlockSectionItem dataStyle="width:35%" labelStyle="width:20%">
+                                            <apex:outputLabel value="Ship to Phone Number" for="phone" style="font-weight:normal; font-size:14px; padding-left:5px;"></apex:outputLabel>
+                                            <apex:outputText value="{!thisOrders.thisOrder.ShipToContact.Phone}" id="phone" style="font-weight:normal; font-size:14px; padding-left:1px;"/>
+                                        </apex:pageBlockSectionItem>
+                                        
+                                        <apex:pageBlockSectionItem dataStyle="width:20%" labelStyle="width:15%">
+                                            <apex:outputLabel value="Account Name" for="AccountName" style="font-weight:normal; font-size:14px;"></apex:outputLabel>
+                                            <apex:outputField value="{!thisOrders.thisOrder.Account.Name}" id="AccountName" style="font-weight:normal; font-size:14px;"/>
+                                        </apex:pageBlockSectionItem>
+                                        <apex:pageBlockSectionItem />
+                                        <apex:pageBlockSectionItem dataStyle="width:20%" labelStyle="width:15%">
+                                            <apex:outputLabel value="Order Reference Number " for="OrderReferenceNumber" style="font-weight:normal; font-size:14px;"></apex:outputLabel>
+                                            <apex:outputField value="{!thisOrders.thisOrder.OrderReferenceNumber}" id="OrderReferenceNumber" style="font-weight:normal; font-size:14px;"/>
+                                        </apex:pageBlockSectionItem>
+                                        <apex:pageBlockSectionItem />
+                                        <apex:pageBlockSectionItem dataStyle="width:20%" labelStyle="width:15%">
+                                            <apex:outputLabel value="Order Due Date" for="DueDate" style="font-weight:normal; font-size:14px;"></apex:outputLabel>
+                                            <apex:outputField value="{!thisOrders.thisOrder.Order_Due_Date__c}" id="DueDate" style="font-weight:normal; font-size:14px;"/>
+                                        </apex:pageBlockSectionItem>
+                                        <apex:pageBlockSectionItem />
+                                        <apex:pageBlockSectionItem dataStyle="width:20%" labelStyle="width:15%">
+                                            <apex:outputLabel value="WillCall" for="WillCall" style="font-weight:normal; font-size:14px;"></apex:outputLabel>
+                                            <apex:outputField value="{!thisOrders.thisOrder.valCustomerPickupWillCall__c}" id="WillCall" style="font-weight:normal; font-size:14px;"/>
+                                        </apex:pageBlockSectionItem>
+                                    </apex:pageblockSection>
+                                </apex:pageBlock>
+                            </div>
+                        </div>
+                    </div>        
+                </apex:outputPanel>
+                       
+                <apex:pageBlock rendered="{!IF(AND(NOT(ISNULL(thisOrders.Bundles)),thisOrders.Bundles.size>0),true,false)}">
+                    <apex:repeat value="{!thisOrders.Bundles}" var="bund">
+                        <div style="margin-top:20px;"></div> 
+                            <apex:pageBlock id="BundleBlock">
+                                <table style="border-collapse: collapse; width: 100%;">
+                                    <thead>
+                                        <tr>
+                                            <apex:repeat value="{!$ObjectType.Bundle__c.FieldSets.PackingSlip}" var="f">
+                                                <th style="border: 2px solid black; padding: 5px; background-color: gray">
+                                                    <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                                </th>
+                                            </apex:repeat>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <apex:repeat value="{!$ObjectType.Bundle__c.FieldSets.PackingSlip}" var="f">
+                                                    <td style="border: 2px solid black; padding: 5px;" data-label="{!f.Label}">
+                                                        <div class="slds-truncate" title="{!bund.thisBundle[f]}">
+                                                            <apex:outputField value="{!bund.thisBundle[f]}" />
+                                                        </div>
+                                                    </td>
+                                            </apex:repeat>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </apex:pageBlock>
+                            <div style="margin-top:20px;"></div>
+                            
+                                
+                                <apex:pageBlock id="BundleLineItemBlock">
+                                <table style="border-collapse: collapse; width: 100%;">
+                                    <thead>
+                                        <tr>
+                                            <apex:repeat value="{!$ObjectType.Bundle_Line_Item__c.FieldSets.PackingSlip}" var="f">
+                                                <th style="border: 2px solid black; padding: 5px; background-color: gray">
+                                                    <div class="slds-truncate" title="{!f.Label}">{!f.Label}</div>
+                                                </th>
+                                            </apex:repeat>
+                                        </tr>
+                                    </thead><apex:repeat value="{!bund.BundleLineItems}" var="bundleLineItemWrapper">
+                                    <tbody>
+                                        <tr>
+                                            <apex:repeat value="{!$ObjectType.Bundle_Line_Item__c.FieldSets.PackingSlip}" var="f">
+                                                    <td style="border: 1px solid black; padding: 5px;" data-label="{!f.Label}">
+                                                        <div class="slds-truncate" title="{!bundleLineItemWrapper.thisBundleLineItem [f]}">
+                                                            <apex:outputField value="{!bundleLineItemWrapper.thisBundleLineItem [f]}" />
+                                                        </div>
+                                                    </td>
+                                            </apex:repeat>
+                                        </tr>
+                                    </tbody></apex:repeat>
+                                </table>
+                            </apex:pageBlock>
+                            
+                    </apex:repeat>
+                </apex:pageBlock>
+                <div class="wrapper" style="display:flex; align-items:center;">
+                    <div class="left" style="display:inline-block; vertical-align: top; flex-basis: 50%;">
+                        <apex:pageBlock rendered="{!NOT(isScheduleLoadingEvent)}">  
+                            <apex:pageBlockSection rendered="{!currentPackingSlip.Signer_Name__c != null}" columns="2" collapsible="false">
+                                <apex:pageBlockSectionItem >
+                                    <apex:outputText value="Driver Signature: "/>
+                                </apex:pageBlockSectionItem>
+                                <div  style="padding: 2px;" />
+                                <apex:pageBlockSectionItem >   
+                                    <apex:outputField value="{!currentPackingSlip.SignatureURL__c}" id="val"></apex:outputField>
+                                </apex:pageBlockSectionItem> 
+                                <div  style="padding: 2px;" />
+                                <apex:pageBlockSectionItem dataStyle="width:30%" labelStyle="width:15%">
+                                    <apex:outputLabel value="Signer Name: " for="sigName"></apex:outputLabel>
+                                    <apex:outputField value="{!currentPackingSlip.Signer_Name__c}" id="sigName"/>
+                                </apex:pageBlockSectionItem>
+                                <div  style="padding: 2px;" />
+                                <apex:pageBlockSectionItem dataStyle="width:30%" labelStyle="width:15%">
+                                    <apex:outputLabel value="Signature Date: " for="sigDate"></apex:outputLabel>
+                                    <apex:outputField value="{!currentPackingSlip.Signature_Date__c}" id="sigDate"/>
+                                </apex:pageBlockSectionItem>
+                                <apex:outputPanel rendered="{!purchaseOrderExist && (type == 'Customer' || type == 'Metroll')}">
+                                
+                                    <div style="margin-top: 20px; width: 710px;">
+                                        <div style="display: inline-block; margin-right: 20px; font-weight: bold;">Customer Signature</div>
+                                        <div style="border-top: 1px solid black; width: 300px; display: inline-block;"></div>
+                                        <div style="clear: both;"></div>
+                                    </div>
+                                    
+                                    <div style="margin-top: 10px; width: 710px;">
+                                        <div style="display: inline-block; margin-right: 10px; font-weight: bold;">Date</div>
+                                        <div style="border-top: 1px solid black; width: 200px; display: inline-block;"></div>
+                                        <div style="clear: both;"></div>
+                                    </div>
+                                </apex:outputPanel>
+                                
+                            </apex:pageBlockSection>
+                            
+                        </apex:pageBlock>
+                        <apex:pageBlock rendered="{!isScheduleLoadingEvent}">  
+                            <apex:pageBlockSection rendered="{!scheduleLoadingEventSignature != null}" columns="2" collapsible="false">
+                                <apex:pageBlockSectionItem >
+                                    <apex:outputText value="Driver Signature: "/>
+                                </apex:pageBlockSectionItem>
+                                <div  style="padding: 2px;" />
+                                <apex:pageBlockSectionItem >   
+                                    <apex:image width="100%" url="/servlet/servlet.FileDownload?file={!scheduleLoadingEventSignature.Id}"/>
+                                </apex:pageBlockSectionItem>
+                                <div  style="padding: 2px;" />
+                                <apex:pageBlockSectionItem dataStyle="width:30%" labelStyle="width:15%">
+                                    <apex:outputLabel value="Signer Name: " for="sigName"></apex:outputLabel>
+                                    <apex:outputField value="{!scheduleLoadingEvent.Signature_Name__c}" id="sigName"/>
+                                </apex:pageBlockSectionItem>
+                                <div  style="padding: 2px;" />
+                                <apex:pageBlockSectionItem dataStyle="width:30%" labelStyle="width:15%">
+                                    <apex:outputLabel value="Signature Date: " for="sigDate"></apex:outputLabel>
+                                    <apex:outputField value="{!scheduleLoadingEventSignature.CreatedDate}" id="sigDate"/>
+                                </apex:pageBlockSectionItem>
+                            </apex:pageBlockSection>
+                            
+                        </apex:pageBlock>
+                    </div>
+                </div>
+            <!--End of repeat for Current Order-->
+            <div style="{!IF(thisOrders.isLastOrder, 'page-break-after: avoid;', 'page-break-after: always;')}"></div>
+            </apex:repeat>
+            <!-- Page break after each type except the last one -->
+            <apex:outputText rendered="{!currentIndex < types.size - 1}">
+                <div style="page-break-after: always;"></div>
+            </apex:outputText>
+            <apex:variable var="dummy" value="{!currentIndex + 1}" />
+        </html>
+    </div>
+</apex:repeat>
+<!-- End Default Content REMOVE THIS -->
+</apex:form>
+</apex:page>

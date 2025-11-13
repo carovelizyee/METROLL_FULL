@@ -1,0 +1,8 @@
+<apex:page standardController="Order">
+    <apex:iframe src="PDFGenerator?id={!Order.Id}&templateName=OrderWithoutDiscount&recordIds=%5B%22{!Order.Id}%22%5D&fileName=Order.pdf" />
+    <style>
+        body {
+            padding: 0px !important;
+        }
+    </style>
+</apex:page>

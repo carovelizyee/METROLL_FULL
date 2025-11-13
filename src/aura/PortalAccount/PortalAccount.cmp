@@ -1,0 +1,1110 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="PortalController">
+    <aura:attribute name="option1" type="Boolean" default="false"/>
+    <aura:attribute name="options" type="List" default="[]"/>
+    <aura:attribute name="values" type="List" default="[]"/>   
+
+    <aura:attribute name="baseURL" type="String" />
+    
+    <aura:attribute name="recordDetails" type="Object" />
+    
+    <aura:attribute name="working" type="Boolean" default="true" />
+    
+    <aura:attribute name="limitNo" type="Integer" default="10" />
+    <aura:attribute name="orderBy" type="String" default="Date" />
+    <aura:attribute name="userInfoName" type="String"/>  
+    <aura:attribute name="currentPageDraft" type="integer" default="1" />
+    <aura:attribute name="noPagesDraft" type="integer" />
+    <aura:attribute name="currentPageOpenQuotes" type="integer" default="1" />
+    <aura:attribute name="noPagesOpenQuotes" type="integer" />
+    <aura:attribute name="currentPageInprogress" type="integer" default="1" />
+    <aura:attribute name="noPagesInprogress" type="integer" />
+    <aura:attribute name="currentPageCompleted" type="integer" default="1" />
+    <aura:attribute name="noPagesCompleted" type="integer" />
+    <aura:attribute name="currentPagePickupDelivered" type="integer" default="1" />
+    <aura:attribute name="noPagesPickupDelivered" type="integer" />
+    <aura:attribute name="currentPageClosed" type="integer" default="1" />
+    <aura:attribute name="noPagesClosed" type="integer" />
+    <aura:attribute name="currentPageInvoices" type="integer" default="1" />
+    <aura:attribute name="noPagesInvoices" type="integer" />
+    <aura:attribute name="currentPagePayments" type="integer" default="1" />
+    <aura:attribute name="noPagesPayments" type="integer" />
+    <aura:attribute name="searchText" type="String" />
+    <aura:attribute name="openmodel" type="boolean" default="false"/>
+    <aura:attribute name="openSchedulePickup" type="boolean" default="false"/>
+    <aura:attribute name="schedulePickup" type="boolean" default="false"/>
+    <aura:attribute name="enableTimeZone" type="boolean" default="false"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="recQuoteId" type="String" />
+    <aura:attribute name="recOrderId" type="String" />
+    
+    <aura:attribute name="quoteId" type="String" default="" />
+    <aura:attribute name="selectDate" type="Date" />
+    <aura:attribute name="quoteOtherResoan" type="String" default="" />
+    <!--for time picker -->
+    <aura:attribute name="value"         type="string" default="0" />
+    <aura:attribute name="formattedValue" type="string" default="" />
+    <aura:attribute name="selectedHour" type="string" default="00" access="private" />
+    <aura:attribute name="selectedMinute" type="String"   default="00" access="private" />
+    <aura:attribute name="selectedMeridiem" type="String"   default="" access="private" />
+    <aura:attribute name="timeHourList"     type="List"     access="private" default="[]" />
+    <aura:attribute name="timeMinuteList"   type="List"     access="private" default="[]" />
+    <aura:attribute name="listOfHoliday" type="List" default="[]"/>
+    <aura:attribute name="listOfBusinessHours" type="string" default="[]"/>
+    <aura:attribute name="orderReadyDate" type="Date" />
+    <aura:attribute name="datePickerSelectDate" type="Date" />
+    <aura:attribute name="timeSlotMap" type="Map"  />
+    
+    <aura:attribute name="setScheduleDate" type="date" />
+    <aura:attribute name="setScheduleTime" type="time" />
+
+    <aura:attribute name="paymentTypeModal" type="Boolean" default="false" />
+    <aura:attribute name="paymentTypeInvoiceId" type="String" />
+
+    <aura:attribute name="invoicesToPayModal" type="Boolean" default="false" />
+    <aura:attribute name="invoicesToPay" type="List" default="[]" />
+    <aura:attribute name="invoicesToPayMessage" type="String" />
+    
+    <div class="account">
+        <aura:if isTrue="{!v.working}">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </aura:if>
+        
+        <div class="container heading-container">
+            <div class="heading">
+                <h1>Welcome to My Account - {!v.recordDetails.Name}</h1>
+                <div class="heading">
+                    <p><a class="heading" href="{!'https://metroll.my.site.com/portal/secur/logout.jsp?retUrl=https%3A%2F%2Fmetroll.my.site.com%2Fportal%2FCommunitiesLanding'}">Logout</a>  </p>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2 col-12">
+                    <ul id="tab" class="nav nav-tabs" role="tablist">
+                        <li class="nav-item">
+                            <a id="tab-open-orders" href="#open-orders" class="nav-link active" data-toggle="tab" role="tab">Draft Orders</a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="tab-open-quotes" href="#open-quotes" class="nav-link" data-toggle="tab" role="tab">Open Quotes</a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="tab-inprocess-orders" href="#inprocess-orders" class="nav-link" data-toggle="tab" role="tab">In Progress</a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="tab-completed-orders" href="#completed-orders" class="nav-link" data-toggle="tab" role="tab">Completed</a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a id="tab-completed-orders" href="#pickupDelivered-orders" class="nav-link" data-toggle="tab" role="tab">Orders Picked Up / Delivered</a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a id="tab-closed-quotes" href="#closed-quotes" class="nav-link" data-toggle="tab" role="tab">Closed Quotes</a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="tab-invoices" href="#invoices" class="nav-link" data-toggle="tab" role="tab">Invoices</a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="tab-payments" href="#payments" class="nav-link" data-toggle="tab" role="tab">Payments</a>
+                        </li>
+                        <!--
+                        <li class="nav-item">
+                            <a id="tab-account-settings" href="#account-settings" class="nav-link" data-toggle="tab" role="tab">Account Settings</a>
+                        </li>
+                        -->
+                    </ul>
+                </div>
+                
+                <div class="col-lg-10 col-12">
+                    <div class="col-5 col-lg-3 form-container">
+                        <div class="inner-form">
+                            <div class="input-field">
+                                <ui:inputText value="{!v.searchText}" placeholder="Search" keyup="{!c.searchChange}" updateOn="keyup" />
+                            </div>
+                        </div>
+                    </div>
+                    <div id="content" class="tab-content" role="tablist">
+                        <div id="open-orders" class="card tab-pane fade show active" role="tabpanel" aria-labelledby="open-orders">
+                            <div class="card-header" role="tab" id="heading-open-orders">
+                                <h5 class="mb-0">
+                                    <a data-toggle="collapse" href="#collapse-open-orders" aria-expanded="true" aria-controls="collapse-open-orders">
+                                        Draft Orders
+                                    </a>
+                                </h5>
+                            </div>
+                            <div id="collapse-open-orders" class="collapse show" role="tabpanel" data-parent="#content" aria-labelledby="heading-open-orders">
+                                <div class="card-body">
+                                    <div class="flex-lg-column flex-column-reverse row">
+                                        <div class="col-12">
+                                            <div class="row">
+                                                <div class="container search-bar">
+                                                    <div class="row">
+                                                        <div class="col-md-3 col-12 d-flex align-items-center justify-content-start left">
+                                                            
+                                                        </div>
+                                                        <div class="col-md-6 col-12 d-flex justify-content-md-end justify-content-start align-items-center right filters">
+                                                            
+                                                            <p>Show</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.limitNo}">
+                                                                <ui:inputSelectOption text="10" value="10" />
+                                                                <ui:inputSelectOption text="20" value="20" />
+                                                                <ui:inputSelectOption text="30" value="30" />
+                                                                <ui:inputSelectOption text="40" value="40" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                            
+                                                            <p>Sort By</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.orderBy}">
+                                                                <ui:inputSelectOption text="Date" value="Date" />
+                                                                <ui:inputSelectOption text="Name" value="Name" />
+                                                                <ui:inputSelectOption text="Reference Number" value="RefNo" />
+                                                                <ui:inputSelectOption text="Total" value="Total" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                        </div>
+                                                        <div class="col-md-3 d-flex justify-content-md-end justify-content-end align-items-center filters">
+                                                            <aura:if isTrue="{!v.currentPageDraft != 1}">
+                                                                <a onclick="{!c.prevPageDraft}">&lt;&lt;</a>
+                                                                &nbsp;&nbsp;
+                                                            </aura:if>
+                                                            <p>Page {!v.currentPageDraft} / {!v.noPagesDraft}</p>
+                                                            <aura:if isTrue="{!and(v.currentPageDraft != v.noPagesDraft, v.noPagesDraft != 0)}">
+                                                                &nbsp;&nbsp;
+                                                                <a onclick="{!c.nextPageDraft}">&gt;&gt;</a>
+                                                            </aura:if>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="table-container">
+                                                    <table class="account-table purchase">
+                                                        <thead>
+                                                            <th style="display:none;"></th>
+                                                            <th>Order Number</th>
+                                                            <th>Date</th>
+                                                            <th>PO Reference/Number</th>
+                                                            <th>Total Price</th>
+                                                        </thead>
+                                                        <tbody>
+                                                            <aura:iteration items="{!v.recordDetails.openOrders}" var="order">
+                                                                <tr>
+                                                                    <td style="display:none;"></td>
+                                                                    <td class="order-number"><a href="{!v.baseURL + '/order-view?orderId=' + order.Id}">{!order.OrderNumber}</a></td>
+                                                                    <td><lightning:formattedDateTime value="{!order.EffectiveDate}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></td>
+                                                                    <td>{!order.OrderReferenceNumber}</td>
+                                                                    <td><ui:outputCurrency value="{!order.Grand_Total__c}"/></td>
+                                                                </tr>
+                                                            </aura:iteration>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="slds-align_absolute-center">
+                                        <aura:if isTrue="{!and(v.currentPageDraft != v.noPagesDraft, v.noPagesDraft != 0)}">
+                                            <lightning:button variant="brand-outline" label="Load More" title="Load more" onclick="{!c.loadMorePageDraft}" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="open-quotes" class="card tab-pane fade" role="tabpanel" aria-labelledby="tab-open-quotes">
+                            <div class="card-header" role="tab" id="heading-open-quotes">
+                                <h5 class="mb-0">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapse-open-quotes" aria-expanded="false" aria-controls="collapse-open-quotes">
+                                        Open Quotes
+                                    </a>
+                                </h5>
+                            </div>
+                            <div id="collapse-open-quotes" class="collapse" role="tabpanel" data-parent="#content" aria-labelledby="heading-open-quotes">
+                                <div class="card-body">
+                                    <div class="flex-lg-column flex-column-reverse row">
+                                        <div class="col-12">
+                                            <div class="row">
+                                                <div class="container search-bar">
+                                                    <div class="row">
+                                                        <div class="col-md-3 col-12 d-flex align-items-center justify-content-start left">
+                                                            <!--
+                                                            <div class="input-field">
+                                                                <input id="search" type="text" placeholder="Search" value="" />
+                                                            </div>
+                                                            -->
+                                                        </div>
+                                                        <div class="col-md-6 col-12 d-flex justify-content-md-end justify-content-start align-items-center right filters">
+                                                            
+                                                            <p>Show</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.limitNo}">
+                                                                <ui:inputSelectOption text="10" value="10" />
+                                                                <ui:inputSelectOption text="20" value="20" />
+                                                                <ui:inputSelectOption text="30" value="30" />
+                                                                <ui:inputSelectOption text="40" value="40" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                            
+                                                            <p>Sort By</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.orderBy}">
+                                                                <ui:inputSelectOption text="Name" value="Name" />
+                                                                <ui:inputSelectOption text="Date" value="Date" />
+                                                                <ui:inputSelectOption text="Reference Number" value="RefNo" />
+                                                                <ui:inputSelectOption text="Total" value="Total" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                        </div>
+                                                        <div class="col-md-3 d-flex justify-content-md-end justify-content-end align-items-center filters">
+                                                            <aura:if isTrue="{!v.currentPageOpenQuotes != 1}">
+                                                                <a onclick="{!c.prevPageOpenQuotes}">&lt;&lt;</a>
+                                                                &nbsp;&nbsp;
+                                                            </aura:if>
+                                                            <p>Page {!v.currentPageOpenQuotes} / {!v.noPagesOpenQuotes}</p>
+                                                            <aura:if isTrue="{!and(v.currentPageOpenQuotes != v.noPagesOpenQuotes, v.noPagesOpenQuotes != 0)}">
+                                                                &nbsp;&nbsp;
+                                                                <a onclick="{!c.nextPageOpenQuotes}">&gt;&gt;</a>
+                                                            </aura:if>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="table-container">
+                                                    <table class="account-table purchase">
+                                                        <thead>
+                                                            <th style="display:none;"></th>
+                                                            <th>Quote Number</th>
+                                                            <th>Date</th>
+                                                            <th>Reference/Number</th>
+                                                            <th>Total Price</th>
+                                                            <!--<th>Close Quote</th>-->
+                                                        </thead>
+                                                        <tbody>
+                                                            <aura:iteration items="{!v.recordDetails.openQuotes}" var="quote">
+                                                                <tr>
+                                                                    <td style="display:none;"></td>
+                                                                    <td class="order-number"><a href="{!v.baseURL + '/quote-view?quoteId=' + quote.Id}">{!quote.Name}</a></td>
+                                                                    <td><lightning:formattedDateTime value="{!quote.Quote_Created_Date_Time__c}" year="numeric" month="numeric" day="numeric" timeZone="UTC" /></td>
+                                                                    <td>{!quote.Project__c}</td>
+                                                                    <td><ui:outputCurrency value="{!quote.Quote_Total__c}"/></td>
+                                                                   <!--<td>--><!--lightning:button variant="brand-outline" label="Close Quote" title="Close Quote" onclick="{!c.closeQoutePopup}" /--> 
+                                                                         <!--<button onclick="{!c.closeQuotePopup}" label="Close Quote" variant="brand-outline" id="{!quote.Id}" >Close Quote</button>
+                                                                   </td>-->
+                                                                </tr>
+                                                            </aura:iteration>                                                          
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <aura:If isTrue="{!v.openmodel}">
+                                    <div aura:id="editDialog" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open slds-backdrop ">
+                                        <div class="slds-modal__container quote-modal-wraper">
+                                            <div class="slds-modal__header">
+                                                <h2 class="slds-text-heading--medium">Close Quote</h2>
+                                                <button class="slds-button slds-modal__close slds-button--icon clBtn" title="Close" onclick="{!c.closeModal}">
+                                                    <lightning:icon iconName="utility:close" size="medium" />
+                                                    <span class="slds-assistive-text">Close</span>
+                                                </button>
+                                            </div>
+                                            <div class="slds-modal__content slds-p-around--medium slds-grid slds-wrap quote-modal" style="height:350px;" >
+                                                <!--  Write Your Content here  -->
+                                                <div class="slds-size--1-of-1 slds-large-size--1-of-1">
+                                                    <div class="slds-text-heading_large slds-text-color_success ">
+                                                        
+                                                        <lightning:dualListbox name="multipleOptions"  
+                                                                               label= "Select Options " 
+                                                                               sourceLabel="Available" 
+                                                                               selectedLabel="Selected" 
+                                                                               options="{!v.options}" 
+                                                                               value="{!v.values}" 
+                                                                               requiredOptions="{!v.requiredOptions}" 
+                                                                               onchange="{! c.handleChangeMultiPicklist }"/>
+                                                        <aura:if isTrue="{!v.option1}">
+                                                            <lightning:input aura:id="otherReasonId" label="Other Reason" required="true" value="{!v.quoteOtherResoan}"/>
+                                                        </aura:if>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="slds-modal__footer">
+                                                <lightning:button  variant="brand" label="Close Quote" title="Close Quote" onclick="{!c.getAllFields}" class="slds-m-top_small" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </aura:If>
+                                
+                                
+                                
+                                <div class="row">
+                                    <div class="slds-align_absolute-center">
+                                        <aura:if isTrue="{!and(v.currentPageOpenQuotes != v.noPagesOpenQuotes, v.noPagesOpenQuotes != 0)}">
+                                            <lightning:button variant="brand-outline" label="Load More" title="Load more" onclick="{!c.loadMorePageOpenQuotes}" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="inprocess-orders" class="card tab-pane fade" role="tabpanel" aria-labelledby="inprocess-orders">
+                            <div class="card-header" role="tab" id="heading-inprocess-orders">
+                                <h5 class="mb-0">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapse-inprocess-orders" aria-expanded="false" aria-controls="collapse-completed-orders">
+                                        In Progress Orders
+                                    </a>
+                                </h5>
+                            </div>
+                            <div id="collapse-inprocess-orders" class="collapse" role="tabpanel" data-parent="#content" aria-labelledby="heading-inprocess-orders">
+                                <div class="card-body">
+                                    <div class="flex-lg-column flex-column-reverse row">
+                                        <div class="col-12">
+                                            <div class="row">
+                                                <div class="container search-bar">
+                                                    <div class="row">
+                                                        <div class="col-md-3 col-12 d-flex align-items-center justify-content-start left">
+                                                            <!--
+                                                            <div class="input-field">
+                                                                <input id="search" type="text" placeholder="Search" value="" />
+                                                            </div>
+                                                            -->
+                                                        </div>
+                                                        <div class="col-md-6 col-12 d-flex justify-content-md-end justify-content-start align-items-center right filters">
+                                                            
+                                                            <p>Show</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.limitNo}">
+                                                                <ui:inputSelectOption text="10" value="10" />
+                                                                <ui:inputSelectOption text="20" value="20" />
+                                                                <ui:inputSelectOption text="30" value="30" />
+                                                                <ui:inputSelectOption text="40" value="40" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                            
+                                                            <p>Sort By</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.orderBy}">
+                                                                <ui:inputSelectOption text="Name" value="Name" />
+                                                                <ui:inputSelectOption text="Date" value="Date" />
+                                                                <ui:inputSelectOption text="Reference Number" value="RefNo" />
+                                                                <ui:inputSelectOption text="Total" value="Total" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                        </div>
+                                                        <div class="col-md-3 d-flex justify-content-md-end justify-content-end align-items-center filters">
+                                                            <aura:if isTrue="{!v.currentPageInprogress != 1}">
+                                                                <a onclick="{!c.prevPageInprogress}">&lt;&lt;</a>
+                                                                &nbsp;&nbsp;
+                                                            </aura:if>
+                                                            <p>Page {!v.currentPageInprogress} / {!v.noPagesInprogress}</p>
+                                                            <aura:if isTrue="{!and(v.currentPageInprogress != v.noPagesInprogress, v.noPagesInprogress != 0)}">
+                                                                &nbsp;&nbsp;
+                                                                <a onclick="{!c.nextPageInprogress}">&gt;&gt;</a>
+                                                            </aura:if>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="table-container">
+                                                    <table class="account-table purchase">
+                                                        <thead>
+                                                            <th style="display:none;"></th>
+                                                            <th>Order Number</th>
+                                                            <th>Date</th>
+                                                            <th>PO Reference/Number</th>
+                                                            <th>Total Price</th>
+                                                            
+                                                        </thead>
+                                                        <tbody>
+                                                            <aura:iteration items="{!v.recordDetails.inprogressOrders}" var="order">
+                                                                <tr>
+                                                                    <td style="display:none;"></td>
+                                                                    <td class="order-number"><a href="{!v.baseURL + '/order-view?orderId=' + order.Id}">{!order.OrderNumber}</a></td>
+                                                                    <td><lightning:formattedDateTime value="{!order.EffectiveDate}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></td>
+                                                                    <td>{!order.OrderReferenceNumber}</td>
+                                                                    <td><ui:outputCurrency value="{!order.Grand_Total__c}"/></td>
+                                                                    
+                                                                </tr>
+                                                            </aura:iteration>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                              
+                                
+                                <div class="row">
+                                    <div class="slds-align_absolute-center">
+                                        <aura:if isTrue="{!and(v.currentPageInprogress != v.noPagesInprogress, v.noPagesInprogress != 0)}">
+                                            <lightning:button variant="brand-outline" label="Load More" title="Load more" onclick="{!c.loadMorePageInprogress}" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="completed-orders" class="card tab-pane fade" role="tabpanel" aria-labelledby="completed-orders">
+                            <div class="card-header" role="tab" id="heading-completed-orders">
+                                <h5 class="mb-0">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapse-completed-orders" aria-expanded="false" aria-controls="collapse-completed-orders">
+                                        Completed Orders
+                                    </a>
+                                </h5>
+                            </div>
+                            <div id="collapse-completed-orders" class="collapse" role="tabpanel" data-parent="#content" aria-labelledby="heading-completed-orders">
+                                <div class="card-body">
+                                    <div class="flex-lg-column flex-column-reverse row">
+                                        <div class="col-12">
+                                            <div class="row">
+                                                <div class="container search-bar">
+                                                    <div class="row">
+                                                        <div class="col-md-3 col-12 d-flex align-items-center justify-content-start left">
+                                                            <!--
+                                                            <div class="input-field">
+                                                                <input id="search" type="text" placeholder="Search" value="" />
+                                                            </div>
+                                                            -->
+                                                        </div>
+                                                        <div class="col-md-6 col-12 d-flex justify-content-md-end justify-content-start align-items-center right filters">
+                                                            
+                                                            <p>Show</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.limitNo}">
+                                                                <ui:inputSelectOption text="10" value="10" />
+                                                                <ui:inputSelectOption text="20" value="20" />
+                                                                <ui:inputSelectOption text="30" value="30" />
+                                                                <ui:inputSelectOption text="40" value="40" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                            
+                                                            <p>Sort By</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.orderBy}">
+                                                                <ui:inputSelectOption text="Name" value="Name" />
+                                                                <ui:inputSelectOption text="Date" value="Date" />
+                                                                <ui:inputSelectOption text="Reference Number" value="RefNo" />
+                                                                <ui:inputSelectOption text="Total" value="Total" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                        </div>
+                                                        <div class="col-md-3 d-flex justify-content-md-end justify-content-end align-items-center filters">
+                                                            <aura:if isTrue="{!v.currentPageCompleted != 1}">
+                                                                <a onclick="{!c.prevPageCompleted}">&lt;&lt;</a>
+                                                                &nbsp;&nbsp;
+                                                            </aura:if>
+                                                            <p>Page {!v.currentPageCompleted} / {!v.noPagesCompleted}</p>
+                                                            <aura:if isTrue="{!and(v.currentPageCompleted != v.noPagesCompleted, v.noPagesCompleted != 0)}">
+                                                                &nbsp;&nbsp;
+                                                                <a onclick="{!c.nextPageCompleted}">&gt;&gt;</a>
+                                                            </aura:if>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="table-container">
+                                                    <table class="account-table purchase">
+                                                        <thead>
+                                                            <th style="display:none;"></th>
+                                                            <th>Order Number</th>
+                                                            <th>Date</th>
+                                                            <th>PO Reference/Number</th>
+                                                            <th>Total Price</th>
+                                                            <th>Schedule a pickup</th>
+                                                            <th>Scheduled Pick Up</th>
+                                                        </thead>
+                                                        <tbody>
+                                                            <aura:iteration items="{!v.recordDetails.completedOrders}" var="order">
+                                                                <tr>
+                                                                    <td style="display:none;"></td>
+                                                                    <td class="order-number"><a href="{!v.baseURL + '/order-view?orderId=' + order.Id}">{!order.OrderNumber}</a></td>
+                                                                    <td><lightning:formattedDateTime value="{!order.EffectiveDate}" year="numeric" month="numeric" day="numeric" timeZone="UTC" /></td>
+                                                                    <td>{!order.OrderReferenceNumber}</td>
+                                                                    <td><ui:outputCurrency value="{!order.Grand_Total__c}"/></td>
+                                                                    <td>
+                                                                        <aura:if isTrue="{!order.Status != 'Cancelled'}">
+                                                                            <!--<button onclick="{!c.SchedulPichupDatePopup}" label="Schedule Pickup" variant="brand-outline" id="{!order.Id}">Schedule Pickup</button>-->
+                                                                            <aura:if isTrue="{!AND(order.Ship_or_Pick_Up_Date__c != null, order.Pick_Up_Time__c != null, order.Order_Schedule__c)}">
+                                                                                <button onclick="{!c.SchedulPichupDatePopup}" label="Edit Schedule Pickup" variant="brand-outline" title="{!order.Ship_or_Pick_Up_Date__c}" aria-label="{!order.Pick_Up_Time__c}" id="{!order.Id}" >Edit Schedule Pickup</button>
+                                                                                <aura:set attribute="else">
+                                                                                    <button onclick="{!c.SchedulPichupDatePopup}" label="Schedule Pickup" variant="brand-outline" id="{!order.Id}">Schedule Pickup</button>
+                                                                                </aura:set>
+                                                                            </aura:if>
+                                                                        </aura:if>
+                                                                    </td>
+                                                                    <td>
+                                                                        <aura:if isTrue="{!order.Ship_or_Pick_Up_Date__c != null}">
+                                                                            <lightning:formattedDateTime value="{!order.Ship_or_Pick_Up_Date__c}" year="numeric" month="numeric" day="numeric" timeZone="UTC" />
+                                                                        </aura:if>
+                                                                        <aura:if isTrue="{!order.Pick_Up_Time__c != null}">
+                                                                            ,
+                                                                            <lightning:formattedDateTime value="{!order.Pick_Up_Time__c }" hour="2-digit" minute="2-digit" timeZone="UTC" />
+                                                                        </aura:if>
+                                                                    </td>
+                                                                </tr>
+                                                            </aura:iteration>
+                                                        </tbody>
+                                                    </table>
+
+                                                    <aura:if isTrue="{!v.invoicesToPayModal}">
+                                                        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                                                            <div class="slds-modal__container" style="width: 75%; max-width: 75%;">
+                                                                <header class="slds-modal__header">
+                                                                    <lightning:buttonIcon iconName="utility:close"
+                                                                                            onclick="{!c.closeInvoicesToPayModal}"
+                                                                                            alternativeText="close"
+                                                                                            variant="bare-inverse"
+                                                                                            class="slds-modal__close"/>
+                                                                </header>
+                                                                <!--Modal/Popup Box Body Starts here-->
+                                                                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+
+                                                                    <p><b>{!v.invoicesToPayMessage}</b></p>
+                                                                    <table class="account-table purchase">
+                                                                        <thead>
+                                                                            <th style="display:none;"></th>
+                                                                            <th>Invoice #</th>
+                                                                            <th>Order #</th>
+                                                                            <th>Order Reference Number</th>
+                                                                            <th>Invoice Status</th>
+                                                                            <th>Date</th>
+                                                                            <th>Total Invoice</th>
+                                                                            <th>Balance Remaining</th>
+                                                                            <th></th>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <aura:iteration items="{!v.invoicesToPay}" var="invoice">
+                                                                                <tr>
+                                                                                    <td style="display:none;"></td>
+                                                                                    <td class="order-number"><a href="{!v.baseURL + '/invoice-view?invoiceId=' + invoice.Id}">{!invoice.Name}</a></td>
+                                                                                    <td class="order-number"><a href="{!v.baseURL + '/order-view?orderId=' + invoice.Customer_Order_ID__c}">{!invoice.Order_Number__c}</a></td>
+                                                                                    <td>{!invoice.Order_Reference_Number__c}</td>
+                                                                                    <td>{!invoice.Invoice_Status__c}</td>
+                                                                                    <td><lightning:formattedDateTime value="{!invoice.Date_Invoiced__c}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></td>
+                                                                                    <td><ui:outputCurrency value="{!invoice.Invoice_Amount_Due__c}"/></td>
+                                                                                    <td><ui:outputCurrency value="{!invoice.Invoice_Balance_Remaining__c}"/></td>
+                                                                                    <td>
+                                                                                        <aura:if isTrue="{!invoice.Invoice_Balance_Remaining__c > 0}">
+                                                                                            <a class="button mobile-100" style="background: #00646A; display: inline-block;" data-invoiceid="{!invoice.Id}" onclick="{!c.makePayment2}">PAY&nbsp;NOW</a>
+                                                                                            <aura:set attribute="else">
+                                                                                                <aura:if isTrue="{!invoice.ACH_Processing__c > 0}">
+                                                                                                    <strong>ACH Is Processing</strong>
+                                                                                                </aura:if>
+                                                                                            </aura:set>
+                                                                                        </aura:if>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </aura:iteration>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </section>
+                                                        <div class="slds-backdrop slds-backdrop_open"></div>
+                                                    </aura:if>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="slds-align_absolute-center">
+                                        <aura:if isTrue="{!and(v.currentPageCompleted != v.noPagesCompleted, v.noPagesCompleted != 0)}">
+                                            <lightning:button variant="brand-outline" label="Load More" title="Load more" onclick="{!c.loadMorePageClompleted}" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>
+                            <aura:If isTrue="{!v.openSchedulePickup}">
+                                <!--loading spinner start-->
+                                <div class="exampleHolder">
+                                    <lightning:spinner aura:id="mySpinner" alternativeText="Please Wait.."/>
+                                </div>
+                                <!-- Loading spinner end-->
+                                <div aura:id="editDialog" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open slds-backdrop " >
+                                    <div class="slds-modal__container quote-modal-wraper">
+                                        <div class="slds-modal__header">
+                                            <h2 class="slds-text-heading--medium">Pickup Scheduled Date and Time</h2>
+                                            <button class="slds-button slds-modal__close slds-button--icon clBtn" title="Close" onclick="{!c.closeScheduleModal}">
+                                                <lightning:icon iconName="utility:close" size="medium" />
+                                                <span class="slds-assistive-text">Close</span>
+                                            </button>
+                                        </div>
+                                        <div class="slds-modal__content slds-p-around--medium quote-modal" style="height:350px;" >
+                                            <div class="">
+                                                <!--  Write Your Content here  -->
+                                                <div class="" >                                                       
+                                                    <ltng:require styles="{! $Resource.jQuery_UI + '/jquery-ui-1.12.1/jquery-ui.min.css'}" 
+                                                                  scripts="{!join(',', 
+                                                                           $Resource.datePickerBlock_jquery ,   
+                                                                           $Resource.jQuery_UI + '/jquery-ui-1.12.1/jquery-ui.min.js')
+                                                                           }" afterScriptsLoaded="{!c.scriptsLoaded}" />                                                                                                             
+                                                    <!--<lightning:input type="date" label="Date" id="datepickerId" disabled= "{!v.schedulePickup}"/>-->
+                                                    <div class="slds-grid slds-grid_vertical-align-start">
+                                                        <div class="slds-col">
+                                                            <label class="slds-form-element__label"> Select Date</label>
+                                                            <div class="elementDate caret">
+                                                                <input type="text" lable="Date" class="slds-input noMargin"  aura-id="DateId" id="datepickerId" value="{!v.setScheduleDate}"/>
+                                                            </div>
+                                                            <aura:If isTrue="{!v.enableTimeZone}">
+                                                                <div class="timePickerBox slds-m-top_medium" width="50%" >
+                                                                    <label class="slds-form-element__label">Select Time</label>
+                                                                    <div class="slds-grid slds-grid_vertical-align-end" >
+                                                                        <lightning:combobox class="timePick timePickerBox1 " onchange="{!c.handleHourChange}" value="{!v.selectedHour}" placeholder="{!v.selectedHour}" options="{!v.timeHourList}" name="progress" variant="label-hidden" />
+                                                                        <span class="slds-m-horizontal_small" style="line-height: 30px;"> : </span>
+                                                                        <lightning:combobox class="timePick timePickerBox3" onchange="{!c.handleTimeChange}" value="{!v.selectedMinute}" placeholder="{!v.selectedMinute}" options="{!v.timeMinuteList}" name="progress" variant="label-hidden" />
+                                                                    </div>
+                                                                </div>
+                                                            </aura:If>
+                                                        </div>
+                                                        <div class="slds-col">
+                                                            <button onclick="{!c.onchangemodelfunction}" label="Get Time Slot" class="timeBtn">Get Time Slot</button>
+                                                        </div>
+                                                    </div>
+                                                    <!--<lightning:spinner aura:id="mySpinner" alternativeText="Processing.." title="Processing.." variant="brand" size="large" class="slds-hide"/>-->
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="slds-modal__footer">
+                                            <lightning:button  variant="brand" label="Schedule Pickup Date" title="Schedule Pickup Date" class="slds-m-top_small"  onclick="{!c.updatePickupDateTime}" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </aura:If>
+                        </div>
+                        
+                        <div id="pickupDelivered-orders" class="card tab-pane fade" role="tabpanel" aria-labelledby="pickupDelivered-orders">
+                            <div class="card-header" role="tab" id="heading-completed-orders">
+                                <h5 class="mb-0">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapse-pickupDelivered-orders" aria-expanded="false" aria-controls="collapse-pickupDelivered-orders">
+                                        pickup Delivered Orders
+                                    </a>
+                                </h5>
+                            </div>
+                            <div id="collapse-pickupDelivered-orders" class="collapse" role="tabpanel" data-parent="#content" aria-labelledby="heading-pickupDelivered-orders">
+                                <div class="card-body">
+                                    <div class="flex-lg-column flex-column-reverse row">
+                                        <div class="col-12">
+                                            <div class="row">
+                                                <div class="container search-bar">
+                                                    <div class="row">
+                                                        <div class="col-md-3 col-12 d-flex align-items-center justify-content-start left">
+                                                            <!--
+                                                            <div class="input-field">
+                                                                <input id="search" type="text" placeholder="Search" value="" />
+                                                            </div>
+                                                            -->
+                                                        </div>
+                                                        <div class="col-md-6 col-12 d-flex justify-content-md-end justify-content-start align-items-center right filters">
+                                                            
+                                                            <p>Show</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.limitNo}">
+                                                                <ui:inputSelectOption text="10" value="10" />
+                                                                <ui:inputSelectOption text="20" value="20" />
+                                                                <ui:inputSelectOption text="30" value="30" />
+                                                                <ui:inputSelectOption text="40" value="40" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                            
+                                                            <p>Sort By</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.orderBy}">
+                                                                <ui:inputSelectOption text="Name" value="Name" />
+                                                                <ui:inputSelectOption text="Date" value="Date" />
+                                                                <ui:inputSelectOption text="Reference Number" value="RefNo" />
+                                                                <ui:inputSelectOption text="Total" value="Total" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                        </div>
+                                                        <div class="col-md-3 d-flex justify-content-md-end justify-content-end align-items-center filters">
+                                                            <aura:if isTrue="{!v.currentPagepickupDelivered != 1}">
+                                                                <a onclick="{!c.prevPagePickupDelivered}">&lt;&lt;</a>
+                                                                &nbsp;&nbsp;
+                                                            </aura:if>
+                                                            <p>Page {!v.currentPagepickupDelivered} / {!v.noPagesPickupDelivered}</p>
+                                                            <aura:if isTrue="{!and(v.currentPagePickupDelivered != v.noPagesPickupDelivered, v.noPagesPickupDelivered != 0)}">
+                                                                &nbsp;&nbsp;
+                                                                <a onclick="{!c.nextPagePickupDelivered}">&gt;&gt;</a>
+                                                            </aura:if>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="table-container">
+                                                    <table class="account-table purchase">
+                                                        <thead>
+                                                            <th style="display:none;"></th>
+                                                            <th>Order Number</th>
+                                                            <th>Date</th>
+                                                            <th>PO Reference/Number</th>
+                                                            <th>Total Price</th>
+                                                        </thead>
+                                                        <tbody>
+                                                            <aura:iteration items="{!v.recordDetails.pickupDeliveredOrders}" var="order">
+                                                                <tr>
+                                                                    <td style="display:none;"></td>
+                                                                    <td class="order-number"><a href="{!v.baseURL + '/order-view?orderId=' + order.Id}">{!order.OrderNumber}</a></td>
+                                                                    <td><lightning:formattedDateTime value="{!order.EffectiveDate}" year="numeric" month="numeric" day="numeric" timeZone="UTC" /></td>
+                                                                    <td>{!order.OrderReferenceNumber}</td>
+                                                                    <td><ui:outputCurrency value="{!order.Grand_Total__c}"/></td>
+                                                                </tr>
+                                                            </aura:iteration>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="slds-align_absolute-center">
+                                        <aura:if isTrue="{!and(v.currentPagePickupDelivered != v.noPagesPickupDelivered, v.noPagesPickupDelivered != 0)}">
+                                            <lightning:button variant="brand-outline" label="Load More" title="Load more" onclick="{!c.loadMorePagePickupDelivered}" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="closed-quotes" class="card tab-pane fade" role="tabpanel" aria-labelledby="tab-closed-quotes">
+                            <div class="card-header" role="tab" id="heading-closed-quotes">
+                                <h5 class="mb-0">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapse-closed-quotes" aria-expanded="false" aria-controls="collapse-closed-quotes">
+                                        Closed Quotes
+                                    </a>
+                                </h5>
+                            </div>
+                            <div id="collapse-closed-quotes" class="collapse" role="tabpanel" data-parent="#content" aria-labelledby="heading-closed-quotes">
+                                <div class="card-body">
+                                    <div class="flex-lg-column flex-column-reverse row">
+                                        <div class="col-12">
+                                            <div class="row">
+                                                <div class="container search-bar">
+                                                    <div class="row">
+                                                        <div class="col-md-3 col-12 d-flex align-items-center justify-content-start left">
+                                                            <!--
+                                                            <div class="input-field">
+                                                                <input id="search" type="text" placeholder="Search" value="" />
+                                                            </div>
+                                                            -->
+                                                        </div>
+                                                        <div class="col-md-6 col-12 d-flex justify-content-md-end justify-content-start align-items-center right filters">
+                                                            
+                                                            <p>Show</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.limitNo}">
+                                                                <ui:inputSelectOption text="10" value="10" />
+                                                                <ui:inputSelectOption text="20" value="20" />
+                                                                <ui:inputSelectOption text="30" value="30" />
+                                                                <ui:inputSelectOption text="40" value="40" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                            
+                                                            <p>Sort By</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.orderBy}">
+                                                                <ui:inputSelectOption text="Name" value="Name" />
+                                                                <ui:inputSelectOption text="Date" value="Date" />
+                                                                <ui:inputSelectOption text="Reference Number" value="RefNo" />
+                                                                <ui:inputSelectOption text="Total" value="Total" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                        </div>
+                                                        <div class="col-md-3 d-flex justify-content-md-end justify-content-end align-items-center filters">
+                                                            <aura:if isTrue="{!v.currentPageClosed != 1}">
+                                                                <a onclick="{!c.prevPageClosed}">&lt;&lt;</a>
+                                                                &nbsp;&nbsp;
+                                                            </aura:if>
+                                                            <p>Page {!v.currentPageClosed} / {!v.noPagesClosed}</p>
+                                                            <aura:if isTrue="{!and(v.currentPageClosed != v.noPagesClosed, v.noPagesClosed != 0)}">
+                                                                &nbsp;&nbsp;
+                                                                <a onclick="{!c.nextPageClosed}">&gt;&gt;</a>
+                                                            </aura:if>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="table-container">
+                                                    <table class="account-table purchase">
+                                                        <thead>
+                                                            <th style="display:none;"></th>
+                                                            <th>Quote Number</th>
+                                                            <th>Date</th>
+                                                            <th>Reference/Number</th>
+                                                            <th>Total Price</th>
+                                                            <th>Status</th>
+                                                        </thead>
+                                                        <tbody>
+                                                            <aura:iteration items="{!v.recordDetails.closedQuotes}" var="quote">
+                                                                <tr>
+                                                                    <td style="display:none;"></td>
+                                                                    <td class="order-number"><a href="{!v.baseURL + '/quote-view?quoteId=' + quote.Id}">{!quote.Name}</a></td>
+                                                                    <td><lightning:formattedDateTime value="{!quote.Quote_Created_Date_Time__c}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></td>
+                                                                    <td>{!quote.Project__c}</td>
+                                                                    <td><ui:outputCurrency value="{!quote.Quote_Total__c}"/></td>
+                                                                    <td>{!quote.Status}</td>
+                                                                </tr>
+                                                            </aura:iteration>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="slds-align_absolute-center">
+                                        <aura:if isTrue="{!and(v.currentPageClosed != v.noPagesClosed, v.noPagesClosed != 0)}">
+                                            <lightning:button variant="brand-outline" label="Load More" title="Load more" onclick="{!c.loadMorePageClosed}" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="invoices" class="card tab-pane fade" role="tabpanel" aria-labelledby="tab-invoices">
+                            <div class="card-header" role="tab" id="heading-invoices">
+                                <h5 class="mb-0">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapse-invoices" aria-expanded="false" aria-controls="collapse-invoices">
+                                        Invoices
+                                    </a>
+                                </h5>
+                            </div>
+                            <div id="collapse-invoices" class="collapse" role="tabpanel" data-parent="#content" aria-labelledby="heading-invoices">
+                                <div class="card-body">
+                                    <div class="flex-lg-column flex-column-reverse row">
+                                        <div class="col-12">
+                                            <div class="row">
+                                                <div class="container search-bar">
+                                                    <div class="row">
+                                                        <div class="col-md-3 col-12 d-flex align-items-center justify-content-start left">
+                                                            <!--
+                                                            <div class="input-field">
+                                                                <input id="search" type="text" placeholder="Search" value="" />
+                                                            </div>
+                                                            -->
+                                                        </div>
+                                                        <div class="col-md-6 col-12 d-flex justify-content-md-end justify-content-start align-items-center right filters">
+                                                            
+                                                            <p>Show</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.limitNo}">
+                                                                <ui:inputSelectOption text="10" value="10" />
+                                                                <ui:inputSelectOption text="20" value="20" />
+                                                                <ui:inputSelectOption text="30" value="30" />
+                                                                <ui:inputSelectOption text="40" value="40" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                            
+                                                            <p>Sort By</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.orderBy}">
+                                                                <ui:inputSelectOption text="Date" value="Date" />
+                                                                <ui:inputSelectOption text="Order" value="Order" />
+                                                                <ui:inputSelectOption text="Status" value="Status" />
+                                                                <ui:inputSelectOption text="Date" value="Date" />
+                                                                <ui:inputSelectOption text="Total" value="Total" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                        </div>
+                                                        <div class="col-md-3 d-flex justify-content-md-end justify-content-end align-items-center filters">
+                                                            <aura:if isTrue="{!v.currentPageInvoices != 1}">
+                                                                <a onclick="{!c.prevPageInvoices}">&lt;&lt;</a>
+                                                                &nbsp;&nbsp;
+                                                            </aura:if>
+                                                            <p>Page {!v.currentPageInvoices} / {!v.noPagesInvoices}</p>
+                                                            <aura:if isTrue="{!and(v.currentPageInvoices != v.noPagesInvoices, v.noPagesInvoices != 0)}">
+                                                                &nbsp;&nbsp;
+                                                                <a onclick="{!c.nextPageInvoices}">&gt;&gt;</a>
+                                                            </aura:if>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="table-container">
+                                                    <table class="account-table purchase">
+                                                        <thead>
+                                                            <th style="display:none;"></th>
+                                                            <th>Invoice #</th>
+                                                            <th>Order #</th>
+                                                            <th>Order Reference Number</th>
+                                                            <th>Invoice Status</th>
+                                                            <th>Date</th>
+                                                            <th>Total Invoice</th>
+                                                            <th>Balance Remaining</th>
+                                                            <th></th>
+                                                        </thead>
+                                                        <tbody>
+                                                            <aura:iteration items="{!v.recordDetails.invoices}" var="invoice">
+                                                                <tr>
+                                                                    <td style="display:none;"></td>
+                                                                    <td class="order-number"><a href="{!v.baseURL + '/invoice-view?invoiceId=' + invoice.Id}">{!invoice.Name}</a></td>
+                                                                    <td class="order-number"><a href="{!v.baseURL + '/order-view?orderId=' + invoice.Customer_Order_ID__c}">{!invoice.Order_Number__c}</a></td>
+                                                                    <td>{!invoice.Order_Reference_Number__c}</td>
+                                                                    <td>{!invoice.Invoice_Status__c}</td>
+                                                                    <td><lightning:formattedDateTime value="{!invoice.Date_Invoiced__c}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></td>
+                                                                    <td><ui:outputCurrency value="{!invoice.Invoice_Amount_Due__c}"/></td>
+                                                                    <td><ui:outputCurrency value="{!invoice.Invoice_Balance_Remaining__c}"/></td>
+                                                                    <td>
+                                                                        <aura:if isTrue="{!invoice.Invoice_Balance_Remaining__c > 0}">
+                                                                            <a class="button mobile-100" style="background: #00646A;" data-invoiceid="{!invoice.Id}" onclick="{!c.makePayment}">MAKE&nbsp;PAYMENT</a>
+                                                                            <aura:set attribute="else">
+                                                                                <aura:if isTrue="{!invoice.ACH_Processing__c > 0}">
+                                                                                    <strong>ACH Is Processing</strong>
+                                                                                </aura:if>
+                                                                            </aura:set>
+                                                                        </aura:if>
+                                                                    </td>
+                                                                </tr>
+                                                            </aura:iteration>
+                                                        </tbody>
+                                                    </table>
+
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="slds-align_absolute-center">
+                                        <aura:if isTrue="{!and(v.currentPageClosed != v.noPagesClosed, v.noPagesClosed != 0)}">
+                                            <lightning:button variant="brand-outline" label="Load More" title="Load more" onclick="{!c.loadMorePageClosed}" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="payments" class="card tab-pane fade" role="tabpanel" aria-labelledby="tab-payments">
+                            <div class="card-header" role="tab" id="heading-payments">
+                                <h5 class="mb-0">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapse-payments" aria-expanded="false" aria-controls="collapse-payments">
+                                        Payments
+                                    </a>
+                                </h5>
+                            </div>
+                            <div id="collapse-payments" class="collapse" role="tabpanel" data-parent="#content" aria-labelledby="heading-payments">
+                                <div class="card-body">
+                                    <div class="flex-lg-column flex-column-reverse row">
+                                        <div class="col-12">
+                                            <div class="row">
+                                                <div class="container search-bar">
+                                                    <div class="row">
+                                                        <div class="col-md-3 col-12 d-flex align-items-center justify-content-start left">
+                                                            <!--
+                                                            <div class="input-field">
+                                                                <input id="search" type="text" placeholder="Search" value="" />
+                                                            </div>
+                                                            -->
+                                                        </div>
+                                                        <div class="col-md-6 col-12 d-flex justify-content-md-end justify-content-start align-items-center right filters">
+                                                            
+                                                            <p>Show</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.limitNo}">
+                                                                <ui:inputSelectOption text="10" value="10" />
+                                                                <ui:inputSelectOption text="20" value="20" />
+                                                                <ui:inputSelectOption text="30" value="30" />
+                                                                <ui:inputSelectOption text="40" value="40" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                            
+                                                            <p>Sort By</p>
+                                                            <ui:inputSelect change="{!c.filtersChanged}" value="{!v.orderBy}">
+                                                                <ui:inputSelectOption text="Date" value="Date" />
+                                                                <ui:inputSelectOption text="Order" value="Order" />
+                                                                <ui:inputSelectOption text="Invoice" value="Invoice" />
+                                                                <ui:inputSelectOption text="Status" value="Status" />
+                                                            </ui:inputSelect>&nbsp;&nbsp;
+                                                        </div>
+                                                        <div class="col-md-3 d-flex justify-content-md-end justify-content-end align-items-center filters">
+                                                            <aura:if isTrue="{!v.currentPagePayments != 1}">
+                                                                <a onclick="{!c.prevPagePaymens}">&lt;&lt;</a>
+                                                                &nbsp;&nbsp;
+                                                            </aura:if>
+                                                            <p>Page {!v.currentPagePayments} / {!v.noPagesPayments}</p>
+                                                            <aura:if isTrue="{!and(v.currentPagePayments != v.noPagesPayments, v.noPagesPayments != 0)}">
+                                                                &nbsp;&nbsp;
+                                                                <a onclick="{!c.nextPagePayments}">&gt;&gt;</a>
+                                                            </aura:if>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="table-container">
+                                                    <table class="account-table purchase">
+                                                        <thead>
+                                                            <th style="display:none;"></th>
+                                                            <th>Order #</th>
+                                                            <th>Order Reference Number</th>
+                                                            <th>Invoice #</th>
+                                                            <th>Invoice Due Date</th>
+                                                            <th>Invoice Amount</th>
+                                                            <th>Balance Remaining</th>
+                                                            <th>Status</th>
+                                                            <th>Date Paid</th>
+                                                            <th>Amount Paid</th>
+                                                        </thead>
+                                                        <tbody>
+                                                            <aura:iteration items="{!v.recordDetails.payments}" var="payment">
+                                                                <tr>
+                                                                    <td style="display:none;"></td>
+                                                                    <td class="order-number"><a href="{!v.baseURL + '/order-view?orderId=' + payment.Invoice__r.Customer_Order_ID__c}">{!payment.Invoice__r.Order_Number__c}</a></td>
+                                                                    <td>{!payment.Invoice__r.Order_Reference_Number__c}</td>
+                                                                    <td class="order-number"><a href="{!v.baseURL + '/invoice-view?invoiceId=' + payment.Invoice__c}">{!payment.Invoice__r.Name}</a></td>
+                                                                    <td><lightning:formattedDateTime value="{!payment.Invoice__r.Invoice_Due_Date__c}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></td>
+                                                                    <td><ui:outputCurrency value="{!payment.Invoice__r.Invoice_Amount_Due__c}"/></td>
+                                                                    <td><ui:outputCurrency value="{!payment.Invoice__r.Invoice_Balance_Remaining__c}"/></td>
+                                                                    <td>{!payment.Friendly_Status__c}</td>
+                                                                    <td><lightning:formattedDateTime value="{!payment.CreatedDate}" year="numeric" month="numeric" day="numeric" timeZone="UTC"/></td>
+                                                                    <td><ui:outputCurrency value="{!payment.Amount__c}"/></td>
+                                                                </tr>
+                                                            </aura:iteration>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="slds-align_absolute-center">
+                                        <aura:if isTrue="{!and(v.currentPageClosed != v.noPagesClosed, v.noPagesClosed != 0)}">
+                                            <lightning:button variant="brand-outline" label="Load More" title="Load more" onclick="{!c.loadMorePageClosed}" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- TODO
+                        <div id="account-settings" class="card tab-pane fade" role="tabpanel" aria-labelledby="account-settings">
+                            <div class="card-header" role="tab" id="heading-account-settings">
+                                <h5 class="mb-0">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapse-account-settings" aria-expanded="false" aria-controls="collapse-account-settings">
+                                        Account Settings
+                                    </a>
+                                </h5>
+                            </div>
+                            <div id="collapse-account-settings" class="collapse" role="tabpanel" data-parent="#content" aria-labelledby="heading-account-settings">
+                                <div class="card-body">
+                                    [Tab content account-settings]
+                                </div>
+                            </div>
+                        </div>
+                        -->
+                    </div>
+
+                    <aura:if isTrue="{!v.paymentTypeModal}">
+                        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                            <div class="slds-modal__container">
+                                <header class="slds-modal__header">
+                                    <lightning:buttonIcon iconName="utility:close"
+                                                            onclick="{!c.closePaymentTypeModal}"
+                                                            alternativeText="close"
+                                                            variant="bare-inverse"
+                                                            class="slds-modal__close"/>
+                                </header>
+                                <!--Modal/Popup Box Body Starts here-->
+                                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                    <p><b>Please select payment type</b></p>
+
+                                    <div style="color: #F0951D;">
+                                        ACH payments may take up to 5–7 business days to clear.
+                                        For faster processing, please contact Metroll for wire transfer instructions or send Zelle payments to zellepay@fontana.metroll.com.
+                                        <br />
+                                        Credit Card-Payments will post the same day. There is a 2.9% fee for all credit and debit card payments.
+                                    </div>
+                                </div>
+                                <!--Modal/Popup Box Footer Starts here-->
+                                <footer class="slds-modal__footer">
+                                    <lightning:button variant="brand"
+                                                        label="Card"
+                                                        title="Card"
+                                                        onclick="{!c.makePaymentCard}"/>
+                                    <lightning:button variant="brand"
+                                                        label="ACH"
+                                                        title="ACH"
+                                                        onclick="{!c.makePaymentACH}"/>
+                                </footer>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open"></div>
+                    </aura:if>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</aura:component>

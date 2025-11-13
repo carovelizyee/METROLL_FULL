@@ -1,0 +1,36 @@
+.operator-block {
+    max-width: 90%;
+    min-width: 90%;
+    min-height: 4rem;
+    background: #FFFFFF;
+    box-shadow: 0px 1px 0px #dddbda;
+    border-right: 1px solid #DDDBDA;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    /*position: sticky;*/
+    /*left: 0;
+    z-index: 4;*/
+    /*border-radius: 8px;*/
+    /* font-size: 19px; */
+    /*margin-right: .5%;*/
+}
+
+.time-slot {
+    min-width: calc(4rem - 1px);
+    max-width: calc(4rem - 1px);
+    min-height: 3rem;
+}
+
+.operator-wrapper {
+    max-width: 10%;
+    min-width: 10%;
+    left: 0;
+    z-index: 4;
+    margin-right: .5%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: sticky;
+    background-color: #99becd;
+}

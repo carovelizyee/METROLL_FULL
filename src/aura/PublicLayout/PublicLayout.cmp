@@ -1,0 +1,16 @@
+<aura:component implements="forceCommunity:themeLayout" controller="PortalController">
+
+    <aura:attribute name="baseURL" type="String" />
+    <aura:attribute name="menuItems" type="List" />
+    <aura:attribute name="body" type="Aura.Component[]"/>
+
+    <aura:attribute name="searchText" type="String" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <ltng:require styles="{!join(',', $Resource.PortalResources  + '/bootstrap.min.css', $Resource.PortalResources  + '/styles.css')}"
+                  scripts="{!join(',', $Resource.PortalResources  + '/jquery-3.3.1.slim.min.js', $Resource.PortalResources  + '/popper.min.js', $Resource.PortalResources  + '/bootstrap.min.js')}" />
+
+    {!v.body}
+
+</aura:component>

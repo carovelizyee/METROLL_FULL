@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>26&apos; Bradbury Folder</fullName>
+        <default>false</default>
+        <label>26&apos; Bradbury Folder</label>
+    </customValue>
+    <customValue>
+        <fullName>13&apos; Bradbury Folder</fullName>
+        <default>false</default>
+        <label>13&apos; Bradbury Folder</label>
+    </customValue>
+    <customValue>
+        <fullName>PBR Roll Former</fullName>
+        <default>false</default>
+        <label>PBR Roll Former</label>
+    </customValue>
+    <customValue>
+        <fullName>7.2 Roll Former</fullName>
+        <default>false</default>
+        <label>7.2 Roll Former</label>
+    </customValue>
+    <customValue>
+        <fullName>EconoRib Roll Former</fullName>
+        <default>false</default>
+        <label>EconoRib Roll Former</label>
+    </customValue>
+    <customValue>
+        <fullName>CoroDek</fullName>
+        <default>false</default>
+        <label>CoroDek</label>
+    </customValue>
+    <customValue>
+        <fullName>Schlebach</fullName>
+        <default>false</default>
+        <label>Schlebach</label>
+    </customValue>
+    <customValue>
+        <fullName>Bradbury Panther Club Slitter</fullName>
+        <default>false</default>
+        <label>Bradbury Panther Club Slitter</label>
+    </customValue>
+    <customValue>
+        <fullName>Purlin Mill</fullName>
+        <default>false</default>
+        <label>Purlin Mill</label>
+    </customValue>
+    <customValue>
+        <fullName>B-Deck Roll Former</fullName>
+        <default>false</default>
+        <label>B-Deck Roll Former</label>
+    </customValue>
+    <customValue>
+        <fullName>Accessories</fullName>
+        <default>false</default>
+        <label>Accessories</label>
+    </customValue>
+    <customValue>
+        <fullName>W2-36 Deck</fullName>
+        <default>false</default>
+        <label>W2-36 Deck</label>
+    </customValue>
+    <customValue>
+        <fullName>2W</fullName>
+        <default>false</default>
+        <label>2W</label>
+    </customValue>
+    <masterLabel>Machine</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

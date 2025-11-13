@@ -1,0 +1,21 @@
+.THIS .invoices-table {
+    width: 100%;
+    font-size: 12px;
+    line-height: 18px;
+    overflow-x: scroll;
+    margin-bottom: 15px;
+}
+
+.THIS .invoices-table thead {
+    background: #9D9D9D;
+    color: #fff;
+}
+
+.THIS .invoices-table th {
+    padding: 5px 7px;
+}
+
+.THIS .invoices-table td {
+    border: 1px solid #9D9D9D;
+    padding: 5px 7px;
+}

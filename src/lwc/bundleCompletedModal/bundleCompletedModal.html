@@ -1,0 +1,800 @@
+<template>
+
+    <template if:true={isSecondModalOpen}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-truncate column-name" data-label="Enter Coil ID">
+                    <lightning-input variant="label-hidden" data-type="validate" label="" type="text"></lightning-input>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <lightning-button-icon
+                        class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        icon-name="utility:close" title="Close" size="small" variant="inverse" onclick={closeModal}>
+
+                    </lightning-button-icon>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Order Details</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <!--<template if:true={showErrorMessage}>
+                    <div class="error">
+                        {errorMessage}
+                    </div>
+                </template>-->
+                    <div if:true={working}>
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </div>
+                    <div if:false={working}>
+                        <div if:true={twoStepProcess}>
+                            <template if:true={step0}> <!--Which operator is logging-->
+                                <br><br><br>
+                                <div class="body-style">
+                                    <lightning-layout horizontal-align="space">
+                                        <lightning-layout-item padding="around-small">
+
+                                        </lightning-layout-item>
+                                        <lightning-layout-item padding="around-small">
+                                            <lightning-combobox name="progress" label="Employee Name"
+                                                value={selectedEmployee} placeholder="Select your employee name"
+                                                options={employeeList}
+                                                onchange={handleChangeEmployee}></lightning-combobox>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item padding="around-small">
+
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+
+                                </div>
+                                <br><br><br>
+                            </template>
+                            <template if:true={step1}> <!--Confirm packing instructions-->
+                                <br><br><br>
+                                <div class="body-style">
+                                    {packInstructions}
+                                </div>
+                                <br><br><br>
+                            </template>
+                            <template if:true={step2}>
+                                <!--Which Coils were used, LF scrapped, and was the coil used up-->
+                                <!--
+                            //Omnivo/Caro: @240725 we agreed that we don't need this checkbox
+                            <template if:true={TrimWO}>
+    
+                                <div class="body-style">Since this is a trim work order, please mark whether this work order is completed:</div>
+                                <br/>
+                                <lightning-input name="TrimWOComplete" value={TrimWOCompleted} label="Work Order Fully Completed" type="checkbox"></lightning-input>
+                            </template>-->
+                                <br />
+                                <template if:true={onStepTwo}>
+                                    <div class="body-style">This work order has coil usage, are there remaining usages
+                                        to input?</div>
+                                    <br />
+                                </template>
+                                <br />
+                                <template if:false={onStepTwo}>
+                                    <div class="body-style">Select the Coils used in this bundle, enter the Linear Feet
+                                        Scrapped, Linear Feet Used, and was the coil completely used.</div>
+                                    <div style="padding: 3%;" class="table-wrapper">
+                                        <table
+                                            class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                                            <thead>
+                                                <tr class="slds-line-height_reset">
+                                                    <th class="" scope="col">
+                                                        <div class="slds-truncate column-name" title="Coil Used">Coil
+                                                            Used on Slitter</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-truncate column-name" title="Coil Id">Coil Id
+                                                        </div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-truncate column-name" title="Coil Completed">
+                                                            Coil Completely Gone</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-truncate column-name" title="Linear Feet Used">
+                                                            Linear Feet Used</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-truncate column-name"
+                                                            title="Linear Feet Scrapped">Linear Feet Scrapped</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-truncate column-name" title="Memo re Usage">
+                                                            Memo re Usage</div>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={CoilUsageArray} for:item="itemUse">
+                                                    <tr class="slds-hint-parent" key={itemUse.Useid}>
+                                                        <td data-label="Coil Used">
+                                                            <div class="slds-truncate column-name">
+                                                                <lightning-input variant="label-hidden" data-name="used"
+                                                                    data-id={itemUse.Useid} data-type="validate"
+                                                                    label="" type="checkbox"></lightning-input>
+                                                            </div>
+                                                        </td>
+                                                        <td data-label="Coil Id" scope="row">
+                                                            <div class="slds-truncate"
+                                                                style="max-width: 10rem !important;  white-space: break-spaces !important;">
+                                                                {itemUse.Usename}</div>
+                                                        </td>
+                                                        <td data-label="Coil Completed">
+                                                            <div class="slds-truncate column-name">
+                                                                <lightning-input variant="label-hidden" data-name="gone"
+                                                                    data-id={itemUse.Useid} data-type="validate"
+                                                                    label="" type="checkbox"
+                                                                    onchange={handleGone}></lightning-input>
+                                                                <template if:true={itemUse.gone}>
+                                                                    <lightning-input style="width:100px"
+                                                                        variant="label-hidden" data-name="goneCoilId"
+                                                                        data-id={itemUse.Useid} data-type="validate"
+                                                                        label="" type="text"
+                                                                        placeholder="confirm Coil ID"></lightning-input>
+                                                                </template>
+                                                            </div>
+                                                        </td>
+
+                                                        <td data-label="Linear Feet Used">
+                                                            <div class="slds-truncate column-name">
+                                                                <lightning-input variant="label-hidden"
+                                                                    data-name="LFUsed" data-id={itemUse.Useid}
+                                                                    data-type="validate" label=""
+                                                                    type="number"></lightning-input>
+                                                            </div>
+                                                        </td>
+
+                                                        <td data-label="Linear Feet Scrapped">
+                                                            <div class="slds-truncate column-name">
+                                                                <lightning-input variant="label-hidden"
+                                                                    data-name="LFscrap" data-id={itemUse.Useid}
+                                                                    data-type="validate" label=""
+                                                                    type="number"></lightning-input>
+                                                            </div>
+                                                        </td>
+                                                        <td data-label="Memo re Usage">
+                                                            <div class="slds-truncate column-name">
+                                                                <lightning-input variant="label-hidden" data-name="memo"
+                                                                    data-id={itemUse.Useid} data-type="validate"
+                                                                    label="" type="text"></lightning-input>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </template>
+
+                            </template>
+                            <template if:true={step3}> <!--Which OLIs were manufactured-->
+                                If you have completed step one of the work order (example: slitter) and are deliverying the cut material to the second machine, please select this button.
+                                <br/>
+                                <lightning-button variant="brand" name="StepOneOnly" label="Step One Completed"
+                                    onclick={stepOneOnly}></lightning-button>
+                                <br/>
+                                <div style="padding: 3%;" class="table-wrapper">
+                                    <table
+                                        class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                                        <thead>
+                                            <tr class="slds-line-height_reset">
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="OLI Manufactured">
+                                                        Manufactured</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Number">Number</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Description">
+                                                        Description</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Special Notes ">
+                                                        Special Notes</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Num of Pieces">Num of
+                                                        Pieces</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Qty Remaining">Qty
+                                                        Remaining</div>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={lineItemsArray} for:item="item">
+                                                <tr class="slds-hint-parent" key={item.id}>
+                                                    <td data-label="OLI Manufactured">
+                                                        <div class="slds-truncate column-name">
+                                                            <lightning-input variant="label-hidden"
+                                                                data-name="manufactured" data-id={item.id}
+                                                                data-type="validate" label=""
+                                                                type="checkbox"></lightning-input>
+                                                        </div>
+                                                    </td>
+                                                    <th data-label="Number" scope="row" key={item.id}>
+                                                        <div class="slds-truncate column-name">{item.name}</div>
+                                                    </th>
+                                                    <td data-label="Description" key={item.id}>
+                                                        <div class="slds-truncate"
+                                                            style="max-width: 10rem !important;  white-space: break-spaces !important;">
+                                                            {item.description}</div>
+                                                    </td>
+                                                    <td data-label="Special Notes" key={item.id}>
+                                                        <div class="slds-truncate column-name"
+                                                            style="max-width: 20rem !important;  white-space: break-spaces !important;">
+                                                            {item.specialNote}</div>
+                                                    </td>
+                                                    <td data-label="Num of Pieces" key={item.id}>
+                                                        <div class="slds-truncate column-name">{item.numOfPieces}</div>
+                                                    </td>
+                                                    <td data-label="Qty Remaining" key={item.id}>
+                                                        <div class="slds-truncate column-name">{item.quantityRemaining}
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                            <template if:true={step4}>
+                                <!--Loop through each coil chosen and enter the usage per OLI - Send to controller coil usage and update the coil usage-->
+                                <template if:true={currentCoil}>
+                                    <div class="body-style" key={currentCoil.Useid}>
+                                        <h1 id="modal-heading-02"
+                                            class="slds-modal__title slds-hyphenate slds-align_absolute-center slds-text-heading_large">
+                                            {currentCoil.coilName}</h1>
+                                        <br />
+                                        <div class="slds-text-title_caps">{currentCoil.Usename}</div>
+                                        <div style="padding: 3%;" class="table-wrapper">
+                                            <table
+                                                class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                                                <thead>
+                                                    <tr class="slds-line-height_reset">
+                                                        <th class="" scope="col">
+                                                            <div class="slds-truncate column-name" title="Number">Number
+                                                            </div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-truncate column-name" title="Description">
+                                                                Description</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-truncate column-name"
+                                                                title="Special Notes ">Special Notes</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-truncate column-name"
+                                                                title="Num of Pieces">Num of Pieces</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-truncate column-name"
+                                                                title="Qty Remaining">Qty Remaining</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-truncate column-name" title="Pieces Made">
+                                                                Pieces Made</div>
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={lineItemsArray} for:item="itemOLI">
+                                                        <template if:true={itemOLI.show}>
+                                                            <tr class="slds-hint-parent" key={itemOLI.id}>
+                                                                <td data-label="Number" scope="row" key={itemOLI.id}>
+                                                                    <div class="slds-truncate column-name">
+                                                                        {itemOLI.name}</div>
+                                                                </td>
+                                                                <td data-label="Description" key={itemOLI.id}>
+                                                                    <div class="slds-truncate"
+                                                                        style="max-width: 10rem !important;  white-space: break-spaces !important;">
+                                                                        {itemOLI.description}</div>
+                                                                </td>
+                                                                <td data-label="Special Notes" key={itemOLI.id}>
+                                                                    <div class="slds-truncate column-name"
+                                                                        style="max-width: 20rem !important;  white-space: break-spaces !important;">
+                                                                        {itemOLI.specialNote}
+                                                                    </div>
+                                                                </td>
+                                                                <td data-label="Num of Pieces" key={itemOLI.id}>
+                                                                    <div class="slds-truncate column-name">
+                                                                        {itemOLI.numOfPieces}</div>
+                                                                </td>
+                                                                <td data-label="Qty Remaining" key={itemOLI.id}>
+                                                                    <div class="slds-truncate column-name">
+                                                                        {itemOLI.quantityRemaining}</div>
+                                                                </td>
+                                                                <td data-label="Pieces Made">
+                                                                    <div class="slds-truncate column-name">
+                                                                        <lightning-input variant="label-hidden"
+                                                                            data-name="quantityMade"
+                                                                            data-id={itemOLI.id} data-type="validate"
+                                                                            label="" type="number"></lightning-input>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </template>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </template>
+                                <template if:false= {currentCoil}>
+                                    no coil assigned [currentCoil]
+                                </template>
+
+                            </template>
+
+                            <template if:true={step5}>
+                                <!--Location they are going to be put in - Send to the controller bundle information, create bundles and bundle line items-->
+                                <div style="width: 50%; padding:3%;">
+                                    <lightning-combobox options={locationValues} label="Location" name="Location"
+                                        type="number" data-type="validate" data-name="location"
+                                        onchange={handleLocationChange}></lightning-combobox>
+                                </div>
+                            </template>
+
+                            <!--Move Location Step 5, generate bundle pdf labels Step 6, Step7 is now upload picture-->
+                            <template if:true={step6}>
+                                <iframe id="LWCWithVFPage" src={bundleLabel} width="100%" height="350px"></iframe>
+                            </template>
+                            <template if:true={step7}> <!--Picture upload-->
+                                <div class="file-upload-wrapper">
+                                    <br /><br /><br /><br />
+
+                                    <lightning-layout horizontal-align="space">
+                                        <lightning-layout-item padding="around-small">
+                                            Make sure label is on the bundle before taking picture QQ
+                                            <div class="slds-m-around_medium">
+                                                <lightning-input type="file"
+                                                    accept=".jpg, .jpeg, .png, .gif, .bmp, .tiff, .tif"
+                                                    label="Bundle Pictures" onchange={openfileUpload}
+                                                    multiple></lightning-input>
+
+                                            </div>
+
+                                            <template for:each={fileData} for:item="file">
+                                                <p key={file.filename}>{file.filename}</p>
+                                            </template>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                    <lightning-layout horizontal-align="space">
+                                        <lightning-layout-item padding="around-small">
+                                            <template if:true={fileUploading}> <!--Picture upload-->
+                                                <h4><span style="color: #0000ff;">Your files are being uploaded, please
+                                                        wait...</span></h4>
+                                            </template>
+                                            <template if:false={disableFinish}>
+                                                <h4><span style="color: #008000;">Files uploaded, you can click
+                                                        [Finish]</span></h4>
+                                            </template>
+
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+
+
+
+                                </div>
+                            </template>
+                        </div>
+                        <div if:false={twoStepProcess}>
+                            <template if:true={step0}>
+                                <br><br><br>
+                                <div class="body-style">
+                                    <lightning-layout horizontal-align="space">
+                                        <lightning-layout-item padding="around-small">
+
+                                        </lightning-layout-item>
+                                        <lightning-layout-item padding="around-small">
+                                            <lightning-combobox name="progress" label="Employee Name"
+                                                value={selectedEmployee} placeholder="Select your employee name"
+                                                options={employeeList}
+                                                onchange={handleChangeEmployee}></lightning-combobox>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item padding="around-small">
+
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+
+                                </div>
+                                <br><br><br>
+                            </template>
+                            <template if:true={step1}> <!--Confirm packing instructions-->
+                                <br><br><br>
+                                <div class="body-style">
+                                    {packInstructions}
+                                </div>
+                                <br><br><br>
+                            </template>
+                            <template if:true={step2}>
+                                <!--Which Coils were used, LF scrapped, and was the coil used up-->
+                                <!--
+                        //Omnivo/Caro: @240725 we agreed that we don't need this checkbox
+                        <template if:true={TrimWO}>
+
+                            <div class="body-style">Since this is a trim work order, please mark whether this work order is completed:</div>
+                            <br/>
+                            <lightning-input name="TrimWOComplete" value={TrimWOCompleted} label="Work Order Fully Completed" type="checkbox"></lightning-input>
+                        </template>-->
+                                <br />
+                                <div class="body-style">Select the Coils used in this bundle, enter the Linear Feet
+                                    Scrapped, and was the coil completely used.</div>
+                                <div style="padding: 3%;" class="table-wrapper">
+                                    <table
+                                        class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                                        <thead>
+                                            <tr class="slds-line-height_reset">
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Coil Used">Coil Used
+                                                        in This Bundle</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Coil Id">Coil Id</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Coil Completed">Coil
+                                                        Completely Gone</div>
+                                                </th>
+                                                <template if:true={TrimWO}>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-truncate column-name" title="Linear Feet Used">
+                                                            Linear Feet Used</div>
+                                                    </th>
+                                                </template>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Linear Feet Scrapped">
+                                                        Linear Feet Scrapped</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Memo re Usage">Memo re
+                                                        Usage</div>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={CoilUsageArray} for:item="itemUse">
+                                                <tr class="slds-hint-parent" key={itemUse.Useid}>
+                                                    <td data-label="Coil Used">
+                                                        <div class="slds-truncate column-name">
+                                                            <lightning-input variant="label-hidden" data-name="used"
+                                                                data-id={itemUse.Useid} data-type="validate" label=""
+                                                                type="checkbox"></lightning-input>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Coil Id" scope="row">
+                                                        <div class="slds-truncate"
+                                                            style="max-width: 10rem !important;  white-space: break-spaces !important;">
+                                                            {itemUse.Usename}</div>
+                                                    </td>
+                                                    <td data-label="Coil Completed">
+                                                        <div class="slds-truncate column-name">
+                                                            <lightning-input variant="label-hidden" data-name="gone"
+                                                                data-id={itemUse.Useid} data-type="validate" label=""
+                                                                type="checkbox" onchange={handleGone}></lightning-input>
+                                                            <template if:true={itemUse.gone}>
+                                                                <lightning-input style="width:100px"
+                                                                    variant="label-hidden" data-name="goneCoilId"
+                                                                    data-id={itemUse.Useid} data-type="validate"
+                                                                    label="" type="text"
+                                                                    placeholder="confirm Coil ID"></lightning-input>
+                                                            </template>
+                                                        </div>
+                                                    </td>
+                                                    <template if:true={TrimWO}>
+                                                        <td data-label="Linear Feet Used">
+                                                            <div class="slds-truncate column-name">
+                                                                <lightning-input variant="label-hidden"
+                                                                    data-name="LFUsed" data-id={itemUse.Useid}
+                                                                    data-type="validate" label=""
+                                                                    type="number"></lightning-input>
+                                                            </div>
+                                                        </td>
+                                                    </template>
+                                                    <td data-label="Linear Feet Scrapped">
+                                                        <div class="slds-truncate column-name">
+                                                            <lightning-input variant="label-hidden" data-name="LFscrap"
+                                                                data-id={itemUse.Useid} data-type="validate" label=""
+                                                                type="number"></lightning-input>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Memo re Usage">
+                                                        <div class="slds-truncate column-name">
+                                                            <lightning-input variant="label-hidden" data-name="memo"
+                                                                data-id={itemUse.Useid} data-type="validate" label=""
+                                                                type="text"></lightning-input>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </template>
+                            <template if:true={step3}> <!--Which OLIs were manufactured-->
+                                <div style="padding: 3%;" class="table-wrapper">
+                                    <table
+                                        class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                                        <thead>
+                                            <tr class="slds-line-height_reset">
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="OLI Manufactured">
+                                                        Manufactured</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Number">Number</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Description">
+                                                        Description</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Special Notes ">
+                                                        Special Notes</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Num of Pieces">Num of
+                                                        Pieces</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-truncate column-name" title="Qty Remaining">Qty
+                                                        Remaining</div>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={lineItemsArray} for:item="item">
+                                                <tr class="slds-hint-parent" key={item.id}>
+                                                    <td data-label="OLI Manufactured">
+                                                        <div class="slds-truncate column-name">
+                                                            <lightning-input variant="label-hidden"
+                                                                data-name="manufactured" data-id={item.id}
+                                                                data-type="validate" label=""
+                                                                type="checkbox"></lightning-input>
+                                                        </div>
+                                                    </td>
+                                                    <th data-label="Number" scope="row" key={item.id}>
+                                                        <div class="slds-truncate column-name">{item.name}</div>
+                                                    </th>
+                                                    <td data-label="Description" key={item.id}>
+                                                        <div class="slds-truncate"
+                                                            style="max-width: 10rem !important;  white-space: break-spaces !important;">
+                                                            {item.description}</div>
+                                                    </td>
+                                                    <td data-label="Special Notes" key={item.id}>
+                                                        <div class="slds-truncate column-name"
+                                                            style="max-width: 20rem !important;  white-space: break-spaces !important;">
+                                                            {item.specialNote}</div>
+                                                    </td>
+                                                    <td data-label="Num of Pieces" key={item.id}>
+                                                        <div class="slds-truncate column-name">{item.numOfPieces}</div>
+                                                    </td>
+                                                    <td data-label="Qty Remaining" key={item.id}>
+                                                        <div class="slds-truncate column-name">{item.quantityRemaining}
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                            <template if:true={step4}>
+                                <!--Loop through each coil chosen and enter the usage per OLI - Send to controller coil usage and update the coil usage-->
+                                <template if:true={currentCoil}>
+                                    <div class="body-style" key={currentCoil.Useid}>
+                                        <h1 id="modal-heading-04"
+                                            class="slds-modal__title slds-hyphenate slds-align_absolute-center slds-text-heading_large">
+                                            {currentCoil.coilName}</h1>
+                                        <br />
+                                        <div class="slds-text-title_caps">{currentCoil.Usename}</div>
+                                        <div style="padding: 3%;" class="table-wrapper">
+                                            <table
+                                                class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                                                <thead>
+                                                    <tr class="slds-line-height_reset">
+                                                        <th class="" scope="col">
+                                                            <div class="slds-truncate column-name" title="Number">Number
+                                                            </div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-truncate column-name" title="Description">
+                                                                Description</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-truncate column-name"
+                                                                title="Special Notes ">Special Notes</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-truncate column-name"
+                                                                title="Num of Pieces">Num of Pieces</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-truncate column-name"
+                                                                title="Qty Remaining">Qty Remaining</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-truncate column-name" title="Pieces Made">
+                                                                Pieces Made</div>
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={lineItemsArray} for:item="itemOLI">
+                                                        <template if:true={itemOLI.show}>
+                                                            <tr class="slds-hint-parent" key={itemOLI.id}>
+                                                                <td data-label="Number" scope="row" key={itemOLI.id}>
+                                                                    <div class="slds-truncate column-name">
+                                                                        {itemOLI.name}</div>
+                                                                </td>
+                                                                <td data-label="Description" key={itemOLI.id}>
+                                                                    <div class="slds-truncate"
+                                                                        style="max-width: 10rem !important;  white-space: break-spaces !important;">
+                                                                        {itemOLI.description}</div>
+                                                                </td>
+                                                                <td data-label="Special Notes" key={itemOLI.id}>
+                                                                    <div class="slds-truncate column-name"
+                                                                        style="max-width: 20rem !important;  white-space: break-spaces !important;">
+                                                                        {itemOLI.specialNote}
+                                                                    </div>
+                                                                </td>
+                                                                <td data-label="Num of Pieces" key={itemOLI.id}>
+                                                                    <div class="slds-truncate column-name">
+                                                                        {itemOLI.numOfPieces}</div>
+                                                                </td>
+                                                                <td data-label="Qty Remaining" key={itemOLI.id}>
+                                                                    <div class="slds-truncate column-name">
+                                                                        {itemOLI.quantityRemaining}</div>
+                                                                </td>
+                                                                <td data-label="Pieces Made">
+                                                                    <div class="slds-truncate column-name">
+                                                                        <lightning-input variant="label-hidden"
+                                                                            data-name="quantityMade"
+                                                                            data-id={itemOLI.id} data-type="validate"
+                                                                            label="" type="number"></lightning-input>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </template>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </template>
+
+
+                            </template>
+
+                            <template if:true={step5}>
+                                <!--Location they are going to be put in - Send to the controller bundle information, create bundles and bundle line items-->
+                                <div style="width: 50%; padding:3%;">
+                                    <lightning-combobox options={locationValues} label="Location" name="Location"
+                                        type="number" data-type="validate" data-name="location"
+                                        onchange={handleLocationChange}></lightning-combobox>
+                                </div>
+                            </template>
+
+                            <!--Move Location Step 5, generate bundle pdf labels Step 6, Step7 is now upload picture-->
+                            <template if:true={step6}>
+                                <iframe id="LWCWithVFPage1" src={bundleLabel} width="100%" height="350px"></iframe>
+                            </template>
+                            <template if:true={step7}> <!--Picture upload-->
+                                <div class="file-upload-wrapper">
+                                    <br /><br /><br /><br />
+
+                                    <lightning-layout horizontal-align="space">
+                                        <lightning-layout-item padding="around-small">
+                                            Make sure label is on the bundle before taking picture QQ
+                                            <div class="slds-m-around_medium">
+                                                <lightning-input type="file"
+                                                    accept=".jpg, .jpeg, .png, .gif, .bmp, .tiff, .tif"
+                                                    label="Bundle Pictures" onchange={openfileUpload}
+                                                    multiple></lightning-input>
+
+                                            </div>
+
+                                            <template for:each={fileData} for:item="file">
+                                                <p key={file.filename}>{file.filename}</p>
+                                            </template>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                    <lightning-layout horizontal-align="space">
+                                        <lightning-layout-item padding="around-small">
+                                            <template if:true={fileUploading}> <!--Picture upload-->
+                                                <h4><span style="color: #0000ff;">Your files are being uploaded, please
+                                                        wait...</span></h4>
+                                            </template>
+                                            <template if:false={disableFinish}>
+                                                <h4><span style="color: #008000;">Files uploaded, you can click
+                                                        [Finish]</span></h4>
+                                            </template>
+
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+
+
+
+                                </div>
+                            </template>
+
+                        </div>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" onclick={closeModal} name="Cancel" label="Cancel" title="Cancel"
+                        disabled={disableCancel}></lightning-button>
+
+                    <template if:true={step0}>
+                        <lightning-button variant="brand" name="Confirm" label="Next"
+                            onclick={nextStep}></lightning-button>
+                    </template>
+                    <template if:true={step1}>
+                        <lightning-button variant="brand" name="Confirm" label="Confirmed Packaging Instructions"
+                            onclick={confirmPackaging}></lightning-button>
+                    </template>
+                    <template if:true={step2}>
+                        <template if:false={onStepTwo}>
+                            <lightning-button variant="brand" name="Confirm" label="Next"
+                                              onclick={coilsChosen}></lightning-button>
+                        </template>
+                        <template if:true={onStepTwo}>
+                            <lightning-button variant="brand" name="Yes" label="Yes"
+                                onclick={moreCoilUsage}></lightning-button>
+                            <lightning-button variant="brand" name="No" label="No"
+                                onclick={noMoreCoilUsage}></lightning-button>
+                        </template>
+                    </template>
+
+                    <template if:true={step3}>
+                        <lightning-button variant="brand" name="Confirm" label="Next"
+                            onclick={OLIsChosen}></lightning-button>
+                    </template>
+
+
+                    <template if:true={step4}>
+                        <template if:true={showNextCoil}>
+                            <lightning-button variant="brand" name="Confirm" label="Next"
+                                onclick={nextCoil}></lightning-button>
+                        </template>
+                    </template>
+
+                    <template if:true={step5}>
+                        <lightning-button variant="brand" name="Confirm" label="Next"
+                            onclick={saveWorkOrderDetails}></lightning-button>
+                    </template>
+
+                    <template if:true={step6}>
+                        <lightning-button variant="brand" name="Confirm" label="Next"
+                            onclick={afterStep6}></lightning-button>
+                    </template>
+
+                    <template if:true={step7}>
+                        <lightning-button variant="brand" name="Confirm" label="Finish" onclick={afterStep7}
+                            disabled={disableFinish}></lightning-button>
+                    </template>
+
+
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+
+</template>

@@ -1,0 +1,15 @@
+<apex:page showHeader="true" sidebar="true">
+    <apex:includeLightning />    
+    <div id="LightningComponentid" />    
+    <script>
+        $Lightning.use("c:logisticsShipmentAuraAppV2", function() {
+        $Lightning.createComponent("c:logisticsShipmentV2",
+            { 
+            },
+            "LightningComponentid",
+            function(cmp) {
+                console.log('LWC Componenet added in VF page');
+            });
+    });
+    </script>
+</apex:page>

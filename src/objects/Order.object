@@ -1,0 +1,2754 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Activate</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Activate</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Activate</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Approve</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Approve</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Approve</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Deactivate</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Deactivate</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Deactivate</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>NewReduction</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>NewReduction</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>NewReduction</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>OrderAdjustment</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>OrderAdjustment</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>OrderAdjustment</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>ReduceOrder</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>ReduceOrder</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>ReduceOrder</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Order_Record_Page1</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <enableFeeds>true</enableFeeds>
+    <externalSharingModel>ReadWrite</externalSharingModel>
+    <fieldSets>
+        <fullName>LogisticsTable</fullName>
+        <description>Logistics VF page for table to display truck groupings.</description>
+        <displayedFields>
+            <field>OrderNumber</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>AccountId</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Freight_Type__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Status</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Invoice_Status__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Order_Due_Date__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Ship_or_Pick_Up_Date__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>ShippingCity</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Delivery_Area__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Freight_Notes__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Estimated_Total_Order_Weight__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <label>LogisticsTable</label>
+    </fieldSets>
+    <fieldSets>
+        <fullName>LogisticsTableV2</fullName>
+        <description>Used in a LWC called LogisticsShipmentV2</description>
+        <displayedFields>
+            <field>Status</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Freight_Type__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Invoice_Status__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Order_Due_Date__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Ship_or_Pick_Up_Date__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Delivery_Area__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Freight_Notes__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Estimated_Total_Order_Weight__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <label>LogisticsTableV2</label>
+    </fieldSets>
+    <fieldSets>
+        <fullName>ReleaseForLoading</fullName>
+        <description>Release For Loading columns</description>
+        <displayedFields>
+            <field>OrderNumber</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>OrderReferenceNumber</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Status</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Invoice_Status__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Account_Status_Formula__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Order_Due_Date__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Estimated_Total_Order_Weight__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Longest_Length__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Loading_Notes__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Bundles__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <label>ReleaseForLoading</label>
+    </fieldSets>
+    <fields>
+        <fullName>ACT_Order__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>ACT Order</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>AccountId</fullName>
+        <lookupFilter>
+            <active>true</active>
+            <errorMessage>The Account must be a Customer Record Type Account</errorMessage>
+            <filterItems>
+                <field>Account.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Customer</value>
+            </filterItems>
+            <isOptional>false</isOptional>
+        </lookupFilter>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>AccountNumber</fullName>
+    </fields>
+    <fields>
+        <fullName>Account_Owner__c</fullName>
+        <externalId>false</externalId>
+        <formula>Account.Owner.FirstName+ &quot; &quot; + Account.Owner.LastName</formula>
+        <label>Account Owner</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Account_Phone__c</fullName>
+        <externalId>false</externalId>
+        <formula>Account.Phone</formula>
+        <label>Account Phone #</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Account_Status_Formula__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(Account.Order_Release_Status__c)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Account Standing</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Account_Status__c</fullName>
+        <externalId>false</externalId>
+        <formula>Case( Account.Terms__c,
+&quot;Prepay&quot;,if(  Account.Overdue_Invoices__c ,&apos;Outstanding Invoices&apos;,&apos;In Good Standing&apos;),
+&quot;50% Prepay &amp; 50% C.O.D.&quot;,if(  Account.Overdue_Invoices__c,&apos;Outstanding Invoices&apos;,&apos;In Good Standing&apos;),
+&quot;25% Prepay &amp; 75% C.O.D.&quot;,if( Account.Overdue_Invoices__c,&apos;Outstanding Invoices&apos;,&apos;In Good Standing&apos;),
+&quot;C.O.D.&quot;,if(  Account.Overdue_Invoices__c,&apos;Outstanding Invoices&apos;,&apos;In Good Standing&apos;),
+ if(Account.Overdue_Invoices__c = true ,&apos;Credit Hold&apos;,&apos;In Good Standing&apos;))</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Account Status</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Acknowledge_Email_Sent__c</fullName>
+        <label>Acknowledge Email Sent</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>ActivatedById</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>ActivatedDate</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>An_Invoice_Has_Been_Paid__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>An Invoice Has Been Paid</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Approval_Email_Sent__c</fullName>
+        <label>Approval Email Sent</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>BillToContactId</fullName>
+        <lookupFilter>
+            <active>true</active>
+            <filterItems>
+                <field>Contact.AccountId</field>
+                <operation>equals</operation>
+                <valueField>$Source.AccountId</valueField>
+            </filterItems>
+            <isOptional>true</isOptional>
+        </lookupFilter>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Bill_To_CC_Emails__c</fullName>
+        <label>Bill To CC Emails</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Bill_to_Name__c</fullName>
+        <externalId>false</externalId>
+        <label>Bill to Name</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>BillingAddress</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Bundles__c</fullName>
+        <externalId>false</externalId>
+        <label>Bundles</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Comm_Paid__c</fullName>
+        <description>Date Commission Approved for Payment</description>
+        <label>Comm Paid</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>CompanyAuthorizedById</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>CompanyAuthorizedDate</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Completed_Email_Sent__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Completed Email Sent</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Complimentary_Drop_or_Claim_Freight__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Complimentary Drop or Claim Freight</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Confirmation_Email_Sent__c</fullName>
+        <label>Confirmation Email Sent</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>ContractEndDate</fullName>
+    </fields>
+    <fields>
+        <fullName>ContractId</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>ContractName</fullName>
+    </fields>
+    <fields>
+        <fullName>Credit_Hold_Email_Sent__c</fullName>
+        <label>Credit Hold Email Sent</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Credit_UnHold_NotificationEmails__c</fullName>
+        <description>When order changes from Hold to another status, these people will be notified.</description>
+        <label>Credit_UnHold_NotificationEmails</label>
+        <length>32768</length>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Custom_Sales_Tax_Rate__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Custom Sales Tax Rate</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>CustomerAuthorizedById</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>CustomerAuthorizedDate</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Customer_Name__c</fullName>
+        <description>Used for email notification</description>
+        <externalId>false</externalId>
+        <formula>Account.Name</formula>
+        <label>Customer Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Customer_PO_Duplicate_Test__c</fullName>
+        <caseSensitive>false</caseSensitive>
+        <description>test to see if customer order reference number matches to prevent</description>
+        <externalId>false</externalId>
+        <label>Customer PO Duplicate Test</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>true</unique>
+    </fields>
+    <fields>
+        <fullName>DSA_Inspected__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>DSA Inspected</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>DSA_Notes__c</fullName>
+        <externalId>false</externalId>
+        <label>DSA Notes</label>
+        <length>250</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>DSA_Required__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Check this box when DSA inspection is required for an order</description>
+        <label>DSA Required</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Datetime_Order_Released__c</fullName>
+        <label>Datetime Order Released</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Delayed__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Delayed</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Delivery_Area__c</fullName>
+        <label>Delivery Area</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Bakersfield</fullName>
+                    <default>false</default>
+                    <label>Bakersfield</label>
+                </value>
+                <value>
+                    <fullName>Central Coast</fullName>
+                    <default>false</default>
+                    <label>Central Coast</label>
+                </value>
+                <value>
+                    <fullName>High Desert</fullName>
+                    <default>false</default>
+                    <label>High Desert</label>
+                </value>
+                <value>
+                    <fullName>Las Vegas</fullName>
+                    <default>false</default>
+                    <label>Las Vegas</label>
+                </value>
+                <value>
+                    <fullName>Local</fullName>
+                    <default>false</default>
+                    <label>Local</label>
+                </value>
+                <value>
+                    <fullName>Los Angeles</fullName>
+                    <default>false</default>
+                    <label>Los Angeles</label>
+                </value>
+                <value>
+                    <fullName>Northern California</fullName>
+                    <default>false</default>
+                    <label>Northern California</label>
+                </value>
+                <value>
+                    <fullName>Northern Nevada</fullName>
+                    <default>false</default>
+                    <label>Northern Nevada</label>
+                </value>
+                <value>
+                    <fullName>Orange County</fullName>
+                    <default>false</default>
+                    <label>Orange County</label>
+                </value>
+                <value>
+                    <fullName>Out of State</fullName>
+                    <default>false</default>
+                    <label>Out of State</label>
+                </value>
+                <value>
+                    <fullName>Phoenix</fullName>
+                    <default>false</default>
+                    <label>Phoenix</label>
+                </value>
+                <value>
+                    <fullName>Riverside</fullName>
+                    <default>false</default>
+                    <label>Riverside</label>
+                </value>
+                <value>
+                    <fullName>San Diego</fullName>
+                    <default>false</default>
+                    <label>San Diego</label>
+                </value>
+                <value>
+                    <fullName>Will-Call</fullName>
+                    <default>false</default>
+                    <label>Will-Call</label>
+                </value>
+                <value>
+                    <fullName>Portal</fullName>
+                    <default>false</default>
+                    <label>Portal</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Delivery_Zone__c</fullName>
+        <label>Metroll Truck Delivery Zone</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Delivery_Zone</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Description</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Disable_Automatic_Line_Sorting__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Disable Automatic Line Sorting</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>DisplayBillToContactName__c</fullName>
+        <description>Used for pdf generation</description>
+        <externalId>false</externalId>
+        <formula>BillToContact.FirstName  &amp; &quot; &quot; &amp; BillToContact.LastName</formula>
+        <label>Bill to Contact</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>DisplayShipToContactName__c</fullName>
+        <description>Used for pdf generation</description>
+        <externalId>false</externalId>
+        <formula>ShipToContact.FirstName &amp; &quot; &quot; &amp; ShipToContact.LastName</formula>
+        <label>Ship to Contact</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>EffectiveDate</fullName>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Email__c</fullName>
+        <externalId>false</externalId>
+        <label>Email</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Email</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>EndDate</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+    </fields>
+    <fields>
+        <fullName>End_Time_Test__c</fullName>
+        <formula>Pick_Up_Time__c + ((Total_Order_Line_Item__c + 10)* 60000)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>End Time Test</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Time</type>
+    </fields>
+    <fields>
+        <fullName>Estimated_Total_Order_Weight__c</fullName>
+        <label>Estimated Total Order Weight (lbs)</label>
+        <summarizedField>Order_Line_Item__c.Total_Estimated_Weight__c</summarizedField>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Order_Line_WO_Status__c</field>
+            <operation>notEqual</operation>
+            <value>Not Applicable, CANCELLED, RETURNED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Expected_Special_Pick_Up_Date__c</fullName>
+        <description>Date Steel Dash Customer wants to arrange pickup</description>
+        <label>Expected Special Pick-Up Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Flag_Order_is_Being_Created__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Used in flow to set the value to true and false so when an order is being generated, automated process do not run until the order and line items have been created.</description>
+        <label>Flag Order is Being Created</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Footer__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE(&apos;/resource/1538620730000/OrderDisclaimer&apos;, &apos;Footer&apos;, 125, 750)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Footer</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Force_Update__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Force Update</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Freight_COG__c</fullName>
+        <label>Freight COG</label>
+        <summarizedField>Order_Line_Item__c.User_Defined_COG_Rate__c</summarizedField>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Is_Freight__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Freight_Notes__c</fullName>
+        <description>Freight notes for the order</description>
+        <externalId>false</externalId>
+        <label>Freight Notes</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Freight_Sales_Price__c</fullName>
+        <label>Freight Sales Price</label>
+        <summarizedField>Order_Line_Item__c.Sales_Price__c</summarizedField>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Is_Freight__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Freight_Type__c</fullName>
+        <label>Freight Type</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Freight_Type</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Grand_Total__c</fullName>
+        <formula>Tax_Amount__c  +   Total_After_Discount__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Grand Total</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Inspection_Date__c</fullName>
+        <label>Inspection Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Inventory_Check_Last_Performed__c</fullName>
+        <description>Stores the value of date and time when inventory validation is performed last time.  Value created by flow.</description>
+        <inlineHelpText>The date/time user performed last inventory check and bypass for the order.</inlineHelpText>
+        <label>Inventory Check Last Performed</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Invoice_Paid__c</fullName>
+        <label>Invoice Paid</label>
+        <summaryFilterItems>
+            <field>Invoice__c.Invoice_Status__c</field>
+            <operation>equals</operation>
+            <value>Paid</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Invoice__c.Customer_Order_ID__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Invoice_Status__c</fullName>
+        <label>Invoice Status</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Invoice_Status</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Invoices_Paid__c</fullName>
+        <label>Invoices Paid</label>
+        <summaryFilterItems>
+            <field>Invoice__c.Invoice_Status__c</field>
+            <operation>equals</operation>
+            <value>Created, Sent</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Invoice__c.Customer_Order_ID__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>IsReductionOrder</fullName>
+    </fields>
+    <fields>
+        <fullName>Is_Order_Approved__c</fullName>
+        <formula>if( OR( Portal_Accepted__c, Order_Approved__c ) ,true,false)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Is Order Approved</label>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Lead_Time_In_Days__c</fullName>
+        <label>Lead Time In Days</label>
+        <summarizedField>Order_Line_Item__c.Lead_Time_In_Days__c</summarizedField>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>max</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Loading_Notes__c</fullName>
+        <externalId>false</externalId>
+        <label>Loading Notes</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Logo__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE(&apos;/resource/Logo&apos;, &apos;&apos;, 109, 200)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Logo</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Longest_Length__c</fullName>
+        <description>Based on total length of inches</description>
+        <label>Longest Length (Inches)</label>
+        <summarizedField>Order_Line_Item__c.Total_Length_in_Inches__c</summarizedField>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Order_Line_WO_Status__c</field>
+            <operation>notEqual</operation>
+            <value>Not Applicable, CANCELLED, RETURNED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>max</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>ManuallyEnteredSalesTaxRate__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Set to true when sales tax rate not found and user inputted a value thru sales tax flow</description>
+        <label>ManuallyEnteredSalesTaxRate</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Mass_Touch__c</fullName>
+        <externalId>false</externalId>
+        <label>Mass Touch</label>
+        <precision>1</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Most_Recent_Signature__c</fullName>
+        <externalId>false</externalId>
+        <label>Most Recent Signature</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Name</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Net_Amt_Remaining_to_be_Invoiced__c</fullName>
+        <description>The difference (Balance) from the Order Total Due Amount and Amount Invoiced, to figure out if there is balance left to be invoiced</description>
+        <formula>Total_Order_Amount_Due__c  -  Total_Amt_Invoiced__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>The difference (Balance) from the Order Total Due Amount and Amount Invoiced, to figure out if there is balance left to be invoiced</inlineHelpText>
+        <label>Net Amt Remaining to be Invoiced</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Number_of_WorkOrder_on_Hold__c</fullName>
+        <externalId>false</externalId>
+        <label>Number of WorkOrder on Hold</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>OLI_Count_Without_WO__c</fullName>
+        <description>Count number of line items without a workorder associated to the line item.</description>
+        <label>OLI Count Without WO</label>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Work_Order_Number__c</field>
+            <operation>equals</operation>
+            <value></value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Order_Line_WO_Status__c</field>
+            <operation>equals</operation>
+            <value>Pending Work Order</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>OLI_Picked_Up_Or_Delivered__c</fullName>
+        <label>OLI Picked Up Or Delivered</label>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Order_Line_WO_Status__c</field>
+            <operation>equals</operation>
+            <value>Picked Up Or Delivered</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Object_Name__c</fullName>
+        <externalId>false</externalId>
+        <formula>&apos;Order&apos;</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Object Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>OpportunityId</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>OrderReferenceNumber</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Order_Approve_Date__c</fullName>
+        <label>Order Approve Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Order_Approved__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Order Approved</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Order_Contact_Email__c</fullName>
+        <externalId>false</externalId>
+        <formula>Order_Contact__r.Email</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Order Contact Email</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Order_Contact_ID__c</fullName>
+        <externalId>false</externalId>
+        <formula>Order_Contact__r.Contact_ID_CASESAFE__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Order Contact ID</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Order_Contact__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Order Contact</label>
+        <referenceTo>Contact</referenceTo>
+        <relationshipLabel>Orders (Order Contact)</relationshipLabel>
+        <relationshipName>Orders1</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Order_Created_Date_Time__c</fullName>
+        <formula>CreatedDate</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Order Created Date/Time</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Order_Due_Date__c</fullName>
+        <label>Order Due Date</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Order_Line_Item_Not_Completed__c</fullName>
+        <label>Order Line Item Not Completed</label>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Order_Line_WO_Status__c</field>
+            <operation>equals</operation>
+            <value>Work Order Created, Work Order Completed</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Order_Notes__c</fullName>
+        <description>Please enter notes about orders, status or any info that the team needs to  know about orders</description>
+        <label>Order Notes</label>
+        <length>32768</length>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Order_Payment_Discount__c</fullName>
+        <defaultValue>0</defaultValue>
+        <description>Store additional discount to subtract from the grand total</description>
+        <inlineHelpText>Enter negative value</inlineHelpText>
+        <label>Order Payment Discount/Credit</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Order_Projected_Due_Date__c</fullName>
+        <label>Order Projected Due Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Order_Schedule__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Order Schedule</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Order_Staged__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Order Staged for pick up</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Order_in_Override_Credit__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Order in Override Credit</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>OriginalOrderId</fullName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Outsourced_Items__c</fullName>
+        <label>Outsourced Items</label>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Outsourced_Product__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Override_Due_Date__c</fullName>
+        <label>Override Due Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Override_Ship_To_Date__c</fullName>
+        <defaultValue>false</defaultValue>
+        <inlineHelpText>When this is selected, the Ship to Date Automations are turned off.</inlineHelpText>
+        <label>Override Ship To Date</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>OwnerId</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Payment_Terms__c</fullName>
+        <description>Copies the default payment terms selected at quote level</description>
+        <inlineHelpText>Customer Payment Terms</inlineHelpText>
+        <label>Payment Terms</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Payment_Terms</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Phone__c</fullName>
+        <label>Phone</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Phone</type>
+    </fields>
+    <fields>
+        <fullName>Pick_Up_End_DateTime__c</fullName>
+        <formula>now()</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Pick-Up End DateTime</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Pick_Up_Time__c</fullName>
+        <description>Stores the time the order is scheduled to picked up at or was picked up at</description>
+        <inlineHelpText>Stores the time the order is scheduled to picked up at or was picked up at</inlineHelpText>
+        <label>Pick-Up Time</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Time</type>
+    </fields>
+    <fields>
+        <fullName>Pickup_End_Time__c</fullName>
+        <label>Pickup End Time</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Time</type>
+    </fields>
+    <fields>
+        <fullName>PoDate</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>PoNumber</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Portal_Accepted__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Portal Accepted</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Portal_Order__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Portal Order</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Pricebook2Id</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>QuoteId</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Ready_for_Special_Pick_Up__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Ready for Special Pick Up</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Release_Order_into_Production__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Release Order into Production</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>SO_Contact_Emails__c</fullName>
+        <externalId>false</externalId>
+        <formula>Account.SO_Contact_Emails__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>SO Contact Emails</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>SalesTaxStoredFromTaxTable__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Used to track when shipping city changes from known to unknown so value is removed</description>
+        <label>SalesTaxStoredFromTaxTable</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Sales_Rep_Acct_Mgr__c</fullName>
+        <description>Stores the sales rep assigned to this quote.  Will be used for reporting on sales data</description>
+        <label>Sales Rep</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Account_Manager</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Selected__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Selected</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>ShipToContactId</fullName>
+        <lookupFilter>
+            <active>true</active>
+            <filterItems>
+                <field>Contact.AccountId</field>
+                <operation>equals</operation>
+                <valueField>$Source.AccountId</valueField>
+            </filterItems>
+            <isOptional>true</isOptional>
+        </lookupFilter>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Ship_Via__c</fullName>
+        <label>Ship Via</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Ship_Via</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Ship_or_Pick_Up_Date__c</fullName>
+        <description>Stores the date the order was shipped or picked up by customer</description>
+        <inlineHelpText>Stores the date the order was shipped or picked up by customer</inlineHelpText>
+        <label>Ship or Pick-Up Date</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Ship_to_Name__c</fullName>
+        <externalId>false</externalId>
+        <label>Ship to Name</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Shipment__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Shipment</label>
+        <referenceTo>Shipment__c</referenceTo>
+        <relationshipLabel>Orders</relationshipLabel>
+        <relationshipName>Orders</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>ShippingAddress</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+    </fields>
+    <fields>
+        <fullName>SignatureURL__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE( &apos;/servlet/servlet.FileDownload?file=&apos;+Most_Recent_Signature__c , &apos;&apos;, 100, 200)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>SignatureURL</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Signature_Date__c</fullName>
+        <label>Signature Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Signature_Name__c</fullName>
+        <externalId>false</externalId>
+        <label>Signature Name</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Skip_in_Inventory_count__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Skip in Inventory count</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Special_Pick_Up_Notes__c</fullName>
+        <label>Special Pick Up Notes</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Special_Pick_Up__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>For Steeldash Orders that need special packaging</description>
+        <label>Special Pick-Up?</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Special_Pick_up_Carrier_Name__c</fullName>
+        <externalId>false</externalId>
+        <label>Special Pick up - Carrier Name</label>
+        <length>250</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Status</fullName>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>Subtotal__c</fullName>
+        <label>Subtotal</label>
+        <summarizedField>Order_Line_Item__c.Subtotal__c</summarizedField>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Order_Line_WO_Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED, RETURNED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Survey_Link__c</fullName>
+        <label>Survey Link</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Url</type>
+    </fields>
+    <fields>
+        <fullName>Tax_Amount__c</fullName>
+        <formula>valSalesTaxPercentage__c  *  Total_Taxable_Amount__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Tax Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Tax_Exempt_Order__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Check the box if the whole order is Tax exempt</description>
+        <inlineHelpText>Check the box if the whole order is Tax exempt</inlineHelpText>
+        <label>Tax Exempt Order</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>TotalAmount</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Total_After_Discount__c</fullName>
+        <label>Total After Discount</label>
+        <summarizedField>Order_Line_Item__c.Line_Item_Total__c</summarizedField>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Order_Line_WO_Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED, RETURNED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Amt_Invoiced__c</fullName>
+        <description>Roll up sum of all amount invoiced for this order</description>
+        <inlineHelpText>Roll up sum of all amount invoiced for this order.  It only indicates how much was invoiced, not the balance.</inlineHelpText>
+        <label>Total Amt. Invoiced</label>
+        <summarizedField>Invoice__c.Invoice_Total__c</summarizedField>
+        <summaryForeignKey>Invoice__c.Customer_Order_ID__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Credit_Card_Fees__c</fullName>
+        <description>Sum of all invoices for this sales order that have credit card fee added</description>
+        <inlineHelpText>Sum of all invoices for this sales order that have credit card fee added</inlineHelpText>
+        <label>Total Non-Cash Payment Adjustment</label>
+        <summarizedField>Invoice__c.Credit_Card_Fee__c</summarizedField>
+        <summaryForeignKey>Invoice__c.Customer_Order_ID__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Discount_Amount__c</fullName>
+        <label>Total Discount Amount</label>
+        <summarizedField>Order_Line_Item__c.Discount_Amt__c</summarizedField>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Order_Line_WO_Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED, RETURNED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Invoice_Amounts__c</fullName>
+        <label>Total Invoice Amounts</label>
+        <summarizedField>Invoice__c.Invoice_Amount_Due__c</summarizedField>
+        <summaryForeignKey>Invoice__c.Customer_Order_ID__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Invoices_Balance_Remaining__c</fullName>
+        <label>Total Invoices Balance Remaining</label>
+        <summarizedField>Invoice__c.Invoice_Balance_Remaining__c</summarizedField>
+        <summaryFilterItems>
+            <field>Invoice__c.Invoice_Status__c</field>
+            <operation>notEqual</operation>
+            <value>Cancelled</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Invoice__c.Customer_Order_ID__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Non_Taxable_Amount__c</fullName>
+        <label>Total Non-Taxable Amount</label>
+        <summarizedField>Order_Line_Item__c.Line_Item_Total__c</summarizedField>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Tax_Exempt__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Order_Line_WO_Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED, RETURNED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Order_Amount_Due__c</fullName>
+        <description>The difference between Grand Total for the order and any additional discounts added after Order was invoiced</description>
+        <formula>Grand_Total__c  +  Order_Payment_Discount__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>The difference between Grand Total for the order and any additional discounts added after Order was invoiced</inlineHelpText>
+        <label>Total Order Amount Due</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Total_Order_Line_Item__c</fullName>
+        <label>Total Order Line Item</label>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Total_Taxable_Amount__c</fullName>
+        <label>Total Taxable Amount</label>
+        <summarizedField>Order_Line_Item__c.Line_Item_Total__c</summarizedField>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Tax_Exempt__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </summaryFilterItems>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Order_Line_WO_Status__c</field>
+            <operation>notEqual</operation>
+            <value>CANCELLED, RETURNED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>sum</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>Truck_Group__c</fullName>
+        <externalId>false</externalId>
+        <label>Truck Group</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Type</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>Utlity_Products_Disclosure__c</fullName>
+        <externalId>false</externalId>
+        <formula>&quot;1. Material is not prime.  No mill certs available on material.&quot; &amp; BR() &amp;
+&quot;2. All product sold as-is/where-is. No warranties apply as to material, profile or use.&quot; &amp; BR() &amp;
+&quot;3. Material may or may not have resin/acrylic coat (i.e. anti-fingerprint coating).&quot; &amp; BR() &amp;
+&quot;4. Material may contain blemishes, such as black spots or white spots. Blemishes may be minor to extreme.&quot; &amp; BR() &amp;
+&quot;5. Pricing is based on total weight of coil and NOT actual lineal footage.  As such, stated lineal footage and lineal footage rate are only an approximate and may change depending on actual coil yield.  Total coil price stated will NOT change.&quot; &amp; BR() &amp;
+&quot;6. For recommended panel storage practices please visit &quot; &amp; HYPERLINK(&quot;http://metroll.us/resources.htm&quot;, &quot;http://metroll.us/resources.htm&quot;) &amp; BR() &amp;
+&quot;7. IF YOUR ORDER CONTAINS PAINTED UTILITY PRODUCT, please note Color is NOT a Metroll Standard Color.&quot;</formula>
+        <label>Utility Products Disclosure</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Work_Orders_Being_Generated__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Work Orders Being Generated</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Zelle_Payment__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE(&apos;/servlet/servlet.FileDownload?file=0156f00003V5se8&apos;, &apos;&apos;, 261, 290)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Zelle Payment</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>claim_Notes__c</fullName>
+        <description>Notes for claims or other updates on orders</description>
+        <label>Claim Notes</label>
+        <length>32768</length>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>LongTextArea</type>
+        <visibleLines>5</visibleLines>
+    </fields>
+    <fields>
+        <fullName>count_OLI_WOConsideredCompleted__c</fullName>
+        <description>Count of OLI that have a status of Work Order Completed or Picked Up Or Delivered.   Used to determine if order status can be updated to completed</description>
+        <label>count_OLI_WOConsideredCompleted</label>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Order_Line_WO_Status__c</field>
+            <operation>equals</operation>
+            <value>Work Order Completed, Picked Up Or Delivered</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>count_OLI_WORequired__c</fullName>
+        <description>Count of all order line items that does not have a status of Not Applicable.  Used to check if the Order status can be marked as complete</description>
+        <label>count_OLI_WORequired</label>
+        <summaryFilterItems>
+            <field>Order_Line_Item__c.Order_Line_WO_Status__c</field>
+            <operation>notEqual</operation>
+            <value>Not Applicable, CANCELLED, RETURNED</value>
+        </summaryFilterItems>
+        <summaryForeignKey>Order_Line_Item__c.Order__c</summaryForeignKey>
+        <summaryOperation>count</summaryOperation>
+        <trackHistory>false</trackHistory>
+        <type>Summary</type>
+    </fields>
+    <fields>
+        <fullName>credit_totalpaymentexpected__c</fullName>
+        <description>Field accessed by DLRS to help in calculations of whether a customer is in good credit standing</description>
+        <formula>Total_Order_Amount_Due__c  +  Total_Credit_Card_Fees__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>credit_totalpaymentexpected</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>vWillCallFieldChanged__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Tracks when a will call field is changed so when it is turn on and off, that the sales tax rate is removed so the flow doesnt think it was set by the user</description>
+        <label>vWillCallFieldChanged</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>valCustomerPickupWillCall__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Customer Pickup (Will Call)</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>valPackaging__c</fullName>
+        <label>Packing Instructions</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>valSalesTaxPercentage__c</fullName>
+        <label>Sales Tax Percentage</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>3</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Percent</type>
+    </fields>
+    <listViews>
+        <fullName>AllActivatedOrders</fullName>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ORDERS.STATUS_CODE</field>
+            <operation>equals</operation>
+            <value>A</value>
+        </filters>
+        <label>All Activated Orders</label>
+    </listViews>
+    <listViews>
+        <fullName>AllDraftOrders</fullName>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ORDERS.STATUS_CODE</field>
+            <operation>equals</operation>
+            <value>D</value>
+        </filters>
+        <label>All Draft Orders</label>
+    </listViews>
+    <listViews>
+        <fullName>AllOrders</fullName>
+        <columns>ORDERS.EFFECTIVE_DATE</columns>
+        <columns>ORDERS.ORDER_NUMBER</columns>
+        <columns>SALES.ACCOUNT.NAME</columns>
+        <columns>Total_Order_Amount_Due__c</columns>
+        <columns>ORDERS.STATUS</columns>
+        <columns>Invoice_Status__c</columns>
+        <columns>Payment_Terms__c</columns>
+        <columns>ORDERS.END_DATE</columns>
+        <columns>CREATEDBY_USER.ALIAS</columns>
+        <columns>valSalesTaxPercentage__c</columns>
+        <columns>Tax_Exempt_Order__c</columns>
+        <filterScope>Everything</filterScope>
+        <label>All Orders</label>
+    </listViews>
+    <listViews>
+        <fullName>All_New_Orders_Created_today</fullName>
+        <columns>ORDERS.ORDER_NUMBER</columns>
+        <columns>SALES.ACCOUNT.NAME</columns>
+        <columns>ORDERS.TOTAL_AMOUNT</columns>
+        <columns>ORDERS.EFFECTIVE_DATE</columns>
+        <columns>ORDERS.STATUS</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ORDERS.EFFECTIVE_DATE</field>
+            <operation>greaterThan</operation>
+            <value>YESTERDAY</value>
+        </filters>
+        <label>All New Orders Created today</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Orders_Without_a_WorkOrder</fullName>
+        <columns>ORDERS.ORDER_NUMBER</columns>
+        <columns>SALES.ACCOUNT.NAME</columns>
+        <columns>ORDERS.EFFECTIVE_DATE</columns>
+        <columns>ORDERS.STATUS</columns>
+        <columns>Invoice_Status__c</columns>
+        <columns>Order_Due_Date__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ORDERS.STATUS</field>
+            <operation>equals</operation>
+            <value>Created</value>
+        </filters>
+        <label>All Orders Without a WorkOrder</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Orders_in_Progress</fullName>
+        <columns>ORDERS.ORDER_NUMBER</columns>
+        <columns>SALES.ACCOUNT.NAME</columns>
+        <columns>ORDERS.EFFECTIVE_DATE</columns>
+        <columns>ORDERS.STATUS</columns>
+        <columns>Invoice_Status__c</columns>
+        <columns>Order_Due_Date__c</columns>
+        <columns>valSalesTaxPercentage__c</columns>
+        <columns>Tax_Exempt_Order__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ORDERS.STATUS</field>
+            <operation>equals</operation>
+            <value>In Progress</value>
+        </filters>
+        <label>All Orders in Progress</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Orders_with_Invoice_Not_Created</fullName>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <columns>ORDERS.ORDER_NUMBER</columns>
+        <columns>SALES.ACCOUNT.NAME</columns>
+        <columns>ORDERS.EFFECTIVE_DATE</columns>
+        <columns>Order_Due_Date__c</columns>
+        <columns>ORDERS.STATUS</columns>
+        <columns>Invoice_Status__c</columns>
+        <columns>Total_Order_Amount_Due__c</columns>
+        <columns>Total_Amt_Invoiced__c</columns>
+        <columns>Payment_Terms__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Invoice_Status__c</field>
+            <operation>equals</operation>
+            <value>Invoice Not Created</value>
+        </filters>
+        <filters>
+            <field>Invoice_Status__c</field>
+            <operation>equals</operation>
+        </filters>
+        <label>All Orders with Invoice Not Created</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Orders_without_Ship_To_Contact</fullName>
+        <columns>ORDERS.ORDER_NUMBER</columns>
+        <columns>DisplayShipToContactName__c</columns>
+        <columns>SALES.ACCOUNT.NAME</columns>
+        <columns>ORDERS.EFFECTIVE_DATE</columns>
+        <columns>Order_Due_Date__c</columns>
+        <columns>ORDERS.STATUS</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>DisplayShipToContactName__c</field>
+            <operation>equals</operation>
+        </filters>
+        <label>All Orders without Ship To Contact</label>
+    </listViews>
+    <listViews>
+        <fullName>No_Orders_in_30_Days</fullName>
+        <columns>ORDERS.ORDER_NUMBER</columns>
+        <columns>Order_Contact__c</columns>
+        <columns>CONTRACT.CONTRACT_NUMBER</columns>
+        <columns>SALES.ACCOUNT.NAME</columns>
+        <columns>ORDERS.EFFECTIVE_DATE</columns>
+        <columns>ORDERS.TOTAL_AMOUNT</columns>
+        <columns>ORDERS.STATUS</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ORDERS.EFFECTIVE_DATE</field>
+            <operation>lessThan</operation>
+            <value>LAST_N_DAYS:30</value>
+        </filters>
+        <filters>
+            <field>Order_Contact__c</field>
+            <operation>notEqual</operation>
+        </filters>
+        <filters>
+            <field>Order_Contact__c</field>
+            <operation>notEqual</operation>
+            <value>- DO NOT USE!!</value>
+        </filters>
+        <label>No Orders in 30 Days</label>
+    </listViews>
+    <listViews>
+        <fullName>Orders_Completed_but_not_Invoiced</fullName>
+        <columns>ORDERS.ORDER_NUMBER</columns>
+        <columns>SALES.ACCOUNT.NAME</columns>
+        <columns>ORDERS.TOTAL_AMOUNT</columns>
+        <columns>ORDERS.EFFECTIVE_DATE</columns>
+        <columns>ORDERS.STATUS</columns>
+        <columns>CONTRACT.CONTRACT_NUMBER</columns>
+        <columns>Order_Due_Date__c</columns>
+        <columns>Invoice_Status__c</columns>
+        <columns>Subtotal__c</columns>
+        <columns>Payment_Terms__c</columns>
+        <columns>Net_Amt_Remaining_to_be_Invoiced__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ORDERS.STATUS</field>
+            <operation>equals</operation>
+            <value>Picked Up / Delivered</value>
+        </filters>
+        <filters>
+            <field>Net_Amt_Remaining_to_be_Invoiced__c</field>
+            <operation>greaterThan</operation>
+            <value>0.02</value>
+        </filters>
+        <label>Orders Completed but not Invoiced</label>
+    </listViews>
+    <listViews>
+        <fullName>Orders_Created_Today</fullName>
+        <columns>ORDERS.ORDER_NUMBER</columns>
+        <columns>SALES.ACCOUNT.NAME</columns>
+        <columns>ORDERS.EFFECTIVE_DATE</columns>
+        <columns>ORDERS.STATUS</columns>
+        <columns>Total_Order_Amount_Due__c</columns>
+        <columns>Invoice_Status__c</columns>
+        <columns>Net_Amt_Remaining_to_be_Invoiced__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ORDERS.CREATED_DATE</field>
+            <operation>equals</operation>
+            <value>TODAY</value>
+        </filters>
+        <label>Orders Created Today</label>
+    </listViews>
+    <listViews>
+        <fullName>Orders_w_Net_Remaining_Invoice_Bal_0</fullName>
+        <columns>ORDERS.ORDER_NUMBER</columns>
+        <columns>SALES.ACCOUNT.NAME</columns>
+        <columns>ORDERS.EFFECTIVE_DATE</columns>
+        <columns>Order_Due_Date__c</columns>
+        <columns>ORDERS.STATUS</columns>
+        <columns>Invoice_Status__c</columns>
+        <columns>Total_Order_Amount_Due__c</columns>
+        <columns>Total_Amt_Invoiced__c</columns>
+        <columns>Net_Amt_Remaining_to_be_Invoiced__c</columns>
+        <columns>Payment_Terms__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Net_Amt_Remaining_to_be_Invoiced__c</field>
+            <operation>greaterThan</operation>
+            <value>0</value>
+        </filters>
+        <label>Orders w/ Net Remaining Invoice Bal(&gt;0)</label>
+    </listViews>
+    <listViews>
+        <fullName>Uninvoiced_with_No_Billing_Contact</fullName>
+        <booleanFilter>(1 OR 2) AND 3</booleanFilter>
+        <columns>ORDERS.ORDER_NUMBER</columns>
+        <columns>SALES.ACCOUNT.NAME</columns>
+        <columns>ORDERS.EFFECTIVE_DATE</columns>
+        <columns>Order_Due_Date__c</columns>
+        <columns>ORDERS.STATUS</columns>
+        <columns>Invoice_Status__c</columns>
+        <columns>Total_Order_Amount_Due__c</columns>
+        <columns>Total_Amt_Invoiced__c</columns>
+        <columns>Payment_Terms__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Invoice_Status__c</field>
+            <operation>equals</operation>
+            <value>Invoice Not Created</value>
+        </filters>
+        <filters>
+            <field>Invoice_Status__c</field>
+            <operation>equals</operation>
+        </filters>
+        <filters>
+            <field>ORDER.BILL_TO_CONTACT</field>
+            <operation>equals</operation>
+        </filters>
+        <label>Uninvoiced with No Billing Contact</label>
+    </listViews>
+    <listViews>
+        <fullName>X222024</fullName>
+        <columns>ORDERS.ORDER_NUMBER</columns>
+        <columns>CONTRACT.CONTRACT_NUMBER</columns>
+        <columns>SALES.ACCOUNT.NAME</columns>
+        <columns>ORDERS.EFFECTIVE_DATE</columns>
+        <columns>ORDERS.TOTAL_AMOUNT</columns>
+        <columns>ORDERS.STATUS</columns>
+        <filterScope>Everything</filterScope>
+        <label>222024</label>
+    </listViews>
+    <searchLayouts>
+        <customTabListAdditionalFields>ORDERS.ORDER_NUMBER</customTabListAdditionalFields>
+        <customTabListAdditionalFields>SALES.ACCOUNT.NAME</customTabListAdditionalFields>
+        <customTabListAdditionalFields>ORDERS.STATUS</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Invoice_Status__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Order_Due_Date__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Total_Order_Amount_Due__c</customTabListAdditionalFields>
+        <lookupDialogsAdditionalFields>ORDERS.ORDER_NUMBER</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>CONTRACT.OWNERALIAS</lookupDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>ORDERS.ORDER_NUMBER</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>CONTRACT.OWNERALIAS</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>Phone__c</lookupPhoneDialogsAdditionalFields>
+        <searchResultsAdditionalFields>ORDERS.ORDER_NUMBER</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>ORDER.PO_NUMBER</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>SALES.ACCOUNT.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>ORDERS.TOTAL_AMOUNT</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>ORDERS.EFFECTIVE_DATE</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>ORDERS.STATUS</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Total_After_Discount__c</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>ReadWrite</sharingModel>
+    <validationRules>
+        <fullName>Account_Status_Before_Order_Complete</fullName>
+        <active>false</active>
+        <description>deactivated 2/21/2024 since work orders can be completed if they are released into production and the account goes into credit hold after</description>
+        <errorConditionFormula>if( Account_Status__c == &apos;In Good Standing&apos;,
+         false,
+         if(AND(ISCHANGED( Status ) , ISPICKVAL(Status , &apos;Completed&apos;) , NOT(Order_in_Override_Credit__c) ),
+               true,
+               false)
+)</errorConditionFormula>
+        <errorMessage>Cannot complete an order until the Account Status is &apos;In Good Standing&apos;.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Cannot_Change_Status_of_Order_Work_Order</fullName>
+        <active>true</active>
+        <description>Once an Order or Work order has been marked Pickedup or Delivered status cannot be changed. If you need to update this record, please contact your System Administrator.</description>
+        <errorConditionFormula>AND(
+ISCHANGED(Status),
+ISPICKVAL(PRIORVALUE(Status),&quot;Picked Up / Delivered&quot;),
+NOT($Permission.Bypass_Cannot_Change_Status_of_Order_Work_Order)
+)</errorConditionFormula>
+        <errorMessage>Once an Order or Work order has been marked Pickedup or Delivered status cannot be changed. If you need to update this record, please contact your System Administrator.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Delivery_Area_AND_Freight_Type</fullName>
+        <active>false</active>
+        <description>Validates that both Delivery Area and Freight Type are selected.</description>
+        <errorConditionFormula>valCustomerPickupWillCall__c = FALSE &amp;&amp; 
+
+OR(
+ISBLANK(Text(Delivery_Area__c)) , ISBLANK(Text(Freight_Type__c))
+)
+&amp;&amp; Flag_Order_is_Being_Created__c = FALSE
+
+&amp;&amp; YEAR(DATEVALUE(CreatedDate)) &gt;= 2022</errorConditionFormula>
+        <errorMessage>Delivery Area and Freight Type must both be selected.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Do_not_allow_previous_Date</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND (
+   NOT($Permission.Edit_Order_Override_Due_Date),
+   OR(
+    PRIORVALUE(Override_Due_Date__c) &gt; Override_Due_Date__c,
+    PRIORVALUE(Order_Due_Date__c) &gt; Override_Due_Date__c,
+    (AND(ISCHANGED(Override_Due_Date__c),ISBLANK(Override_Due_Date__c)))
+  )
+)</errorConditionFormula>
+        <errorDisplayField>Override_Due_Date__c</errorDisplayField>
+        <errorMessage>Please use the current or future date.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Order_Freight_Claim_or_Comp</fullName>
+        <active>true</active>
+        <errorConditionFormula>IF( AND(
+ISCHANGED(Complimentary_Drop_or_Claim_Freight__c),
+!CONTAINS($Label.Override_Permission, $User.Username)),
+true,
+false
+)</errorConditionFormula>
+        <errorMessage>User does not have permission to update this field: Complimentary Drop or Claim Freight.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Order_Override</fullName>
+        <active>true</active>
+        <errorConditionFormula>IF( AND(
+  ISCHANGED(Order_in_Override_Credit__c),
+  !CONTAINS($Label.Override_Permission, $User.Username),
+  !Flag_Order_is_Being_Created__c 
+),
+true,
+false
+)</errorConditionFormula>
+        <errorMessage>User does not have override permission.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Payment_Discount_must_be_a_negative</fullName>
+        <active>true</active>
+        <description>Payment discount must be a negative value</description>
+        <errorConditionFormula>AND( Order_Payment_Discount__c &gt; 0)</errorConditionFormula>
+        <errorDisplayField>Order_Payment_Discount__c</errorDisplayField>
+        <errorMessage>Payment discount must be entered as a negative value</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Restrict_Changes_When_Order_is_Invoiced</fullName>
+        <active>false</active>
+        <description>This blocks Order changes when the &apos;Invoice Status&apos; is set to &apos;Partial Invoiced&apos; or &apos;Fully Invoiced&apos; but allows the users, Sharon Zhong and Alexander Pinon, to still make changes. System Admins will also be blocked while this is active.</description>
+        <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Invoice_Status__c, &quot;Partial Invoiced&quot;), /*Blocks changes to Order if Invoice Status is one of these two*/
+        ISPICKVAL(Invoice_Status__c, &quot;Fully Invoiced&quot;) /*The rest allows changes for specific users*/
+    ),
+    NOT(
+        OR(
+            $User.Id = &quot;005VJ00000012SnYAI&quot;, /* Allows users Sharon Zhong and Alexander Pinon to make changes */
+            $User.Id = &quot;0056f00000Aba8zAAB&quot;
+        )
+    ),
+    OR(
+        ISPICKVAL(PRIORVALUE(Invoice_Status__c), &quot;Partial Invoiced&quot;), /*Checks Invoice Status value so it can be changed to one of these options*/
+        ISPICKVAL(PRIORVALUE(Invoice_Status__c), &quot;Fully Invoiced&quot;) 
+    )
+)</errorConditionFormula>
+        <errorMessage>Only specific users can make changes when the Order &apos;Invoice Status&apos; is set to &apos;Partial Invoiced&apos; or &apos;Fully Invoiced&apos;.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Semi_Colons_not_allowed_in_CCEmails</fullName>
+        <active>true</active>
+        <description>Semi_Colons_not_allowed_in_CCEmails</description>
+        <errorConditionFormula>FIND(&apos;;&apos;, Bill_To_CC_Emails__c) &gt; 0</errorConditionFormula>
+        <errorDisplayField>Bill_To_CC_Emails__c</errorDisplayField>
+        <errorMessage>Semi-colons are not allowed in the CC Emails field. Please separate emails by a comma instead</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>ShipToNameAddressReqIfNotWillCall</fullName>
+        <active>false</active>
+        <description>Validates that Ship To Name and Ship To address are required if Customer Pickup (Will Call) is not selected.</description>
+        <errorConditionFormula>OR(
+
+NOT(ISNEW())&amp;&amp; valCustomerPickupWillCall__c = FALSE &amp;&amp; ISBLANK(Ship_to_Name__c) &amp;&amp;  ISBLANK(ShippingAddress),
+
+NOT(ISNEW())&amp;&amp; valCustomerPickupWillCall__c = FALSE &amp;&amp; NOT(ISBLANK(Ship_to_Name__c)) &amp;&amp;  ISBLANK(ShippingAddress),
+
+NOT(ISNEW())&amp;&amp; valCustomerPickupWillCall__c = FALSE &amp;&amp; ISBLANK(Ship_to_Name__c) &amp;&amp;  NOT(ISBLANK(ShippingAddress))
+)</errorConditionFormula>
+        <errorMessage>Ship To Name and Shipping Address are both required if Customer Pickup (Will Call) is not selected.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Ship_To_Contact_is_Required</fullName>
+        <active>false</active>
+        <description>Ship to Contact is Required</description>
+        <errorConditionFormula>!ISNEW() &amp;&amp;
+OR(
+ISNULL(ShipToContactId),
+ISBLANK(ShipToContactId)
+)</errorConditionFormula>
+        <errorDisplayField>ShipToContactId</errorDisplayField>
+        <errorMessage>Ship to Contact is Required</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Ship_to_Address_is_Required</fullName>
+        <active>false</active>
+        <errorConditionFormula>!ISNEW() &amp;&amp;
+OR(
+ISNULL( ShippingPostalCode )
+)</errorConditionFormula>
+        <errorDisplayField>ShippingPostalCode</errorDisplayField>
+        <errorMessage>Order must have a ship to Zip code.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Shipment_date_must_be_on_after_due_date</fullName>
+        <active>false</active>
+        <description>Shipment date must be on or after the order due date</description>
+        <errorConditionFormula>AND (
+ISCHANGED(Ship_or_Pick_Up_Date__c),
+Ship_or_Pick_Up_Date__c  &lt; Order_Due_Date__c,
+AND(
+$Profile.Name  &lt;&gt; &apos;Portal Community&apos;,
+$Profile.Name  &lt;&gt; &apos;System Administrator&apos;)
+)</errorConditionFormula>
+        <errorMessage>Shipment date must be on or after the order due date</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>ShippingAddressFieldsReqOnCreateOrUpdate</fullName>
+        <active>false</active>
+        <description>Validates that all Shipping Address fields are required upon creating or updating an Order.</description>
+        <errorConditionFormula>!ISNEW() &amp;&amp; valCustomerPickupWillCall__c = FALSE &amp;&amp;  !Flag_Order_is_Being_Created__c  &amp;&amp;
+OR(
+ISBLANK(ShippingCity), 
+ISBLANK(ShippingCountry), 
+ISBLANK(ShippingState),  
+ISBLANK(ShippingStreet),  
+ISBLANK(ShippingPostalCode))</errorConditionFormula>
+        <errorMessage>All Shipping Address fields are required when creating or updating an Order.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Shipping_Address_Locked_Due_to_RFQ</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Shipment__c )),  /* Check if the RFQ(Shipment__c) lookup field is filled */
+    NOT($Profile.Name = &quot;System Administrator&quot;),  /* Check if the current user&apos;s profile is not System Administrator */
+    ISCHANGED(ShippingAddress)  /* Check if the Shipping Address field is being changed */
+)</errorConditionFormula>
+        <errorMessage>You cannot edit the Shipping Address when the Shipment (RFQ) lookup field is filled. Only System Administrators can make this change.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Will_Call_OR_Delivery_Area_and_Freight</fullName>
+        <active>true</active>
+        <description>Validates that either Will Call OR Delivery Area and Freight Type are selected.</description>
+        <errorConditionFormula>OR(
+NOT(ISNEW())&amp;&amp;
+valCustomerPickupWillCall__c = TRUE &amp;&amp; NOT(ISBLANK(Text(Freight_Type__c))) &amp;&amp; NOT(ISBLANK(Text(Delivery_Area__c))) &amp;&amp; NOT( ISPICKVAL(Delivery_Area__c, &apos;Will-Call&apos;)),
+
+NOT(ISNEW())&amp;&amp;
+valCustomerPickupWillCall__c = TRUE &amp;&amp; ISBLANK(Text(Freight_Type__c)) &amp;&amp; NOT(ISBLANK(Text(Delivery_Area__c))) &amp;&amp; NOT( ISPICKVAL(Delivery_Area__c, &apos;Will-Call&apos;)),
+
+NOT(ISNEW())&amp;&amp;
+valCustomerPickupWillCall__c = TRUE &amp;&amp; NOT(ISBLANK(Text(Freight_Type__c))) &amp;&amp; ISBLANK(Text(Delivery_Area__c)) &amp;&amp; NOT( ISPICKVAL(Delivery_Area__c, &apos;Will-Call&apos;))
+)
+&amp;&amp; YEAR(DATEVALUE(CreatedDate)) &gt;= 2022</errorConditionFormula>
+        <errorMessage>Will Call and Delivery Area/Freight Type cannot be selected at the same time.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Will_Call_Or_Delivery_Area</fullName>
+        <active>true</active>
+        <errorConditionFormula>valCustomerPickupWillCall__c = FALSE 
+&amp;&amp; ISBLANK(Text(Freight_Type__c)) 
+&amp;&amp; ISBLANK(Text(Delivery_Area__c)) 
+&amp;&amp; NOT( ISPICKVAL(Delivery_Area__c, &apos;Will-Call&apos;))
+&amp;&amp; Flag_Order_is_Being_Created__c = FALSE
+&amp;&amp; YEAR(DATEVALUE(CreatedDate)) &gt;= 2022</errorConditionFormula>
+        <errorMessage>Must select either Will Call OR a Delivery Area</errorMessage>
+    </validationRules>
+    <webLinks>
+        <fullName>Account_A_R_Aging1</fullName>
+        <availability>online</availability>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Account A/R Aging1</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/00O46000004BzSR?pv1={!Account.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>CST_TRIM</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>CST-TRIM</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/a0Z/e?CF00N4600000DANPU={!Order.OrderNumber}&amp;CF00N4600000DANPU_lkid={!Order.Id}&amp;retURL={!Order.Id}&amp;RecordType=01246000000hrgX</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Check_Total_Weight</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Check Total Weight</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Calculate_Weight_for_OLI?vOrderID={!Order.Id}&amp;retURL={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Clone_Entire_Order</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Clone Entire Order</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Custom_Order_Clone?vOrderID={!Order.Id}&amp;retURL={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Create_Invoice</fullName>
+        <availability>online</availability>
+        <description>Launch guided screen flow to create invoice from order</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Create Invoice</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/INVOICE_Guided_flow_to_create_invoice_for_an_order?vOrderID={!Order.Id}&amp;retURL={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Create_Packing_List</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Packing List</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/ORDER_Create_Packing_Slip?vOrderID={!Order.Id}&amp;retURL={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Custom_Sales_Tax</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Custom Sales Tax</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/TAX_Custom_Sales_Tax_Rate_for_Quote_or_Order?vOrderID={!Order.Id}&amp;retURL={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Generate_Delivery</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Generate Delivery</masterLabel>
+        <openType>sidebar</openType>
+        <protected>false</protected>
+        <url>/apex/DeliveryDocketLoader?id={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Generate_Delivery_Docket</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Generate Delivery Docket</masterLabel>
+        <openType>sidebar</openType>
+        <protected>false</protected>
+        <url>/apex/DocketPDFGeneratorPage?id={!Order.Id}&amp;contactId={!Order.ShipToContactId}&amp;fileName={!Order.OrderNumber}+&quot;-&quot;+{!Account.Name}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Generate_PDF</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Generate PDF</masterLabel>
+        <openType>sidebar</openType>
+        <protected>false</protected>
+        <url>/apex/PDFGeneratorPage?id={!Order.Id}&amp;contactId={!Order.ShipToContactId}&amp;fileName={!Order.OrderNumber}+&quot;-&quot;+{!Account.Name}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Generate_PO</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Generate PO</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Order_Create_Outsourced_Items_PO_and_WO?vOrderID={!Order.Id}&amp;retURL=/{!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Generate_Work_Orders</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Generate Work Orders</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/ORDER_Create_Workorders?vOrderID={!Order.Id}&amp;retURL=/{!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Inventory_Check</fullName>
+        <availability>online</availability>
+        <description>Run this flow to check inventory and create requests as needed</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Inventory Check</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/ORDER_Check_Inventory?vOrderID={!Order.Id}&amp;retURL={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>LengthXQty</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>LengthXQty</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/a0Z/e?CF00N4600000DANPU={!Order.OrderNumber}&amp;CF00N4600000DANPU_lkid={!Order.Id}&amp;retURL={!Order.Id}&amp;RecordType=01246000000hrgY</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Manufactured_Work_Order_Details</fullName>
+        <availability>online</availability>
+        <description>Custom Link Report</description>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <hasMenubar>false</hasMenubar>
+        <hasScrollbars>true</hasScrollbars>
+        <hasToolbar>false</hasToolbar>
+        <height>600</height>
+        <isResizable>true</isResizable>
+        <linkType>url</linkType>
+        <masterLabel>Manufactured Work Order Details</masterLabel>
+        <openType>newWindow</openType>
+        <position>none</position>
+        <protected>false</protected>
+        <showsLocation>false</showsLocation>
+        <showsStatus>false</showsStatus>
+        <url>/00O46000003CPTJ?pv0={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Order_Lines_WO_Status</fullName>
+        <availability>online</availability>
+        <description>Custom Link Report</description>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <hasMenubar>false</hasMenubar>
+        <hasScrollbars>true</hasScrollbars>
+        <hasToolbar>false</hasToolbar>
+        <height>600</height>
+        <isResizable>true</isResizable>
+        <linkType>url</linkType>
+        <masterLabel>Order Lines WO Status</masterLabel>
+        <openType>newWindow</openType>
+        <position>none</position>
+        <protected>false</protected>
+        <showsLocation>false</showsLocation>
+        <showsStatus>false</showsStatus>
+        <url>/00O46000003CP8V?pv0={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Order_Lines_with_WO_Details</fullName>
+        <availability>online</availability>
+        <description>Custom Link Report</description>
+        <displayType>link</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <hasMenubar>false</hasMenubar>
+        <hasScrollbars>true</hasScrollbars>
+        <hasToolbar>false</hasToolbar>
+        <height>600</height>
+        <isResizable>true</isResizable>
+        <linkType>url</linkType>
+        <masterLabel>Order Lines with WO Details</masterLabel>
+        <openType>newWindow</openType>
+        <position>none</position>
+        <protected>false</protected>
+        <showsLocation>false</showsLocation>
+        <showsStatus>false</showsStatus>
+        <url>/00O46000003CPTE?pv0={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Qty</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Qty</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/a0Z/e?CF00N4600000DANPU={!Order.OrderNumber}&amp;CF00N4600000DANPU_lkid={!Order.Id}&amp;retURL={!Order.Id}&amp;RecordType=01246000000hrgZ</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Release_Order_into_Production</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Release Order into Production</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/ORDER_Create_Workorders?vOrderID={!Order.Id}&amp;retURL={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Send_Confirmation_Email</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Send Confirmation Email</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Order_Send_Confirmation_Email?vOrderId={!Order.Id}&amp;retURL={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Send_Email_to_SO_Contacts</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Send Email to SO Contacts</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/_ui/core/email/author/EmailAuthor?p3_lkid={!Order.Id}&amp;p2_lkid={!Order.ShipToContactId}&amp;p24={!Order.SO_Contact_Emails__c}&amp;p4=sales@fontana.metroll.com&amp;retURL={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Upload_Bulk_OLIs</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <height>600</height>
+        <linkType>url</linkType>
+        <masterLabel>Upload Bulk OLIs</masterLabel>
+        <openType>sidebar</openType>
+        <protected>false</protected>
+        <url>/apex/UploadBulkOLIsPage?id={!Order.Id}</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Upload_Order_Approval_Docs</fullName>
+        <availability>online</availability>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Upload Order Approval Docs</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Order_Upload_Approval_Documents?vOrderId={!Order.Id}&amp;retURL={!Order.Id}</url>
+    </webLinks>
+</CustomObject>

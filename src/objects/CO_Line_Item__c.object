@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>true</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Object to store customer order line items and details</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableEnhancedLookup>false</enableEnhancedLookup>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <fields>
+        <fullName>Coil_Required_Material_Name__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>Stores the metroll coil material name that is required to make the finished product to be later used in work order to only display those coils only in inventory</description>
+        <inlineHelpText>Select or Enter the type of Coil is needed to make the finished product</inlineHelpText>
+        <label>Coil Required Material Name</label>
+        <lookupFilter>
+            <active>true</active>
+            <errorMessage>You can only select a Coil</errorMessage>
+            <filterItems>
+                <field>Material__c.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Coil</value>
+            </filterItems>
+            <isOptional>false</isOptional>
+        </lookupFilter>
+        <referenceTo>Material__c</referenceTo>
+        <relationshipLabel>CO Line Items (Coil Required Material Name)</relationshipLabel>
+        <relationshipName>CO_Line_Items1</relationshipName>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Customer_Account_Name__c</fullName>
+        <description>Displays customer account name</description>
+        <externalId>false</externalId>
+        <formula>Customer_Order_No__r.Customer_Account_Name__r.Name</formula>
+        <label>Customer Account Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Customer_Order_No__c</fullName>
+        <description>Master-Detail Relationship to store Customer Order Line Items</description>
+        <label>Customer Order No</label>
+        <referenceTo>Customer_Order__c</referenceTo>
+        <relationshipLabel>CO Line Items</relationshipLabel>
+        <relationshipName>CO_Line_Items</relationshipName>
+        <relationshipOrder>0</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Estimated_LF_Needed__c</fullName>
+        <description>Calculates Linear feet based on Length and Qty ordered</description>
+        <externalId>false</externalId>
+        <formula>( Length_in_Inches__c / 12 ) *  Quantity__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Calculates linear feet by converting length to feet and multiplying by quantity ordered</inlineHelpText>
+        <label>Estimated LF Needed</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Length_in_Inches__c</fullName>
+        <defaultValue>0</defaultValue>
+        <description>Stores the length of the panel or trim that needs to be created in inches</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Enter the lenght of the panel or trim that needs to be made in Inches.</inlineHelpText>
+        <label>Length in Inches</label>
+        <precision>6</precision>
+        <required>false</required>
+        <scale>3</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Line_Status__c</fullName>
+        <description>Displays the order line status</description>
+        <externalId>false</externalId>
+        <formula>TEXT( Order_Line_Status__c )</formula>
+        <inlineHelpText>Displays the order line status</inlineHelpText>
+        <label>Line Status</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Order_Line_Description__c</fullName>
+        <description>Stores any specific comments or description for order line</description>
+        <inlineHelpText>Enter any details or specifications for finished product</inlineHelpText>
+        <label>Order Line Description</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Order_Line_Status__c</fullName>
+        <description>Customer Order Line Status to be used with record type with coil required or not</description>
+        <label>Order Line Status</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetName>Order_Line_Status</valueSetName>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Product_Name__c</fullName>
+        <description>Master-Detail Relation ship - Stores Finished Product name that is being sold to customer</description>
+        <inlineHelpText>Select or enter the finished product name.</inlineHelpText>
+        <label>Product Name</label>
+        <lookupFilter>
+            <active>true</active>
+            <errorMessage>You can only add finished products to a customer order</errorMessage>
+            <filterItems>
+                <field>Material__c.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Product</value>
+            </filterItems>
+            <isOptional>false</isOptional>
+        </lookupFilter>
+        <referenceTo>Material__c</referenceTo>
+        <relationshipLabel>CO Line Items</relationshipLabel>
+        <relationshipName>CO_Line_Items</relationshipName>
+        <relationshipOrder>1</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Quantity__c</fullName>
+        <description>Stores quantity ordered by customer</description>
+        <externalId>false</externalId>
+        <inlineHelpText>Entered quantity ordered by customer</inlineHelpText>
+        <label>Quantity</label>
+        <precision>4</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Work_Order_Instructions__c</fullName>
+        <description>Stores any special instructions in text format or images for the work order</description>
+        <inlineHelpText>Enter any special instructions or images that should be communicated to the operator</inlineHelpText>
+        <label>Work Order Instructions</label>
+        <length>32768</length>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Html</type>
+        <visibleLines>15</visibleLines>
+    </fields>
+    <label>CO Line Item</label>
+    <listViews>
+        <fullName>All</fullName>
+        <columns>NAME</columns>
+        <columns>Customer_Account_Name__c</columns>
+        <columns>Customer_Order_No__c</columns>
+        <columns>Order_Line_Description__c</columns>
+        <columns>Product_Name__c</columns>
+        <columns>Quantity__c</columns>
+        <columns>Coil_Required_Material_Name__c</columns>
+        <columns>Estimated_LF_Needed__c</columns>
+        <columns>Line_Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Approved</fullName>
+        <columns>NAME</columns>
+        <columns>Customer_Account_Name__c</columns>
+        <columns>Customer_Order_No__c</columns>
+        <columns>Order_Line_Description__c</columns>
+        <columns>Product_Name__c</columns>
+        <columns>Quantity__c</columns>
+        <columns>Coil_Required_Material_Name__c</columns>
+        <columns>Estimated_LF_Needed__c</columns>
+        <columns>Line_Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Order_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>Approved</value>
+        </filters>
+        <label>All Approved</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Coil_Required_that_Needs_Work_Order</fullName>
+        <columns>NAME</columns>
+        <columns>Customer_Account_Name__c</columns>
+        <columns>Customer_Order_No__c</columns>
+        <columns>Order_Line_Description__c</columns>
+        <columns>Product_Name__c</columns>
+        <columns>Quantity__c</columns>
+        <columns>Coil_Required_Material_Name__c</columns>
+        <columns>Estimated_LF_Needed__c</columns>
+        <columns>Line_Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Order_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>Approved</value>
+        </filters>
+        <filters>
+            <field>Coil_Required_Material_Name__c</field>
+            <operation>notEqual</operation>
+        </filters>
+        <label>All Coil Required that Needs Work Order</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Complete</fullName>
+        <columns>NAME</columns>
+        <columns>Customer_Account_Name__c</columns>
+        <columns>Customer_Order_No__c</columns>
+        <columns>Order_Line_Description__c</columns>
+        <columns>Product_Name__c</columns>
+        <columns>Quantity__c</columns>
+        <columns>Coil_Required_Material_Name__c</columns>
+        <columns>Estimated_LF_Needed__c</columns>
+        <columns>Line_Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Order_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>Complete</value>
+        </filters>
+        <label>All Complete</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Ready_to_Ship</fullName>
+        <columns>NAME</columns>
+        <columns>Customer_Account_Name__c</columns>
+        <columns>Customer_Order_No__c</columns>
+        <columns>Order_Line_Description__c</columns>
+        <columns>Product_Name__c</columns>
+        <columns>Quantity__c</columns>
+        <columns>Coil_Required_Material_Name__c</columns>
+        <columns>Estimated_LF_Needed__c</columns>
+        <columns>Line_Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Order_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>Ready to Ship</value>
+        </filters>
+        <label>All Ready to Ship</label>
+    </listViews>
+    <listViews>
+        <fullName>All_WO_Created</fullName>
+        <columns>NAME</columns>
+        <columns>Customer_Account_Name__c</columns>
+        <columns>Customer_Order_No__c</columns>
+        <columns>Order_Line_Description__c</columns>
+        <columns>Product_Name__c</columns>
+        <columns>Quantity__c</columns>
+        <columns>Coil_Required_Material_Name__c</columns>
+        <columns>Estimated_LF_Needed__c</columns>
+        <columns>Line_Status__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>Order_Line_Status__c</field>
+            <operation>equals</operation>
+            <value>WO Created</value>
+        </filters>
+        <label>All WO Created</label>
+    </listViews>
+    <nameField>
+        <displayFormat>{00000}</displayFormat>
+        <label>CO Line Item No</label>
+        <trackHistory>false</trackHistory>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>CO Line Items</pluralLabel>
+    <recordTypeTrackHistory>false</recordTypeTrackHistory>
+    <recordTypes>
+        <fullName>Coil_Required</fullName>
+        <active>true</active>
+        <description>Customer order lines that require a COIL</description>
+        <label>Coil Required</label>
+        <picklistValues>
+            <picklist>Order_Line_Status__c</picklist>
+            <values>
+                <fullName>Approved</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Complete</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Ready to Ship</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>WO Created</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <recordTypes>
+        <fullName>NO_Coil_Required</fullName>
+        <active>true</active>
+        <description>Customer order lines that don&apos;t require a coil and are sold from inventory</description>
+        <label>NO Coil Required</label>
+        <picklistValues>
+            <picklist>Order_Line_Status__c</picklist>
+            <values>
+                <fullName>Approved</fullName>
+                <default>true</default>
+            </values>
+            <values>
+                <fullName>Complete</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <searchLayouts>
+        <customTabListAdditionalFields>Product_Name__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Quantity__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Coil_Required_Material_Name__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Order_Line_Status__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Order_Line_Description__c</customTabListAdditionalFields>
+        <excludedStandardButtons>Accept</excludedStandardButtons>
+        <excludedStandardButtons>ChangeOwner</excludedStandardButtons>
+        <lookupDialogsAdditionalFields>Customer_Account_Name__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Customer_Order_No__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Estimated_LF_Needed__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Length_in_Inches__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Order_Line_Description__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Order_Line_Status__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Product_Name__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Quantity__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Work_Order_Instructions__c</lookupDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>Customer_Account_Name__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>Customer_Order_No__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>Product_Name__c</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>Coil_Required_Material_Name__c</lookupPhoneDialogsAdditionalFields>
+        <searchFilterFields>Customer_Account_Name__c</searchFilterFields>
+        <searchFilterFields>Customer_Order_No__c</searchFilterFields>
+        <searchFilterFields>Product_Name__c</searchFilterFields>
+        <searchFilterFields>Quantity__c</searchFilterFields>
+        <searchFilterFields>Coil_Required_Material_Name__c</searchFilterFields>
+        <searchFilterFields>Line_Status__c</searchFilterFields>
+        <searchResultsAdditionalFields>Customer_Order_No__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Order_Line_Description__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Product_Name__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Coil_Required_Material_Name__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Order_Line_Status__c</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>ControlledByParent</sharingModel>
+    <validationRules>
+        <fullName>CO_Line_cannot_be_changed_once_complete</fullName>
+        <active>true</active>
+        <description>CO Line status cannot be changed once complete</description>
+        <errorConditionFormula>OR( 
+AND( 
+ISPICKVAL(PRIORVALUE( Order_Line_Status__c ),&quot;Complete&quot;),NOT(ISPICKVAL(Order_Line_Status__c, &quot;Approved&quot;)) 
+), 
+AND( 
+ISPICKVAL(PRIORVALUE( Order_Line_Status__c ),&quot;Complete&quot;),NOT(ISPICKVAL(Order_Line_Status__c, &quot;WO Created&quot;)) 
+),
+AND( 
+ISPICKVAL(PRIORVALUE( Order_Line_Status__c),&quot;Complete&quot;),NOT(ISPICKVAL(Order_Line_Status__c, &quot;Ready to Ship&quot;)) 
+) 
+)</errorConditionFormula>
+        <errorMessage>The order line status cannot be changed once its marked as complete as inventory has already been deducted.   To make adjustment, contact your supervisor</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+    <webLinks>
+        <fullName>Complete_Order_Line_Deduct_Inventory</fullName>
+        <availability>online</availability>
+        <description>Deducts product quantity from inventory and changes the order line status to completed</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Complete Order Line &amp; Deduct Inventory</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Update_Inventory_and_Mark_Order_Line_Complete?vCOLineID={!CO_Line_Item__c.Id}&amp;retURL=a08/o</url>
+    </webLinks>
+    <webLinks>
+        <fullName>Create_Work_Order</fullName>
+        <availability>online</availability>
+        <description>Creates a work order</description>
+        <displayType>button</displayType>
+        <encodingKey>UTF-8</encodingKey>
+        <linkType>url</linkType>
+        <masterLabel>Create Work Order</masterLabel>
+        <openType>replace</openType>
+        <protected>false</protected>
+        <url>/flow/Create_Work_Order_and_Coil_Assignment?vCOLineRecordID={!CO_Line_Item__c.Id}&amp;retURL=a08/o</url>
+    </webLinks>
+</CustomObject>
